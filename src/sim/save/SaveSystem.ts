@@ -573,6 +573,15 @@ export class SaveSystem {
       this.save(gm, 'auto');
     });
 
+    // A shift where crashes cancel every ride emits no ride/day events: save on the
+    // hour and on cancellations too, so a reload never loses hours of play (T9.34).
+    const saveProgress = () => {
+      if (gm.isRestoringSnapshot || gm.inFastForward || !canAutosave()) return;
+      this.save(gm, 'auto');
+    };
+    const unsubHour = gm.bus.on('clock/hour', saveProgress);
+    const unsubCancelled = gm.bus.on('ride/cancelled', saveProgress);
+
     let onVisibilityChange: (() => void) | undefined;
 
     if (visibilityTarget) {
@@ -589,6 +598,8 @@ export class SaveSystem {
       unsubRides();
       unsubDays();
       unsubMorning();
+      unsubHour();
+      unsubCancelled();
       if (visibilityTarget && onVisibilityChange) {
         visibilityTarget.removeEventListener('visibilitychange', onVisibilityChange);
       }
