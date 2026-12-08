@@ -17,6 +17,7 @@ import mirparaData from '../../../data/districts/mirpara.json';
 import testloopData from '../../../data/districts/testloop.json';
 import enHud from '../../../data/dialogue/en/hud.json';
 import bnHud from '../../../data/dialogue/bn/hud.json';
+import { settledHeapUsed } from '../settledHeap';
 
 const NEUTRAL: BikeInput = { throttle: 0, brake: 0, steer: 0 };
 
@@ -291,12 +292,12 @@ describe('navigation and reroute (T8.4)', () => {
     const route = rm.currentRoute!;
     const nodes = network.getNodesMap();
     const pose = { x: 50, z: 3, heading: Math.PI / 2 };
-    const before = process.memoryUsage().heapUsed;
+    const before = settledHeapUsed();
     for (let i = 0; i < 200_000; i++) {
       nextInstruction(route, pose, nodes);
       rm.isOffRoute(pose);
     }
-    expect((process.memoryUsage().heapUsed - before) / (1024 * 1024)).toBeLessThan(8);
+    expect((settledHeapUsed() - before) / (1024 * 1024)).toBeLessThan(8);
   });
 
   it('isOffRoute is quiet with no route and uses sim time only', () => {

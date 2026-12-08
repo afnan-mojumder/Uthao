@@ -15,6 +15,7 @@ import { EconomyManager } from '../../../src/sim/economy/EconomyManager';
 import { assetManager } from '../../../src/render/assets';
 import defaultUpgrades from '../../../data/upgrades.json';
 import type { UpgradeDef } from '../../../src/sim/economy/maintenance';
+import { settledHeapUsed } from '../settledHeap';
 
 describe('traffic vehicles are drawn', () => {
   it('the renderer builds a mesh for every traffic kind except rickshaws', () => {
@@ -364,12 +365,12 @@ describe('PeopleRenderer multi-material Dhaka vehicles, GLTF cars, and animated 
       bike.setPose({ x: 0, y: 0, z: i, heading: 0, lean: 0.1, steer: 0.05, speed: 10, dt: 0.016 });
     }
 
-    const before = process.memoryUsage().heapUsed;
+    const before = settledHeapUsed();
     for (let i = 0; i < 1000; i++) {
       people.update(peds, vehicles, i * 0.016);
       bike.setPose({ x: 0, y: 0, z: i, heading: 0, lean: 0.1, steer: 0.05, speed: 10, dt: 0.016 });
     }
-    const diffMb = (process.memoryUsage().heapUsed - before) / (1024 * 1024);
+    const diffMb = (settledHeapUsed() - before) / (1024 * 1024);
     expect(diffMb).toBeLessThan(5);
   });
 

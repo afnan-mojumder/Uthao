@@ -4,6 +4,7 @@ import {
   type StaticBoxHandle,
   type SweepHit,
 } from '../../../src/physics/PhysicsWorld';
+import { settledHeapUsed } from '../settledHeap';
 
 function makeHit(): SweepHit {
   return {
@@ -257,7 +258,7 @@ describe('PhysicsWorld (deterministic 2.5D spatial-hash)', () => {
       pw.queryAabb(0, -10, 20, 10, out);
     }
 
-    const before = process.memoryUsage().heapUsed;
+    const before = settledHeapUsed();
     for (let i = 0; i < 5000; i++) {
       pw.clearDynamicVehicles();
       pw.upsertDynamicVehicle(dyn);
@@ -265,7 +266,7 @@ describe('PhysicsWorld (deterministic 2.5D spatial-hash)', () => {
       pw.castRay2D(10, 0, 0.5, 0, 1, 5, filter);
       pw.queryAabb(0, -10, 20, 10, out);
     }
-    const diffMb = (process.memoryUsage().heapUsed - before) / (1024 * 1024);
+    const diffMb = (settledHeapUsed() - before) / (1024 * 1024);
     expect(diffMb).toBeLessThan(2);
   });
 });

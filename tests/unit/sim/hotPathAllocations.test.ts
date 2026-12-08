@@ -23,6 +23,7 @@ import { Rng } from '../../../src/core/rng';
 import mirparaData from '../../../data/districts/mirpara.json';
 import testloopData from '../../../data/districts/testloop.json';
 import type { DistrictData } from '../../../src/sim/schemas';
+import { settledHeapUsed } from '../settledHeap';
 
 describe('Hot Path Allocation Optimization (T5.9)', () => {
   it('stepBike reuses out state parameter when provided', () => {
@@ -42,13 +43,13 @@ describe('Hot Path Allocation Optimization (T5.9)', () => {
     const controller = new MotorcycleController({ world });
     const env = { wet: false, surface: 1.0, hasPassenger: false, conditionPct: 100 };
 
-    const initialHeap = process.memoryUsage().heapUsed;
+    const initialHeap = settledHeapUsed();
 
     for (let i = 0; i < 1000; i++) {
       controller.update({ throttle: 0.8, brake: 0, steer: 0.1 }, env, 1 / 60);
     }
 
-    const finalHeap = process.memoryUsage().heapUsed;
+    const finalHeap = settledHeapUsed();
     const diffMb = (finalHeap - initialHeap) / (1024 * 1024);
 
     // 1000 frames of physics stepping in-place should show minimal memory growth (< 15 MB)
@@ -97,7 +98,7 @@ describe('Hot Path Allocation Optimization (T5.9)', () => {
       world.queryAabb(0, -10, 30, 15, aabbOut);
     }
 
-    const initialHeap = process.memoryUsage().heapUsed;
+    const initialHeap = settledHeapUsed();
     for (let i = 0; i < 2000; i++) {
       world.clearDynamicVehicles();
       world.upsertDynamicVehicle(vehicle);
@@ -105,7 +106,7 @@ describe('Hot Path Allocation Optimization (T5.9)', () => {
       world.castRay2D(10, 0, 0.5, 0, 1, 10, filterKinds);
       world.queryAabb(0, -10, 30, 15, aabbOut);
     }
-    const diffMb = (process.memoryUsage().heapUsed - initialHeap) / (1024 * 1024);
+    const diffMb = (settledHeapUsed() - initialHeap) / (1024 * 1024);
     expect(diffMb).toBeLessThan(2);
   });
 
@@ -122,18 +123,18 @@ describe('Hot Path Allocation Optimization (T5.9)', () => {
     expect(traffic.agents.size).toBeGreaterThan(0);
 
     const arrayFromSpy = vi.spyOn(Array, 'from');
-    const initialHeap = process.memoryUsage().heapUsed;
+    const initialHeap = settledHeapUsed();
     for (let i = 0; i < 2000; i++) {
       traffic.update(1 / 60, cam, player);
     }
-    const updateDiffMb = (process.memoryUsage().heapUsed - initialHeap) / (1024 * 1024);
+    const updateDiffMb = (settledHeapUsed() - initialHeap) / (1024 * 1024);
 
-    const densityHeap0 = process.memoryUsage().heapUsed;
+    const densityHeap0 = settledHeapUsed();
     for (let i = 0; i < 2000; i++) {
       traffic.maintainDensity(cam, 480);
       traffic.update(1 / 60, cam, player);
     }
-    const loopDiffMb = (process.memoryUsage().heapUsed - densityHeap0) / (1024 * 1024);
+    const loopDiffMb = (settledHeapUsed() - densityHeap0) / (1024 * 1024);
 
     expect(arrayFromSpy).not.toHaveBeenCalled();
     expect(updateDiffMb).toBeLessThan(2);
@@ -168,13 +169,13 @@ describe('Hot Path Allocation Optimization (T5.9)', () => {
       session.step(input, SIM_DT);
     }
 
-    const initialHeap = process.memoryUsage().heapUsed;
+    const initialHeap = settledHeapUsed();
 
     for (let i = 0; i < 2000; i++) {
       session.step(input, SIM_DT);
     }
 
-    const finalHeap = process.memoryUsage().heapUsed;
+    const finalHeap = settledHeapUsed();
     const diffMb = (finalHeap - initialHeap) / (1024 * 1024);
 
     // The request-offer path must stay allocation-free in the common
