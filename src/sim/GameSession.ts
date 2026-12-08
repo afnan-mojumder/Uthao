@@ -122,6 +122,10 @@ export interface GameSessionOptions {
  * bike state, and advances them all together in `step()` so the real game,
  * Vitest, and bots drive the exact same loop.
  */
+function isAccidentEncounterId(id: string | undefined): boolean {
+  return id === 'enc_accident_aftermath' || id === 'enc_accident_solo';
+}
+
 export class GameSession {
   readonly gm: GameManager;
   readonly road: RoadNetwork;
@@ -586,7 +590,7 @@ export class GameSession {
       this.gm.story.branchFlags['accidentOtherParty'] = report.otherParty;
       this.gm.story.branchFlags['accidentResponsibility'] = report.responsibility;
 
-      const started = this.maybeStartAccidentEncounter();
+      const started = this.maybeStartAccidentEncounter(!report.otherParty, isSerious);
       if (started) {
         this.ride.interrupt();
       } else if (isSerious) {
@@ -601,16 +605,21 @@ export class GameSession {
         if (req) {
           this.ride.cancel(req.requestId, 'system', 'accident');
         }
+        this.gm.bus.emit('ui/dialogue', {
+          speakerKey: 'hud.objective',
+          lineKey: 'toast.accident.medicalAuto',
+          durationMs: 5000,
+        });
       } else if (
         this.ride.getTripState() === 'EmergencyInterrupted' &&
-        this.gm.eventDirector.activeEncounter?.encounterId !== 'enc_accident_aftermath'
+        !isAccidentEncounterId(this.gm.eventDirector.activeEncounter?.encounterId)
       ) {
         this.ride.resumeTrip();
       }
     });
 
     this.gm.bus.on('encounter/resolved', (ev) => {
-      if (ev.encounterId !== 'enc_accident_aftermath') return;
+      if (!isAccidentEncounterId(ev.encounterId)) return;
       this.gm.story.branchFlags['accident'] = false;
       if (this.ride.getTripState() === 'EmergencyInterrupted') {
         if (this.gm.story.branchFlags['accidentSerious']) {
@@ -1477,15 +1486,17 @@ export class GameSession {
     this.bike.reverseHoldS = 0;
   }
 
-  private maybeStartAccidentEncounter(): boolean {
+  /** Serious crashes bypass the 60-min cooldown; they only need no other active encounter. */
+  private maybeStartAccidentEncounter(solo: boolean, serious: boolean): boolean {
     if (
       this.gm.eventDirector.enabled &&
       this.gm.eventDirector.activeEncounter === null &&
-      this.gm.clock.minutes - this.lastAccidentEncounterMin >= 60
+      (serious || this.gm.clock.minutes - this.lastAccidentEncounterMin >= 60)
     ) {
       this.lastAccidentEncounterMin = this.gm.clock.minutes;
       const ctx = this.buildEncounterContext(this.lastStepSegment, this.ride.getActiveRequest());
-      return this.gm.eventDirector.forceStart('enc_accident_aftermath', this.gm.bus, ctx) !== null;
+      const id = solo ? 'enc_accident_solo' : 'enc_accident_aftermath';
+      return this.gm.eventDirector.forceStart(id, this.gm.bus, ctx) !== null;
     }
     return false;
   }

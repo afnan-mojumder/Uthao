@@ -177,7 +177,7 @@ describe('Accidents & Passenger Safety (P4.5 / T10.4)', () => {
       severity: 'crash',
       relSpeedKmh: 32,
       otherKind: 'static',
-      otherParty: false,
+      otherParty: true,
       bikeSpeedKmh: 32,
       otherSpeedKmh: 0,
     });
@@ -313,7 +313,7 @@ describe('Accidents & Passenger Safety (P4.5 / T10.4)', () => {
       severity: 'crash',
       relSpeedKmh: 32,
       otherKind: 'static',
-      otherParty: false,
+      otherParty: true,
       bikeSpeedKmh: 32,
       otherSpeedKmh: 0,
     });

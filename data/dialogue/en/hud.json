@@ -27,6 +27,7 @@
   "objective.cancelled": "Ride cancelled, look for a new ride",
   "objective.failed": "The ride couldn't be completed, look for a new ride",
   "hud.fuel_empty": "Tank empty! Push the bike or call for help",
+  "toast.accident.medicalAuto": "Medical help was called for ৳250 and the ride was cancelled.",
   "hud.refuel": "Refuel",
   "hud.fuel_rescue": "Call fuel rescue (৳{cost}, {min} min)",
   "hud.bike_warn": "Bike in poor shape, visit a garage",

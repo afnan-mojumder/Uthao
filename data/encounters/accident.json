@@ -3,7 +3,7 @@
     "id": "enc_accident_aftermath",
     "category": "accident",
     "trigger": {
-      "custom": "accident"
+      "custom": "accident", "flags": { "accidentOtherParty": true }
     },
     "weight": 5,
     "cooldownMin": 60,
@@ -69,6 +69,46 @@
           { "type": "flag", "key": "fledAccident", "value": true },
           { "type": "flag", "key": "accident", "value": false },
           { "type": "endTrip", "paid": false }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "enc_accident_solo",
+    "category": "accident",
+    "trigger": {
+      "custom": "accident", "flags": { "accidentOtherParty": false }
+    },
+    "weight": 5,
+    "cooldownMin": 60,
+    "oncePerDay": false,
+    "lineKey": "encounter.accident_solo.title",
+    "choices": [
+      {
+        "id": "check_self_continue",
+        "labelKey": "encounter.accident_solo.choice.check",
+        "kind": "neutral",
+        "effects": [
+          { "type": "time", "min": 5 },
+          { "type": "flag", "key": "accident", "value": false }
+        ]
+      },
+      {
+        "id": "call_medical",
+        "labelKey": "encounter.accident.choice.medical",
+        "kind": "official",
+        "costHint": 250,
+        "requires": {
+          "flags": { "accidentSerious": true }
+        },
+        "effects": [
+          { "type": "money", "amount": -250, "kind": "medical" },
+          { "type": "time", "min": 20 },
+          { "type": "meter", "meter": "publicReputation", "delta": 5, "reasonKey": "karma.accident_medical" },
+          { "type": "meter", "meter": "riderIntegrity", "delta": 4, "reasonKey": "karma.accident_medical" },
+          { "type": "endTrip", "paid": false },
+          { "type": "startMission", "missionId": "side_accident_inspection" },
+          { "type": "flag", "key": "accident", "value": false }
         ]
       }
     ]
