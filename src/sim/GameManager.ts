@@ -176,6 +176,7 @@ export class GameManager {
   readonly bus: EventBus<GameEvents>;
   readonly rng: Rng;
   readonly clock: GameClock;
+  private policeRolls = 0;
   readonly weatherSystem: WeatherSystem;
   readonly economyManager: EconomyManager;
   readonly eventDirector: EventDirector;
@@ -476,8 +477,15 @@ export class GameManager {
     });
 
     this.bus.on('bike/infraction', ({ kind }) => {
-      this.story.branchFlags['policeViolation'] = true;
-      this.story.branchFlags['lastInfractionKind'] = kind;
+      const flags = this.story.branchFlags;
+      flags['lastInfractionKind'] = kind;
+      if (this.isPoliceViolationArmed()) return; // already armed: keep earlier timestamp
+      const chance = BALANCE.POLICE.stopChance[kind] ?? 0;
+      const roll = this.rng.fork('policeStop', this.policeRolls++, this.clock.day, this.clock.minutes);
+      if (roll.next() < chance) {
+        flags['policeViolation'] = true;
+        flags['policeViolationAtMin'] = this.clock.day * 1440 + this.clock.minutes;
+      }
     });
 
     this.bus.on('encounter/started', ({ instance }) => {
@@ -705,6 +713,7 @@ export class GameManager {
     ctx.day = this.clock.day;
     ctx.weather = this.weather;
     ctx.chapter = this.story.currentChapter;
+    this.isPoliceViolationArmed();
     ctx.flags = this.story.branchFlags;
     ctx.relationships = this.reputationSystem.getRelationshipsView();
     ctx.cash = this.economyManager.cash;
@@ -1327,6 +1336,22 @@ export class GameManager {
     );
     this.missionManager.resetCareer();
     this.missionManager.activateMission('m1_first_ride');
+  }
+
+  /** True while an armed police violation is live; clears it once it has expired. */
+  isPoliceViolationArmed(): boolean {
+    const flags = this.story.branchFlags;
+    if (!flags['policeViolation']) return false;
+    const at = flags['policeViolationAtMin'];
+    if (
+      typeof at === 'number' &&
+      this.clock.day * 1440 + this.clock.minutes - at >= BALANCE.POLICE.violationExpiryMin
+    ) {
+      flags['policeViolation'] = false;
+      delete flags['policeViolationAtMin'];
+      return false;
+    }
+    return true;
   }
 
   applySnapshot(snap: SimSnapshot, rngState?: number): void {

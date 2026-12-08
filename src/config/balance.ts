@@ -258,6 +258,12 @@ export const BALANCE = {
       safetyRecord: 70,
     },
   },
+  POLICE: {
+    /** Chance an infraction of this kind arms a later police stop. */
+    stopChance: { speeding: 0.25, wrongWay: 0.5, redLight: 0.6 },
+    /** Game minutes an armed violation stays live without a stop. */
+    violationExpiryMin: 45,
+  },
   BOT: {
     shiftMinutes: 900,
     reckless: {

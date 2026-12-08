@@ -2411,7 +2411,7 @@ export class GameSession {
           urgent = false;
           break;
       }
-    } else if (!this.inFastForward && Boolean(this.gm.story.branchFlags['policeViolation'])) {
+    } else if (!this.inFastForward && this.gm.isPoliceViolationArmed()) {
       kind = 'policeSignalStop';
       anchorTag = 'flag:policeViolation';
       key = 'flag:policeViolation';

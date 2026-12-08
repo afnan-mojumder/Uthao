@@ -399,7 +399,7 @@ export const briberStrategy: BotStrategy = {
   speedMultiplier: 1.65,
   nearMissChancePerKm: 0.03,
   crashChancePerRide: 0.005,
-  infractionChancePerRide: 0.12,
+  infractionChancePerRide: 0.3, // raised from 0.12: infractions now arm a stop only 25-60% of the time (BALANCE.POLICE)
   evaluateRequest: () => ({ accept: true }),
   decideNegotiation: (session: NegotiationSession, ctx: BotDecisionContext) => {
     if (session.round === 1 && ctx.rng.next() < 0.25) {
