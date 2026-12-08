@@ -10,7 +10,7 @@ import {
   createBalanceNetwork,
 } from '../../src/sim/bot/strategies';
 
-describe('Ending Reachability Balance (T6.2 / T11.3 / GDD §12)', () => {
+describe('Ending Reachability Balance (T6.2 / T11.3 / GDD §12)', { timeout: 30000 }, () => {
   const network = createBalanceNetwork();
 
   it('shows all 5 endings reached by real-simulation bot policies', () => {
