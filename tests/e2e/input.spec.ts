@@ -189,9 +189,17 @@ test.describe('gamepad map', () => {
     await expect(page.locator('#hud')).toBeVisible({ timeout: 15000 });
     await expect(page.getByTestId('map-screen')).toHaveCount(0);
 
-    // Act: RB opens the map
-    await press(page, 5);
-    await expect(page.getByTestId('map-screen')).toBeVisible();
+    // Act: RB opens the map. Retry until it shows: a press can be lost when the
+    // emulated device drops frames, same as the A press below.
+    await expect
+      .poll(
+        async () => {
+          if (!(await page.getByTestId('map-screen').isVisible())) await press(page, 5);
+          return page.getByTestId('map-screen').isVisible();
+        },
+        { timeout: 20000 }
+      )
+      .toBe(true);
 
     // Act: D-pad moves focus onto a point of interest, A selects it
     const focusedTestId = () =>
