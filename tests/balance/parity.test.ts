@@ -22,6 +22,9 @@ function runAutopilotRide(seed: number, startMinute: number) {
   const session = new GameSession({ gm, road, autoRequests: false, negotiation: false });
   session.gm.eventDirector.enabled = false;
   session.spawnAtHome();
+  // Parity measures route/physics, not the spawn U-turn: park on the home node facing along the road.
+  session.bike.x = 0;
+  session.bike.z = 0;
   gm.economyManager.fuelLevel = 5.0;
 
   const startNode = road.nearestNode(session.bike.x, session.bike.z)?.nodeId ?? 'N1';
@@ -74,6 +77,9 @@ function runFastForwardRide(seed: number, startMinute: number) {
   const session = new GameSession({ gm, road, autoRequests: false, negotiation: false });
   session.gm.eventDirector.enabled = false;
   session.spawnAtHome();
+  // Parity measures route/physics, not the spawn U-turn: park on the home node facing along the road.
+  session.bike.x = 0;
+  session.bike.z = 0;
   gm.economyManager.fuelLevel = 5.0;
 
   const startNode = road.nearestNode(session.bike.x, session.bike.z)?.nodeId ?? 'N1';

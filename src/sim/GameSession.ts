@@ -1331,7 +1331,7 @@ export class GameSession {
   spawnAtHome(): void {
     const anchor = this.road.getNode(this.gm.homeNodeId) ?? this.road.getAllNodes()[0];
     if (!anchor) return;
-    this.placeOnRoadNear(anchor.x, anchor.z, anchor.y ?? 0);
+    this.placeOnRoadNear(anchor.x, anchor.z, anchor.y ?? 0, { awayFromNodeM: 8, faceFartherEnd: true });
     this.syncLocation();
   }
 
@@ -1406,11 +1406,15 @@ export class GameSession {
   }
 
   /** Puts the bike, stopped, on the road segment nearest (anchorX, anchorZ), aligned to it.
-   * On divided roads, offsets into the nearest clear carriageway lane to avoid medians. */
+   * On divided roads, offsets into the nearest clear carriageway lane to avoid medians.
+   * On undivided two-way roads, offsets into the left (forward) lane.
+   * `awayFromNodeM` slides the bike along the segment away from the nearer end node (midpoint if
+   * the segment is under twice that); `faceFartherEnd` heads toward the farther end. */
   private placeOnRoadNear(
     anchorX: number,
     anchorZ: number,
-    anchorY: number = this.bike.y
+    anchorY: number = this.bike.y,
+    opts: { awayFromNodeM?: number; faceFartherEnd?: boolean } = {}
   ): void {
     let hit = this.road.segmentAtElevation(anchorX, anchorZ, anchorY, 30, this.segElevScratch);
     if (!hit.segment) {
@@ -1430,7 +1434,7 @@ export class GameSession {
       const dz = endNode.z - startNode.z;
       const lenSq = dx * dx + dz * dz;
       const len = Math.sqrt(lenSq);
-      const t =
+      let t =
         lenSq > 0
           ? clamp(
             ((anchorX - startNode.x) * dx + (anchorZ - startNode.z) * dz) / lenSq,
@@ -1438,12 +1442,32 @@ export class GameSession {
             1
           )
           : 0;
+      const nearStart = t < 0.5;
+      if (opts.awayFromNodeM && len > 0) {
+        const away = len < opts.awayFromNodeM * 2 ? len / 2 : opts.awayFromNodeM;
+        t = nearStart ? away / len : 1 - away / len;
+      }
       const cx = startNode.x + t * dx;
       const cz = startNode.z + t * dz;
       x = cx;
       y = (startNode.y ?? 0) + t * ((endNode.y ?? 0) - (startNode.y ?? 0));
       z = cz;
       heading = Math.atan2(dx, dz);
+      if (opts.faceFartherEnd && !nearStart) heading = Math.atan2(-dx, -dz);
+
+      if (!segment.divided && !segment.oneWay && len > 0) {
+        // Left of the final heading (drive-on-left): (cos h, -sin h).
+        const lx = Math.cos(heading);
+        const lz = -Math.sin(heading);
+        const full = clamp(segment.width * 0.25, 1.2, 3.5);
+        for (const off of [full, Math.min(full, 1.2), 0]) {
+          if (off === 0 || this.isClearOfStaticColliders(cx + lx * off, cz + lz * off, y)) {
+            x = cx + lx * off;
+            z = cz + lz * off;
+            break;
+          }
+        }
+      }
 
       if (segment.divided && len > 0) {
         const ux = dx / len;
