@@ -87,7 +87,7 @@ describe('T2.8 & T4.10 Rider HUD and Mobile Polish', () => {
     expect(t('hud.objective')).toBe('উদ্দেশ্য');
     expect(t('hud.speed_unit')).toBe('কিমি/ঘণ্টা');
     expect(t('hud.fuel')).toBe('জ্বালানি');
-    expect(t('hud.earnings', { amount: 250 })).toBe('আজকের আয়: ৳250');
+    expect(t('hud.earnings', { amount: 250 })).toBe('আজকের নিট: ৳250');
     expect(t('hud.fullscreen')).toBe('পূর্ণপর্দা');
 
     setLanguage('en');

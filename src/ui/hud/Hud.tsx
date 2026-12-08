@@ -1,6 +1,7 @@
 import type { JSX, Ref } from 'preact';
 import { useEffect, useRef } from 'preact/hooks';
 import { passengerHintKey } from './passengerHint';
+import { netEarningsView } from './netEarnings';
 import { t, localDigits } from '../i18n';
 import {
   hudSignal,
@@ -850,6 +851,7 @@ export function HudView({
   const fuelPct = Math.max(0, Math.min(100, Math.round((state.fuelL / (state.fuelMaxL || 8)) * 100)));
   const isLowFuel = fuelPct <= 20;
   const conditionPct = state.conditionPct ?? 100;
+  const netView = netEarningsView(state.todayNetEarnings);
   const gearLabel = `G${localDigits(state.gear ?? 1)}`;
   const isTouch = isTouchDevice();
 
@@ -911,8 +913,8 @@ export function HudView({
                 <div style={{ fontSize: '10px', textTransform: 'uppercase', color: 'var(--text-muted, #94A3B8)', fontWeight: 700 }}>
                   {t('hud.earnings', { amount: '' }).replace(/: ৳/, '')}
                 </div>
-                <div style={{ fontSize: '15px', fontWeight: 900, color: 'var(--uthao-green, #22C55E)', lineHeight: 1.2 }}>
-                  ৳{localDigits(Math.round(state.todayNetEarnings))}
+                <div style={{ fontSize: '15px', fontWeight: 900, color: netView.negative ? 'var(--danger-red, #EF4444)' : 'var(--uthao-green, #22C55E)', lineHeight: 1.2 }}>
+                  {netView.text}
                 </div>
               </div>
             )}
@@ -1101,8 +1103,8 @@ export function HudView({
               {/* Earnings (desktop handlebar pod only; touch renders in top-right) */}
               {!isTouch && (
                 <div data-testid="hud-earnings" style={{ textAlign: 'right' }}>
-                  <div style={{ fontSize: '15px', fontWeight: 800, color: 'var(--uthao-green, #22C55E)' }}>
-                    ৳{localDigits(Math.round(state.todayNetEarnings))}
+                  <div style={{ fontSize: '15px', fontWeight: 800, color: netView.negative ? 'var(--danger-red, #EF4444)' : 'var(--uthao-green, #22C55E)' }}>
+                    {netView.text}
                   </div>
                   <div style={{ fontSize: '11px', color: 'var(--text-muted, #94A3B8)' }}>
                     {localDigits(state.shiftClock)}
@@ -1234,8 +1236,8 @@ export function HudView({
             <div style={{ fontSize: isTouch ? '10px' : '12px', textTransform: 'uppercase', color: 'var(--text-muted, #94A3B8)', fontWeight: 700 }}>
               {t('hud.earnings', { amount: '' }).replace(/: ৳/, '')}
             </div>
-            <div style={{ fontSize: isTouch ? '15px' : '18px', fontWeight: 900, color: 'var(--uthao-green, #22C55E)', lineHeight: 1.2 }}>
-              ৳{localDigits(Math.round(state.todayNetEarnings))}
+            <div style={{ fontSize: isTouch ? '15px' : '18px', fontWeight: 900, color: netView.negative ? 'var(--danger-red, #EF4444)' : 'var(--uthao-green, #22C55E)', lineHeight: 1.2 }}>
+              {netView.text}
             </div>
           </div>
 
