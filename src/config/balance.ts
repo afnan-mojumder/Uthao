@@ -52,7 +52,7 @@ export const BALANCE = {
   FUEL: {
     pricePerL: 130,
     tankL: 8,
-    startL: 1.2,
+    startL: 4, // half the 8 L tank (T9.37)
     kmPerL: {
       old100: 40,
       used125: 45,

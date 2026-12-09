@@ -209,7 +209,7 @@ describe('Campaign Chapters 2–6, Side Missions, and Endless Mode (T5.4)', () =
 
     // Switching an active career into Endless mode clears activeMissionIds & objectiveStates
     const gmCareer = new GameManager({ seed: 43, mode: 'career', data: {} });
-    expect(gmCareer.economyManager.fuelLevel).toBeCloseTo(1.2, 2);
+    expect(gmCareer.economyManager.fuelLevel).toBeCloseTo(4, 2);
     expect(gmCareer.missionManager.isMissionActive('m1_first_ride')).toBe(true);
     expect(gmCareer.missionManager.getObjectiveStates('m1_first_ride').length).toBeGreaterThan(0);
     gmCareer.enterEndlessMode();

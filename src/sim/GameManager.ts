@@ -309,7 +309,7 @@ export class GameManager {
     cash: 600,
     dailyRevenue: 0,
     dailyExpenses: 0,
-    fuelLevel: 1.2,
+    fuelLevel: BALANCE.FUEL.startL,
     motorcycleCondition: 80,
     appBalance: 0,
     debt: 0,

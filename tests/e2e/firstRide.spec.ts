@@ -29,7 +29,7 @@ test.describe('T3.8 Opening Sequence First Ride E2E', () => {
     await expect(walletBtn).toBeVisible({ timeout: 5000 });
     await walletBtn.click();
 
-    // 5. Bike Inspection Step (1.2 L Fuel)
+    // 5. Bike Inspection Step (4 L fuel, half a tank)
     const bikeBtn = page.locator('[data-testid="tutorial-btn-bike"]');
     await expect(bikeBtn).toBeVisible({ timeout: 5000 });
     await bikeBtn.click();
