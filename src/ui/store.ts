@@ -1275,6 +1275,7 @@ function resetTransientUiState(): void {
     clearTimeout(deliveryNoticeClearTimer);
     deliveryNoticeClearTimer = undefined;
   }
+  noticeHeldUntil = 0;
   if (encounterCueClearTimer !== undefined) {
     clearTimeout(encounterCueClearTimer);
     encounterCueClearTimer = undefined;

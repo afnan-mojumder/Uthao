@@ -1516,17 +1516,15 @@ export class GameManager {
       this.savedActiveFollowUp = snap.activeFollowUp ? { ...snap.activeFollowUp } : null;
 
       const unsettledFromSave = Boolean(snap.trip || snap.rideMeta?.hadUnsettledTrip);
-      let cancelledLive = false;
       if (this.rideManager) {
         this.rideManager.importMeta(snap.rideMeta);
-        cancelledLive = this.rideManager.resetUnsettledToIdle();
+        this.rideManager.resetUnsettledToIdle();
       }
       this.isNavigating = false;
       this.restoreBikePose?.(snap.bikePose);
 
-      const unsettledTripCancelled = unsettledFromSave || cancelledLive;
       this.bus.emit('state/restored', {
-        ...(unsettledTripCancelled ? { unsettledTripCancelled: true } : {}),
+        ...(unsettledFromSave ? { unsettledTripCancelled: true } : {}),
         ...(snap.trip?.requestId ? { cancelledRequestId: snap.trip.requestId } : {}),
       });
       this.restoreActiveFollowUp?.(this.savedActiveFollowUp);

@@ -619,9 +619,6 @@ export function bindUi(session: GameSession, saveSystem?: SaveSystem): () => voi
     syncKarma();
     syncJournal();
     syncMapLive();
-    if (res.save.trip || res.save.rideMeta?.hadUnsettledTrip) {
-      showDeliveryNotice('save.unsettled_trip_cancelled');
-    }
     return true;
   };
 

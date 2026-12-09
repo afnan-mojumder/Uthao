@@ -254,7 +254,7 @@ export function deserialize(save: AnySave, gameData?: GameData): GameManager {
       : validated.nextRequestSeq !== undefined
         ? Math.max(0, validated.nextRequestSeq - 1)
         : 0;
-  const bikePose = validated.bikePose ?? validated.bike.pose ?? { x: 0, y: 0, z: 0, heading: 0 };
+  const bikePose = validated.bike.pose ?? validated.bikePose;
 
   const snapshot: SimSnapshot = {
     seed: validated.seed,

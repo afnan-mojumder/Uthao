@@ -726,6 +726,7 @@ describe('SaveSystem (T4.9)', () => {
     // Without y (legacy/partial pose), resolves cleanly against ground elevation
     const groundSave = JSON.parse(JSON.stringify(flyoverSave));
     delete groundSave.bikePose.y;
+    delete groundSave.bike.pose.y;
     gm.applySnapshot(deserialize(groundSave).snapshot(), groundSave.rngState);
     expect(session.bike.y).toBeCloseTo(0, 3);
   });
@@ -1455,18 +1456,26 @@ describe('SaveSystem (T4.9)', () => {
       holdGm2.paused = true;
       saveSystem.save(holdGm2, 'slot1');
 
-      // 1. Resume via Load
-      liveGm.paused = true;
-      store.pausedSignal.value = true;
-      store.screenSignal.value = 'pause';
-      expect(store.onLoadGameCallback?.('slot1')).toBe(true);
-      expect(liveSession.ride.getTripState()).toBe('Idle');
-      expect(liveGm.economyManager.cash).toBe(cashBefore);
-      expect(liveGm.economyManager.ledgerFor(req.requestId)).toHaveLength(0);
-      expect(liveGm.paused).toBe(false);
-      expect(store.pausedSignal.value).toBe(false);
-      expect(store.screenSignal.value).toBe('game');
-      expect(store.deliveryNoticeSignal.value.messageKey).toBe('save.unsettled_trip_cancelled');
+      // 1. Resume via Load (ensure Date.now advancing between events would catch duplicate notice calls)
+      let fakeNow = Date.now();
+      const nowSpy = vi.spyOn(Date, 'now').mockImplementation(() => ++fakeNow);
+      try {
+        liveGm.paused = true;
+        store.pausedSignal.value = true;
+        store.screenSignal.value = 'pause';
+        const seqBeforeLoad = store.deliveryNoticeSignal.value.seq;
+        expect(store.onLoadGameCallback?.('slot1')).toBe(true);
+        expect(liveSession.ride.getTripState()).toBe('Idle');
+        expect(liveGm.economyManager.cash).toBe(cashBefore);
+        expect(liveGm.economyManager.ledgerFor(req.requestId)).toHaveLength(0);
+        expect(liveGm.paused).toBe(false);
+        expect(store.pausedSignal.value).toBe(false);
+        expect(store.screenSignal.value).toBe('game');
+        expect(store.deliveryNoticeSignal.value.messageKey).toBe('save.unsettled_trip_cancelled');
+        expect(store.deliveryNoticeSignal.value.seq).toBe(seqBeforeLoad + 1);
+      } finally {
+        nowSpy.mockRestore();
+      }
 
       // 2. Resume via Continue on the same live session
       store.deliveryNoticeSignal.value = { messageKey: null, vars: undefined, seq: 0 };
@@ -1480,9 +1489,83 @@ describe('SaveSystem (T4.9)', () => {
       expect(store.pausedSignal.value).toBe(false);
       expect(store.screenSignal.value).toBe('game');
       expect(store.deliveryNoticeSignal.value.messageKey).toBe('save.unsettled_trip_cancelled');
+      expect(store.deliveryNoticeSignal.value.seq).toBe(1);
     } finally {
       unbindUi();
       unbindStore();
+    }
+  });
+
+  it('loading a clean Idle save while mid-ride does not emit unsettledTripCancelled or show unsettled toast', async () => {
+    const { RoadNetwork } = await import('../../../src/sim/road/RoadNetwork');
+    const { GameSession } = await import('../../../src/sim/GameSession');
+    const { bindUi } = await import('../../../src/ui/bindings');
+    const store = await import('../../../src/ui/store');
+    const { default: mirparaData } = await import('../../../data/districts/mirpara.json');
+
+    const road = RoadNetwork.fromDistricts([mirparaData as never]);
+    const cleanGm = new GameManager({ seed: 301, mode: 'career', data: {} });
+    cleanGm.clock.day = 2;
+    saveSystem.save(cleanGm, 'slot1');
+
+    const liveGm = new GameManager({ seed: 302, mode: 'career', data: {} });
+    const liveSession = new GameSession({ gm: liveGm, road, autoRequests: false, negotiation: false });
+    const unbindStore = store.bindEventBusToStore(liveGm.bus);
+    const unbindUi = bindUi(liveSession, saveSystem);
+
+    const restoredPayloads: Array<{ unsettledTripCancelled?: boolean }> = [];
+    liveGm.bus.on('state/restored', (ev) => restoredPayloads.push(ev));
+
+    try {
+      const nodes = road.getAllNodes();
+      const req = {
+        requestId: 'req_live_mid_ride',
+        passengerId: 'p_live_mid',
+        pickupNodeId: nodes[0]!.nodeId,
+        destinationNodeId: nodes[1]!.nodeId,
+        initialFare: 150,
+        estimatedDistance: 1.0,
+        estimatedDuration: 4,
+        requestedArrivalTime: null,
+        bookingType: 'app' as const,
+        status: 'WaitingForPickup' as const,
+        surge: 1.0,
+      };
+      liveSession.ride.offer(req);
+      liveSession.ride.accept(req.requestId);
+      liveSession.ride.update({ x: nodes[0]!.x, z: nodes[0]!.z, speed: 0, heading: 0 }, 0.016);
+      expect(liveSession.ride.getTripState()).toBe('EnRouteToDestination');
+
+      store.deliveryNoticeSignal.value = { messageKey: null, vars: undefined, seq: 0 };
+      expect(store.onLoadGameCallback?.('slot1')).toBe(true);
+
+      expect(liveSession.ride.getTripState()).toBe('Idle');
+      expect(liveSession.ride.getActiveRequest()).toBeNull();
+      expect(restoredPayloads).toHaveLength(1);
+      expect(restoredPayloads[0]?.unsettledTripCancelled).toBeUndefined();
+      expect(store.deliveryNoticeSignal.value.messageKey).toBeNull();
+      expect(store.deliveryNoticeSignal.value.seq).toBe(0);
+    } finally {
+      unbindUi();
+      unbindStore();
+    }
+  });
+
+  it('brief-shaped SaveV2 payload with meters and bike.pose (without karmaMeters or bikePose) loads cleanly without .corrupt quarantine', () => {
+    const base = serialize(gm, 'slot1') as unknown as Record<string, unknown>;
+    delete base.karmaMeters;
+    delete base.bikePose;
+    delete base.settledRequests;
+    delete base.requestSeq;
+
+    memoryStorage.setItem(saveSystem.getSlotKey('slot1'), JSON.stringify(base));
+
+    const loaded = saveSystem.loadGame('slot1');
+    expect(loaded.success).toBe(true);
+    expect(saveSystem.hasCorruptBackup('slot1')).toBe(false);
+    if (loaded.success) {
+      expect(loaded.save.karmaMeters).toEqual(loaded.save.meters);
+      expect(loaded.save.bikePose).toEqual(loaded.save.bike.pose);
     }
   });
 });

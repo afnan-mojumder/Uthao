@@ -559,6 +559,9 @@ export function migrateSave(raw: Record<string, unknown>): SaveV2 {
     ...BALANCE.KARMA.starts,
     ...(parsed.meters ?? parsed.karmaMeters),
   };
+  const karmaMeters: Record<MeterId, number> = parsed.karmaMeters
+    ? { ...BALANCE.KARMA.starts, ...parsed.karmaMeters }
+    : { ...meters };
   const settledRequestIds = parsed.settledRequestIds ?? parsed.settledRequests ?? [];
   const requestSeq =
     parsed.requestSeq !== undefined
@@ -570,8 +573,7 @@ export function migrateSave(raw: Record<string, unknown>): SaveV2 {
   const unlockedDistricts: DistrictId[] =
     parsed.unlockedDistricts ??
     MissionManager.getUnlockedDistrictsForChapter(parsed.story.currentChapter);
-  const bikePose: BikePoseSnapshot = parsed.bikePose ?? parsed.bike.pose;
-  const poseForBike: BikePoseSnapshot = parsed.bike.pose ?? parsed.bikePose;
+  const bikePose: BikePoseSnapshot = (parsed.bike.pose ?? parsed.bikePose)!;
   const trip: SaveTripResume =
     parsed.trip !== undefined
       ? parsed.trip
@@ -582,11 +584,12 @@ export function migrateSave(raw: Record<string, unknown>): SaveV2 {
   return {
     ...parsed,
     meters,
+    karmaMeters,
     unlockedDistricts,
     bikePose,
     bike: {
       ...parsed.bike,
-      pose: poseForBike,
+      pose: { ...bikePose },
     },
     trip,
     ledger: (parsed.ledger ?? []).slice(-SAVE_LEDGER_CAP),

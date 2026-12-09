@@ -995,7 +995,7 @@ export const SaveV2Schema = z.object({
   bike: SaveBikeSchema,
   weather: WeatherKindSchema,
   waypointNodeId: z.string().nullable(),
-  karmaMeters: z.record(MeterIdSchema, z.number().finite()),
+  karmaMeters: z.record(MeterIdSchema, z.number().finite()).optional(),
   meters: z.record(MeterIdSchema, z.number().finite()).optional(),
   karmaLog: z.array(KarmaEventSchema),
   passengerTrust: z.record(z.string(), z.number().finite()),
@@ -1008,7 +1008,7 @@ export const SaveV2Schema = z.object({
   economyMeta: SaveEconomyMetaSchema,
   eventDirectorState: SaveEventDirectorStateSchema,
   weatherState: SaveWeatherStateSchema,
-  bikePose: SaveBikePoseSchema,
+  bikePose: SaveBikePoseSchema.optional(),
   trip: SaveTripResumeSchema.nullable().optional(),
   roadEvents: z.array(SaveRoadEventSchema).optional(),
   ledger: z.array(SaveTransactionSchema).optional(),
@@ -1025,4 +1025,19 @@ export const SaveV2Schema = z.object({
   todayCompletedRides: z.number().int().nonnegative().optional(),
   deliveries: SaveDeliverySnapshotSchema.optional(),
   activeFollowUp: SaveActiveFollowUpSchema.nullable().optional(),
+}).superRefine((data, ctx) => {
+  if (!data.meters && !data.karmaMeters) {
+    ctx.addIssue({
+      code: 'custom',
+      path: ['meters'],
+      message: 'SaveV2 requires meters or karmaMeters',
+    });
+  }
+  if (!data.bike.pose && !data.bikePose) {
+    ctx.addIssue({
+      code: 'custom',
+      path: ['bike', 'pose'],
+      message: 'SaveV2 requires bike.pose or bikePose',
+    });
+  }
 });
