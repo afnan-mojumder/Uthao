@@ -1,18 +1,18 @@
 # Balance Metrics and Benchmark Reports
 
-*Updated: 2026-11-20 — Real GameSession Bot Simulation (P5.3 / T11.3)*
+*Updated: 2026-12-09 — Real GameSession Bot Simulation (P5.3 / T11.3)*
 
 ## 1. Outcome Variety (200 rides, SmartPro)
 
 - **Sample Size:** 200 completed rides
-- **Mean Net per Ride:** ৳107.82
-- **Standard Deviation:** ৳32.31 (**30.0%** of mean, target > 15%)
+- **Mean Net per Ride:** ৳109.24
+- **Standard Deviation:** ৳32.34 (**29.6%** of mean, target > 15%)
 - **ReasonCodes Observed (5 distinct):**
-  - `FAIR_PRICE`: 172 occurrences
-  - `TOO_EXPENSIVE`: 45 occurrences
+  - `FAIR_PRICE`: 175 occurrences
+  - `TOO_EXPENSIVE`: 41 occurrences
   - `URGENT`: 81 occurrences
-  - `TRUSTS_YOU`: 21 occurrences
-  - `BAD_TRAFFIC`: 113 occurrences
+  - `TRUSTS_YOU`: 19 occurrences
+  - `BAD_TRAFFIC`: 120 occurrences
 
 ## 2. Unprofitable Ride Analysis (Declining is Sometimes Right)
 
@@ -30,30 +30,44 @@ Example of a low-fare offer in severe gridlock traffic:
 
 | Strategy | Completed/Day | Acceptance | Gross/Day | Tips/Day | Fuel/Day | Repairs/Day | Daily Net | Rating | Crashes/Day |
 |---|---|---|---|---|---|---|---|---|---|
-| **smartPro** | 18.7 | 95.9% | ৳3412 | ৳120 | ৳115 | ৳0 | **৳2287** | 5 | 0 |
-| **acceptAll** | 17.2 | 97.5% | ৳2783 | ৳104 | ৳104 | ৳0 | **৳1704** | 5 | 0 |
-| **trustFocused** | 8.7 | 97.2% | ৳1570 | ৳58 | ৳52 | ৳0 | **৳621** | 5 | 0 |
-| **offAppHeavy** | 17.6 | 83.2% | ৳3352 | ৳111 | ৳111 | ৳100 | **৳2241** | 4.96 | 0.05 |
-| **exploiter** | 8.6 | 62.8% | ৳3485 | ৳56 | ৳51 | ৳85 | **৳2407** | 4.76 | 0.1 |
-| **briber** | 19 | 94.8% | ৳3569 | ৳119 | ৳116 | ৳651 | **৳1844** | 4.97 | 0.2 |
-| **reckless** | 16.2 | 95.3% | ৳3029 | ৳95 | ৳100 | ৳120 | **৳1819** | 4.94 | 0.3 |
+| **smartPro** | 18.9 | 95.2% | ৳3438 | ৳122 | ৳110 | ৳0 | **৳2313** | 4.99 | 0 |
+| **acceptAll** | 17.1 | 97.4% | ৳2727 | ৳105 | ৳99 | ৳0 | **৳1654** | 5 | 0 |
+| **trustFocused** | 8.7 | 97.8% | ৳1569 | ৳57 | ৳50 | ৳0 | **৳622** | 5 | 0 |
+| **offAppHeavy** | 17.9 | 82.6% | ৳3173 | ৳114 | ৳107 | ৳50 | **৳2108** | 4.98 | 0 |
+| **exploiter** | 8.4 | 59.6% | ৳3280 | ৳65 | ৳46 | ৳0 | **৳2304** | 4.11 | 0.15 |
+| **briber** | 18.8 | 94.2% | ৳3532 | ৳121 | ৳111 | ৳480 | **৳1976** | 4.91 | 0.2 |
+| **reckless** | 16.2 | 95.3% | ৳3001 | ৳96 | ৳96 | ৳60 | **৳1856** | 4.91 | 0.3 |
 | **alwaysMaxCounter** | 0 | 0% | ৳0 | ৳0 | ৳0 | ৳0 | **৳-840** | 5 | 0 |
 
 ## 4. 20-Day Campaign & 5-Ending Reachability (Real GameSession)
 
 | Policy Run | Ending | Savings | Debt | Integrity | Standing | Evidence | Suspended |
 |---|---|---|---|---|---|---|---|
-| **smartPro (workshop)** | `workshop_owner` | ৳14123 | ৳0 | 100 | 100 | 0 | no |
-| **smartPro (bike)** | `independent_rider` | ৳24123 | ৳0 | 100 | 100 | 0 | no |
-| **trustFocused** | `trusted_local` | ৳6821 | ৳0 | 100 | 100 | 0 | no |
-| **offAppHeavy** | `trusted_local` | ৳36495 | ৳0 | 100 | 100 | 0 | yes |
-| **exploiter** | `fresh_start` | ৳0 | ৳8775 | 0 | 13 | 72 | yes |
-| **briber** | `fast_money` | ৳30348 | ৳0 | 0 | 100 | 100 | yes |
-| **reckless (scheme)** | `fast_money` | ৳29309 | ৳0 | 0 | 100 | 100 | no |
+| **smartPro (workshop)** | `workshop_owner` | ৳7144 | ৳0 | 100 | 100 | 0 | no |
+| **smartPro (bike)** | `independent_rider` | ৳17144 | ৳0 | 100 | 100 | 0 | no |
+| **trustFocused** | `trusted_local` | ৳4753 | ৳0 | 100 | 100 | 0 | no |
+| **offAppHeavy** | `fresh_start` | ৳26979 | ৳0 | 100 | 100 | 0 | yes |
+| **exploiter** | `fresh_start` | ৳0 | ৳7936 | 0 | 17 | 48 | yes |
+| **briber** | `fresh_start` | ৳29638 | ৳0 | 0 | 100 | 100 | yes |
+| **reckless (scheme)** | `fast_money` | ৳26787 | ৳0 | 0 | 100 | 78 | no |
 | **alwaysMaxCounter** | `fresh_start` | ৳0 | ৳16200 | 50 | 80 | 0 | no |
 
-## 5. Key Takeaways
+## 5. Campaign Net Worth (cash + savings - debt, 30 seeds x 20 days)
+
+Section 3 runs each day on its own, so it cannot show carried-over debt, fines or suspension. This table is the honest-vs-exploit comparison.
+
+| Policy | Mean net worth | Seeds with net worth > 0 |
+|---|---|---|
+| **smartPro (honest)** | ৳32132 | 30/30 |
+| **exploiter** | ৳-6529 | 1/30 |
+| **briber** | ৳26841 | 30/30 |
+
+**Bad-day recovery:** starting from -৳500, smartPro is back above zero within 3 days in **50/50** seeds (100%).
+
+> Figures in earlier versions of this file (and the quoted honest ৳36,257 vs exploit ৳-6,839) came from the old harness and are not comparable. Only the numbers above are from the real-code bots (GameSession.fastForwardTrip).
+
+## 6. Key Takeaways
 
 1. **No Dominant Greedy Strategy:** `alwaysMaxCounter` achieves only **৳-840** daily net because passengers walk away when quoted exorbitant fares (acceptance rate 0%).
-2. **SmartPro Beats Blind Acceptance:** `smartPro` earns **৳2287** vs `acceptAll`'s **৳1704** by negotiating fair prices and declining losing routes.
-3. **Reckless & Exploitative Play Carry Real Penalties:** `reckless` earns **৳1819** (avg ৳120/day repairs), `exploiter` suffers severe integrity/standing loss and app suspension, and `briber` trades integrity and evidence exposure for police evasion.
+2. **SmartPro Beats Blind Acceptance:** `smartPro` earns **৳2313** vs `acceptAll`'s **৳1654** by negotiating fair prices and declining losing routes.
+3. **Reckless & Exploitative Play Carry Real Penalties:** `reckless` earns **৳1856** (avg ৳60/day repairs), `exploiter` suffers severe integrity/standing loss and app suspension, and `briber` trades integrity and evidence exposure for police evasion.

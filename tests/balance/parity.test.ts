@@ -159,6 +159,29 @@ describe('Real-Code Bot & FastForward Parity (P5.3 / T11.3)', () => {
     expect(strategiesSrc).toContain('fastForwardTrip');
     expect(strategiesSrc).not.toMatch(/localTrust\s*\+=/);
 
+    // No parallel fare / settlement / fuel / meter logic: only the shared modules may be imported for them,
+    // and no money, fuel or meter is written directly inside the ride and campaign paths.
+    const imports = [...strategiesSrc.matchAll(/from '(\.\.?\/[^']+)'/g)].map((m) => m[1]);
+    expect(imports.sort()).toEqual(
+      [
+        '../../core/math',
+        '../../core/types',
+        '../../core/rng',
+        '../../config/balance',
+        '../economy/fuel',
+        '../GameManager',
+        '../GameSession',
+        '../negotiation/NegotiationSystem',
+        '../negotiation/fare',
+        '../ride/RideManager',
+        '../road/RoadNetwork',
+        '../road/routing',
+        '../schemas',
+      ].sort()
+    );
+    expect(strategiesSrc).not.toMatch(/(function|const)\s+(settleTrip|fuelUsed|applyMeter)\b|\.(settleTrip|applyMeter|consumeFuel)\(/);
+    expect(strategiesSrc).not.toMatch(/\.(savings|debt)\s*[-+]?=[^=]/);
+
     const network = createBalanceNetwork();
     const dayRes = runHeadlessDay(smartProStrategy, network, 1, 'clear', new Rng(101));
     expect(dayRes.ridesCompleted).toBeGreaterThan(0);

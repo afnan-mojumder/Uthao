@@ -13,6 +13,7 @@ import {
   briberStrategy,
   createBalanceNetwork,
   runHeadlessCampaign,
+  runCampaign,
   runHeadlessDay,
   simulateRides,
   estimateExpectedNet,
@@ -213,7 +214,39 @@ export function generateBalanceReport(): string {
   }
   md += `\n`;
 
-  md += `## 5. Key Takeaways\n\n`;
+  const SEEDS = 30;
+  const worth = (policy: BotStrategy) => {
+    let sum = 0;
+    let positive = 0;
+    for (let seed = 1; seed <= SEEDS; seed++) {
+      const r = runCampaign(policy, seed, days);
+      const w = r.finalCash + r.finalSavings - r.finalDebt;
+      sum += w;
+      if (w > 0) positive++;
+    }
+    return { mean: Math.round(sum / SEEDS), positive };
+  };
+  const honestW = worth(smartProStrategy);
+  const exploitW = worth(exploiterStrategy);
+  const briberW = worth(briberStrategy);
+  let recovered = 0;
+  for (let seed = 1; seed <= 50; seed++) {
+    const rng = new Rng(seed * 777);
+    let cum = -500;
+    for (let d = 1; d <= 3; d++) cum += runHeadlessDay(smartProStrategy, network, d, 'clear', rng).dailyNet;
+    if (cum > 0) recovered++;
+  }
+
+  md += `## 5. Campaign Net Worth (cash + savings - debt, ${SEEDS} seeds x ${days} days)\n\n`;
+  md += `Section 3 runs each day on its own, so it cannot show carried-over debt, fines or suspension. This table is the honest-vs-exploit comparison.\n\n`;
+  md += `| Policy | Mean net worth | Seeds with net worth > 0 |\n|---|---|---|\n`;
+  md += `| **smartPro (honest)** | ৳${honestW.mean} | ${honestW.positive}/${SEEDS} |\n`;
+  md += `| **exploiter** | ৳${exploitW.mean} | ${exploitW.positive}/${SEEDS} |\n`;
+  md += `| **briber** | ৳${briberW.mean} | ${briberW.positive}/${SEEDS} |\n\n`;
+  md += `**Bad-day recovery:** starting from -৳500, smartPro is back above zero within 3 days in **${recovered}/50** seeds (${recovered * 2}%).\n\n`;
+  md += `> Figures in earlier versions of this file (and the quoted honest ৳36,257 vs exploit ৳-6,839) came from the old harness and are not comparable. Only the numbers above are from the real-code bots (GameSession.fastForwardTrip).\n\n`;
+
+  md += `## 6. Key Takeaways\n\n`;
   md += `1. **No Dominant Greedy Strategy:** \`alwaysMaxCounter\` achieves only **৳${results.find((r) => r.name === 'alwaysMaxCounter')?.avgDailyNet}** daily net because passengers walk away when quoted exorbitant fares (acceptance rate ${results.find((r) => r.name === 'alwaysMaxCounter')?.acceptanceRatePct}%).\n`;
   md += `2. **SmartPro Beats Blind Acceptance:** \`smartPro\` earns **৳${results.find((r) => r.name === 'smartPro')?.avgDailyNet}** vs \`acceptAll\`'s **৳${results.find((r) => r.name === 'acceptAll')?.avgDailyNet}** by negotiating fair prices and declining losing routes.\n`;
   md += `3. **Reckless & Exploitative Play Carry Real Penalties:** \`reckless\` earns **৳${results.find((r) => r.name === 'reckless')?.avgDailyNet}** (avg ৳${results.find((r) => r.name === 'reckless')?.avgRepairCost}/day repairs), \`exploiter\` suffers severe integrity/standing loss and app suspension, and \`briber\` trades integrity and evidence exposure for police evasion.\n`;

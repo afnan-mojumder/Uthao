@@ -7,6 +7,7 @@ import {
   exploiterStrategy,
   briberStrategy,
   runHeadlessCampaign,
+  runCampaign,
   runHeadlessDay,
   createBalanceNetwork,
 } from '../../src/sim/bot/strategies';
@@ -182,5 +183,20 @@ describe('Campaign Balance Pass (T6.2)', { timeout: 60000 }, () => {
     expect(evidenceSum / NUM_RUNS).toBeGreaterThanOrEqual(25);
     expect(integritySum / NUM_RUNS).toBeLessThan(45);
     expect(briberNet / NUM_RUNS).toBeLessThan(smartProNet / NUM_RUNS);
+  });
+  it('net worth after 20 days: honest play stays viable and exploit or bribery never beats it', () => {
+    const SEEDS = 20;
+    const meanWorth = (policy: typeof smartProStrategy) => {
+      let sum = 0;
+      for (let seed = 1; seed <= SEEDS; seed++) {
+        const r = runCampaign(policy, seed);
+        sum += r.finalCash + r.finalSavings - r.finalDebt;
+      }
+      return sum / SEEDS;
+    };
+    const honest = meanWorth(smartProStrategy);
+    expect(honest).toBeGreaterThan(20000);
+    expect(meanWorth(exploiterStrategy)).toBeLessThan(0);
+    expect(meanWorth(briberStrategy)).toBeLessThan(honest);
   });
 });

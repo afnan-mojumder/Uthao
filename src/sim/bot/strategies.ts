@@ -1343,6 +1343,13 @@ export function runHeadlessCampaign(
   };
 }
 
+export type CampaignResult = BotCampaignResult;
+
+/** T11.3: one 20-day campaign for a policy on the shared balance network. */
+export function runCampaign(policy: BotStrategy, seed: number, days: number = 20): CampaignResult {
+  return runHeadlessCampaign(policy, createBalanceNetwork(), seed, days);
+}
+
 /**
  * Simulates a batch of completed rides for a given strategy on real GameSession instances.
  */
