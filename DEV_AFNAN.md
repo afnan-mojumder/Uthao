@@ -91,7 +91,7 @@ Spec: `docs/MASTER.md`. Plan with full task details: `docs/superpowers/plans/202
 - [x] **T12.1** Design tokens and reusable components (5), deps: T7.4
 - [x] **T12.2** HUD and phone completeness (5), deps: T12.1, T8.4
 - [x] **T12.3** World map (5), deps: T12.1
-- [ ] **T12.4** World audit (5), deps: T7.3
+- [x] **T12.4** World audit (5), deps: T7.3
 - [ ] **T12.5** Acceptance matrix, hardware, release candidate (5), deps: T10.5, T11.2, T11.3, T11.4, T12.2, T12.3, T12.4, T13.2
 
 ## Notes specific to your tasks
