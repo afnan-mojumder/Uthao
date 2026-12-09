@@ -17,8 +17,12 @@ import {
   isGamepadRebindingSignal,
   exitToTitle,
   formatErrorMessage,
+  resetHudState,
+  updateHudState,
   type GameSettings,
 } from '../../../src/ui/store';
+import { applyDocumentSettings } from '../../../src/ui/settingsEffects';
+import { Hud } from '../../../src/ui/hud/Hud';
 import { setLanguage } from '../../../src/ui/i18n';
 import { makeRestInert } from '../../../src/ui/focusTrap';
 import { moveFocus, confirmFocus } from '../../../src/ui/gamepadNav';
@@ -196,7 +200,12 @@ class FakeElement {
   }
 
   setAttribute(name: string, value: string): void {
-    this.attributes.set(name, String(value));
+    const str = String(value);
+    this.attributes.set(name, str);
+    if (name.startsWith('data-')) {
+      const camel = name.slice(5).replace(/-([a-z])/g, (_, ch: string) => ch.toUpperCase());
+      this.dataset[camel] = str;
+    }
   }
 
   getAttribute(name: string): string | null {
@@ -205,6 +214,10 @@ class FakeElement {
 
   removeAttribute(name: string): void {
     this.attributes.delete(name);
+    if (name.startsWith('data-')) {
+      const camel = name.slice(5).replace(/-([a-z])/g, (_, ch: string) => ch.toUpperCase());
+      delete this.dataset[camel];
+    }
   }
 
   hasAttribute(name: string): boolean {
@@ -252,6 +265,26 @@ class FakeElement {
 
   removeEventListener(type: string, fn: EventListener): void {
     this.listeners.get(type)?.delete(fn);
+  }
+
+  dispatchEvent(ev: { type: string; defaultPrevented?: boolean; preventDefault?: () => void; stopPropagation?: () => void }): boolean {
+    const mutable = {
+      ...ev,
+      target: this,
+      currentTarget: this,
+      defaultPrevented: Boolean(ev.defaultPrevented),
+      preventDefault:
+        ev.preventDefault ??
+        (() => {
+          mutable.defaultPrevented = true;
+        }),
+      stopPropagation: ev.stopPropagation ?? (() => {}),
+    };
+    const eventObj = mutable as unknown as Event;
+    for (const fn of this.listeners.get(ev.type) ?? []) {
+      (fn as (this: FakeElement, e: Event) => void).call(this, eventObj);
+    }
+    return !mutable.defaultPrevented;
   }
 
   click(): void {
@@ -331,6 +364,7 @@ function installDomEnv(): { root: FakeElement; cleanup: () => void } {
     getElementById: (id: string) => body.querySelector(`#${id}`),
     addEventListener: (type: string, fn: EventListener) => body.addEventListener(type, fn),
     removeEventListener: (type: string, fn: EventListener) => body.removeEventListener(type, fn),
+    dispatchEvent: (ev: { type: string; key?: string; shiftKey?: boolean }) => body.dispatchEvent(ev),
   };
 
   const fakeWin = {
@@ -340,6 +374,7 @@ function installDomEnv(): { root: FakeElement; cleanup: () => void } {
     location: { search: '' },
     addEventListener: (type: string, fn: EventListener) => body.addEventListener(type, fn),
     removeEventListener: (type: string, fn: EventListener) => body.removeEventListener(type, fn),
+    dispatchEvent: (ev: { type: string; key?: string; shiftKey?: boolean }) => body.dispatchEvent(ev),
   };
 
   globalThis.HTMLElement = FakeElement as unknown as typeof HTMLElement;
@@ -1353,5 +1388,207 @@ describe('P8.2 Runtime Resilience, Mobile In-App Browser Compatibility & Optiona
       })
     ).toBe('CustomErrorText');
     expect(formatErrorMessage({})).toBe('Unknown error');
+  });
+});
+
+describe('T12.1 Design Tokens & Shared Components Audit', () => {
+  let dom: { root: FakeElement; cleanup: () => void };
+
+  beforeEach(() => {
+    dom = installDomEnv();
+    setLanguage('en');
+    exitToTitle();
+    resetHudState();
+    saveSettings({ ...DEFAULT_SETTINGS });
+  });
+
+  afterEach(async () => {
+    exitToTitle();
+    act(() => {
+      render(null, dom.root as unknown as Element);
+    });
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    dom.cleanup();
+  });
+
+  it('loads src/ui/tokens.css from app root and defines spec palette and dark slate translucent panel tokens', () => {
+    const mainSrc = fs.readFileSync('src/main.ts', 'utf-8');
+    expect(mainSrc).toContain("import './ui/tokens.css'");
+
+    const css = fs.readFileSync('src/ui/tokens.css', 'utf-8');
+    expect(css).toContain('--uthao-green: #22C55E');
+    expect(css).toContain('--dhaka-amber: #F59E0B');
+    expect(css).toContain('--danger-red: #EF4444');
+    expect(css).toContain('--surface-backdrop: rgba(2, 6, 23, 0.8)');
+    expect(css).toContain('--surface-panel: rgba(15, 23, 42, 0.92)');
+    expect(css).toContain('--surface-card: rgba(30, 41, 59, 0.84)');
+    expect(css).toContain('--surface-elevated: rgba(30, 41, 59, 0.95)');
+  });
+
+  it('fails in dev mode when PrimaryButton, SecondaryButton, or DangerButton is rendered without onClick or prototype', () => {
+    expect(() => {
+      render(h(PrimaryButton, null, 'Dead Primary'), dom.root as unknown as Element);
+    }).toThrow();
+
+    expect(() => {
+      render(h(SecondaryButton, null, 'Dead Secondary'), dom.root as unknown as Element);
+    }).toThrow();
+
+    expect(() => {
+      render(h(DangerButton, null, 'Dead Danger'), dom.root as unknown as Element);
+    }).toThrow();
+
+    // Valid prototype-flagged buttons, submit buttons, and click-wired buttons succeed
+    act(() => {
+      render(
+        h('div', null, [
+          h(PrimaryButton, { prototype: true, testId: 'proto-primary' }, 'Proto Primary'),
+          h(SecondaryButton, { prototype: true, testId: 'proto-secondary' }, 'Proto Secondary'),
+          h(DangerButton, { prototype: true, testId: 'proto-danger' }, 'Proto Danger'),
+          h(PrimaryButton, { type: 'submit', testId: 'submit-primary' }, 'Submit'),
+          h(PrimaryButton, { onClick: () => {}, testId: 'live-primary' }, 'Live'),
+        ]),
+        dom.root as unknown as Element
+      );
+    });
+
+    expect(dom.root.querySelector('[data-testid="proto-primary"]')?.getAttribute('data-prototype')).toBe('true');
+    expect(dom.root.querySelector('[data-testid="proto-secondary"]')?.getAttribute('data-prototype')).toBe('true');
+    expect(dom.root.querySelector('[data-testid="proto-danger"]')?.getAttribute('data-prototype')).toBe('true');
+    expect(dom.root.querySelector('[data-testid="submit-primary"]')).not.toBeNull();
+    expect(dom.root.querySelector('[data-testid="live-primary"]')).not.toBeNull();
+  });
+
+  it('does not throw for un-wired buttons when NODE_ENV is production', () => {
+    const prevNodeEnv = process.env.NODE_ENV;
+    process.env.NODE_ENV = 'production';
+    try {
+      expect(() => {
+        render(h(PrimaryButton, { testId: 'prod-btn' }, 'Prod'), dom.root as unknown as Element);
+      }).not.toThrow();
+      expect(dom.root.querySelector('[data-testid="prod-btn"]')).not.toBeNull();
+    } finally {
+      process.env.NODE_ENV = prevNodeEnv;
+    }
+  });
+
+  it('honours subtitle text scaling, global uiScale, and reduceMotion across document attributes, CSS tokens, and HUD', async () => {
+    applyDocumentSettings({ reduceMotion: true, colorblindRoute: false, uiScale: 1.3 });
+    expect(document.documentElement.dataset.reduceMotion).toBe('true');
+    expect(document.documentElement.dataset.uiScale).toBe('1.3');
+
+    const css = fs.readFileSync('src/ui/tokens.css', 'utf-8');
+    expect(css).toContain('html[data-reduce-motion="true"]');
+    expect(css).toContain('animation: none !important');
+    expect(css).toContain('transition: none !important');
+    expect(css).toContain('html[data-ui-scale="1.15"]');
+    expect(css).toContain('html[data-ui-scale="1.3"]');
+
+    updateHudState({
+      dialogueSubtitle: {
+        speaker: 'char_nabila',
+        text: 'Please hurry to Gulshan.',
+      },
+    });
+    saveSettings({ ...DEFAULT_SETTINGS, subtitlesSize: 'normal' });
+    await act(async () => {
+      render(h(Hud, null), dom.root as unknown as Element);
+    });
+    const normalBubble = dom.root.querySelector('[data-testid="hud-dialogue-subtitle"]');
+    expect(normalBubble).not.toBeNull();
+    const normalTextSpan = normalBubble?.querySelectorAll('span').find((s) => s.textContent === 'Please hurry to Gulshan.');
+    expect(normalTextSpan?.style.fontSize).toBe('15px');
+
+    await act(async () => {
+      saveSettings({ ...DEFAULT_SETTINGS, subtitlesSize: 'large' });
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+    const largeBubble = dom.root.querySelector('[data-testid="hud-dialogue-subtitle"]');
+    const largeTextSpan = largeBubble?.querySelectorAll('span').find((s) => s.textContent === 'Please hurry to Gulshan.');
+    expect(largeTextSpan?.style.fontSize).toBe('18px');
+  });
+
+  it('ensures keyboard Tab/Shift+Tab/Escape and gamepad focus navigation reach shared components inside ModalPanel', () => {
+    let closed = false;
+    let primaryClicked = false;
+    let secondaryClicked = false;
+    let dangerClicked = false;
+
+    act(() => {
+      render(
+        h(
+          ModalPanel,
+          {
+            title: 'Focus Reachability',
+            onClose: () => {
+              closed = true;
+            },
+            testId: 'focus-modal',
+          },
+          [
+            h(PrimaryButton, { onClick: () => { primaryClicked = true; }, testId: 'focus-prim' }, 'Primary'),
+            h(SecondaryButton, { onClick: () => { secondaryClicked = true; }, testId: 'focus-sec' }, 'Secondary'),
+            h(DangerButton, { onClick: () => { dangerClicked = true; }, testId: 'focus-danger' }, 'Danger'),
+            h(MapMarker, { kind: 'fuel', label: 'Fuel', onClick: () => {}, testId: 'focus-marker' }),
+          ]
+        ),
+        dom.root as unknown as Element
+      );
+    });
+
+    const prim = dom.root.querySelector('[data-testid="focus-prim"]')!;
+    const sec = dom.root.querySelector('[data-testid="focus-sec"]')!;
+    const danger = dom.root.querySelector('[data-testid="focus-danger"]')!;
+    const marker = dom.root.querySelector('[data-testid="focus-marker"]')!;
+    const closeBtn = dom.root.querySelector('[aria-label]')!;
+
+    // Position elements vertically for spatial gamepad navigation
+    closeBtn.dataset.top = '0';
+    prim.dataset.top = '60';
+    sec.dataset.top = '120';
+    danger.dataset.top = '180';
+    marker.dataset.top = '240';
+
+    // Gamepad focus moves through each control and confirms activation
+    (document as unknown as { activeElement: FakeElement | null }).activeElement = null;
+    moveFocus('down');
+    expect(document.activeElement).toBe(closeBtn);
+    moveFocus('down');
+    expect(document.activeElement).toBe(prim);
+    confirmFocus();
+    expect(primaryClicked).toBe(true);
+
+    moveFocus('down');
+    expect(document.activeElement).toBe(sec);
+    confirmFocus();
+    expect(secondaryClicked).toBe(true);
+
+    moveFocus('down');
+    expect(document.activeElement).toBe(danger);
+    confirmFocus();
+    expect(dangerClicked).toBe(true);
+
+    moveFocus('down');
+    expect(document.activeElement).toBe(marker);
+
+    // Keyboard Tab wraps back to closeBtn and Shift+Tab wraps back to marker
+    (document as unknown as { dispatchEvent: (e: { type: string; key: string; shiftKey?: boolean }) => void }).dispatchEvent({
+      type: 'keydown',
+      key: 'Tab',
+    });
+    expect(document.activeElement).toBe(closeBtn);
+
+    (document as unknown as { dispatchEvent: (e: { type: string; key: string; shiftKey?: boolean }) => void }).dispatchEvent({
+      type: 'keydown',
+      key: 'Tab',
+      shiftKey: true,
+    });
+    expect(document.activeElement).toBe(marker);
+
+    // Escape closes ModalPanel
+    const backdrop = dom.root.querySelector('[data-testid="focus-modal"]')?.parentElement;
+    backdrop?.dispatchEvent({ type: 'keydown', key: 'Escape' } as unknown as { type: string });
+    expect(closed).toBe(true);
   });
 });

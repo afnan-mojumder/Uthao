@@ -7,15 +7,29 @@ import { IconCheck, IconClose, IconMapPin, IconStar, IconUser } from './icons';
 export interface ButtonProps {
   children?: ComponentChildren;
   onClick?: (e: MouseEvent) => void;
+  prototype?: boolean;
   disabled?: boolean;
   type?: 'button' | 'submit' | 'reset';
   icon?: ComponentChildren;
   ariaLabel?: string;
+  title?: string;
   testId?: string;
   'data-testid'?: string;
   'data-autofocus'?: 'true';
   id?: string;
   style?: CSSProperties;
+}
+
+function isDevEnv(): boolean {
+  const proc = (globalThis as { process?: { env?: { NODE_ENV?: string } } }).process;
+  if (proc?.env?.NODE_ENV === 'production') {
+    return false;
+  }
+  const meta = import.meta as unknown as { env?: { DEV?: boolean; PROD?: boolean } };
+  if (meta?.env?.PROD) {
+    return false;
+  }
+  return Boolean(meta?.env?.DEV ?? true);
 }
 
 type ButtonVariant = 'primary' | 'secondary' | 'danger';
@@ -43,23 +57,30 @@ function ActionButton({
   variant,
   children,
   onClick,
+  prototype = false,
   disabled = false,
   type = 'button',
   icon,
   ariaLabel,
+  title,
   testId,
   'data-testid': dataTestId,
   'data-autofocus': dataAutofocus,
   id,
   style,
 }: ButtonProps & { variant: ButtonVariant }): JSX.Element {
+  if (isDevEnv() && !onClick && !prototype && type !== 'submit') {
+    throw new Error(`Button (${variant}) requires an onClick handler, type="submit", or prototype={true}`);
+  }
   return (
     <button
       id={id}
       type={type}
       data-testid={dataTestId ?? testId}
       data-autofocus={dataAutofocus}
+      data-prototype={prototype ? 'true' : undefined}
       aria-label={ariaLabel}
+      title={title ?? (prototype ? t('settings.prototype_note') : undefined)}
       disabled={disabled}
       onClick={onClick}
       style={{
@@ -185,9 +206,11 @@ export function ChoiceCard({
           >
             {outcomeText}
           </p>
-          <PrimaryButton onClick={onContinue} style={{ alignSelf: 'flex-end' }}>
-            {continueLabel ?? t('ui.continue')}
-          </PrimaryButton>
+          {onContinue && (
+            <PrimaryButton onClick={onContinue} style={{ alignSelf: 'flex-end' }}>
+              {continueLabel ?? t('ui.continue')}
+            </PrimaryButton>
+          )}
         </div>
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
