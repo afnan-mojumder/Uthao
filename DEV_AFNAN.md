@@ -86,7 +86,7 @@ Spec: `docs/MASTER.md`. Plan with full task details: `docs/superpowers/plans/202
 - [x] **T10.5** Live traffic, pedestrian and weather fairness (5), deps: T10.1
 - [x] **T11.1** Missions and real finale in live play (5), deps: T10.1, T13.1
 - [x] **T11.2** Campaign content pass against the spec (8), deps: T11.1
-- [ ] **T11.3** Bots on real code, rebalance (5), deps: T11.1, T13.3, T10.2, T10.3, T10.4
+- [x] **T11.3** Bots on real code, rebalance (5), deps: T11.1, T13.3, T10.2, T10.3, T10.4
 - [ ] **T11.4** Save v2 and safe resume (5), deps: T11.1
 - [ ] **T12.1** Design tokens and reusable components (5), deps: T7.4
 - [ ] **T12.2** HUD and phone completeness (5), deps: T12.1, T8.4
