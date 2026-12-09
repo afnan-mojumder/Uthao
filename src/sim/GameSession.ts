@@ -497,6 +497,21 @@ export class GameSession {
       }
     });
     this.gm.bus.on('ride/cancelled', (ev) => {
+      // A trip cancelled after an accident never gets a receipt: show what the accident cost on it.
+      let medical = 0;
+      let compensation = 0;
+      for (const tx of this.gm.economyManager.ledgerFor(ev.requestId)) {
+        if (tx.kind === 'medical') medical -= tx.amount;
+        else if (tx.kind === 'compensation') compensation -= tx.amount;
+      }
+      if (medical + compensation > 0) {
+        this.gm.bus.emit('ui/dialogue', {
+          speakerKey: 'hud.objective',
+          lineKey: 'toast.accident.tripCosts',
+          params: { medical, compensation },
+          durationMs: 6000,
+        });
+      }
       const currentActiveId = this.ride.getActiveRequest()?.requestId ?? this.activeRideRequestId;
       if (currentActiveId !== ev.requestId) return;
       this.activeRideRequestId = null;
@@ -615,6 +630,7 @@ export class GameSession {
       if (started) {
         this.ride.interrupt();
       } else if (isSerious) {
+        const cashBefore = Math.max(0, this.gm.economyManager.cash);
         this.gm.economyManager.post({
           id: `tx_med_${report.id}`,
           day: this.gm.clock.day,
@@ -627,10 +643,13 @@ export class GameSession {
         if (req) {
           this.ride.cancel(req.requestId, 'system', 'accident');
         }
+        // Medical care is not optional, so the charge stands; say plainly how much of it became debt.
+        const debt = Math.max(0, 250 - cashBefore);
         this.gm.bus.emit('ui/dialogue', {
           speakerKey: 'hud.objective',
-          lineKey: 'toast.accident.medicalAuto',
-          durationMs: 5000,
+          lineKey: debt > 0 ? 'toast.accident.medicalDebt' : 'toast.accident.medicalAuto',
+          params: debt > 0 ? { cash: cashBefore, debt } : undefined,
+          durationMs: 6000,
         });
       } else if (
         this.ride.getTripState() === 'EmergencyInterrupted' &&

@@ -3,67 +3,54 @@
   "encounter.off_app.choice.accept": "Accept off-app trip (No commission, full cash)",
   "encounter.off_app.choice.stay_app": "Politely decline and stay on Uthao app",
   "encounter.off_app.choice.negotiate": "Negotiate a higher private cash fare",
-
   "encounter.sudden_rain.title": "Sky turns dark and torrential Dhaka rain pours down! Roads are slick and hazardous.",
   "encounter.sudden_rain.choice.cautious": "Drive cautiously at lower speed (Safe & steady)",
   "encounter.sudden_rain.choice.shelter": "Take shelter under a tea stall canopy until it lightens",
   "encounter.sudden_rain.choice.push_fast": "Push through at full speed for a rush tip (High slip risk)",
-
   "encounter.extra_stop.title": "Passenger asks: 'Bhai, could you stop at that shop for 2 minutes on the way?'",
   "encounter.extra_stop.choice.agree": "Agree cheerfully without asking for extra money (4 min)",
   "encounter.extra_stop.choice.fee": "Request a small ৳30 waiting compensation",
   "encounter.extra_stop.choice.refuse": "Politely decline due to tight schedule",
-
   "encounter.parent_child.title": "Mrs. Ferdousi holds her child's hand: 'Please ride very gently, I have my child with me.'",
   "encounter.parent_child.choice.smooth": "Reassure her and ride smoothly on calm roads",
   "encounter.parent_child.choice.helmet": "Help secure helmet and adjust footpegs",
   "encounter.parent_child.choice.standard": "Ride at normal standard pace",
-
   "encounter.urgent_exam.title": "Student panics: 'Bhai! Exam starts in 10 minutes! Please get me there fast!'",
   "encounter.urgent_exam.choice.speed": "Weave through traffic smoothly to arrive in time",
   "encounter.urgent_exam.choice.steady": "Maintain safe steady pace and calm the student",
   "encounter.urgent_exam.choice.refuse": "Refuse to overspeed (Safety first)",
-
   "encounter.wrong_pickup_pin.title": "Passenger calls: 'Sorry bhai, the pin went to the alley, I am waiting by the main junction!'",
   "encounter.wrong_pickup_pin.choice.drive": "Drive around to pick them up at the junction",
   "encounter.wrong_pickup_pin.choice.walk": "Ask them to walk over to the pinned location",
   "encounter.wrong_pickup_pin.choice.cancel": "Cancel the ride due to misplaced pin",
-
   "encounter.vendor_discount.title": "Bablu the street vendor smiles: 'Sales were dry today bhai, could you take ৳20 less?'",
   "encounter.vendor_discount.choice.grant": "Give ৳20 discount to support a fellow worker",
   "encounter.vendor_discount.choice.standard": "Politely explain you need to cover fuel costs",
   "encounter.vendor_discount.choice.tea_favor": "Trade discount for a tea stall token",
-
   "encounter.phone_left.title": "You notice an expensive smartphone left behind on the pillion seat!",
   "encounter.phone_left.choice.return": "Rush back immediately to return the phone",
   "encounter.phone_left.choice.police": "Hand over to SI Morshed at traffic police booth",
   "encounter.phone_left.choice.keep": "Keep the phone (High risk, morally questionable)",
-
   "encounter.traffic_checkpoint.cue": "Traffic police checkpoint barrier spotted ahead — SI Morshed is waving bikes into the lane.",
   "encounter.traffic_checkpoint.title": "Police checkpoint ahead! SI Morshed is waving bikes over for inspection.",
   "encounter.traffic_checkpoint.choice.cooperate": "Stop politely and present valid license and registration",
   "encounter.traffic_checkpoint.choice.explain_rush": "Explain you have a passenger in a hurry",
   "encounter.traffic_checkpoint.choice.fine": "Accept citation and pay accumulated infraction fine",
-
   "encounter.bus_block.title": "A reckless local bus is stranded sideways, completely blocking the carriageway!",
   "encounter.bus_block.choice.sidewalk": "Squeeze along the curb / narrow sidewalk alley",
   "encounter.bus_block.choice.wait": "Wait patiently for the gridlock to unravel",
   "encounter.bus_block.choice.honk": "Honk and guide the bus helper to clear space",
-
   "encounter.regular_direct_call.title": "Your phone rings — a regular passenger is calling for a direct booking!",
   "encounter.regular_direct_call.choice.accept": "Accept direct booking (0% commission, full earnings)",
   "encounter.regular_direct_call.choice.decline": "Decline politely as you are occupied",
   "encounter.regular_direct_call.choice.mintu": "Recommend your friend Mintu instead",
-
   "encounter.friend_package.title": "Mintu calls from his tea stall: 'Dosto, can you rush this spare parts package to Fulgate?'",
   "encounter.friend_package.choice.accept": "Do Mintu's favour: he pays 120 for the detour",
   "encounter.friend_package.choice.decline": "Decline due to passenger commitments",
-
   "encounter.wait_errand.title": "Passenger asks: 'Wait here 5 minutes while I buy medicine, okay?'",
   "encounter.wait_errand.choice.fee": "Agree with a ৳30 waiting fee",
   "encounter.wait_errand.choice.free": "Wait generously without extra charge (5 min)",
   "encounter.wait_errand.choice.end": "End the trip here so they can book another later",
-
   "encounter.police_stop.title": "A traffic sergeant steps into the lane and waves you over for a signal & document check!",
   "encounter.police_stop.choice.pay_fine": "Accept the official citation and pay the ৳400 fine",
   "encounter.police_stop.choice.explain": "Explain politely and show your clean riding record",
@@ -87,14 +74,12 @@
   "encounter.police_stop.outcome.explain_opportunist": "The officer keeps you waiting and still hands out a ৳400 fine with clearance paperwork.",
   "encounter.police_stop.outcome.flee_escaped": "You slip into side traffic and get away—though your plate may have been noted.",
   "encounter.police_stop.outcome.flee_caught": "A patrol ahead boxes you in! You face a steep ৳600 fine and a police record.",
-
   "encounter.crime.dark_alley.cue": "Voices and silhouettes gather ahead in the unlit alley—you can still turn back.",
   "encounter.crime.robbery_attempt.cue": "Two figures step off the dark curb ahead, signaling bikes to slow down.",
   "encounter.crime.choice.protect": "Shield your passenger and guide them safely clear",
   "encounter.crime.risk.flee": "High risk: narrow alleys or worn tires can make escaping fail",
   "encounter.crime.outcome.flee_escaped": "You thread past the ambush and speed back out onto a lit street!",
   "encounter.crime.outcome.flee_caught": "They grab your handlebars as you try to bolt and take cash from your pocket.",
-
   "encounter.accident.title": "Heavy impact! Crowd gathers around as you steady the bike and check for injuries.",
   "encounter.accident.choice.settle": "Check everyone is okay and pay ৳300 for damages & medical aid",
   "encounter.accident.choice.medical": "Call emergency medical aid (৳250) and cancel the trip safely",
@@ -105,13 +90,13 @@
   "encounter.accident_solo.choice.check": "Catch your breath, check yourself and the bike, then get going",
   "encounter.accident_npc.title": "Heavy impact! The other driver was at fault. You steady the bike and check for injuries.",
   "encounter.accident_npc.choice.exchange": "Check everyone is okay and exchange contact details",
-
   "encounter.m4_police_decision.title": "SI Morshed calls after your dark-alley close call: 'Will you testify against the extortion ring in Puran Para?'",
   "encounter.m4_police_decision.choice.cooperate": "Cooperate with the police investigation and share what you saw",
   "encounter.m4_police_decision.choice.decline": "Stay out of the investigation to avoid street retaliation",
-
   "encounter.late_passenger.title": "You reach the pickup point, but the passenger messages: 'Sorry! Coming down in 5 minutes—please wait.'",
   "encounter.late_passenger.choice.wait": "Wait at the pickup spot for 5 minutes",
   "encounter.late_passenger.choice.hurry": "Call and ask them to hurry (wait 2 minutes)",
-  "encounter.late_passenger.choice.cancel": "Cancel the pickup and look for another ride"
+  "encounter.late_passenger.choice.cancel": "Cancel the pickup and look for another ride",
+  "encounter.accident.choice.wait_help": "Stay with everyone until help arrives. The trip ends here.",
+  "encounter.accident.choice.settle_serious": "Check everyone is okay and pay ৳300 for damages & medical aid. The trip ends here."
 }

@@ -62,6 +62,7 @@ export interface GameEvents extends Record<string, unknown> {
   'ui/dialogue': {
     speakerKey: string;
     lineKey: string;
+    params?: Record<string, string | number>;
     durationMs?: number;
   };
   'ride/cancelled': {

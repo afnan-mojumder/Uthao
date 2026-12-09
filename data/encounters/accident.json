@@ -20,7 +20,54 @@
         "kind": "official",
         "costHint": 300,
         "requires": {
-          "minCash": 300
+          "minCash": 300,
+          "notFlags": {
+            "accidentSerious": true
+          }
+        },
+        "effects": [
+          {
+            "type": "money",
+            "amount": -300,
+            "kind": "compensation"
+          },
+          {
+            "type": "time",
+            "min": 10
+          },
+          {
+            "type": "meter",
+            "meter": "publicReputation",
+            "delta": 4,
+            "reasonKey": "karma.accident_settled"
+          },
+          {
+            "type": "meter",
+            "meter": "riderIntegrity",
+            "delta": 3,
+            "reasonKey": "karma.accident_settled"
+          },
+          {
+            "type": "startMission",
+            "missionId": "side_accident_inspection"
+          },
+          {
+            "type": "flag",
+            "key": "accident",
+            "value": false
+          }
+        ]
+      },
+      {
+        "id": "check_and_settle_serious",
+        "labelKey": "encounter.accident.choice.settle_serious",
+        "kind": "official",
+        "costHint": 300,
+        "requires": {
+          "minCash": 300,
+          "flags": {
+            "accidentSerious": true
+          }
         },
         "effects": [
           {
@@ -127,7 +174,12 @@
             "key": "accident",
             "value": false
           }
-        ]
+        ],
+        "requires": {
+          "notFlags": {
+            "accidentSerious": true
+          }
+        }
       },
       {
         "id": "flee_scene",
@@ -172,6 +224,27 @@
             "paid": false
           }
         ]
+      },
+      {
+        "id": "wait_for_help",
+        "labelKey": "encounter.accident.choice.wait_help",
+        "kind": "neutral",
+        "requires": {
+          "flags": {
+            "accidentSerious": true
+          }
+        },
+        "effects": [
+          {
+            "type": "time",
+            "min": 15
+          },
+          {
+            "type": "flag",
+            "key": "accident",
+            "value": false
+          }
+        ]
       }
     ]
   },
@@ -203,7 +276,12 @@
             "key": "accident",
             "value": false
           }
-        ]
+        ],
+        "requires": {
+          "notFlags": {
+            "accidentSerious": true
+          }
+        }
       },
       {
         "id": "call_medical",
@@ -245,6 +323,27 @@
           {
             "type": "startMission",
             "missionId": "side_accident_inspection"
+          },
+          {
+            "type": "flag",
+            "key": "accident",
+            "value": false
+          }
+        ]
+      },
+      {
+        "id": "wait_for_help",
+        "labelKey": "encounter.accident.choice.wait_help",
+        "kind": "neutral",
+        "requires": {
+          "flags": {
+            "accidentSerious": true
+          }
+        },
+        "effects": [
+          {
+            "type": "time",
+            "min": 15
           },
           {
             "type": "flag",
@@ -284,7 +383,12 @@
             "key": "accident",
             "value": false
           }
-        ]
+        ],
+        "requires": {
+          "notFlags": {
+            "accidentSerious": true
+          }
+        }
       },
       {
         "id": "call_medical",
@@ -326,6 +430,27 @@
           {
             "type": "startMission",
             "missionId": "side_accident_inspection"
+          },
+          {
+            "type": "flag",
+            "key": "accident",
+            "value": false
+          }
+        ]
+      },
+      {
+        "id": "wait_for_help",
+        "labelKey": "encounter.accident.choice.wait_help",
+        "kind": "neutral",
+        "requires": {
+          "flags": {
+            "accidentSerious": true
+          }
+        },
+        "effects": [
+          {
+            "type": "time",
+            "min": 15
           },
           {
             "type": "flag",

@@ -1414,7 +1414,7 @@ export function bindEventBusToStore(bus: EventBus<GameEvents>): () => void {
 
   const unsubUiDialogue = bus.on('ui/dialogue', (ev) => {
     const subtitle: DialogueSubtitleState = {
-      text: t(ev.lineKey),
+      text: t(ev.lineKey, ev.params),
       speaker: ev.speakerKey,
       phase: 'small_talk',
     };

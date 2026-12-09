@@ -67,5 +67,7 @@
   "hud.passenger.boarding": "Passenger boarding",
   "objective.delivery_pickup": "Pick up parcel near {place}",
   "objective.delivery_dropoff": "Deliver parcel near {place}",
-  "hud.street_hail_nearby": "Passenger waving ahead — pull up to pick up"
+  "hud.street_hail_nearby": "Passenger waving ahead — pull up to pick up",
+  "toast.accident.tripCosts": "Trip ended after the accident. Paid for this trip: medical ৳{medical}, compensation ৳{compensation}.",
+  "toast.accident.medicalDebt": "Medical help was called for ৳250. You had ৳{cash}, so ৳{debt} was added to your debt and the ride was cancelled."
 }

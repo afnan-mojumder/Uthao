@@ -474,7 +474,7 @@ describe('Accidents & Passenger Safety (P4.5 / T10.4)', () => {
   });
 
   it('serious injury cancels or fails the trip; never continues as if nothing happened', () => {
-    for (const choiceId of ['call_medical', 'check_self_continue']) {
+    for (const choiceId of ['call_medical', 'wait_for_help']) {
       const { gm, session } = makeActiveRideSession();
       gm.economyManager.cash = 1000;
       gm.economy.cash = 1000;
@@ -505,5 +505,83 @@ describe('Accidents & Passenger Safety (P4.5 / T10.4)', () => {
     // the bike can be put back on the road and the rider is free to take the next ride
     expect(gm.dispatch({ type: 'recoverBike' }).success).toBe(true);
     expect(['Idle', 'Cancelled', 'Failed']).toContain(session.ride.getTripState());
+  });
+
+  it('serious crash cards never offer a continue-style choice; a free honest exit cancels the trip', () => {
+    const cases: Array<[string, boolean, number, string[]]> = [
+      ['enc_accident_solo', false, 55, ['check_self_continue']],
+      ['enc_accident_npc_fault', true, 0, ['exchange_details']],
+      ['enc_accident_aftermath', true, 55, ['apologize_and_continue', 'check_and_settle']],
+    ];
+    for (const [encId, otherParty, bikeKmh, banned] of cases) {
+      const { gm, session } = makeActiveRideSession();
+      gm.economyManager.cash = 0; // broke: the exit must be free
+      gm.economy.cash = 0;
+      gm.bus.emit('bike/collision', {
+        severity: 'crash',
+        relSpeedKmh: 55,
+        otherKind: otherParty ? 'traffic' : 'static',
+        otherParty,
+        bikeSpeedKmh: bikeKmh,
+        otherSpeedKmh: bikeKmh === 0 ? 55 : 0,
+      });
+      const enc = gm.eventDirector.activeEncounter!;
+      expect(enc.encounterId).toBe(encId);
+      const ids = enc.choices.map((c) => c.id);
+      for (const b of banned) expect(ids).not.toContain(b);
+      const exit = enc.choices.find((c) => c.id === 'wait_for_help');
+      expect(exit).toBeDefined();
+      expect(exit!.costHint ?? 0).toBe(0);
+      expect(exit!.labelKey).toBe('encounter.accident.choice.wait_help');
+      gm.dispatch({ type: 'chooseEncounterOption', instanceId: enc.id, choiceId: 'wait_for_help' });
+      expect(session.ride.getActiveRequest()).toBeNull();
+    }
+  });
+
+  it('auto medical with too little cash says how much went on debt; with enough it is the plain toast', () => {
+    const run = (cash: number) => {
+      const { gm } = makeActiveRideSession();
+      gm.economyManager.cash = cash;
+      gm.economy.cash = cash;
+      gm.eventDirector.forceStart('enc_friend_package', gm.bus);
+      const lines: Array<{ lineKey: string; params?: Record<string, string | number> }> = [];
+      gm.bus.on('ui/dialogue', (ev) => lines.push({ lineKey: ev.lineKey, params: ev.params }));
+      gm.bus.emit('bike/collision', {
+        severity: 'crash', relSpeedKmh: 55, otherKind: 'static', otherParty: false, bikeSpeedKmh: 55, otherSpeedKmh: 0,
+      });
+      return { lines, gm };
+    };
+    const poor = run(100);
+    const last = poor.lines[poor.lines.length - 1]!;
+    expect(last.lineKey).toBe('toast.accident.medicalDebt');
+    expect(last.params).toEqual({ cash: 100, debt: 150 });
+    expect(poor.gm.economyManager.debt).toBeGreaterThanOrEqual(150);
+    const rich = run(400);
+    expect(rich.lines[rich.lines.length - 1]!.lineKey).toBe('toast.accident.medicalAuto');
+  });
+
+  it('a trip cancelled after an accident surfaces the medical and compensation paid, from the ledger', () => {
+    const costs = (choiceId: string, bikeKmh: number) => {
+      const { gm } = makeActiveRideSession();
+      gm.economyManager.cash = 1000;
+      gm.economy.cash = 1000;
+      const seen: Array<Record<string, string | number>> = [];
+      gm.bus.on('ui/dialogue', (ev) => {
+        if (ev.lineKey === 'toast.accident.tripCosts') seen.push(ev.params!);
+      });
+      gm.bus.emit('bike/collision', {
+        severity: 'crash', relSpeedKmh: 55, otherKind: 'traffic', otherParty: true, bikeSpeedKmh: bikeKmh, otherSpeedKmh: 0,
+      });
+      gm.dispatch({ type: 'chooseEncounterOption', instanceId: gm.eventDirector.activeEncounter!.id, choiceId });
+      const rows = gm.economyManager.ledgerFor('req_acc_test');
+      const sum = (k: string) => rows.filter((t) => t.kind === k).reduce((a, t) => a - t.amount, 0);
+      return { seen, medical: sum('medical'), compensation: sum('compensation') };
+    };
+    const settle = costs('check_and_settle_serious', 55);
+    expect(settle.compensation).toBe(300);
+    expect(settle.seen).toEqual([{ medical: settle.medical, compensation: 300 }]);
+    const med = costs('call_medical', 55);
+    expect(med.medical).toBe(250);
+    expect(med.seen).toEqual([{ medical: 250, compensation: med.compensation }]);
   });
 });
