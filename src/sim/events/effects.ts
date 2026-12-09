@@ -242,6 +242,11 @@ export function applyEffect(effect: Effect, ctx: EffectContext): void {
           'system',
           effect.paid ? 'Encounter paid partial' : 'Encounter cancelled'
         );
+      } else {
+        // An offer still on the board (requestOffered phase): withdraw it through
+        // the same rider-decline path the decline button uses, so nothing is faked.
+        const offer = ctx.rideManager?.getOfferedRequests?.()[0];
+        if (offer) ctx.rideManager!.cancel(offer.requestId, 'rider', 'declined');
       }
       break;
     }

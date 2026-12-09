@@ -1240,6 +1240,11 @@ export class RideManager {
     return (1 - reliability) * BALANCE.TRIP.noShowMaxChance;
   }
 
+  /** Keeps offers on the board alive for `dt` more seconds (a card is open over them). */
+  holdOffers(dt: number): void {
+    this.offerDeadlines.forEach((deadline, id) => this.offerDeadlines.set(id, deadline + dt));
+  }
+
   private expireStaleOffers(): void {
     if (this.offerDeadlines.size === 0) return;
     for (const [id, deadline] of Array.from(this.offerDeadlines.entries())) {

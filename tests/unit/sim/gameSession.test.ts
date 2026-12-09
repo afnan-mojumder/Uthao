@@ -12,6 +12,7 @@ import type { DistrictData, EncounterDef } from '../../../src/sim/schemas';
 import type { BikeInput, BikeState } from '../../../src/physics/bikeModel';
 import type { RoadSegment } from '../../../src/core/types';
 import testloopData from '../../../data/districts/testloop.json';
+import pickupEncounters from '../../../data/encounters/pickup.json';
 
 const NEUTRAL_INPUT: BikeInput = { throttle: 0, brake: 0, steer: 0 };
 const MINUTES_PER_STEP = (SIM_DT * TIME_SCALE) / 60;
@@ -1165,5 +1166,93 @@ describe('T10.1 encounters on the live ride context', () => {
     expect(startAt).toBeGreaterThan(cueAt);
     expect((startAt - cueAt) * SIM_DT).toBeGreaterThanOrEqual(10);
     expect(gm.eventDirector.activeEncounter?.cueKey).toBe('encounter.enc_t101_severe.cue');
+  });
+
+  it('a request on offer: cancelling the u-turn card withdraws the offer, and an open card keeps it alive', () => {
+    const uturn = (pickupEncounters as EncounterDef[]).find((e) => e.id === 'enc_uturn_problem')!;
+    const open = () => {
+      const live = liveSession([uturn]);
+      live.session.ride.offer(req(live.road).request);
+      expect(live.gm.eventDirector.forceStart('enc_uturn_problem', live.gm.bus)).not.toBeNull();
+      return live;
+    };
+
+    // Cancel is a real withdrawal: the offer is gone and no ride is active.
+    const a = open();
+    a.gm.dispatch({
+      type: 'chooseEncounterOption',
+      instanceId: a.gm.eventDirector.activeEncounter!.id,
+      choiceId: 'cancel',
+    });
+    expect(a.session.ride.getOfferedRequests()).toHaveLength(0);
+    expect(a.session.ride.getActiveRequest()).toBeNull();
+    a.session.step(NEUTRAL_INPUT, SIM_DT);
+    expect(a.session.ride.getTripState()).toBe('Idle');
+
+    // Offers time out after 15 s; with the card open for 20 s the offer is still on the board.
+    const b = open();
+    for (let i = 0; i < 20 * 60; i++) b.session.step(NEUTRAL_INPUT, SIM_DT);
+    expect(b.session.ride.getOfferedRequests()).toHaveLength(1);
+    // Once the card is answered the normal timeout applies again.
+    b.gm.dispatch({
+      type: 'chooseEncounterOption',
+      instanceId: b.gm.eventDirector.activeEncounter!.id,
+      choiceId: 'ask_cross',
+    });
+    for (let i = 0; i < 20 * 60; i++) b.session.step(NEUTRAL_INPUT, SIM_DT);
+    expect(b.session.ride.getOfferedRequests()).toHaveLength(0);
+  });
+
+  it('a real ride arriving starts at most one drop-off encounter, and nothing else once Completing', () => {
+    const defs = [
+      encDef('enc_no_change', 'dropOff', { cooldownMin: 0 }),
+      encDef('enc_t101_other', 'dropOff', { cooldownMin: 0, trigger: { phase: 'dropOff', flags: { t101_other: true } } }),
+    ];
+    const { gm, session, road, started } = liveSession(defs);
+    const { pickup, dest, request } = req(road);
+    session.ride.offer(request);
+    session.ride.accept(request.requestId, pickup.nodeId);
+    gm.eventDirector.enabled = false;
+    session.bike.x = pickup.x;
+    session.bike.z = pickup.z;
+    session.step(NEUTRAL_INPUT, SIM_DT);
+    expect(session.ride.getTripState()).toBe('EnRouteToDestination');
+    gm.eventDirector.enabled = true;
+    // Ride a real distance, then arrive and stop at the destination.
+    for (let i = 0; i < 90; i++) {
+      session.bike.speed = 12;
+      session.bike.z = pickup.z + 20;
+      session.step(NEUTRAL_INPUT, SIM_DT);
+    }
+    session.bike.x = dest.x;
+    session.bike.z = dest.z;
+    session.bike.speed = 0;
+    stepUntil(session, () => started.length > 0, 600);
+    expect(started).toEqual(['enc_no_change']);
+    expect(session.ride.getTripState()).toBe('Completing');
+
+    // Another encounter becomes eligible while the arrival encounter is held: it must not start.
+    gm.story.branchFlags['t101_other'] = true;
+    for (let i = 0; i < 5; i++) {
+      gm.clock.minutes += 30;
+      session.step(NEUTRAL_INPUT, SIM_DT);
+      expect(session.ride.getTripState()).toBe('Completing');
+    }
+    expect(started).toEqual(['enc_no_change']);
+
+    // Answered, settled: still nothing else starts in the settlement.
+    gm.dispatch({
+      type: 'chooseEncounterOption',
+      instanceId: gm.eventDirector.activeEncounter!.id,
+      choiceId: 'ok',
+    });
+    for (let i = 0; i < 5; i++) {
+      gm.clock.minutes += 30;
+      session.step(NEUTRAL_INPUT, SIM_DT);
+      if (session.ride.getTripState() === 'Completing') {
+        expect(gm.eventDirector.activeEncounter).toBeNull();
+        expect(started).toEqual(['enc_no_change']);
+      }
+    }
   });
 });

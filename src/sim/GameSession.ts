@@ -3085,6 +3085,8 @@ export class GameSession {
       this.checkTrafficCollisions(dt);
     }
 
+    // An open card keeps its offer on the board: it must not vanish under the card.
+    if (this.gm.eventDirector.activeEncounter !== null) this.ride.holdOffers(dt);
     this.ride.update(this.pose, dt);
     if (
       this.ride.isPickupHold() &&
