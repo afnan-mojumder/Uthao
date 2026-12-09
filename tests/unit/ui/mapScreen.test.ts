@@ -809,4 +809,100 @@ describe('T12.3 World Map Calibration, Live Markers, Shops, Asset & Waypoint Dis
     expect(mapLiveSignal.value.activeEvents.length).toBe(1);
     expect(mapLiveSignal.value.storyNodeIds).toEqual(['poi_mirpara_tea_stall']);
   });
+
+  it('caches manual waypoint route across repeated syncMapLiveFromSession calls and recomputes only on origin, waypoint, or event changes', () => {
+    const net = RoadNetwork.fromWorld(WORLD, ALL_DISTRICTS);
+    const mirNodes = net.getAllNodes().filter((n) => net.getNodeDistrict(n.nodeId) === 'mirpara');
+    const fulNodes = net.getAllNodes().filter((n) => net.getNodeDistrict(n.nodeId) === 'fulgate');
+    const startNode = mirNodes[0]!;
+    const otherStartNode = mirNodes[Math.min(5, mirNodes.length - 1)]!;
+    const wp1 = fulNodes[0]!;
+    const wp2 = fulNodes[Math.min(2, fulNodes.length - 1)]!;
+    const seg = net.getAllSegments()[0]!;
+
+    const routeSpy = vi.spyOn(net, 'route');
+    const nearestSpy = vi.spyOn(net, 'nearestNode');
+
+    let activeEvents: Array<{ id: string; segmentId: string; kind: string; closesSegment: boolean }> = [];
+    const bike = { x: startNode.x, z: startNode.z };
+    const gm = {
+      waypointNodeId: wp1.nodeId as string | null,
+      weather: 'clear',
+      clock: { minutes: 480 },
+      roadEvents: {
+        getActiveEvents: () => activeEvents,
+        getClosedSegmentIds: () => activeEvents.filter((e) => e.closesSegment).map((e) => e.segmentId),
+      },
+      missionManager: {
+        getActiveReachTarget: () => null,
+      },
+    };
+    const fakeSession = {
+      bike,
+      road: net,
+      ride: {
+        roadNetwork: net,
+        getTripState: () => 'Idle',
+        getOutcome: () => null,
+        getInterruptedFrom: () => null,
+        getNoticeKey: () => null,
+        getAppStatus: () => 'ok',
+        getActiveWait: () => null,
+        getPose: () => ({ x: bike.x, z: bike.z, heading: 0 }),
+        getActiveRequest: () => null,
+        currentRoute: null,
+      },
+      gm,
+      getActiveFollowUp: () => null,
+      getActiveDeliveryTarget: () => null,
+      getActiveDeliveryRoute: () => null,
+      getActiveMissionBeaconState: () => ({ visible: false, nodeId: '' }),
+      getActiveMissionRoute: () => null,
+    };
+
+    try {
+      // 1. Initial call computes manual waypoint route once
+      syncMapLiveFromSession(fakeSession as never);
+      expect(routeSpy).toHaveBeenCalledTimes(1);
+      expect(mapLiveSignal.value.routeNodes.length).toBeGreaterThan(1);
+
+      // 2. Repeated calls at identical position do NOT call route or nearestNode again
+      syncMapLiveFromSession(fakeSession as never);
+      syncMapLiveFromSession(fakeSession as never);
+      expect(routeSpy).toHaveBeenCalledTimes(1);
+      expect(nearestSpy).toHaveBeenCalledTimes(1);
+
+      // 3. Tiny movement within the same nearest node checks nearestNode but does NOT re-run A* route
+      bike.x = startNode.x + 0.1;
+      syncMapLiveFromSession(fakeSession as never);
+      expect(routeSpy).toHaveBeenCalledTimes(1);
+
+      // 4. Moving to a different nearest node invalidates and recomputes route
+      bike.x = otherStartNode.x;
+      bike.z = otherStartNode.z;
+      syncMapLiveFromSession(fakeSession as never);
+      expect(routeSpy).toHaveBeenCalledTimes(2);
+
+      // 5. Changing waypointNodeId invalidates and recomputes route
+      gm.waypointNodeId = wp2.nodeId;
+      syncMapLiveFromSession(fakeSession as never);
+      expect(routeSpy).toHaveBeenCalledTimes(3);
+
+      // 6. Changing active road events invalidates and recomputes route
+      activeEvents = [
+        { id: 'ev_cache_test', segmentId: seg.segmentId, kind: 'waterlogging', closesSegment: true },
+      ];
+      syncMapLiveFromSession(fakeSession as never);
+      expect(routeSpy).toHaveBeenCalledTimes(4);
+
+      // 7. Clearing waypoint clears route without extra route() calls
+      gm.waypointNodeId = null;
+      syncMapLiveFromSession(fakeSession as never);
+      expect(routeSpy).toHaveBeenCalledTimes(4);
+      expect(mapLiveSignal.value.routeNodes).toEqual([]);
+    } finally {
+      routeSpy.mockRestore();
+      nearestSpy.mockRestore();
+    }
+  });
 });

@@ -54,6 +54,19 @@ import {
 
 let activeBindingsCleanup: (() => void) | null = null;
 
+interface WaypointRouteCache {
+  session: GameSession;
+  road: GameSession['road'];
+  bikeX: number;
+  bikeZ: number;
+  fromNodeId: string;
+  waypointNodeId: string;
+  activeEventsKey: string;
+  routeNodes: string[];
+}
+
+let waypointRouteCache: WaypointRouteCache | null = null;
+
 /**
  * Wires every UI dispatcher slot declared in `store.ts` to the running
  * `GameSession`. Each binding either dispatches a `Command` through
@@ -90,6 +103,7 @@ export function syncMapLiveFromSession(session: GameSession): void {
   const req = rideManager.getActiveRequest();
   const followUp = session.getActiveFollowUp?.() ?? null;
   const deliveryTarget = !req ? (session.getActiveDeliveryTarget?.() ?? null) : null;
+  const rawActiveEvents = gm.roadEvents.getActiveEvents();
   let routeNodes =
     rideManager.currentRoute?.nodeIds ??
     session.getFollowUpRoute?.()?.nodeIds ??
@@ -97,16 +111,62 @@ export function syncMapLiveFromSession(session: GameSession): void {
     session.getActiveMissionRoute?.()?.nodeIds ??
     [];
   if (routeNodes.length === 0 && gm.waypointNodeId && session.bike) {
-    const fromNodeId = session.road.nearestNode(session.bike.x, session.bike.z)?.nodeId;
-    if (fromNodeId && fromNodeId !== gm.waypointNodeId) {
-      routeNodes =
-        session.road.route(fromNodeId, gm.waypointNodeId, {
-          mode: 'motorcycle',
-          roadEvents: gm.roadEvents,
-          weather: gm.weather,
-          minute: gm.clock.minutes,
-        })?.nodeIds ?? [];
+    const activeEventsKey = rawActiveEvents
+      .map((ev) => `${ev.id}:${ev.segmentId ?? ''}:${ev.closesSegment ? 1 : 0}`)
+      .join('|');
+    const cacheMatchesContext =
+      waypointRouteCache !== null &&
+      waypointRouteCache.session === session &&
+      waypointRouteCache.road === session.road &&
+      waypointRouteCache.waypointNodeId === gm.waypointNodeId &&
+      waypointRouteCache.activeEventsKey === activeEventsKey;
+
+    if (
+      cacheMatchesContext &&
+      waypointRouteCache!.bikeX === session.bike.x &&
+      waypointRouteCache!.bikeZ === session.bike.z
+    ) {
+      routeNodes = waypointRouteCache!.routeNodes;
+    } else {
+      const fromNodeId = session.road.nearestNode(session.bike.x, session.bike.z)?.nodeId ?? '';
+      if (!fromNodeId || fromNodeId === gm.waypointNodeId) {
+        routeNodes = [];
+        waypointRouteCache = {
+          session,
+          road: session.road,
+          bikeX: session.bike.x,
+          bikeZ: session.bike.z,
+          fromNodeId,
+          waypointNodeId: gm.waypointNodeId,
+          activeEventsKey,
+          routeNodes,
+        };
+      } else if (cacheMatchesContext && waypointRouteCache!.fromNodeId === fromNodeId) {
+        waypointRouteCache!.bikeX = session.bike.x;
+        waypointRouteCache!.bikeZ = session.bike.z;
+        routeNodes = waypointRouteCache!.routeNodes;
+      } else {
+        routeNodes =
+          session.road.route(fromNodeId, gm.waypointNodeId, {
+            mode: 'motorcycle',
+            roadEvents: gm.roadEvents,
+            weather: gm.weather,
+            minute: gm.clock.minutes,
+          })?.nodeIds ?? [];
+        waypointRouteCache = {
+          session,
+          road: session.road,
+          bikeX: session.bike.x,
+          bikeZ: session.bike.z,
+          fromNodeId,
+          waypointNodeId: gm.waypointNodeId,
+          activeEventsKey,
+          routeNodes,
+        };
+      }
     }
+  } else {
+    waypointRouteCache = null;
   }
   const pickupNodeId =
     req && view.pickupVisible
@@ -125,8 +185,7 @@ export function syncMapLiveFromSession(session: GameSession): void {
     (view.stopVisible ? view.stopNodeId : null) ??
     (followUp ? followUp.nodeId : null);
 
-  const activeEvents = gm.roadEvents
-    .getActiveEvents()
+  const activeEvents = rawActiveEvents
     .map((ev) => {
       const seg = ev.segmentId ? session.road.getSegment(ev.segmentId) : undefined;
       const nA = seg ? session.road.getNode(seg.startNodeId) : undefined;
@@ -815,6 +874,7 @@ export function bindUi(
       unsub();
     }
     unsubscribers.length = 0;
+    waypointRouteCache = null;
     if (activeBindingsCleanup === cleanup) {
       activeBindingsCleanup = null;
     }
