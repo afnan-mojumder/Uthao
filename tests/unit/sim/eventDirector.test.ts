@@ -727,6 +727,56 @@ describe('EventDirector and Encounter Framework (T3.6)', () => {
     expect(resolvedEvents[0]?.outcomeLineKey).toBe('encounter.outcome.accepted');
   });
 
+  it('an outcome table uses the seeded RNG and respects requires', () => {
+    const tableEnc = {
+      id: 'enc_outcome_seeded',
+      category: 'route' as const,
+      trigger: { phase: 'roaming' as const },
+      weight: 10,
+      cooldownMin: 0,
+      lineKey: 'encounter.outcome.title',
+      choices: [
+        {
+          id: 'gamble',
+          labelKey: 'encounter.outcome.gamble',
+          effects: [
+            {
+              type: 'outcome' as const,
+              table: [
+                { weight: 100, requires: { minCash: 5000 }, lineKey: 'encounter.outcome.rich', effects: [] },
+                { weight: 50, lineKey: 'encounter.outcome.a', effects: [] },
+                { weight: 50, lineKey: 'encounter.outcome.b', effects: [] },
+              ],
+            },
+          ],
+        },
+      ],
+    } as EncounterDef;
+
+    const lines = (seed: number): string[] => {
+      const gm = new GameManager({ seed, mode: 'career', data: { encounters: [tableEnc] } });
+      gm.economyManager.cash = 200;
+      const out: string[] = [];
+      gm.bus.on('encounter/resolved', (ev) => out.push(ev.outcomeLineKey ?? ''));
+      for (let i = 0; i < 30; i++) {
+        const inst = gm.eventDirector.forceStart('enc_outcome_seeded', gm.bus, {
+          phase: 'roaming', minute: 100, day: 1, weather: 'clear', chapter: 1,
+          flags: {}, relationships: {}, cash: 200, speedKmh: 0, bikeCondition: 100,
+        });
+        gm.dispatch({ type: 'chooseEncounterOption', instanceId: inst!.id, choiceId: 'gamble' });
+      }
+      return out;
+    };
+
+    const first = lines(7);
+    expect(lines(7)).toEqual(first);
+    const other = Array.from({ length: 6 }, (_, i) => lines(100 + i).join());
+    expect(new Set([first.join(), ...other]).size).toBeGreaterThan(1);
+    const all = new Set([...first, ...other.flatMap((o) => o.split(','))]);
+    expect(all.has('encounter.outcome.rich')).toBe(false);
+    expect([...all].sort()).toEqual(['encounter.outcome.a', 'encounter.outcome.b']);
+  });
+
   it('resetDaily() clears activeEncounter, activeEncounterDef, and pendingCue alongside cooldowns', () => {
     const severeEnc = {
       id: 'enc_reset_active',

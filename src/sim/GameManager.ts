@@ -732,8 +732,10 @@ export class GameManager {
     if (this.paused) {
       return;
     }
-    // Never start an encounter during Completing or while resolving a fare dispute
-    if (this.rideManager?.getTripState?.() === 'Completing') {
+    // Never start an encounter during Completing or while resolving a fare dispute;
+    // the fare negotiation is a modal of its own, so nothing may stack on it either.
+    const tripState = this.rideManager?.getTripState?.();
+    if (tripState === 'Completing' || tripState === 'Negotiating') {
       return;
     }
     // T7.1: ambient (roaming) encounters are suppressed while disabled (main

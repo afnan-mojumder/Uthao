@@ -318,13 +318,16 @@ export class RoadEventManager {
           currentMinute < sched.startMinute + sched.durationMinutes;
 
         if (isTime) {
+          // A scheduled closure obeys the same rule as a random one: it never cuts the only route.
+          const seg = sched.closesSegment ? this.network?.getSegment(sched.segmentId) : undefined;
+          const cuts = seg ? this.closureWouldCutRoute(seg) : false;
           this.addEvent({
             id: sched.id!,
             kind: sched.kind,
             segmentId: sched.segmentId,
-            closesSegment: sched.closesSegment ?? false,
-            speedCapKmh: sched.speedCapKmh,
-            congestionMultiplier: sched.congestionMultiplier,
+            closesSegment: (sched.closesSegment ?? false) && !cuts,
+            speedCapKmh: cuts ? (sched.speedCapKmh ?? 12) : sched.speedCapKmh,
+            congestionMultiplier: cuts ? (sched.congestionMultiplier ?? 2.0) : sched.congestionMultiplier,
             hasWorkers: sched.hasWorkers,
             diversionSegmentId: sched.diversionSegmentId,
             startMinute: sched.startMinute,
@@ -352,6 +355,15 @@ export class RoadEventManager {
     for (let i = 0; i < this.expiredIdsScratch.length; i++) {
       this.removeEvent(this.expiredIdsScratch[i]!);
     }
+  }
+
+  /** True when closing `seg` would leave its two ends without another motorcycle route. */
+  private closureWouldCutRoute(seg: RoadSegment): boolean {
+    if (!this.network) return false;
+    const opts = { mode: 'motorcycle' as const, roadEvents: this, avoid: [seg.segmentId] };
+    const fwd = this.network.route(seg.startNodeId, seg.endNodeId, opts);
+    const rev = seg.oneWay ? fwd : this.network.route(seg.endNodeId, seg.startNodeId, opts);
+    return !fwd || !rev;
   }
 
   private hasEventOnSegment(segmentId: string): boolean {
@@ -514,24 +526,10 @@ export class RoadEventManager {
     }
 
     // Never isolate nodes or block the only motorcycle route with a full closure
-    if (closesSegment && this.network) {
-      const bypassFwd = this.network.route(seg.startNodeId, seg.endNodeId, {
-        mode: 'motorcycle',
-        roadEvents: this,
-        avoid: [seg.segmentId],
-      });
-      const bypassRev = seg.oneWay
-        ? bypassFwd
-        : this.network.route(seg.endNodeId, seg.startNodeId, {
-            mode: 'motorcycle',
-            roadEvents: this,
-            avoid: [seg.segmentId],
-          });
-      if (!bypassFwd || !bypassRev) {
-        closesSegment = false;
-        speedCapKmh = speedCapKmh ?? 12;
-        congestionMultiplier = congestionMultiplier ?? 2.0;
-      }
+    if (closesSegment && this.closureWouldCutRoute(seg)) {
+      closesSegment = false;
+      speedCapKmh = speedCapKmh ?? 12;
+      congestionMultiplier = congestionMultiplier ?? 2.0;
     }
 
     return this.addEvent({

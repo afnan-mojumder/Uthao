@@ -1664,7 +1664,10 @@ export class GameSession {
     const s = this.phaseInput;
     const req = this.ride.getActiveRequest();
     s.trip = this.ride.getTripState();
-    s.hasRequest = req !== null;
+    // An offer on the board (not yet accepted) is a request on offer too; without
+    // this the requestOffered phase only existed while negotiating, behind the fare modal.
+    s.hasRequest =
+      req !== null || (s.trip === 'RequestAvailable' && this.ride.hasOfferedRequests());
     s.distToPickupM = Infinity;
     s.distToDropoffM = Infinity;
     if (this.postDropoffUntilMin !== null && this.gm.clock.minutes > this.postDropoffUntilMin) {

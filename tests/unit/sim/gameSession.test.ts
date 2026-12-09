@@ -8,7 +8,7 @@ import { SIM_DT } from '../../../src/config/constants';
 import { TIME_SCALE } from '../../../src/core/clock';
 import { Rng } from '../../../src/core/rng';
 import { angleDiff, clamp } from '../../../src/core/math';
-import type { DistrictData } from '../../../src/sim/schemas';
+import type { DistrictData, EncounterDef } from '../../../src/sim/schemas';
 import type { BikeInput, BikeState } from '../../../src/physics/bikeModel';
 import type { RoadSegment } from '../../../src/core/types';
 import testloopData from '../../../data/districts/testloop.json';
@@ -915,5 +915,255 @@ describe('P4.4 Live EncounterContext in GameSession & day-rollover accident rese
     expect(punctures).toBe(1);
 
     chanceSpy.mockRestore();
+  });
+});
+
+describe('T10.1 encounters on the live ride context', () => {
+  type Phase = 'requestOffered' | 'atPickup' | 'onTrip' | 'dropOff';
+
+  function encDef(id: string, phase: Phase, extra: Partial<EncounterDef> = {}): EncounterDef {
+    return {
+      id,
+      category: 'route',
+      trigger: { phase },
+      weight: 10,
+      cooldownMin: 5,
+      lineKey: `encounter.${id}.title`,
+      choices: [{ id: 'ok', labelKey: `encounter.${id}.ok`, effects: [] }],
+      ...extra,
+    } as EncounterDef;
+  }
+
+  function liveSession(defs: EncounterDef[], seed = 11, negotiation = false) {
+    const road = RoadNetwork.fromDistricts([testloopData as DistrictData]);
+    const gm = new GameManager({ seed, mode: 'career', data: { encounters: defs } as never });
+    gm.eventDirector.enabled = true;
+    const session = new GameSession({ gm, road, autoRequests: false, negotiation });
+    // The first evaluation arms the director's 3 min opening grace; burn it.
+    session.step(NEUTRAL_INPUT, SIM_DT);
+    gm.clock.minutes += 5;
+    const started: string[] = [];
+    gm.bus.on('encounter/started', ({ instance }) => started.push(instance.encounterId));
+    return { gm, session, road, started };
+  }
+
+  // N2 -> N1 only has one route (S1 is one-way N1 -> N2): N2, N3, N4, N1.
+  function req(road: RoadNetwork) {
+    const pickup = road.getNode('N2')!;
+    const dest = road.getNode('N1')!;
+    return {
+      pickup,
+      dest,
+      request: {
+        requestId: 'req_t101',
+        passengerId: 'p_t101',
+        pickupNodeId: pickup.nodeId,
+        destinationNodeId: dest.nodeId,
+        initialFare: 120,
+        estimatedDistance: 0.3,
+        estimatedDuration: 6,
+        requestedArrivalTime: null,
+        bookingType: 'app' as const,
+        status: 'WaitingForPickup' as const,
+        surge: 1.0,
+      },
+    };
+  }
+
+  function stepUntil(session: GameSession, done: () => boolean, maxSteps: number): void {
+    for (let i = 0; i < maxSteps && !done(); i++) session.step(NEUTRAL_INPUT, SIM_DT);
+  }
+
+  it('onTrip, atPickup, dropOff and requestOffered encounters all fire in a live session', () => {
+    const fired: Record<string, string | undefined> = {};
+    for (const phase of ['requestOffered', 'atPickup', 'onTrip', 'dropOff'] as const) {
+      const id = `enc_t101_${phase}`;
+      const { gm, session, road, started } = liveSession([encDef(id, phase)]);
+      const { pickup, dest, request } = req(road);
+      session.bike.speed = 0;
+      session.ride.offer(request);
+      if (phase !== 'requestOffered') {
+        session.ride.accept(request.requestId, pickup.nodeId);
+        session.bike.x = pickup.x;
+        session.bike.z = pickup.z;
+      }
+      if (phase === 'onTrip' || phase === 'dropOff') {
+        session.step(NEUTRAL_INPUT, SIM_DT);
+        expect(session.ride.getTripState()).toBe('EnRouteToDestination');
+        gm.clock.minutes += 5;
+        if (phase === 'dropOff') {
+          session.bike.x = dest.x + 3;
+          session.bike.z = dest.z + 3;
+        } else {
+          session.bike.x = pickup.x;
+          session.bike.z = pickup.z + 20;
+        }
+      }
+      stepUntil(session, () => started.length > 0, 600);
+      fired[phase] = started[0];
+      expect(gm.eventDirector.activeEncounter?.encounterId).toBe(id);
+    }
+    expect(fired).toEqual({
+      requestOffered: 'enc_t101_requestOffered',
+      atPickup: 'enc_t101_atPickup',
+      onTrip: 'enc_t101_onTrip',
+      dropOff: 'enc_t101_dropOff',
+    });
+  });
+
+  it('encounters never stack; none starts during Completing, a modal, or with another active', () => {
+    const defs = [
+      encDef('enc_t101_a', 'onTrip', { cooldownMin: 0, trigger: {} }),
+      encDef('enc_t101_b', 'onTrip', { cooldownMin: 0, trigger: {} }),
+    ];
+    // Boards with encounters off so each scenario below starts from a clean ride.
+    const onTrip = (negotiation = false) => {
+      const live = liveSession(defs, 11, negotiation);
+      const { pickup, request } = req(live.road);
+      live.session.ride.offer(request);
+      live.session.ride.accept(request.requestId, pickup.nodeId);
+      if (negotiation) return { ...live, pickup };
+      live.gm.eventDirector.enabled = false;
+      live.session.bike.x = pickup.x;
+      live.session.bike.z = pickup.z;
+      live.session.step(NEUTRAL_INPUT, SIM_DT);
+      expect(live.session.ride.getTripState()).toBe('EnRouteToDestination');
+      live.gm.eventDirector.enabled = true;
+      live.session.bike.z = pickup.z + 20;
+      return { ...live, pickup };
+    };
+    const idle = (l: ReturnType<typeof onTrip>, steps: number, minutesPerStep: number) => {
+      for (let i = 0; i < steps; i++) {
+        l.gm.clock.minutes += minutesPerStep;
+        l.session.step(NEUTRAL_INPUT, SIM_DT);
+      }
+    };
+
+    // The fare negotiation is a modal: nothing starts behind it, however long it stays open.
+    const neg = onTrip(true);
+    expect(neg.session.ride.getTripState()).toBe('Negotiating');
+    idle(neg, 8, 5);
+    expect(neg.started).toHaveLength(0);
+
+    // A paused sim (a decision modal is open) starts nothing.
+    const paused = onTrip();
+    paused.gm.paused = true;
+    idle(paused, 8, 5);
+    expect(paused.started).toHaveLength(0);
+
+    // Completing (settling the fare) starts nothing.
+    const completing = onTrip();
+    const tripState = vi.spyOn(completing.session.ride, 'getTripState').mockReturnValue('Completing');
+    idle(completing, 8, 5);
+    tripState.mockRestore();
+    expect(completing.started).toHaveLength(0);
+
+    // Control: the same ride, left alone, does start one ...
+    const live = onTrip();
+    stepUntil(live.session, () => live.started.length > 0, 600);
+    expect(live.started).toHaveLength(1);
+    // ... and while it is active, no other one does, however much time passes.
+    const first = live.gm.eventDirector.activeEncounter!;
+    idle(live, 5, 30);
+    expect(live.gm.eventDirector.activeEncounter?.id).toBe(first.id);
+    expect(live.started).toHaveLength(1);
+  });
+
+  it('a blocking event never blocks the only route to the active target', () => {
+    const { gm, session, road } = liveSession([]);
+    const { pickup, dest, request } = req(road);
+    session.ride.offer(request);
+    session.ride.accept(request.requestId, pickup.nodeId);
+    session.bike.x = pickup.x;
+    session.bike.z = pickup.z;
+    session.step(NEUTRAL_INPUT, SIM_DT);
+    expect(session.ride.getTripState()).toBe('EnRouteToDestination');
+    const reachable = () =>
+      road.route(pickup.nodeId, dest.nodeId, { mode: 'motorcycle', roadEvents: gm.roadEvents }) !== null;
+    expect(reachable()).toBe(true);
+
+    // S4 sits on the only N2 -> N1 route: a scheduled full closure of it must not take hold.
+    gm.roadEvents.scheduleEvent({
+      kind: 'closure',
+      segmentId: 'S4',
+      startMinute: gm.clock.minutes,
+      durationMinutes: 120,
+      closesSegment: true,
+    });
+    // Random events, however many, never cut the route either.
+    for (let i = 0; i < 60; i++) {
+      gm.roadEvents.generateRandomEvent(gm.clock.minutes, gm.weather);
+      gm.roadEvents.tick(0, gm.clock.minutes);
+      expect(reachable()).toBe(true);
+    }
+    expect(gm.roadEvents.isSegmentClosed('S4')).toBe(false);
+  });
+
+  it('decisions only appear with the sim paused or the bike stopped', () => {
+    for (const pauseOnDecisions of [false, true]) {
+      const { gm, session, road } = liveSession([encDef('enc_t101_move', 'onTrip')]);
+      gm.eventDirector.setPauseOnDecisions(pauseOnDecisions);
+      const { pickup, request } = req(road);
+      session.ride.offer(request);
+      session.ride.accept(request.requestId, pickup.nodeId);
+      session.bike.x = pickup.x;
+      session.bike.z = pickup.z;
+      session.step(NEUTRAL_INPUT, SIM_DT);
+      gm.clock.minutes += 5;
+      const kmh = () => Math.abs(session.bike.speed) * 3.6;
+      let seenWhileMoving = false;
+      for (let i = 0; i < 150; i++) {
+        session.bike.speed = 12;
+        session.bike.z = pickup.z + 20;
+        session.step(NEUTRAL_INPUT, SIM_DT);
+        if (gm.eventDirector.activeEncounter) {
+          seenWhileMoving = seenWhileMoving || kmh() >= 10;
+          expect(gm.paused || kmh() < 10).toBe(true);
+          break;
+        }
+      }
+      if (!pauseOnDecisions) {
+        // moving at 43 km/h: no card, and the world keeps running
+        expect(gm.eventDirector.activeEncounter).toBeNull();
+        expect(gm.paused).toBe(false);
+        session.bike.speed = 0;
+        stepUntil(session, () => gm.eventDirector.activeEncounter !== null, 400);
+        expect(gm.eventDirector.activeEncounter?.encounterId).toBe('enc_t101_move');
+        expect(kmh()).toBeLessThan(10);
+      } else {
+        expect(gm.eventDirector.activeEncounter?.encounterId).toBe('enc_t101_move');
+        expect(gm.paused).toBe(true);
+      }
+      void seenWhileMoving;
+    }
+  });
+
+  it('a severe event shows its cue at least 10 s of sim time before it resolves', () => {
+    const def = encDef('enc_t101_severe', 'onTrip', { category: 'crime', cueKey: 'encounter.enc_t101_severe.cue' });
+    const { gm, session, road, started } = liveSession([def]);
+    const { pickup, request } = req(road);
+    session.ride.offer(request);
+    session.ride.accept(request.requestId, pickup.nodeId);
+    session.bike.x = pickup.x;
+    session.bike.z = pickup.z;
+    session.step(NEUTRAL_INPUT, SIM_DT);
+    gm.clock.minutes += 5;
+    let steps = 0;
+    let cueAt = -1;
+    let startAt = -1;
+    gm.bus.on('encounter/cue', () => {
+      cueAt = steps;
+    });
+    for (let i = 0; i < 2000 && startAt < 0; i++) {
+      session.bike.speed = 0;
+      session.bike.z = pickup.z + 20;
+      steps++;
+      session.step(NEUTRAL_INPUT, SIM_DT);
+      if (started.length > 0) startAt = steps;
+    }
+    expect(cueAt).toBeGreaterThan(0);
+    expect(startAt).toBeGreaterThan(cueAt);
+    expect((startAt - cueAt) * SIM_DT).toBeGreaterThanOrEqual(10);
+    expect(gm.eventDirector.activeEncounter?.cueKey).toBe('encounter.enc_t101_severe.cue');
   });
 });
