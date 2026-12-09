@@ -54,6 +54,7 @@ export interface PhoneProps {
   earningsSummary?: PhoneEarningsSummary;
   activeRide?: PhoneActiveRideSummary | null;
   quickChatLog?: PhoneQuickChatMsg[];
+  noticeKey?: string | null;
   activeTab?: PhoneTab;
   onSelectTab?: (tab: PhoneTab) => void;
   onAcceptRequest?: (requestId: string) => void;
@@ -80,6 +81,7 @@ export function Phone({
   earningsSummary,
   activeRide = null,
   quickChatLog = [],
+  noticeKey = null,
   activeTab: propActiveTab,
   onSelectTab,
   onAcceptRequest,
@@ -405,6 +407,27 @@ export function Phone({
             )}
           </button>
         </div>
+
+        {/* Inline Status Notice (always visible inside Phone modal above tabs content) */}
+        {noticeKey && (
+          <div
+            data-testid="phone-notice-banner"
+            role="status"
+            style={{
+              margin: '10px 14px 0 14px',
+              padding: '8px 12px',
+              borderRadius: '10px',
+              background: 'var(--dhaka-amber-dim, rgba(245, 158, 11, 0.18))',
+              border: '1px solid var(--dhaka-amber-border, rgba(245, 158, 11, 0.5))',
+              color: '#fef3c7',
+              fontSize: '12px',
+              fontWeight: 700,
+              flexShrink: 0,
+            }}
+          >
+            {t(noticeKey)}
+          </div>
+        )}
 
         {/* Tab Content Area */}
         <div

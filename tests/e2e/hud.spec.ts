@@ -253,20 +253,31 @@ for (const vp of [
     await page.getByTestId('phone-tab-earnings').click();
     await expect(page.getByTestId('phone-earnings-panel')).toBeVisible();
 
-    // Direct booking from Contacts tab
+    // Direct booking while a ride is active shows an inline notice visibly inside Phone modal
     await page.evaluate(() => {
       const api = window.__uthao;
       if (api) {
         api.setTime('08:30');
         api.gm.reputationSystem.changeRelationship('char_nabila', 20);
-        const active = api.rideManager?.getActiveRequest();
-        if (active) api.rideManager?.cancel(active.requestId, 'system', 'test_reset');
       }
     });
     await page.getByTestId('phone-tab-contacts').click();
     const nabilaContact = page.getByTestId('contact-item-char_nabila');
     await expect(nabilaContact).toBeVisible();
     await nabilaContact.click();
+    await page.getByTestId('call-contact-char_nabila').click();
+    const phoneNotice = page.getByTestId('phone-notice-banner');
+    await expect(phoneNotice).toBeVisible({ timeout: 5000 });
+    await expect(phoneNotice).toContainText(/(আগের রাইড শেষ|Finish your active ride)/);
+
+    // Direct booking from Contacts tab when idle opens direct booking offer
+    await page.evaluate(() => {
+      const api = window.__uthao;
+      if (api) {
+        const active = api.rideManager?.getActiveRequest();
+        if (active) api.rideManager?.cancel(active.requestId, 'system', 'test_reset');
+      }
+    });
     await page.getByTestId('call-contact-char_nabila').click();
     await expect(page.getByTestId('request-card')).toBeVisible({ timeout: 5000 });
     await expect(page.getByTestId('request-card')).toContainText(/(0% Commission|০% কমিশন)/);

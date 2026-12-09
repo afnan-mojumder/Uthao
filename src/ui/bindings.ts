@@ -32,6 +32,7 @@ import {
   setEndingDispatchers,
   syncGarageState,
   showDeliveryNotice,
+  showPhoneNotice,
   showMissionFailedNotice,
   negotiationSignal,
   choiceSignal,
@@ -422,7 +423,7 @@ export function bindUi(
   // regulars) and offers it, same as any other incoming ride.
   setPhoneContactDispatcher((characterId) => {
     if (rideManager.getActiveRequest()) {
-      showDeliveryNotice('phone.contacts.busy_ride');
+      showPhoneNotice('phone.contacts.busy_ride');
       return;
     }
     const sample = session.requests.sampleRecurringRequest(
@@ -431,10 +432,11 @@ export function bindUi(
       characterId
     );
     if (sample) {
+      showPhoneNotice(null);
       rideManager.offer(sample.request);
       phoneTabSignal.value = 'requests';
     } else {
-      showDeliveryNotice('phone.contacts.unavailable');
+      showPhoneNotice('phone.contacts.unavailable');
     }
   });
 
@@ -555,10 +557,12 @@ export function bindUi(
     const res = gm.dispatch({ type: 'acceptDelivery', jobId });
     if (!res.success && res.reason === 'Finish the active ride first') {
       showDeliveryNotice('delivery.blocked_active_ride');
+      if (phoneSignal.value.open) showPhoneNotice('delivery.blocked_active_ride');
     } else if (!res.success && res.reason === 'Luggage capacity full') {
       showDeliveryNotice('delivery.luggage_full', {
         max: gm.deliveryManager.getMaxCapacity(),
       });
+      if (phoneSignal.value.open) showPhoneNotice('delivery.luggage_full');
     }
   });
 

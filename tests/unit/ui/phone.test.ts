@@ -348,4 +348,22 @@ describe('T2.4 Phone Store & Logic', () => {
 
     unbind();
   });
+
+  it('Fix Round 1: renders inline phone-notice-banner inside Phone when contact call fails or ride is busy', () => {
+    setLanguage('en');
+    const bus = new EventBus<GameEvents>();
+    const unbind = bindEventBusToStore(bus);
+
+    const vnode = Phone({
+      isOpen: true,
+      onClose: vi.fn(),
+      activeTab: 'contacts',
+      noticeKey: 'phone.contacts.busy_ride',
+    });
+    const html = JSON.stringify(vnode);
+    expect(html).toContain('phone-notice-banner');
+    expect(html).toContain('Finish your active ride before calling a regular.');
+
+    unbind();
+  });
 });
