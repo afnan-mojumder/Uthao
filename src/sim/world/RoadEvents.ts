@@ -44,6 +44,9 @@ export interface ScheduledRoadEvent {
   title?: { bn: string; en: string };
 }
 
+const SLOWDOWN_KIND: RoadEventKind = 'stalled_vehicle';
+const SLOWDOWN_TITLE = { bn: 'গাড়ি বিকল', en: 'Stalled Vehicle' };
+
 export interface RoadEventManagerOptions {
   bus?: EventBus<GameEvents>;
   network?: RoadNetwork;
@@ -327,9 +330,11 @@ export class RoadEventManager {
           // A scheduled closure obeys the same rule as a random one: it never cuts the only route.
           const seg = sched.closesSegment ? this.network?.getSegment(sched.segmentId) : undefined;
           const cuts = seg ? this.blockWouldBeUnfair(seg) : false;
+          // A block downgraded to a slowdown must read as a slowdown, never as "closed".
+          const reads = cuts && sched.kind !== 'construction';
           this.addEvent({
             id: sched.id!,
-            kind: sched.kind,
+            kind: reads ? SLOWDOWN_KIND : sched.kind,
             segmentId: sched.segmentId,
             closesSegment: (sched.closesSegment ?? false) && !cuts,
             speedCapKmh: cuts ? (sched.speedCapKmh ?? 12) : sched.speedCapKmh,
@@ -339,7 +344,7 @@ export class RoadEventManager {
             startMinute: sched.startMinute,
             durationMinutes: sched.durationMinutes,
             remainingMinutes: sched.durationMinutes - (currentMinute - sched.startMinute),
-            title: sched.title,
+            title: reads ? SLOWDOWN_TITLE : sched.title,
           });
         } else if (currentMinute < sched.startMinute) {
           this.scheduledEvents[writeIdx++] = sched;
@@ -426,7 +431,7 @@ export class RoadEventManager {
       kinds.push('waterlogging', 'waterlogging', 'waterlogging');
     }
 
-    const kind = this.rng.pick(kinds);
+    let kind = this.rng.pick(kinds);
     let eligibleSegments: RoadSegment[];
 
     if (kind === 'market_congestion' || kind === 'eid_rush') {
@@ -557,6 +562,11 @@ export class RoadEventManager {
       closesSegment = false;
       speedCapKmh = speedCapKmh ?? 12;
       congestionMultiplier = congestionMultiplier ?? 2.0;
+      // Player-facing kind and title must describe a slowdown, not a closure.
+      if (kind !== 'construction') {
+        kind = SLOWDOWN_KIND;
+        title = SLOWDOWN_TITLE;
+      }
     }
 
     return this.addEvent({

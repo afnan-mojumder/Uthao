@@ -1483,4 +1483,39 @@ describe('T10.5 live traffic, pedestrians and weather fairness', () => {
       if (session.ride.currentRoute) expect(routeBlockers()).toBeLessThanOrEqual(1);
     }
   });
+  it('a downgraded second block reads as a slowdown, not a closure (scheduled and random)', () => {
+    const closureKinds = ['closure', 'blocked_intersection', 'diversion', 'vip_protocol'];
+    const { gm, session, road } = gridSession();
+    startTrip(session, road, 'A', 'C');
+    // First hard block takes hold on AB; the second, on BC, must be downgraded.
+    gm.roadEvents.scheduleEvent({
+      id: 'first', kind: 'closure', segmentId: 'AB', startMinute: gm.clock.minutes,
+      durationMinutes: 120, closesSegment: true,
+      title: { bn: 'সাময়িক বন্ধ', en: 'Temporary Road Closure' },
+    });
+    gm.roadEvents.tick(0, gm.clock.minutes);
+    expect(gm.roadEvents.isSegmentClosed('AB')).toBe(true);
+    gm.roadEvents.scheduleEvent({
+      id: 'second', kind: 'closure', segmentId: 'BC', startMinute: gm.clock.minutes,
+      durationMinutes: 120, closesSegment: true,
+      title: { bn: 'সাময়িক বন্ধ', en: 'Temporary Road Closure' },
+    });
+    gm.roadEvents.tick(0, gm.clock.minutes);
+    const second = gm.roadEvents.getEventById('second')!;
+    expect(second.closesSegment).toBe(false);
+    expect(second.speedCapKmh).toBeDefined();
+    expect(second.kind).toBe('stalled_vehicle');
+    expect(second.title?.en).toBe('Stalled Vehicle');
+    expect(second.title?.bn).not.toBe('সাময়িক বন্ধ');
+
+    // Random path: no event may wear a closure kind or title without actually closing.
+    for (let i = 0; i < 120; i++) {
+      gm.roadEvents.generateRandomEvent(gm.clock.minutes, gm.weather);
+      for (const e of gm.roadEvents.getActiveEvents()) {
+        if (e.closesSegment) continue;
+        expect(closureKinds).not.toContain(e.kind);
+        expect(e.title?.en ?? '').not.toMatch(/clos|block|diversion|protocol/i);
+      }
+    }
+  });
 });

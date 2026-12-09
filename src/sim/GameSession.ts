@@ -3126,8 +3126,9 @@ export class GameSession {
     this.pose.speed = this.bike.speed;
     this.pose.heading = this.bike.heading;
 
-    // ponytail: flat +15% while a passenger is on board; tune in T11.3 with the bot harness.
-    this.traffic.missionDensityMult = this.env.hasPassenger ? 1.15 : 1;
+    this.traffic.missionDensityMult = this.env.hasPassenger
+      ? BALANCE.TRAFFIC.passengerOnBoardDensityMult
+      : 1;
     this.traffic.maintainDensity(this.camView, this.gm.clock.minutes);
     this.traffic.update(dt, this.camView, this.pose, this.env.wet);
     if (!this.controller) {

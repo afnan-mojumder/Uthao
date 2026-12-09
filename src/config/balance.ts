@@ -118,6 +118,8 @@ export const BALANCE = {
     /** Agreed fare this far above fair counts as overcharging for the H history. */
     overchargeMargin: 0.25,
     patienceDecayPerRound: 0.25,
+    // ponytail: T10.5 placeholder, tune in T11.3. Rain-hailed passengers start with this share of their patience.
+    rainPatienceMult: 0.8,
   },
   TRAFFIC: {
     idm: {
@@ -134,6 +136,14 @@ export const BALANCE = {
     },
     signalGreenTimeSec: 30,
     spawnMinDistM: 80,
+    // ponytail: T10.5 placeholders, tune in T11.3.
+    /** Segment trafficDensity that counts as an average street (scale 1.0). */
+    avgStreetDensity: 0.4,
+    /** Clamp on the local-street density scale. */
+    densityScaleMin: 0.7,
+    densityScaleMax: 1.4,
+    /** Traffic multiplier while a passenger is on board. */
+    passengerOnBoardDensityMult: 1.15,
   },
   ARCHETYPES: {
     bargainer: { budgetFactor: 0.75, openingFactor: 0.8 },

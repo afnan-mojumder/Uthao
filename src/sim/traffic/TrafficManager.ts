@@ -182,8 +182,7 @@ interface LaneMeta {
   trafficDensity: number;
 }
 
-/** Segment trafficDensity that counts as an average street (scale 1.0). */
-const AVERAGE_STREET_DENSITY = 0.4;
+const AVERAGE_STREET_DENSITY = BALANCE.TRAFFIC.avgStreetDensity;
 
 export class TrafficManager {
   readonly network: RoadNetwork;
@@ -392,7 +391,7 @@ export class TrafficManager {
     }
     this.localDensityScale =
       this.innerLanesScratch.length > 0
-        ? clamp(densitySum / this.innerLanesScratch.length / AVERAGE_STREET_DENSITY, 0.7, 1.4)
+        ? clamp(densitySum / this.innerLanesScratch.length / AVERAGE_STREET_DENSITY, BALANCE.TRAFFIC.densityScaleMin, BALANCE.TRAFFIC.densityScaleMax)
         : 1;
 
     this.lastRingScanX = camera.x;
