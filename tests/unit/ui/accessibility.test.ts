@@ -23,7 +23,7 @@ import {
 } from '../../../src/ui/store';
 import { applyDocumentSettings } from '../../../src/ui/settingsEffects';
 import { Hud } from '../../../src/ui/hud/Hud';
-import { setLanguage } from '../../../src/ui/i18n';
+import { ensureLocaleLoaded, setLanguage, t } from '../../../src/ui/i18n';
 import { makeRestInert } from '../../../src/ui/focusTrap';
 import { moveFocus, confirmFocus } from '../../../src/ui/gamepadNav';
 import { Contacts } from '../../../src/ui/phone/Contacts';
@@ -1457,6 +1457,88 @@ describe('T12.1 Design Tokens & Shared Components Audit', () => {
     expect(dom.root.querySelector('[data-testid="proto-danger"]')?.getAttribute('data-prototype')).toBe('true');
     expect(dom.root.querySelector('[data-testid="submit-primary"]')).not.toBeNull();
     expect(dom.root.querySelector('[data-testid="live-primary"]')).not.toBeNull();
+  });
+
+  it('renders a visible localized prototype badge and dashed muted style on prototype={true} buttons (not just title)', async () => {
+    await ensureLocaleLoaded('en');
+    setLanguage('en');
+    act(() => {
+      render(
+        h('div', null, [
+          h(PrimaryButton, { prototype: true, testId: 'vis-proto-prim' }, 'Workshop'),
+          h(SecondaryButton, { prototype: true, testId: 'vis-proto-sec' }, 'Map'),
+          h(DangerButton, { prototype: true, testId: 'vis-proto-danger' }, 'Reset'),
+        ]),
+        dom.root as unknown as Element
+      );
+    });
+
+    for (const id of ['vis-proto-prim', 'vis-proto-sec', 'vis-proto-danger']) {
+      const btn = dom.root.querySelector(`[data-testid="${id}"]`);
+      expect(btn).not.toBeNull();
+      const badge = btn?.querySelector('[data-prototype-badge="true"]');
+      expect(badge, `${id} must render a visible prototype badge`).not.toBeNull();
+      expect(badge?.textContent).toBe(t('ui.prototype_badge'));
+      expect(t('ui.prototype_badge')).not.toBe('ui.prototype_badge');
+      expect(btn?.style.borderStyle).toBe('dashed');
+    }
+
+    await ensureLocaleLoaded('bn');
+    setLanguage('bn');
+    act(() => {
+      render(h(PrimaryButton, { prototype: true, testId: 'vis-proto-bn' }, 'ওয়ার্কশপ'), dom.root as unknown as Element);
+    });
+    const bnBadge = dom.root
+      .querySelector('[data-testid="vis-proto-bn"]')
+      ?.querySelector('[data-prototype-badge="true"]');
+    expect(bnBadge?.textContent).toBe(t('ui.prototype_badge'));
+    expect(t('ui.prototype_badge')).not.toBe('ui.prototype_badge');
+  });
+
+  it('fails in dev mode when ChoiceCard has option buttons without onSelect or prototype, and allows prototype={true} or production mode', () => {
+    expect(() => {
+      render(
+        h(ChoiceCard, {
+          prompt: 'Pick one',
+          options: [{ id: 'a', label: 'Option A' }],
+          testId: 'dead-choice',
+        }),
+        dom.root as unknown as Element
+      );
+    }).toThrow();
+
+    act(() => {
+      render(
+        h(ChoiceCard, {
+          prompt: 'Proto Choice',
+          options: [{ id: 'a', label: 'Option A' }],
+          prototype: true,
+          testId: 'proto-choice',
+        }),
+        dom.root as unknown as Element
+      );
+    });
+    const protoCard = dom.root.querySelector('[data-testid="proto-choice"]');
+    const protoOptBtn = protoCard?.querySelector('[data-prototype="true"]');
+    expect(protoOptBtn).not.toBeNull();
+    expect(protoOptBtn?.querySelector('[data-prototype-badge="true"]')?.textContent).toBe(t('ui.prototype_badge'));
+
+    const prevNodeEnv = process.env.NODE_ENV;
+    process.env.NODE_ENV = 'production';
+    try {
+      expect(() => {
+        render(
+          h(ChoiceCard, {
+            prompt: 'Prod Choice',
+            options: [{ id: 'a', label: 'Option A' }],
+            testId: 'prod-choice',
+          }),
+          dom.root as unknown as Element
+        );
+      }).not.toThrow();
+    } finally {
+      process.env.NODE_ENV = prevNodeEnv;
+    }
   });
 
   it('does not throw for un-wired buttons when NODE_ENV is production', () => {

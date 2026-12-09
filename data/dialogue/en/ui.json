@@ -614,5 +614,6 @@
   "karma.hospital_walked_on": "Rode past a medical emergency",
   "karma.promise_kept": "Kept a promise to a regular",
   "karma.promise_broken": "Broke a promise to a regular for quick money",
-  "karma.regular_apologized": "Apologized to a regular"
+  "karma.regular_apologized": "Apologized to a regular",
+  "ui.prototype_badge": "Prototype"
 }

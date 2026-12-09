@@ -614,5 +614,6 @@
   "karma.hospital_walked_on": "চিকিৎসা জরুরি অবস্থা দেখেও পাশ কাটিয়ে গেছেন",
   "karma.promise_kept": "নিয়মিত যাত্রীকে দেওয়া কথা রেখেছেন",
   "karma.promise_broken": "দ্রুত টাকার লোভে নিয়মিত যাত্রীকে দেওয়া কথা ভেঙেছেন",
-  "karma.regular_apologized": "নিয়মিত যাত্রীর কাছে দুঃখ প্রকাশ করেছেন"
+  "karma.regular_apologized": "নিয়মিত যাত্রীর কাছে দুঃখ প্রকাশ করেছেন",
+  "ui.prototype_badge": "প্রোটোটাইপ"
 }

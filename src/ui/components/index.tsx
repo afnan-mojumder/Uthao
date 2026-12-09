@@ -53,6 +53,27 @@ const BUTTON_VARIANTS: Record<ButtonVariant, CSSProperties> = {
   },
 };
 
+function PrototypeBadge(): JSX.Element {
+  return (
+    <span
+      data-prototype-badge="true"
+      style={{
+        fontSize: '0.7rem',
+        fontWeight: 700,
+        padding: '2px 7px',
+        borderRadius: 'var(--radius-pill, 9999px)',
+        background: 'rgba(15, 23, 42, 0.9)',
+        border: '1px solid var(--dhaka-amber-border, rgba(245, 158, 11, 0.48))',
+        color: 'var(--dhaka-amber, #F59E0B)',
+        lineHeight: 1.2,
+        flexShrink: 0,
+      }}
+    >
+      {t('ui.prototype_badge')}
+    </span>
+  );
+}
+
 function ActionButton({
   variant,
   children,
@@ -94,16 +115,18 @@ function ActionButton({
         fontFamily: 'var(--font-sans)',
         fontSize: '0.95rem',
         fontWeight: 700,
-        cursor: disabled ? 'not-allowed' : 'pointer',
-        opacity: disabled ? 0.55 : 1,
+        cursor: disabled ? 'not-allowed' : prototype ? 'default' : 'pointer',
+        opacity: disabled ? 0.55 : prototype ? 0.78 : 1,
         pointerEvents: 'auto',
         transition: 'transform 0.12s ease, opacity 0.15s ease, border-color 0.15s ease',
         ...BUTTON_VARIANTS[variant],
+        ...(prototype ? { borderStyle: 'dashed' } : undefined),
         ...style,
       }}
     >
       {icon}
       <span>{children}</span>
+      {prototype && <PrototypeBadge />}
     </button>
   );
 }
@@ -135,6 +158,7 @@ export interface ChoiceCardPrimitiveProps {
   prompt: string;
   options: ChoiceCardOptionItem[];
   onSelect?: (id: string) => void;
+  prototype?: boolean;
   outcomeText?: string;
   continueLabel?: string;
   onContinue?: () => void;
@@ -152,12 +176,16 @@ export function ChoiceCard({
   prompt,
   options,
   onSelect,
+  prototype = false,
   outcomeText,
   continueLabel,
   onContinue,
   testId,
   style,
 }: ChoiceCardPrimitiveProps): JSX.Element {
+  if (isDevEnv() && !outcomeText && options.length > 0 && !onSelect && !prototype) {
+    throw new Error('ChoiceCard option buttons require an onSelect handler or prototype={true}');
+  }
   return (
     <div
       data-testid={testId}
@@ -220,6 +248,8 @@ export function ChoiceCard({
               type="button"
               disabled={opt.disabled}
               data-choice-kind={opt.kind ?? 'neutral'}
+              data-prototype={prototype ? 'true' : undefined}
+              title={prototype ? t('settings.prototype_note') : undefined}
               onClick={() => onSelect?.(opt.id)}
               style={{
                 display: 'flex',
@@ -235,16 +265,18 @@ export function ChoiceCard({
                     : opt.kind === 'official'
                       ? 'rgba(6, 78, 59, 0.38)'
                       : 'var(--surface-card, rgba(30, 41, 59, 0.84))',
-                border: `1px solid ${choiceBorderColor(opt.kind)}`,
+                border: `1px ${prototype ? 'dashed' : 'solid'} ${choiceBorderColor(opt.kind)}`,
                 color: 'var(--text-primary, #F8FAFC)',
                 textAlign: 'left',
-                cursor: opt.disabled ? 'not-allowed' : 'pointer',
+                cursor: opt.disabled ? 'not-allowed' : prototype ? 'default' : 'pointer',
+                opacity: opt.disabled ? 0.55 : prototype ? 0.78 : 1,
                 pointerEvents: 'auto',
               }}
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
                 <span style={{ fontWeight: 600 }}>{opt.label}</span>
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', flexShrink: 0 }}>
+                  {prototype && <PrototypeBadge />}
                   {opt.badge && (
                     <span
                       style={{
