@@ -75,5 +75,7 @@
   "phone.metrics.eta": "সময়",
   "phone.metrics.fare": "ভাড়া",
   "phone.history.gross": "মোট: ৳{fare}",
-  "phone.history.app_ride": "অ্যাপ রাইড"
+  "phone.history.app_ride": "অ্যাপ রাইড",
+  "phone.contacts.busy_ride": "আগের রাইড শেষ করে নিয়মিত যাত্রীকে কল করুন।",
+  "phone.contacts.unavailable": "এই নিয়মিত যাত্রী এখন রাইডের জন্য পাওয়া যাচ্ছে না।"
 }

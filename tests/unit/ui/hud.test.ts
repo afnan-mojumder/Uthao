@@ -775,4 +775,29 @@ describe('T8.3 fuel recovery affordances', () => {
     expect(syncHudWithCache(cache, makeInput(1200, 35))).toBe(true);
     expect(hudSignal.value.activeMission?.progress).toBe(1);
   });
+
+  it('T12.2: clears ETA on Completing/terminal/wait states and renders ride status + camera button in both camera modes', () => {
+    expect(resolveHudEtaMinutes(true, undefined, 14, 'Completing')).toBeUndefined();
+    expect(resolveHudEtaMinutes(true, undefined, 14, 'Completed')).toBeUndefined();
+    expect(resolveHudEtaMinutes(true, undefined, 14, 'Idle')).toBeUndefined();
+    expect(resolveHudEtaMinutes(true, 3, 14, 'EnRouteToPickup', true)).toBeUndefined();
+    expect(resolveHudEtaMinutes(true, 3, 14, 'EnRouteToDestination', false)).toBe(3);
+
+    setLanguage('en');
+    const ids3rd = testIds({ isFirstPerson: false, tripState: 'EnRouteToDestination', fare: 150 });
+    expect(ids3rd.has('hud-ride-status')).toBe(true);
+    expect(ids3rd.has('hud-datetime')).toBe(true);
+    expect(ids3rd.has('hud-fare')).toBe(true);
+    expect(ids3rd.has('hud-shortcut-camera')).toBe(true);
+    expect(ids3rd.has('hud-shortcut-map')).toBe(true);
+    expect(ids3rd.has('hud-shortcut-phone')).toBe(true);
+
+    const ids1st = testIds({ isFirstPerson: true, tripState: 'EnRouteToPickup', fare: 150 });
+    expect(ids1st.has('hud-ride-status')).toBe(true);
+    expect(ids1st.has('hud-datetime')).toBe(true);
+    expect(ids1st.has('hud-fare')).toBe(true);
+    expect(ids1st.has('hud-shortcut-camera')).toBe(true);
+    expect(ids1st.has('hud-shortcut-map')).toBe(true);
+    expect(ids1st.has('hud-shortcut-phone')).toBe(true);
+  });
 });

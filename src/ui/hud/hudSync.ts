@@ -1,4 +1,4 @@
-import type { PassengerStatus } from '../../core/types';
+import type { PassengerStatus, TripState } from '../../core/types';
 import { BALANCE } from '../../config/balance';
 import { getLanguage, getLocaleVersion, localDigits, t } from '../i18n';
 import {
@@ -13,13 +13,32 @@ import {
   type HudState,
 } from '../store';
 
-/** Resolves displayed HUD ETA minutes while keeping 0 min intact near arrival instead of falling back to estimatedDuration. */
+/**
+ * Resolves displayed HUD ETA minutes while keeping 0 min intact near arrival
+ * instead of falling back to estimatedDuration, and resetting cleanly once
+ * the trip arrives (`Completing`), waits, or ends.
+ */
 export function resolveHudEtaMinutes(
   hasActiveReq: boolean,
   routeEta: number | undefined,
-  estimatedDuration: number | undefined
+  estimatedDuration: number | undefined,
+  tripState?: TripState,
+  hasActiveWait: boolean = false
 ): number | undefined {
-  return hasActiveReq ? (routeEta ?? estimatedDuration) : undefined;
+  if (!hasActiveReq) return undefined;
+  if (
+    tripState === 'Completing' ||
+    tripState === 'Completed' ||
+    tripState === 'Idle' ||
+    tripState === 'Declined' ||
+    tripState === 'Cancelled' ||
+    tripState === 'NoShow' ||
+    tripState === 'Failed' ||
+    hasActiveWait
+  ) {
+    return undefined;
+  }
+  return routeEta ?? estimatedDuration;
 }
 
 export interface HudSyncCache {
@@ -60,6 +79,7 @@ export interface HudSyncInput {
   navTextKey: string;
   navDistM: number;
   reqId: string;
+  tripState?: TripState;
   passengerStatus: PassengerStatus | 'None';
   passengerNameKey?: string;
   passengerCharacterId?: string;
@@ -192,6 +212,7 @@ export function syncHudWithCache(cache: HudSyncCache, input: HudSyncInput): bool
   const paxChanged =
     langChanged ||
     input.reqId !== cache.lastActiveReqId ||
+    input.tripState !== cur.tripState ||
     input.passengerStatus !== cache.lastPassengerView ||
     moodBucket !== cache.lastPassengerMoodBucket;
 
@@ -231,6 +252,7 @@ export function syncHudWithCache(cache: HudSyncCache, input: HudSyncInput): bool
     nextGear !== cur.gear ||
     nextCanRecover !== cur.canRecoverBike ||
     input.isFirstPerson !== cur.isFirstPerson ||
+    input.tripState !== cur.tripState ||
     cache.cachedObjectiveText !== cur.objectiveText ||
     navChanged ||
     paxChanged ||
@@ -318,6 +340,7 @@ export function syncHudWithCache(cache: HudSyncCache, input: HudSyncInput): bool
   p.nextTurn = nextTurn;
   p.chargeSpot = input.chargeSpot;
   p.passengerStatus = passengerStatus;
+  p.tripState = input.tripState;
   p.etaMinutes = input.etaMinutes;
 
   if (updateHudState(p, input.now)) {

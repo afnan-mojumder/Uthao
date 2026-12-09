@@ -69,5 +69,20 @@
   "objective.delivery_dropoff": "{place}-এর কাছে পার্সেল পৌঁছে দিন",
   "hud.street_hail_nearby": "সামনে যাত্রী হাত নাড়ছে — তুলে নিতে কাছে থামুন",
   "toast.accident.tripCosts": "দুর্ঘটনার পর ট্রিপ শেষ হয়েছে। এই ট্রিপে পরিশোধ: চিকিৎসা {medical} টাকা, ক্ষতিপূরণ {compensation} টাকা।",
-  "toast.accident.medicalDebt": "চিকিৎসা সহায়তা ডাকা হয়েছে (২৫০ টাকা)। আপনার কাছে ছিল {cash} টাকা, তাই {debt} টাকা ঋণে যোগ হয়েছে এবং রাইড বাতিল হয়েছে।"
+  "toast.accident.medicalDebt": "চিকিৎসা সহায়তা ডাকা হয়েছে (২৫০ টাকা)। আপনার কাছে ছিল {cash} টাকা, তাই {debt} টাকা ঋণে যোগ হয়েছে এবং রাইড বাতিল হয়েছে।",
+  "hud.camera": "ক্যামেরা",
+  "hud.ride_status.idle": "ফ্রি রাইড",
+  "hud.ride_status.request_available": "অনুরোধ এসেছে",
+  "hud.ride_status.negotiating": "দরকষাকষি",
+  "hud.ride_status.accepted": "রাইড গৃহীত",
+  "hud.ride_status.en_route_pickup": "পিকআপে যাচ্ছেন",
+  "hud.ride_status.passenger_onboard": "যাত্রী বাইকে",
+  "hud.ride_status.en_route_destination": "ট্রিপ চলছে",
+  "hud.ride_status.completing": "ট্রিপ শেষ হচ্ছে",
+  "hud.ride_status.completed": "ট্রিপ সম্পন্ন",
+  "hud.ride_status.declined": "প্রত্যাখ্যাত",
+  "hud.ride_status.cancelled": "বাতিল",
+  "hud.ride_status.no_show": "যাত্রী আসেননি",
+  "hud.ride_status.failed": "ব্যর্থ",
+  "hud.ride_status.emergency": "জরুরি অবস্থা"
 }

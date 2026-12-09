@@ -255,6 +255,21 @@ export class RequestGenerator {
     return 'risky';
   }
 
+  private nodeTouchesAlley(nodeId: string): boolean {
+    for (const seg of this.network.getAllSegments()) {
+      if (seg.startNodeId !== nodeId && seg.endNodeId !== nodeId) continue;
+      if (seg.roadType === 'alley' || seg.tags.includes('alley')) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  private isLateNightMinute(minute: number): boolean {
+    const m = ((minute % 1440) + 1440) % 1440;
+    return m >= 22 * 60 || m < 5 * 60;
+  }
+
   private buildRequestFromPair(
     pickupNodeId: string,
     destNodeId: string,
@@ -305,6 +320,8 @@ export class RequestGenerator {
 
     const pickupPlaceKey = nearestPlaceKey({ roadNetwork: this.network }, pickupNodeId) || undefined;
     const destinationPlaceKey = nearestPlaceKey({ roadNetwork: this.network }, destNodeId) || undefined;
+    const isAlley = this.nodeTouchesAlley(pickupNodeId) || this.nodeTouchesAlley(destNodeId);
+    const isNight = this.isLateNightMinute(currentMinute);
 
     return {
       requestId: reqId,
@@ -322,6 +339,8 @@ export class RequestGenerator {
       status: 'WaitingForPickup',
       surge,
       specialCircumstance: special,
+      ...(isAlley ? { isAlley: true } : {}),
+      ...(isNight ? { isNight: true } : {}),
     };
   }
 
@@ -538,6 +557,8 @@ export class RequestGenerator {
 
         const pickupPlaceKey = nearestPlaceKey({ roadNetwork: this.network }, pickupNodeId) || undefined;
         const destinationPlaceKey = nearestPlaceKey({ roadNetwork: this.network }, destNodeId) || undefined;
+        const isAlley = this.nodeTouchesAlley(pickupNodeId) || this.nodeTouchesAlley(destNodeId);
+        const isNight = this.isLateNightMinute(currentMinute);
 
         const request: RideRequest = {
           requestId: reqId,
@@ -556,6 +577,8 @@ export class RequestGenerator {
           status: 'WaitingForPickup',
           surge,
           specialCircumstance: special,
+          ...(isAlley ? { isAlley: true } : {}),
+          ...(isNight ? { isNight: true } : {}),
         };
 
         this.profiles.set(profile.passengerId, profile);

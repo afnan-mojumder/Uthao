@@ -12,6 +12,7 @@ import type {
   RideRequest,
   RideWaitState,
   TripReceipt,
+  TripState,
 } from '../core/types';
 import type { GameManager } from '../sim/GameManager';
 import { getCharacter } from '../sim/passenger/PassengerAI';
@@ -100,6 +101,7 @@ export interface HudState {
   rating: number;
   dialogueSubtitle?: DialogueSubtitleState | null;
   statusText?: string;
+  tripState?: TripState;
   fare?: number;
 }
 
@@ -547,6 +549,7 @@ export const DEFAULT_HUD_STATE: HudState = {
   roadEventAlert: null,
   passengerStatus: undefined,
   etaMinutes: undefined,
+  tripState: 'Idle',
   fare: undefined,
 };
 
@@ -641,6 +644,7 @@ export function updateHudState(patch: Partial<HudState>, nowMs?: number): boolea
     (patch.shiftDay !== undefined && patch.shiftDay !== cur.shiftDay) ||
     (patch.rating !== undefined && Math.round(patch.rating * 100) !== Math.round(cur.rating * 100)) ||
     (patch.statusText !== undefined && patch.statusText !== cur.statusText) ||
+    ('tripState' in patch && patch.tripState !== cur.tripState) ||
     ('dialogueSubtitle' in patch && patch.dialogueSubtitle !== cur.dialogueSubtitle) ||
     ('nextTurn' in patch && !sameHudTurn(patch.nextTurn, cur.nextTurn)) ||
     ('activeMission' in patch && !sameHudMission(patch.activeMission, cur.activeMission)) ||
@@ -975,6 +979,11 @@ export let onTutorialNegotiateCallback: ((fare: number) => void) | null = null;
 export let onTutorialCompleteCallback: (() => void) | null = null;
 export let onTutorialSkipCallback: (() => void) | null = null;
 export let onRecoverBikeCallback: (() => void) | null = null;
+export let onToggleCameraCallback: (() => void) | null = null;
+
+export function setCameraToggleDispatcher(fn: (() => void) | null): void {
+  onToggleCameraCallback = fn;
+}
 
 export function setTutorialDispatchers(dispatchers: {
   advance?: (nextStep: TutorialStep) => void;
@@ -1402,6 +1411,20 @@ export function bindEventBusToStore(bus: EventBus<GameEvents>): () => void {
     if (ev.to !== 'Completing') {
       closeDisputeChoiceCard();
     }
+    const tripState = ev.to;
+    if (
+      tripState === 'Idle' ||
+      tripState === 'Completed' ||
+      tripState === 'Cancelled' ||
+      tripState === 'NoShow' ||
+      tripState === 'Failed' ||
+      tripState === 'Declined' ||
+      tripState === 'Completing'
+    ) {
+      if (phoneSignal.value.navigationTurn !== null) {
+        phoneSignal.value = { ...phoneSignal.value, navigationTurn: null };
+      }
+    }
     if (ev.to === 'Negotiating') {
       if (ev.requestId) {
         activeOfferQueue = activeOfferQueue.filter((e) => e.request.requestId !== ev.requestId);
@@ -1496,6 +1519,13 @@ export function bindEventBusToStore(bus: EventBus<GameEvents>): () => void {
     const passengerNameKey = ev.passengerNameKey ?? reqMeta?.passengerNameKey ?? charNameKey;
     const resolvedPassengerName = passengerNameKey ? t(passengerNameKey) : t('hud.passenger.on_bike');
 
+    const gameMin = ev.minute;
+    const formattedClock =
+      typeof gameMin === 'number' && Number.isFinite(gameMin)
+        ? `${String(Math.floor((((gameMin % 1440) + 1440) % 1440) / 60)).padStart(2, '0')}:${String(Math.floor(((gameMin % 60) + 60) % 60)).padStart(2, '0')}`
+        : hudSignal.value.shiftClock ||
+          new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
     const newHistoryItem: TripHistoryItem = {
       requestId: ev.requestId,
       passengerName: resolvedPassengerName,
@@ -1503,7 +1533,7 @@ export function bindEventBusToStore(bus: EventBus<GameEvents>): () => void {
       fare: ev.receipt.fare,
       net: ev.receipt.net,
       rating: ev.receipt.rating ?? 5,
-      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+      timestamp: formattedClock,
     };
 
     phoneSignal.value = {

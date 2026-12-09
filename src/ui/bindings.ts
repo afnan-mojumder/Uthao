@@ -22,7 +22,10 @@ import {
   setRecoverBikeDispatcher,
   setCancelWaitDispatcher,
   setMenuDispatchers,
+  setCameraToggleDispatcher,
   setHasSaveCallback,
+  updateHudState,
+  hudSignal,
   setSaveDispatchers,
   setActiveSaveSystem,
   setTutorialDispatchers,
@@ -36,6 +39,7 @@ import {
   pausedSignal,
   screenSignal,
   phoneSignal,
+  phoneTabSignal,
   saveStatusSignal,
   endShiftBlockedKeySignal,
   journalDataSignal,
@@ -153,7 +157,11 @@ export function syncMapLiveFromSession(session: GameSession): void {
   };
 }
 
-export function bindUi(session: GameSession, saveSystem?: SaveSystem): () => void {
+export function bindUi(
+  session: GameSession,
+  saveSystem?: SaveSystem,
+  onToggleCamera?: () => void
+): () => void {
   activeBindingsCleanup?.();
 
   const gm = session.gm;
@@ -413,12 +421,21 @@ export function bindUi(session: GameSession, saveSystem?: SaveSystem): () => voi
   // recurring request from them (same path RequestGenerator uses for
   // regulars) and offers it, same as any other incoming ride.
   setPhoneContactDispatcher((characterId) => {
+    if (rideManager.getActiveRequest()) {
+      showDeliveryNotice('phone.contacts.busy_ride');
+      return;
+    }
     const sample = session.requests.sampleRecurringRequest(
       gm.clock.minutes,
       gm.weather,
       characterId
     );
-    if (sample) rideManager.offer(sample.request);
+    if (sample) {
+      rideManager.offer(sample.request);
+      phoneTabSignal.value = 'requests';
+    } else {
+      showDeliveryNotice('phone.contacts.unavailable');
+    }
   });
 
   setNegotiationActionDispatcher((action) => {
@@ -650,6 +667,12 @@ export function bindUi(session: GameSession, saveSystem?: SaveSystem): () => voi
     rideManager.cancelActiveWait();
     syncMapLive();
   });
+  setCameraToggleDispatcher(
+    onToggleCamera ??
+      (() => {
+        updateHudState({ isFirstPerson: !hudSignal.value.isFirstPerson });
+      })
+  );
   setHasSaveCallback(() => saveSystem?.hasAnySave() ?? false);
 
   setSaveDispatchers(

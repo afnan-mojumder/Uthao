@@ -159,6 +159,8 @@ export interface RideRequest {
   status: PassengerState;
   surge: number;
   specialCircumstance?: SpecialCircumstance;
+  isAlley?: boolean;
+  isNight?: boolean;
 }
 
 export type RoadNodeKind = 'junction' | 'uturn' | 'deadEnd' | 'poi';

@@ -52,6 +52,8 @@ import {
   audioPreviewSeqSignal,
   phoneSignal,
   setActiveSaveSystem,
+  setCameraToggleDispatcher,
+  hudSignal,
   mapWorldSignal,
   type GameSettings,
 } from './ui/store';
@@ -482,7 +484,8 @@ async function bootGame(): Promise<void> {
   // T7.4: every UI dispatcher slot (request accept/decline, negotiation,
   // menu, save/load, tutorial, garage, bike, ending, phone contacts) is bound
   // here in one place instead of scattered across this file.
-  bootCleanups.push(bindUi(session, activeSaveSystem));
+  bootCleanups.push(bindUi(session, activeSaveSystem, () => renderer?.cameraRig.toggleMode()));
+  bootCleanups.push(() => setCameraToggleDispatcher(null));
 
   // Settings take effect as soon as they are saved, and the saved language is
   // applied on boot. Cancel reverts the language preview (Settings.tsx).
@@ -600,6 +603,7 @@ async function bootGame(): Promise<void> {
     navTextKey: '',
     navDistM: -1,
     reqId: '',
+    tripState: 'Idle',
     passengerStatus: 'None',
     passengerNameKey: undefined,
     passengerCharacterId: undefined,
@@ -625,6 +629,8 @@ async function bootGame(): Promise<void> {
     conditionPct: 100,
   };
 
+  const etaPoseScratch = { x: 0, z: 0, heading: 0 };
+
   function syncHud(
     now: number,
     simStepped: boolean,
@@ -645,13 +651,18 @@ async function bootGame(): Promise<void> {
     }
 
     const districtId = roadNetwork.getNodeDistrict(gm.playerNodeId) ?? activeDistrict.districtId;
-    const routeEta = activeReq
-      ? remainingRouteEtaMin(
-          rideManager.currentRoute,
-          { x: session.bike.x, z: session.bike.z },
-          roadNetwork.getNodesMap()
-        )
-      : undefined;
+    etaPoseScratch.x = session.bike.x;
+    etaPoseScratch.z = session.bike.z;
+    etaPoseScratch.heading = session.bike.heading;
+    const activeWait = rideManager.getActiveWait();
+    const routeEta =
+      activeReq && view.navTargetNodeId !== null
+        ? remainingRouteEtaMin(
+            rideManager.currentRoute,
+            etaPoseScratch,
+            roadNetwork.getNodesMap()
+          )
+        : undefined;
 
     hudInputScratch.now = now;
     hudInputScratch.simStepped = simStepped;
@@ -684,6 +695,7 @@ async function bootGame(): Promise<void> {
     hudInputScratch.navTextKey = view.instruction ? view.instruction.textKey : '';
     hudInputScratch.navDistM = view.instruction ? Math.round(view.instruction.distanceM) : -1;
     hudInputScratch.reqId = activeReq ? activeReq.requestId : '';
+    hudInputScratch.tripState = view.trip;
     hudInputScratch.passengerStatus = view.passenger;
     hudInputScratch.passengerNameKey = passengerNameKey;
     hudInputScratch.passengerCharacterId = passengerCharacterId;
@@ -697,7 +709,9 @@ async function bootGame(): Promise<void> {
     hudInputScratch.etaMinutes = resolveHudEtaMinutes(
       Boolean(activeReq),
       routeEta,
-      activeReq?.estimatedDuration
+      activeReq?.estimatedDuration,
+      view.trip,
+      Boolean(activeWait)
     );
     hudInputScratch.nearStation = session.nearFuelStation();
     hudInputScratch.chargeSpot =
@@ -724,7 +738,22 @@ async function bootGame(): Promise<void> {
       phoneSignal.value = { ...phoneSignal.value, phoneBattery: simBattery };
     }
 
-    syncHudWithCache(hudCache, hudInputScratch);
+    const hudUpdated = syncHudWithCache(hudCache, hudInputScratch);
+    if (hudUpdated) {
+      const nextTurn = hudSignal.value.nextTurn ?? null;
+      const curPhoneNav = phoneSignal.value.navigationTurn;
+      if (
+        (nextTurn === null) !== (curPhoneNav === null) ||
+        (nextTurn &&
+          curPhoneNav &&
+          (nextTurn.direction !== curPhoneNav.direction || nextTurn.text !== curPhoneNav.text))
+      ) {
+        phoneSignal.value = {
+          ...phoneSignal.value,
+          navigationTurn: nextTurn ? { direction: nextTurn.direction, text: nextTurn.text } : null,
+        };
+      }
+    }
   }
 
   const renderFrameEconomyScratch: NonNullable<RenderFrameState['economy']> = {

@@ -13,6 +13,7 @@ import {
   onFuelRescueCallback,
   onChargePhoneCallback,
   onRecoverBikeCallback,
+  onToggleCameraCallback,
   phoneSignal,
   screenSignal,
   garageSignal,
@@ -27,6 +28,7 @@ import {
 } from '../store';
 import { CharacterPortrait } from '../components';
 import {
+  IconCamera,
   IconChat,
   IconFuel,
   IconFullscreen,
@@ -46,6 +48,7 @@ import {
   IconWarning,
   IconWrench,
 } from '../components/icons';
+import type { PassengerStatus, TripState } from '../../core/types';
 import { BALANCE } from '../../config/balance';
 import { getActiveControlsBindings } from '../gamepadNav';
 import { isTouchDevice } from '../touch/TouchActions';
@@ -91,6 +94,69 @@ function conditionColor(pct: number): string {
   if (pct >= 70) return 'var(--uthao-green, #22C55E)';
   if (pct >= BALANCE.WEAR.warnBelow) return 'var(--dhaka-amber, #F59E0B)';
   return 'var(--danger-red, #EF4444)';
+}
+
+function rideStatusMeta(
+  tripState?: TripState,
+  passengerStatus?: PassengerStatus | 'None'
+): { key: string; color: string } {
+  const effective: TripState | undefined =
+    tripState ??
+    (passengerStatus === 'Offered'
+      ? 'RequestAvailable'
+      : passengerStatus === 'Negotiating'
+        ? 'Negotiating'
+        : passengerStatus === 'Accepted'
+          ? 'Accepted'
+          : passengerStatus === 'RiderEnRoute'
+            ? 'EnRouteToPickup'
+            : passengerStatus === 'AtPickup'
+              ? 'PassengerOnboard'
+              : passengerStatus === 'OnTrip'
+                ? 'EnRouteToDestination'
+                : passengerStatus === 'AtDestination' || passengerStatus === 'Disputed'
+                  ? 'Completing'
+                  : passengerStatus === 'Completed'
+                    ? 'Completed'
+                    : passengerStatus === 'Cancelled' || passengerStatus === 'AbandonedForSafety'
+                      ? 'Cancelled'
+                      : passengerStatus === 'Declined'
+                        ? 'Declined'
+                        : passengerStatus === 'NoShow'
+                          ? 'NoShow'
+                          : passengerStatus === 'Failed'
+                            ? 'Failed'
+                            : undefined);
+  switch (effective) {
+    case 'RequestAvailable':
+      return { key: 'hud.ride_status.request_available', color: 'var(--dhaka-amber, #F59E0B)' };
+    case 'Negotiating':
+      return { key: 'hud.ride_status.negotiating', color: 'var(--dhaka-amber, #F59E0B)' };
+    case 'Accepted':
+      return { key: 'hud.ride_status.accepted', color: 'var(--uthao-green, #22C55E)' };
+    case 'EnRouteToPickup':
+      return { key: 'hud.ride_status.en_route_pickup', color: 'var(--info-sky, #38BDF8)' };
+    case 'PassengerOnboard':
+      return { key: 'hud.ride_status.passenger_onboard', color: 'var(--uthao-green, #22C55E)' };
+    case 'EnRouteToDestination':
+      return { key: 'hud.ride_status.en_route_destination', color: 'var(--uthao-green, #22C55E)' };
+    case 'Completing':
+      return { key: 'hud.ride_status.completing', color: 'var(--info-sky, #38BDF8)' };
+    case 'Completed':
+      return { key: 'hud.ride_status.completed', color: 'var(--uthao-green, #22C55E)' };
+    case 'Declined':
+      return { key: 'hud.ride_status.declined', color: 'var(--text-muted, #94A3B8)' };
+    case 'Cancelled':
+      return { key: 'hud.ride_status.cancelled', color: 'var(--danger-red, #EF4444)' };
+    case 'NoShow':
+      return { key: 'hud.ride_status.no_show', color: 'var(--danger-red, #EF4444)' };
+    case 'Failed':
+      return { key: 'hud.ride_status.failed', color: 'var(--danger-red, #EF4444)' };
+    case 'EmergencyInterrupted':
+      return { key: 'hud.ride_status.emergency', color: 'var(--danger-red, #EF4444)' };
+    default:
+      return { key: 'hud.ride_status.idle', color: 'var(--text-muted, #94A3B8)' };
+  }
 }
 
 async function handleToggleFullscreenAndLock(): Promise<void> {
@@ -220,12 +286,14 @@ function QuickActions({ state, compact = false }: { state: HudState; compact?: b
             <span>{t('hud.fuel_rescue', { cost: localDigits(BALANCE.FUEL.rescue.cost), min: localDigits(BALANCE.FUEL.rescue.waitMin) })}</span>
           </button>
         )}
-        {!isTouch && !compact && (
+        {!isTouch && (
           <div
             data-testid="hud-shortcut-bar"
             style={{
               display: 'inline-flex',
               alignItems: 'center',
+              flexWrap: 'wrap',
+              justifyContent: 'center',
               gap: '5px',
               background: 'rgba(15, 23, 42, 0.78)',
               border: '1px solid rgba(148, 163, 184, 0.2)',
@@ -235,6 +303,25 @@ function QuickActions({ state, compact = false }: { state: HudState; compact?: b
               pointerEvents: 'auto',
             }}
           >
+            <button
+              type="button"
+              data-testid="hud-shortcut-camera"
+              onClick={() => onToggleCameraCallback?.()}
+              style={{
+                ...quickBtnStyle,
+                minHeight: '28px',
+                padding: '3px 8px',
+                fontSize: '11px',
+                borderRadius: '7px',
+                border: '1px solid rgba(148, 163, 184, 0.22)',
+                background: state.isFirstPerson ? 'rgba(56, 189, 248, 0.18)' : 'rgba(30, 41, 59, 0.75)',
+              }}
+              title={t('hud.camera')}
+              aria-label={t('hud.camera')}
+            >
+              <IconCamera size={12} color="var(--info-sky, #38BDF8)" />
+              <span style={kbdBadgeStyle}>{keyBadgeText(kb.camera[0])}</span>
+            </button>
             <button
               type="button"
               data-testid="hud-shortcut-phone"
@@ -294,86 +381,90 @@ function QuickActions({ state, compact = false }: { state: HudState; compact?: b
               <IconMap size={12} color="#f59e0b" />
               <span style={kbdBadgeStyle}>{keyBadgeText(kb.map[0])}</span>
             </button>
-            <button
-              type="button"
-              data-testid="hud-shortcut-garage"
-              onClick={() => {
-                garageSignal.value = { ...garageSignal.value, open: !garageSignal.value.open };
-              }}
-              style={{
-                ...quickBtnStyle,
-                minHeight: '28px',
-                padding: '3px 8px',
-                fontSize: '11px',
-                borderRadius: '7px',
-                border: '1px solid rgba(148, 163, 184, 0.22)',
-                background: 'rgba(30, 41, 59, 0.75)',
-              }}
-              title={t('garage.title')}
-            >
-              <IconWrench size={12} color="#34d399" />
-              <span style={kbdBadgeStyle}>{keyBadgeText(kb.garage[0])}</span>
-            </button>
-            <button
-              type="button"
-              data-testid="hud-shortcut-journal"
-              onClick={() => {
-                togglePanel(journalSignal);
-              }}
-              style={{
-                ...quickBtnStyle,
-                minHeight: '28px',
-                padding: '3px 8px',
-                fontSize: '11px',
-                borderRadius: '7px',
-                border: '1px solid rgba(148, 163, 184, 0.22)',
-                background: 'rgba(30, 41, 59, 0.75)',
-              }}
-              title={t('journal.title')}
-            >
-              <IconScroll size={12} color="#a78bfa" />
-              <span style={kbdBadgeStyle}>{keyBadgeText(kb.journal[0])}</span>
-            </button>
-            <button
-              type="button"
-              data-testid="hud-shortcut-karma"
-              onClick={() => {
-                togglePanel(karmaPanelSignal);
-              }}
-              style={{
-                ...quickBtnStyle,
-                minHeight: '28px',
-                padding: '3px 8px',
-                fontSize: '11px',
-                borderRadius: '7px',
-                border: '1px solid rgba(148, 163, 184, 0.22)',
-                background: 'rgba(30, 41, 59, 0.75)',
-              }}
-              title={t('karma.title')}
-            >
-              <IconShield size={12} color="#fbbf24" />
-              <span style={kbdBadgeStyle}>{keyBadgeText(kb.karma[0])}</span>
-            </button>
-            <button
-              type="button"
-              data-testid="hud-shortcut-ui-sheet"
-              onClick={() => {
-                togglePanel(uiSheetSignal);
-              }}
-              style={{
-                ...quickBtnStyle,
-                minHeight: '28px',
-                padding: '3px 8px',
-                fontSize: '11px',
-                borderRadius: '7px',
-                border: '1px solid rgba(148, 163, 184, 0.22)',
-                background: 'rgba(30, 41, 59, 0.75)',
-              }}
-              title={t('settings.controls.action.uiSheet')}
-            >
-              <IconSliders size={12} color="#38bdf8" />
-              <span style={kbdBadgeStyle}>{keyBadgeText(kb.uiSheet[0])}</span>
-            </button>
+            {!compact && (
+              <>
+                <button
+                  type="button"
+                  data-testid="hud-shortcut-garage"
+                  onClick={() => {
+                    garageSignal.value = { ...garageSignal.value, open: !garageSignal.value.open };
+                  }}
+                  style={{
+                    ...quickBtnStyle,
+                    minHeight: '28px',
+                    padding: '3px 8px',
+                    fontSize: '11px',
+                    borderRadius: '7px',
+                    border: '1px solid rgba(148, 163, 184, 0.22)',
+                    background: 'rgba(30, 41, 59, 0.75)',
+                  }}
+                  title={t('garage.title')}
+                >
+                  <IconWrench size={12} color="#34d399" />
+                  <span style={kbdBadgeStyle}>{keyBadgeText(kb.garage[0])}</span>
+                </button>
+                <button
+                  type="button"
+                  data-testid="hud-shortcut-journal"
+                  onClick={() => {
+                    togglePanel(journalSignal);
+                  }}
+                  style={{
+                    ...quickBtnStyle,
+                    minHeight: '28px',
+                    padding: '3px 8px',
+                    fontSize: '11px',
+                    borderRadius: '7px',
+                    border: '1px solid rgba(148, 163, 184, 0.22)',
+                    background: 'rgba(30, 41, 59, 0.75)',
+                  }}
+                  title={t('journal.title')}
+                >
+                  <IconScroll size={12} color="#a78bfa" />
+                  <span style={kbdBadgeStyle}>{keyBadgeText(kb.journal[0])}</span>
+                </button>
+                <button
+                  type="button"
+                  data-testid="hud-shortcut-karma"
+                  onClick={() => {
+                    togglePanel(karmaPanelSignal);
+                  }}
+                  style={{
+                    ...quickBtnStyle,
+                    minHeight: '28px',
+                    padding: '3px 8px',
+                    fontSize: '11px',
+                    borderRadius: '7px',
+                    border: '1px solid rgba(148, 163, 184, 0.22)',
+                    background: 'rgba(30, 41, 59, 0.75)',
+                  }}
+                  title={t('karma.title')}
+                >
+                  <IconShield size={12} color="#fbbf24" />
+                  <span style={kbdBadgeStyle}>{keyBadgeText(kb.karma[0])}</span>
+                </button>
+                <button
+                  type="button"
+                  data-testid="hud-shortcut-ui-sheet"
+                  onClick={() => {
+                    togglePanel(uiSheetSignal);
+                  }}
+                  style={{
+                    ...quickBtnStyle,
+                    minHeight: '28px',
+                    padding: '3px 8px',
+                    fontSize: '11px',
+                    borderRadius: '7px',
+                    border: '1px solid rgba(148, 163, 184, 0.22)',
+                    background: 'rgba(30, 41, 59, 0.75)',
+                  }}
+                  title={t('settings.controls.action.uiSheet')}
+                >
+                  <IconSliders size={12} color="#38bdf8" />
+                  <span style={kbdBadgeStyle}>{keyBadgeText(kb.uiSheet[0])}</span>
+                </button>
+              </>
+            )}
           </div>
         )}
         {showRecover && (
@@ -488,6 +579,7 @@ function ObjectivePill({
   compact?: boolean;
   topOffsetPx?: number;
 }): JSX.Element {
+  const statusInfo = rideStatusMeta(state.tripState, state.passengerStatus?.status);
   return (
     <div
       data-testid="hud-objective-pill"
@@ -499,10 +591,10 @@ function ObjectivePill({
         borderRadius: state.activeMission || (state.activeSideMissions?.length ?? 0) > 0 || state.roadEventAlert ? '14px' : 'var(--radius-pill, 9999px)',
         padding: compact ? '6px 14px' : '7px 16px',
         color: 'var(--text-primary, #F8FAFC)',
-        boxShadow: '0 6px 20px rgba(0, 0, 0, 0.45)',
+        boxShadow: 'var(--hud-glass-shadow, 0 6px 20px rgba(0, 0, 0, 0.45))',
         textAlign: 'center',
         backdropFilter: 'blur(8px)',
-        maxWidth: compact ? '320px' : '360px',
+        maxWidth: compact ? '320px' : '380px',
       }}
     >
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', flexWrap: 'wrap' }}>
@@ -517,11 +609,27 @@ function ObjectivePill({
         >
           {t('hud.objective')}
         </span>
+        <span
+          data-testid="hud-ride-status"
+          style={{
+            fontSize: '10px',
+            fontWeight: 800,
+            color: statusInfo.color,
+            background: 'rgba(15, 23, 42, 0.72)',
+            border: `1px solid ${statusInfo.color}`,
+            padding: '1px 7px',
+            borderRadius: '9999px',
+            whiteSpace: 'nowrap',
+          }}
+        >
+          {t(statusInfo.key)}
+        </span>
         <span id="hud-objective" style={{ fontSize: compact ? '13px' : '14px', fontWeight: 700, lineHeight: 1.25 }}>
           {state.objectiveText}
         </span>
         {state.fare !== undefined && (
           <span
+            data-testid="hud-fare"
             style={{
               fontSize: '12px',
               color: 'var(--dhaka-amber, #F59E0B)',
@@ -939,7 +1047,7 @@ export function HudView({
                 {localDigits(state.rating ? state.rating.toFixed(1) : '5.0')}
               </span>
               <span style={{ color: '#475569' }}>|</span>
-              <span style={{ color: 'var(--text-secondary, #CBD5E1)' }}>
+              <span data-testid="hud-datetime" style={{ color: 'var(--text-secondary, #CBD5E1)' }}>
                 {localDigits(state.shiftClock)} • {t('hud.day', { day: localDigits(state.shiftDay || 1) })}
               </span>
             </div>
@@ -1083,6 +1191,7 @@ export function HudView({
                 <>
                   {!isTouch && <div style={{ width: '1px', height: '36px', background: 'rgba(255, 255, 255, 0.15)' }} />}
                   <div
+                    data-testid="hud-next-turn"
                     style={{
                       display: 'flex',
                       alignItems: 'center',
@@ -1164,6 +1273,7 @@ export function HudView({
           {/* Next Turn Instruction Pill */}
           {state.nextTurn && (
             <div
+              data-testid="hud-next-turn"
               style={{
                 alignSelf: 'flex-start',
                 background: 'var(--surface-panel, rgba(15, 23, 42, 0.9))',
@@ -1177,7 +1287,7 @@ export function HudView({
                 fontSize: '13px',
                 fontWeight: 700,
                 color: 'var(--info-sky, #38BDF8)',
-                boxShadow: '0 4px 12px rgba(0, 0, 0, 0.4)',
+                boxShadow: 'var(--hud-badge-shadow, 0 4px 12px rgba(0, 0, 0, 0.4))',
               }}
             >
               <TurnDirectionIcon direction={state.nextTurn.direction} size={18} />
@@ -1263,7 +1373,7 @@ export function HudView({
               {localDigits(state.rating ? state.rating.toFixed(1) : '5.0')}
             </span>
             <span style={{ color: '#475569' }}>|</span>
-            <span style={{ color: 'var(--text-secondary, #CBD5E1)' }}>
+            <span data-testid="hud-datetime" style={{ color: 'var(--text-secondary, #CBD5E1)' }}>
               {localDigits(state.shiftClock || '07:30')} • {t('hud.day', { day: localDigits(state.shiftDay || 1) })}
             </span>
           </div>

@@ -69,5 +69,20 @@
   "objective.delivery_dropoff": "Deliver parcel near {place}",
   "hud.street_hail_nearby": "Passenger waving ahead — pull up to pick up",
   "toast.accident.tripCosts": "Trip ended after the accident. Paid for this trip: medical ৳{medical}, compensation ৳{compensation}.",
-  "toast.accident.medicalDebt": "Medical help was called for ৳250. You had ৳{cash}, so ৳{debt} was added to your debt and the ride was cancelled."
+  "toast.accident.medicalDebt": "Medical help was called for ৳250. You had ৳{cash}, so ৳{debt} was added to your debt and the ride was cancelled.",
+  "hud.camera": "Camera",
+  "hud.ride_status.idle": "Free Roam",
+  "hud.ride_status.request_available": "Request Waiting",
+  "hud.ride_status.negotiating": "Negotiating",
+  "hud.ride_status.accepted": "Accepted",
+  "hud.ride_status.en_route_pickup": "To Pickup",
+  "hud.ride_status.passenger_onboard": "Aboard",
+  "hud.ride_status.en_route_destination": "On Trip",
+  "hud.ride_status.completing": "Completing",
+  "hud.ride_status.completed": "Completed",
+  "hud.ride_status.declined": "Declined",
+  "hud.ride_status.cancelled": "Cancelled",
+  "hud.ride_status.no_show": "No-Show",
+  "hud.ride_status.failed": "Failed",
+  "hud.ride_status.emergency": "Emergency"
 }

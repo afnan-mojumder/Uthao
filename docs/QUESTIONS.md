@@ -55,3 +55,6 @@ Please have a native speaker review the following files for natural colloquial D
 
 ## T12.1 Design token & component Bangla needs native review
 - [ ] @afnan: T12.1 new Bangla badge in `data/dialogue/bn/ui.json`: `ui.prototype_badge` ("প্রোটোটাইপ"). Native review needed.
+
+## T12.2 HUD & phone completeness Bangla needs native review
+- [ ] @afnan: T12.2 new Bangla strings in `data/dialogue/bn/hud.json` (`hud.camera`, `hud.ride_status.*`) and `data/dialogue/bn/phone.json` (`phone.contacts.busy_ride`, `phone.contacts.unavailable`). Native review needed.

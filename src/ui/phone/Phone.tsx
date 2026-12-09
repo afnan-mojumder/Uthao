@@ -9,7 +9,10 @@ import {
   IconPackage,
   IconPhone,
   IconStar,
+  IconTurnLeft,
   IconTurnRight,
+  IconTurnStraight,
+  IconTurnUTurn,
   IconUser,
 } from '../components/icons';
 import { localDigits, t } from '../i18n';
@@ -202,14 +205,15 @@ export function Phone({
         {/* Turn-by-Turn Navigation Bar if active */}
         {navigationTurn && (
           <div
+            data-testid="phone-navigation-bar"
             style={{
-              background: 'rgba(56, 189, 248, 0.15)',
-              borderBottom: '1px solid rgba(56, 189, 248, 0.3)',
+              background: 'var(--info-sky-dim, rgba(56, 189, 248, 0.15))',
+              borderBottom: '1px solid var(--info-sky-border, rgba(56, 189, 248, 0.3))',
               padding: '8px 14px',
               display: 'flex',
               alignItems: 'center',
               gap: '10px',
-              color: '#f8fafc',
+              color: 'var(--text-primary, #f8fafc)',
               flexShrink: 0,
             }}
           >
@@ -224,10 +228,18 @@ export function Phone({
                 justifyContent: 'center',
               }}
             >
-              <IconTurnRight size={17} />
+              {navigationTurn.direction === 'left' ? (
+                <IconTurnLeft size={17} />
+              ) : navigationTurn.direction === 'uturn' ? (
+                <IconTurnUTurn size={17} />
+              ) : navigationTurn.direction === 'straight' || navigationTurn.direction === 'arrive' ? (
+                <IconTurnStraight size={17} />
+              ) : (
+                <IconTurnRight size={17} />
+              )}
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', minWidth: 0 }}>
-              <span style={{ fontSize: '10px', color: '#38bdf8', textTransform: 'uppercase', fontWeight: 700 }}>
+              <span style={{ fontSize: '10px', color: 'var(--info-sky, #38bdf8)', textTransform: 'uppercase', fontWeight: 700 }}>
                 {t('phone.navigation')}
               </span>
               <span style={{ fontSize: '12px', fontWeight: 600 }}>{navigationTurn.text}</span>

@@ -39,21 +39,31 @@ export function RequestCard({
   const destinationLabel = resolvePlaceName(request.destinationPlaceKey);
 
   const hasSurge = request.surge > 1.01;
+  const isOffApp = request.bookingType === 'offApp';
+  const isAlley = Boolean(request.isAlley);
+  const isNight = Boolean(request.isNight);
   const riskTier: 'low' | 'medium' | 'high' =
-    request.specialCircumstance === 'urgent' || request.surge >= 1.5
+    request.specialCircumstance === 'urgent' ||
+    request.surge >= 1.5 ||
+    (isAlley && isNight) ||
+    (isOffApp && isNight)
       ? 'high'
-      : request.specialCircumstance || hasSurge
+      : request.specialCircumstance || hasSurge || isOffApp || isAlley || isNight
         ? 'medium'
         : 'low';
 
   const riskColor =
-    riskTier === 'high' ? '#f87171' : riskTier === 'medium' ? '#fbbf24' : '#34d399';
+    riskTier === 'high'
+      ? 'var(--danger-red, #EF4444)'
+      : riskTier === 'medium'
+        ? 'var(--dhaka-amber, #F59E0B)'
+        : 'var(--uthao-green, #22C55E)';
   const riskBg =
     riskTier === 'high'
-      ? 'rgba(239, 68, 68, 0.16)'
+      ? 'var(--danger-red-dim, rgba(239, 68, 68, 0.16))'
       : riskTier === 'medium'
-        ? 'rgba(245, 158, 11, 0.16)'
-        : 'rgba(16, 185, 129, 0.14)';
+        ? 'var(--dhaka-amber-dim, rgba(245, 158, 11, 0.16))'
+        : 'var(--uthao-green-dim, rgba(16, 185, 129, 0.14))';
 
   return (
     <div
@@ -206,6 +216,64 @@ export function RequestCard({
             }}
           >
             {t('phone.risk.surge', { surge: localDigits(request.surge.toFixed(2)) })}
+          </span>
+        )}
+
+        {isOffApp && (
+          <span
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '4px',
+              padding: '3px 8px',
+              borderRadius: '9999px',
+              background: 'var(--danger-red-dim, rgba(239, 68, 68, 0.18))',
+              border: '1px solid var(--danger-red-border, rgba(239, 68, 68, 0.45))',
+              fontSize: '11px',
+              color: 'var(--danger-red, #EF4444)',
+              fontWeight: 700,
+            }}
+          >
+            <IconWarning size={12} />
+            <span>{t('phone.risk.off_app')}</span>
+          </span>
+        )}
+
+        {isAlley && (
+          <span
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '4px',
+              padding: '3px 8px',
+              borderRadius: '9999px',
+              background: 'var(--dhaka-amber-dim, rgba(245, 158, 11, 0.16))',
+              border: '1px solid var(--dhaka-amber-border, rgba(245, 158, 11, 0.4))',
+              fontSize: '11px',
+              color: 'var(--dhaka-amber, #F59E0B)',
+              fontWeight: 700,
+            }}
+          >
+            <span>{t('phone.risk.alley')}</span>
+          </span>
+        )}
+
+        {isNight && (
+          <span
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '4px',
+              padding: '3px 8px',
+              borderRadius: '9999px',
+              background: 'var(--info-sky-dim, rgba(56, 189, 248, 0.16))',
+              border: '1px solid var(--info-sky-border, rgba(56, 189, 248, 0.4))',
+              fontSize: '11px',
+              color: 'var(--info-sky, #38BDF8)',
+              fontWeight: 700,
+            }}
+          >
+            <span>{t('phone.risk.night')}</span>
           </span>
         )}
 

@@ -75,5 +75,7 @@
   "phone.metrics.eta": "ETA",
   "phone.metrics.fare": "Fare",
   "phone.history.gross": "Gross: ৳{fare}",
-  "phone.history.app_ride": "App Ride"
+  "phone.history.app_ride": "App Ride",
+  "phone.contacts.busy_ride": "Finish your active ride before calling a regular.",
+  "phone.contacts.unavailable": "This regular passenger isn't available right now."
 }

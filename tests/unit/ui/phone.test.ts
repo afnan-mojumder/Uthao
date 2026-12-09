@@ -307,4 +307,45 @@ describe('T2.4 Phone Store & Logic', () => {
 
     unbind();
   });
+
+  it('T12.2: renders off_app, alley, and night risk badges on RequestCard and clears navigationTurn on completion', () => {
+    setLanguage('en');
+    const bus = new EventBus<GameEvents>();
+    const unbind = bindEventBusToStore(bus);
+
+    const riskyCard = RequestCard({
+      request: {
+        ...mockReq,
+        bookingType: 'offApp',
+        surge: 1.5,
+        isAlley: true,
+        isNight: true,
+      },
+      timeoutRemaining: 12,
+      onAccept: vi.fn(),
+      onDecline: vi.fn(),
+    });
+    const riskyHtml = JSON.stringify(riskyCard);
+    expect(riskyHtml).toContain('Off-App Risk');
+    expect(riskyHtml).toContain('Narrow Alley');
+    expect(riskyHtml).toContain('Late Night');
+    expect(riskyHtml).toContain('High Risk');
+
+    phoneSignal.value = {
+      ...phoneSignal.value,
+      navigationTurn: { direction: 'left', text: 'Turn left in 40 m' },
+    };
+    const navPhone = Phone({
+      isOpen: true,
+      onClose: vi.fn(),
+      navigationTurn: phoneSignal.value.navigationTurn,
+    });
+    expect(JSON.stringify(navPhone)).toContain('phone-navigation-bar');
+    expect(JSON.stringify(navPhone)).toContain('Turn left in 40 m');
+
+    bus.emit('trip/state', { requestId: 'req_001', from: 'EnRouteToDestination', to: 'Completing' });
+    expect(phoneSignal.value.navigationTurn).toBeNull();
+
+    unbind();
+  });
 });
