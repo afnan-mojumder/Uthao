@@ -893,6 +893,66 @@ export function genDistrict(
     }
   }
 
+  // Reserve roadside bays for 3D fuel station canopies so lots never overlap them
+  for (const poi of pois) {
+    if (poi.kind !== 'fuel') continue;
+    const pNode = nodeMap.get(poi.nodeId);
+    if (!pNode) continue;
+    const incSegs = segments.filter(
+      (s) => (s.startNodeId === poi.nodeId || s.endNodeId === poi.nodeId) && s.roadType !== 'flyover'
+    );
+    if (incSegs.length === 0) continue;
+    let bestSeg = incSegs[0]!;
+    for (const s of incSegs) {
+      if (Math.max(s.width, renderRoadWidth(s)) > Math.max(bestSeg.width, renderRoadWidth(bestSeg))) {
+        bestSeg = s;
+      }
+    }
+    const farId = bestSeg.startNodeId === poi.nodeId ? bestSeg.endNodeId : bestSeg.startNodeId;
+    const farNode = nodeMap.get(farId);
+    if (!farNode) continue;
+    const sdx = farNode.x - pNode.x;
+    const sdz = farNode.z - pNode.z;
+    const sLen = Math.hypot(sdx, sdz);
+    if (sLen < 1) continue;
+    const ux = sdx / sLen;
+    const uz = sdz / sLen;
+    const nx = -uz;
+    const nz = ux;
+    const roadW = Math.max(bestSeg.width, renderRoadWidth(bestSeg));
+    const along = Math.min(12, sLen * 0.3);
+    const lateral = roadW / 2 + 5.0;
+    const segYaw = Math.atan2(sdx, sdz);
+
+    const isBayClearOfOtherRoads = (bx: number, bz: number): boolean => {
+      for (const ro of roadObbs) {
+        // Skip the host segment's own road OBB
+        const hostCx = (pNode.x + farNode.x) / 2;
+        const hostCz = (pNode.z + farNode.z) / 2;
+        if (Math.abs(ro.cx - hostCx) < 0.5 && Math.abs(ro.cz - hostCz) < 0.5) continue;
+        if (obbOverlaps(bx, bz, 4.2, 3.2, segYaw, ro.cx, ro.cz, ro.halfX, ro.halfZ, ro.yaw, 1.0)) {
+          return false;
+        }
+      }
+      return true;
+    };
+
+    const posX = pNode.x + ux * along + nx * lateral;
+    const posZ = pNode.z + uz * along + nz * lateral;
+    const negX = pNode.x + ux * along - nx * lateral;
+    const negZ = pNode.z + uz * along - nz * lateral;
+    const usePos = isBayClearOfOtherRoads(posX, posZ) || !isBayClearOfOtherRoads(negX, negZ);
+    const bayX = usePos ? posX : negX;
+    const bayZ = usePos ? posZ : negZ;
+    roadObbs.push({
+      cx: bayX,
+      cz: bayZ,
+      halfX: 4.5,
+      halfZ: 3.5,
+      yaw: segYaw,
+    });
+  }
+
   // 7. Generate varied continuous building lots (width: 10-22m, depth: 10-16m) on streets >= 35m
   const [lotWMin, lotWMax] = style.lotWidthRange ?? [11, 20];
   const [lotDMin, lotDMax] = style.lotDepthRange ?? [11, 15];
@@ -2187,6 +2247,14 @@ export function genWorld(): WorldData {
         ],
       },
     ],
+    calibration: {
+      a: 1 / 1800,
+      b: 0,
+      tx: 0,
+      c: 0,
+      d: 1 / 1800,
+      ty: 0,
+    },
   };
 }
 

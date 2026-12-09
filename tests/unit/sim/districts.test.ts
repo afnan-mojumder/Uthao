@@ -413,4 +413,110 @@ describe('Districts and World Network (T5.1)', () => {
     expect(maxY).toBeGreaterThanOrEqual(5.5);
     expect(session.bike.y).toBeGreaterThanOrEqual(5.5);
   });
+
+  it('every road segment across all 7 districts and connectors has all MASTER §5 attributes', () => {
+    const network = RoadNetwork.fromWorld(worldData, districts);
+    const allSegs = network.getAllSegments();
+    expect(allSegs.length).toBeGreaterThan(400);
+
+    for (const seg of allSegs) {
+      expect(seg.width, `${seg.segmentId}.width`).toBeGreaterThan(0);
+      expect(seg.surfaceCondition, `${seg.segmentId}.surfaceCondition`).toBeGreaterThanOrEqual(0);
+      expect(seg.surfaceCondition, `${seg.segmentId}.surfaceCondition`).toBeLessThanOrEqual(1);
+      expect(seg.trafficDensity, `${seg.segmentId}.trafficDensity`).toBeGreaterThanOrEqual(0);
+      expect(seg.trafficDensity, `${seg.segmentId}.trafficDensity`).toBeLessThanOrEqual(1);
+      expect(seg.speedLimit, `${seg.segmentId}.speedLimit`).toBeGreaterThan(0);
+      expect(typeof seg.oneWay).toBe('boolean');
+      expect(Array.isArray(seg.turnRestrictions)).toBe(true);
+      expect(typeof seg.divided).toBe('boolean');
+      expect(seg.pedestrianDensity, `${seg.segmentId}.pedestrianDensity`).toBeGreaterThanOrEqual(0);
+      expect(seg.pedestrianDensity, `${seg.segmentId}.pedestrianDensity`).toBeLessThanOrEqual(1);
+      expect(seg.floodSensitivity, `${seg.segmentId}.floodSensitivity`).toBeGreaterThanOrEqual(0);
+      expect(seg.floodSensitivity, `${seg.segmentId}.floodSensitivity`).toBeLessThanOrEqual(1);
+      expect(seg.riskLevel, `${seg.segmentId}.riskLevel`).toBeGreaterThanOrEqual(0);
+      expect(seg.riskLevel, `${seg.segmentId}.riskLevel`).toBeLessThanOrEqual(1);
+      expect(typeof seg.motorcycleAccessible).toBe('boolean');
+      expect(typeof seg.pickupPractical).toBe('boolean');
+    }
+
+    // Verify invalid §5 attributes (non-positive width or out-of-range pedestrianDensity) are rejected by schema
+    const sampleSeg = allSegs[0]!;
+    expect(() =>
+      DistrictSchema.shape.segments.element.parse({ ...sampleSeg, width: 0 })
+    ).toThrow();
+    expect(() =>
+      DistrictSchema.shape.segments.element.parse({ ...sampleSeg, pedestrianDensity: 1.5 })
+    ).toThrow();
+  });
+
+  it('all pickup POIs, flyover, U-turn, alley, and market segments are reachable round-trip from Mirpara', () => {
+    const network = RoadNetwork.fromWorld(worldData, districts);
+    const originNodeId = 'art_n_0';
+
+    const pois = network.getPois();
+    expect(pois.length).toBeGreaterThanOrEqual(48);
+    for (const poi of pois) {
+      expect(network.isPickupNode(poi.nodeId), `POI ${poi.id} must be pickup-eligible`).toBe(true);
+      const toPoi = network.route(originNodeId, poi.nodeId, { mode: 'motorcycle' });
+      const fromPoi = network.route(poi.nodeId, originNodeId, { mode: 'motorcycle' });
+      expect(toPoi, `POI ${poi.id} (${poi.nodeId}) unreachable from Mirpara`).not.toBeNull();
+      expect(fromPoi, `Mirpara unreachable from POI ${poi.id} (${poi.nodeId})`).not.toBeNull();
+    }
+
+    for (const feature of ['flyover', 'uturn', 'alley', 'market'] as const) {
+      const featureSegs = network
+        .getAllSegments()
+        .filter((s) => s.motorcycleAccessible && (s.roadType === feature || s.tags.includes(feature)));
+      expect(featureSegs.length, `expected ${feature} segments in unified world`).toBeGreaterThan(0);
+      for (const seg of featureSegs) {
+        expect(
+          network.route(originNodeId, seg.startNodeId, { mode: 'motorcycle' }),
+          `${feature} segment ${seg.segmentId} start unreachable from Mirpara`
+        ).not.toBeNull();
+        expect(
+          network.route(seg.endNodeId, originNodeId, { mode: 'motorcycle' }),
+          `Mirpara unreachable from ${feature} segment ${seg.segmentId} end`
+        ).not.toBeNull();
+      }
+    }
+  });
+
+  it('zero building lots overlap each other across the entire 7-district world and all stay within 22x16m', () => {
+    const allLots = districts.flatMap((d) =>
+      (d.lots ?? []).map((lot) => ({ districtId: d.districtId, lot }))
+    );
+    expect(allLots.length).toBeGreaterThan(2000);
+
+    for (const { districtId, lot } of allLots) {
+      expect(lot.width, `${districtId}/${lot.lotId} width`).toBeGreaterThanOrEqual(10);
+      expect(lot.width, `${districtId}/${lot.lotId} width`).toBeLessThanOrEqual(22);
+      expect(lot.depth, `${districtId}/${lot.lotId} depth`).toBeGreaterThanOrEqual(10);
+      expect(lot.depth, `${districtId}/${lot.lotId} depth`).toBeLessThanOrEqual(16);
+    }
+
+    let overlaps = 0;
+    for (let i = 0; i < allLots.length; i++) {
+      const a = allLots[i]!.lot;
+      for (let j = i + 1; j < allLots.length; j++) {
+        const b = allLots[j]!.lot;
+        if (
+          obbOverlaps(
+            a.x,
+            a.z,
+            a.width / 2,
+            a.depth / 2,
+            a.facingHeading,
+            b.x,
+            b.z,
+            b.width / 2,
+            b.depth / 2,
+            b.facingHeading
+          )
+        ) {
+          overlaps++;
+        }
+      }
+    }
+    expect(overlaps).toBe(0);
+  });
 });

@@ -219,12 +219,22 @@ if (fs.existsSync(districtsDir)) {
             console.error(`District ${filePath}: one-way segment ${seg.segmentId} must not have divided=true central median`);
             process.exit(1);
           }
+          if (!(seg.width > 0) || !(seg.speedLimit > 0)) {
+            console.error(`District ${filePath}: segment ${seg.segmentId} must have positive width and speedLimit`);
+            process.exit(1);
+          }
         }
 
         // Check 2c: Building lot OBB vs road/sidewalk and lot-vs-lot overlap validation
         const lots = district.lots ?? [];
         for (let i = 0; i < lots.length; i++) {
           const lot = lots[i];
+          if (lot.width < 10 || lot.width > 22 || lot.depth < 10 || lot.depth > 16) {
+            console.error(
+              `District ${filePath}: building lot ${lot.lotId} footprint ${lot.width}x${lot.depth} outside [10..22]x[10..16]`
+            );
+            process.exit(1);
+          }
           for (const seg of district.segments) {
             if (seg.roadType === 'flyover') continue;
             const sNode = nodeMap.get(seg.startNodeId);
@@ -509,6 +519,99 @@ if (fs.existsSync(worldPath)) {
           );
           process.exit(1);
         }
+      }
+    }
+
+    // Cross-district lot-vs-lot overlap check
+    for (let i = 0; i < worldLots.length; i++) {
+      const a = worldLots[i];
+      for (let j = i + 1; j < worldLots.length; j++) {
+        const b = worldLots[j];
+        if (a.districtId === b.districtId) continue;
+        if (
+          obbOverlaps(
+            a.lot.x,
+            a.lot.z,
+            a.lot.width / 2,
+            a.lot.depth / 2,
+            a.lot.facingHeading,
+            b.lot.x,
+            b.lot.z,
+            b.lot.width / 2,
+            b.lot.depth / 2,
+            b.lot.facingHeading
+          )
+        ) {
+          console.error(
+            `World ${worldPath}: cross-district lot overlap ${a.districtId}/${a.lot.lotId} <-> ${b.districtId}/${b.lot.lotId}`
+          );
+          process.exit(1);
+        }
+      }
+    }
+
+    // Unified world motorcycle strong connectivity & reachability of all POIs + §5 features from Mirpara (art_n_0)
+    const allWorldSegs = [
+      ...world.districts.flatMap((dRef) => loadedDistricts.get(dRef.districtId).segments),
+      ...world.connectors,
+    ];
+    const worldAdj = new Map();
+    const worldRevAdj = new Map();
+    const accessibleWorldNodes = new Set();
+    for (const s of allWorldSegs) {
+      if (!s.motorcycleAccessible) continue;
+      accessibleWorldNodes.add(s.startNodeId);
+      accessibleWorldNodes.add(s.endNodeId);
+      if (!worldAdj.has(s.startNodeId)) worldAdj.set(s.startNodeId, []);
+      if (!worldAdj.has(s.endNodeId)) worldAdj.set(s.endNodeId, []);
+      if (!worldRevAdj.has(s.startNodeId)) worldRevAdj.set(s.startNodeId, []);
+      if (!worldRevAdj.has(s.endNodeId)) worldRevAdj.set(s.endNodeId, []);
+      worldAdj.get(s.startNodeId).push(s.endNodeId);
+      worldRevAdj.get(s.endNodeId).push(s.startNodeId);
+      if (!s.oneWay) {
+        worldAdj.get(s.endNodeId).push(s.startNodeId);
+        worldRevAdj.get(s.startNodeId).push(s.endNodeId);
+      }
+    }
+    const bfsReach = (start, graph) => {
+      const seen = new Set([start]);
+      const q = [start];
+      for (let i = 0; i < q.length; i++) {
+        for (const nxt of graph.get(q[i]) ?? []) {
+          if (!seen.has(nxt)) {
+            seen.add(nxt);
+            q.push(nxt);
+          }
+        }
+      }
+      return seen;
+    };
+    const worldOrigin = 'art_n_0';
+    const fwdWorld = bfsReach(worldOrigin, worldAdj);
+    const revWorld = bfsReach(worldOrigin, worldRevAdj);
+    if (fwdWorld.size !== accessibleWorldNodes.size || revWorld.size !== accessibleWorldNodes.size) {
+      console.error(
+        `World ${worldPath}: unified motorcycle network is not strongly connected from ${worldOrigin} ` +
+          `(fwd ${fwdWorld.size}/${accessibleWorldNodes.size}, rev ${revWorld.size}/${accessibleWorldNodes.size})`
+      );
+      process.exit(1);
+    }
+    for (const dRef of world.districts) {
+      const dist = loadedDistricts.get(dRef.districtId);
+      for (const poi of dist.pois) {
+        if (!fwdWorld.has(poi.nodeId) || !revWorld.has(poi.nodeId)) {
+          console.error(`World ${worldPath}: POI ${poi.id} (${poi.nodeId}) not reachable round-trip from ${worldOrigin}`);
+          process.exit(1);
+        }
+      }
+    }
+    for (const feature of ['flyover', 'uturn', 'alley', 'market']) {
+      const featureSegs = allWorldSegs.filter(
+        (s) => s.motorcycleAccessible && (s.roadType === feature || (s.tags && s.tags.includes(feature)))
+      );
+      if (featureSegs.length === 0) {
+        console.error(`World ${worldPath}: missing accessible ${feature} segments`);
+        process.exit(1);
       }
     }
   } catch (err) {

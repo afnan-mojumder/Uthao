@@ -7,12 +7,16 @@ import { RoadMeshBuilder, getRoadWidth } from '../../../src/render/roadMesh';
 import { BuildingBuilder } from '../../../src/render/buildings';
 import { LodManager } from '../../../src/render/lod';
 import { CityBuilder, kerbEndTrim } from '../../../src/render/CityBuilder';
-import { PhysicsWorld, type StaticBoxHandle } from '../../../src/physics/PhysicsWorld';
+import { PhysicsWorld, type StaticBoxHandle, type SweepHit } from '../../../src/physics/PhysicsWorld';
 import { SignalController } from '../../../src/sim/traffic/signals';
 import { assetManager } from '../../../src/render/assets';
 import mirparaData from '../../../data/districts/mirpara.json';
 import fulgateData from '../../../data/districts/fulgate.json';
+import dhanbaghData from '../../../data/districts/dhanbagh.json';
 import mohakhalData from '../../../data/districts/mohakhal.json';
+import gulbariData from '../../../data/districts/gulbari.json';
+import puranparaData from '../../../data/districts/puranpara.json';
+import motinagarData from '../../../data/districts/motinagar.json';
 import testloopData from '../../../data/districts/testloop.json';
 import worldDataJson from '../../../data/world.json';
 import type { DistrictData, BuildingLot, WorldData } from '../../../src/sim/schemas';
@@ -571,4 +575,201 @@ describe('P2.3 CityBuilder Facades, POIs, Traffic Signals, Connectors & Shared M
     matA.dispose();
     matB.dispose();
   });
+});
+
+describe('T12.4 World Audit: Kerb Colliders, Grounding, Facade Variety & POI Clearance', () => {
+  const allDistricts: DistrictData[] = [
+    mirparaData,
+    fulgateData,
+    dhanbaghData,
+    mohakhalData,
+    gulbariData,
+    puranparaData,
+    motinagarData,
+  ] as unknown as DistrictData[];
+
+  it('T9.1: seals far-side kerbs at T-junctions and outer corner gaps at L-corners in built PhysicsWorld colliders', async () => {
+    const hit: SweepHit = {
+      hit: false,
+      toi: 1,
+      normalX: 0,
+      normalZ: 0,
+      otherKind: 'building',
+      otherVx: 0,
+      otherVz: 0,
+    };
+    const slide = { x: 0, z: 0 };
+
+    // 1. L-corner (testloop N1 at 0,0): outer diagonal sweep toward (-10,-10) must be blocked by kerb collider
+    const testPhysics = await PhysicsWorld.create();
+    const testCity = new CityBuilder();
+    testCity.buildDistrict(testloopData as unknown as DistrictData, testPhysics);
+    testPhysics.sweepCapsule(0, 0, 0, 0.35, -10, -10, hit, slide);
+    expect(hit.hit).toBe(true);
+    expect(hit.otherKind).toBe('kerb');
+
+    // Inner turn from N1 (0,0) onto N1-N4 (0, 20) must remain open
+    testPhysics.sweepCapsule(0, 0, 0, 0.35, 0, 20, hit, slide);
+    expect(hit.hit).toBe(false);
+
+    // 2. T-junction: far side (-Z) stays sealed by kerb collider, joining side (+Z) opens
+    const templateSeg = (testloopData as unknown as DistrictData).segments[0]!;
+    const tDistrict: DistrictData = {
+      districtId: 'testloop',
+      name: { bn: 'টেস্ট', en: 'Test' },
+      nodes: [
+        { nodeId: 'w', x: 0, z: 0, kind: 'junction' },
+        { nodeId: 'm', x: 40, z: 0, kind: 'junction' },
+        { nodeId: 'e', x: 80, z: 0, kind: 'junction' },
+        { nodeId: 's', x: 40, z: 40, kind: 'junction' },
+      ],
+      segments: [
+        { ...templateSeg, segmentId: 'wm', startNodeId: 'w', endNodeId: 'm', width: 10, oneWay: false, divided: false },
+        { ...templateSeg, segmentId: 'me', startNodeId: 'm', endNodeId: 'e', width: 10, oneWay: false, divided: false },
+        { ...templateSeg, segmentId: 'ms', startNodeId: 'm', endNodeId: 's', width: 8, oneWay: false, divided: false },
+      ],
+      pois: [],
+      lots: [],
+    };
+    const tPhysics = await PhysicsWorld.create();
+    const tCity = new CityBuilder();
+    tCity.buildDistrict(tDistrict, tPhysics);
+
+    tPhysics.sweepCapsule(40, 0, 0, 0.35, 0, -10, hit, slide);
+    expect(hit.hit).toBe(true);
+    expect(hit.otherKind).toBe('kerb');
+
+    tPhysics.sweepCapsule(40, 0, 0, 0.35, 0, 12, hit, slide);
+    expect(hit.hit).toBe(false);
+  });
+
+  it('produces zero floating meshes (base y = 0) across all 7 districts and grounds GLB prototypes', async () => {
+    const box = new THREE.Box3();
+    for (const d of allDistricts) {
+      const bResult = new BuildingBuilder().build(d.lots ?? []);
+      bResult.group.updateMatrixWorld(true);
+      for (const bGroup of bResult.group.children) {
+        box.setFromObject(bGroup);
+        expect(box.min.y, `${d.districtId} building ${bGroup.position.x},${bGroup.position.z}`).toBeLessThanOrEqual(0.05);
+        expect(box.min.y).toBeGreaterThanOrEqual(-0.05);
+      }
+
+      const city = new CityBuilder();
+      const physics = await PhysicsWorld.create();
+      city.buildDistrict(d, physics);
+      for (const chunk of city.lodManager.chunks.values()) {
+        chunk.root.updateMatrixWorld(true);
+        for (const obj of chunk.root.children) {
+          if (obj instanceof THREE.BatchedMesh) continue;
+          box.setFromObject(obj);
+          expect(box.min.y, `${d.districtId} ${obj.name}`).toBeLessThanOrEqual(0.05);
+          expect(box.min.y, `${d.districtId} ${obj.name}`).toBeGreaterThanOrEqual(-0.05);
+        }
+      }
+    }
+
+    // Even a GLB prototype whose geometry min.y != 0 must be grounded to y = 0
+    await assetManager.init();
+    const floatingGeo = new THREE.BoxGeometry(6, 10, 6);
+    floatingGeo.translate(0, 7, 0); // min.y = +2
+    const mockMat = new THREE.MeshStandardMaterial({ color: 0x887766 });
+    const mockScene = new THREE.Group();
+    mockScene.add(new THREE.Mesh(floatingGeo, mockMat));
+    const spy = vi.spyOn(assetManager.getLoader()!, 'loadAsync').mockResolvedValue({
+      scene: mockScene,
+      scenes: [mockScene],
+      animations: [],
+      cameras: [],
+      asset: { version: '2.0' },
+      parser: {} as never,
+      userData: {},
+    });
+    await assetManager.loadModel('building_commercial_a', 'high');
+    spy.mockRestore();
+
+    const glbLots: BuildingLot[] = [
+      { lotId: 'g0', x: 0, z: 0, width: 14, depth: 12, facingHeading: 0, zone: 'commercial' },
+      { lotId: 'g1', x: 20, z: 0, width: 14, depth: 12, facingHeading: 0, zone: 'commercial' },
+    ];
+    const glbRes = new BuildingBuilder().build(glbLots);
+    glbRes.group.updateMatrixWorld(true);
+    const glbBox = new THREE.Box3().setFromObject(glbRes.group.children[1]!);
+    expect(glbBox.min.y).toBeCloseTo(0, 3);
+    assetManager.clearCache();
+  }, 15000);
+
+  it('every district has >= 4 distinct facades and procedural buildings have side windows + detail without oversized blocks', () => {
+    const builder = new BuildingBuilder();
+    for (const d of allDistricts) {
+      const lots = d.lots ?? [];
+      const res = builder.build(lots);
+      const distinctSignatures = new Set<string>();
+
+      for (let i = 0; i < lots.length; i++) {
+        const lot = lots[i]!;
+        expect(lot.width).toBeLessThanOrEqual(22);
+        expect(lot.depth).toBeLessThanOrEqual(16);
+
+        const bGroup = res.group.children[i]!;
+        // Main block + parapet + rooftop tanks + balcony slabs + grills + windows (front & side)
+        expect(bGroup.children.length).toBeGreaterThanOrEqual(5);
+
+        const mainMesh = bGroup.children[0] as THREE.Mesh;
+        const colAttr = mainMesh.geometry.getAttribute('color');
+        const rgb = colAttr
+          ? `${Math.round(colAttr.getX(0) * 255)},${Math.round(colAttr.getY(0) * 255)},${Math.round(colAttr.getZ(0) * 255)}`
+          : 'glb';
+        const bb = new THREE.Box3().setFromObject(bGroup);
+        const hBucket = Math.round(bb.max.y);
+        distinctSignatures.add(`${rgb}|h${hBucket}|c${bGroup.children.length}`);
+      }
+
+      expect(distinctSignatures.size, `${d.districtId} distinct facades`).toBeGreaterThanOrEqual(4);
+    }
+
+    // Verify a single procedural building has window geometry spanning both front (+Z) and side (±X) faces
+    const single = builder.build([
+      { lotId: 'detail_check', x: 0, z: 0, width: 20, depth: 14, facingHeading: 0, zone: 'residential' },
+    ]);
+    const grp = single.group.children[0]!;
+    const windowMeshes = grp.children.filter(
+      (c): c is THREE.Mesh =>
+        c instanceof THREE.Mesh &&
+        c.material instanceof THREE.MeshStandardMaterial &&
+        c.material.metalness >= 0.7
+    );
+    expect(windowMeshes.length).toBe(1);
+    const winBox = new THREE.Box3().setFromObject(windowMeshes[0]!);
+    const bWidth = 20 * 0.94;
+    // Side windows must reach near ±bWidth/2 on X, not stay confined to the front center
+    expect(winBox.min.x).toBeLessThan(-bWidth * 0.45);
+    expect(winBox.max.x).toBeGreaterThan(bWidth * 0.45);
+  });
+
+  it('ground POI props (teaStall, fuel, garage) never overlap any building lot across all 7 districts', async () => {
+    for (const d of allDistricts) {
+      const city = new CityBuilder();
+      const physics = await PhysicsWorld.create();
+      city.buildDistrict(d, physics);
+      const lots = d.lots ?? [];
+
+      for (const chunk of city.lodManager.chunks.values()) {
+        for (const obj of chunk.root.children) {
+          if (
+            !obj.name.startsWith('poi_teaStall_') &&
+            !obj.name.startsWith('poi_fuel_') &&
+            !obj.name.startsWith('poi_garage_')
+          ) {
+            continue;
+          }
+          for (const lot of lots) {
+            const dx = Math.abs(obj.position.x - lot.x);
+            const dz = Math.abs(obj.position.z - lot.z);
+            const overlaps = dx < lot.width / 2 + 1.5 && dz < lot.depth / 2 + 1.5;
+            expect(overlaps, `${d.districtId} ${obj.name} overlaps ${lot.lotId}`).toBe(false);
+          }
+        }
+      }
+    }
+  }, 15000);
 });

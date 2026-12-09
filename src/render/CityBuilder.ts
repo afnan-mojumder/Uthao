@@ -456,12 +456,13 @@ export class CityBuilder {
       const nz = ux;
       const roadW = getRoadWidth(seg);
 
-      const pickClearSide = (along: number, lateral: number): 1 | -1 => {
+      const pickClearSide = (along: number, lateral: number, lotMargin = 1.0): 1 | -1 => {
         const pxPos = node.x + ux * along + nx * lateral;
         const pzPos = node.z + uz * along + nz * lateral;
-        if (!nearAnyRoad(pxPos, pzPos, seg, 1.5) && !nearAnyLot(pxPos, pzPos, 1.0)) return 1;
+        if (!nearAnyRoad(pxPos, pzPos, seg, 1.5) && !nearAnyLot(pxPos, pzPos, lotMargin)) return 1;
         const pxNeg = node.x + ux * along - nx * lateral;
         const pzNeg = node.z + uz * along - nz * lateral;
+        if (!nearAnyRoad(pxNeg, pzNeg, seg, 1.5) && !nearAnyLot(pxNeg, pzNeg, lotMargin)) return -1;
         if (!nearAnyRoad(pxNeg, pzNeg, seg, 1.5)) return -1;
         return 1;
       };
@@ -469,7 +470,7 @@ export class CityBuilder {
       if (poi.kind === 'teaStall') {
         const along = Math.min(8, segLen * 0.25);
         const lateral = roadW / 2 + 2.3;
-        const side = pickClearSide(along, lateral);
+        const side = pickClearSide(along, lateral, 1.5);
         const mesh = createTeaStallMesh();
         mesh.name = `poi_teaStall_${poi.id}`;
         const px = node.x + ux * along + side * nx * lateral;
@@ -480,7 +481,7 @@ export class CityBuilder {
       } else if (poi.kind === 'fuel') {
         const along = Math.min(12, segLen * 0.3);
         const lateral = roadW / 2 + 5.0;
-        const side = pickClearSide(along, lateral);
+        const side = pickClearSide(along, lateral, 3.5);
         const mesh = createFuelCanopyMesh();
         mesh.name = `poi_fuel_${poi.id}`;
         const px = node.x + ux * along + side * nx * lateral;
@@ -491,7 +492,7 @@ export class CityBuilder {
       } else if (poi.kind === 'garage') {
         const along = Math.min(10, segLen * 0.28);
         const lateral = roadW / 2 + 2.4;
-        const side = pickClearSide(along, lateral);
+        const side = pickClearSide(along, lateral, 1.5);
         const mesh = createGarageShutterMesh();
         mesh.name = `poi_garage_${poi.id}`;
         const px = node.x + ux * along + side * nx * lateral;

@@ -74,6 +74,10 @@ function computeKerbSideTrim(
   }
 
   let trim = 0;
+  let hasSameSideOrForward = false;
+  let maxOppositeExt = 0;
+  const selfHalfPlusKerb = getRoadWidth(seg) / 2 + 0.28;
+
   for (const o of segments) {
     if (o === seg) continue;
     const oFarId =
@@ -96,11 +100,28 @@ function computeKerbSideTrim(
     const dotSide = (bx * sideX + bz * sideZ) / bLen;
     const dotForward = (ax * bx + az * bz) / (aLen * bLen);
     if (dotSide > 0.2 || (!hasContinuation && dotForward > 0.35)) {
+      hasSameSideOrForward = true;
       trim = Math.max(trim, getRoadWidth(o) / 2 / Math.max(sin, 0.3));
+    } else if (!hasContinuation && dotSide < -0.2) {
+      // Outer side of an L-corner / bend: extend kerb past the node center to meet the joining road's outer kerb
+      const otherHalfPlusKerb = getRoadWidth(o) / 2 + 0.28;
+      const ext = (otherHalfPlusKerb + dotForward * selfHalfPlusKerb) / Math.max(sin, 0.3);
+      if (ext > 0) {
+        maxOppositeExt = Math.max(
+          maxOppositeExt,
+          Math.min(ext, getRoadWidth(o) + 2, aLen * 0.25)
+        );
+      }
     }
   }
 
-  return Math.min(trim, aLen / 2 - 0.05);
+  if (hasSameSideOrForward) {
+    return Math.min(trim, aLen / 2 - 0.05);
+  }
+  if (!hasContinuation && maxOppositeExt > 0) {
+    return -maxOppositeExt;
+  }
+  return 0;
 }
 
 export function kerbEndTrim(

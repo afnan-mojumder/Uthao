@@ -215,6 +215,7 @@ export class BuildingBuilder {
           // Kenney building GLBs have their front entrance along -Z; flip PI so front faces +Z (road)
           glbMesh.rotation.y = Math.PI;
           glbMesh.scale.set(fitXZ, fitY, fitXZ);
+          glbMesh.position.y = -bb.min.y * fitY;
           // GLB buildings stay receiveShadow-only so each unique GLB material does not
           // add an extra shadow-pass draw call inside the near-shadow ring.
           glbMesh.castShadow = false;
@@ -284,37 +285,60 @@ export class BuildingBuilder {
           tankGeos.push(tankGeo);
         }
 
-        // 4. Balconies with metal security grills (storeys 2 to top) facing +Z (street)
-        const balconyWidth = width * 0.35;
+        // 4. Balconies with metal security grills & side-wall windows (storeys 2 to top)
+        const facadeVariant = hash % 3;
+        const balconyWidth = facadeVariant === 1 ? width * 0.52 : width * 0.35;
         const balconyDepth = 0.9;
         const balconyHeight = 0.2;
+        const sideWinDepth = Math.min(2.4, depth * 0.28);
 
         for (let s = 1; s < storeys; s++) {
           const floorY = s * storeyHeight;
 
-          const slabLeftGeo = new THREE.BoxGeometry(balconyWidth, balconyHeight, balconyDepth);
-          slabLeftGeo.translate(-width * 0.25, floorY, depth / 2 + balconyDepth / 2);
-          parapetGeos.push(slabLeftGeo);
+          if (facadeVariant === 1) {
+            const slabCenterGeo = new THREE.BoxGeometry(balconyWidth, balconyHeight, balconyDepth);
+            slabCenterGeo.translate(0, floorY, depth / 2 + balconyDepth / 2);
+            parapetGeos.push(slabCenterGeo);
 
-          const slabRightGeo = new THREE.BoxGeometry(balconyWidth, balconyHeight, balconyDepth);
-          slabRightGeo.translate(width * 0.25, floorY, depth / 2 + balconyDepth / 2);
-          parapetGeos.push(slabRightGeo);
+            const grillCenterGeo = new THREE.BoxGeometry(balconyWidth, 0.9, 0.05);
+            grillCenterGeo.translate(0, floorY + 0.5, depth / 2 + balconyDepth);
+            grillGeos.push(grillCenterGeo);
 
-          const grillLeftGeo = new THREE.BoxGeometry(balconyWidth, 0.9, 0.05);
-          grillLeftGeo.translate(-width * 0.25, floorY + 0.5, depth / 2 + balconyDepth);
-          grillGeos.push(grillLeftGeo);
+            const winCenterGeo = new THREE.BoxGeometry(balconyWidth * 0.85, 1.4, 0.05);
+            winCenterGeo.translate(0, floorY + 1.2, depth / 2 + 0.02);
+            winGeos.push(winCenterGeo);
+          } else {
+            const slabLeftGeo = new THREE.BoxGeometry(balconyWidth, balconyHeight, balconyDepth);
+            slabLeftGeo.translate(-width * 0.25, floorY, depth / 2 + balconyDepth / 2);
+            parapetGeos.push(slabLeftGeo);
 
-          const grillRightGeo = new THREE.BoxGeometry(balconyWidth, 0.9, 0.05);
-          grillRightGeo.translate(width * 0.25, floorY + 0.5, depth / 2 + balconyDepth);
-          grillGeos.push(grillRightGeo);
+            const slabRightGeo = new THREE.BoxGeometry(balconyWidth, balconyHeight, balconyDepth);
+            slabRightGeo.translate(width * 0.25, floorY, depth / 2 + balconyDepth / 2);
+            parapetGeos.push(slabRightGeo);
 
-          const winLeftGeo = new THREE.BoxGeometry(balconyWidth * 0.8, 1.4, 0.05);
-          winLeftGeo.translate(-width * 0.25, floorY + 1.2, depth / 2 + 0.02);
-          winGeos.push(winLeftGeo);
+            const grillLeftGeo = new THREE.BoxGeometry(balconyWidth, 0.9, 0.05);
+            grillLeftGeo.translate(-width * 0.25, floorY + 0.5, depth / 2 + balconyDepth);
+            grillGeos.push(grillLeftGeo);
 
-          const winRightGeo = new THREE.BoxGeometry(balconyWidth * 0.8, 1.4, 0.05);
-          winRightGeo.translate(width * 0.25, floorY + 1.2, depth / 2 + 0.02);
-          winGeos.push(winRightGeo);
+            const grillRightGeo = new THREE.BoxGeometry(balconyWidth, 0.9, 0.05);
+            grillRightGeo.translate(width * 0.25, floorY + 0.5, depth / 2 + balconyDepth);
+            grillGeos.push(grillRightGeo);
+
+            const winLeftGeo = new THREE.BoxGeometry(balconyWidth * 0.8, 1.4, 0.05);
+            winLeftGeo.translate(-width * 0.25, floorY + 1.2, depth / 2 + 0.02);
+            winGeos.push(winLeftGeo);
+
+            const winRightGeo = new THREE.BoxGeometry(balconyWidth * 0.8, 1.4, 0.05);
+            winRightGeo.translate(width * 0.25, floorY + 1.2, depth / 2 + 0.02);
+            winGeos.push(winRightGeo);
+          }
+
+          // Side elevation windows (±X) so corner views never see blank walls
+          for (const xSide of [-1, 1] as const) {
+            const sideWinGeo = new THREE.BoxGeometry(0.05, 1.35, sideWinDepth);
+            sideWinGeo.translate(xSide * (width / 2 + 0.02), floorY + 1.2, 0);
+            winGeos.push(sideWinGeo);
+          }
         }
 
         // 5. Ground-floor shops for commercial/market zones or select lots
