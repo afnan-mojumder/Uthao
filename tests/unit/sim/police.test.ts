@@ -274,7 +274,7 @@ describe('Police, Violations & Bribery (P4.5 / T10.3)', () => {
       expect(bribeRuns.some((r) => r.evidenceDelta > 0)).toBe(true);
       for (let seed = 1; seed <= 200; seed++) {
         expect(run(seed, 'pay_fine').evidenceDelta).toBe(0);
-        expect(run(seed, 'pay_fine', { policeRepeat: true }).evidenceDelta).toBe(0);
+        expect(run(seed, 'pay_fine_repeat', { policeRepeat: true }).evidenceDelta).toBe(0);
         expect(run(seed, 'accept_warning').evidenceDelta).toBe(0);
         expect(run(seed, 'explain').evidenceDelta).toBe(0);
       }
@@ -315,9 +315,65 @@ describe('Police, Violations & Bribery (P4.5 / T10.3)', () => {
       );
     });
 
+    function stopWithCash(cash: number, repeat: boolean) {
+      const gm = new GameManager({ seed: 5, mode: 'career', data: { encounters: policeDefs } as never });
+      gm.economyManager.cash = cash;
+      gm.economy.cash = cash;
+      const ctx: EncounterContext = {
+        phase: 'roaming', minute: 600, day: 1, weather: 'clear', chapter: 1,
+        flags: { policeViolation: true, policeRepeat: repeat },
+        relationships: {}, cash, speedKmh: 0, bikeCondition: 90,
+      };
+      const inst = gm.eventDirector.forceStart('enc_police_signal_stop', gm.bus, ctx)!;
+      return { gm, inst };
+    }
+
+    it('a repeat offender is only offered the repeat fine with the cash to pay it, and is charged exactly that', () => {
+      const poor = stopWithCash(450, true);
+      const poorIds = poor.inst.choices.map((c) => c.id);
+      expect(poorIds).not.toContain('pay_fine');
+      expect(poorIds).not.toContain('pay_fine_repeat');
+      // affordable exits remain
+      expect(poorIds).toEqual(expect.arrayContaining(['explain', 'flee_stop']));
+
+      const rich = stopWithCash(650, true);
+      const choice = rich.inst.choices.find((c) => c.id === 'pay_fine_repeat')!;
+      expect(choice.costHint).toBe(600);
+      expect(rich.inst.choices.map((c) => c.id)).not.toContain('pay_fine');
+      rich.gm.dispatch({ type: 'chooseEncounterOption', instanceId: rich.inst.id, choiceId: 'pay_fine_repeat' });
+      expect(rich.gm.economyManager.cash).toBe(50);
+      expect(rich.gm.economyManager.debt).toBe(0);
+    });
+
+    it('a first offender sees the 400 fine and is charged 400', () => {
+      const { gm, inst } = stopWithCash(650, false);
+      const ids = inst.choices.map((c) => c.id);
+      expect(ids).not.toContain('pay_fine_repeat');
+      expect(inst.choices.find((c) => c.id === 'pay_fine')!.costHint).toBe(400);
+      gm.dispatch({ type: 'chooseEncounterOption', instanceId: inst.id, choiceId: 'pay_fine' });
+      expect(gm.economyManager.cash).toBe(250);
+      expect(gm.economyManager.debt).toBe(0);
+    });
+
+    it('every police choice that can charge money shows a cost or risk hint up front', () => {
+      const charges = (effects: unknown[]): boolean =>
+        effects.some((e) => {
+          const x = e as { type: string; amount?: number; table?: Array<{ effects: unknown[] }> };
+          if (x.type === 'money') return (x.amount ?? 0) < 0;
+          return x.type === 'outcome' && x.table!.some((o) => charges(o.effects));
+        });
+      for (const def of policeDefs) {
+        for (const c of def.choices) {
+          if (charges(c.effects as unknown[])) {
+            expect(c.costHint !== undefined || c.riskKey !== undefined, `${def.id}/${c.id}`).toBe(true);
+          }
+        }
+      }
+    });
+
     it('repeat violations raise severity', () => {
       const first = run(1, 'pay_fine');
-      const repeat = run(1, 'pay_fine', { policeRepeat: true });
+      const repeat = run(1, 'pay_fine_repeat', { policeRepeat: true });
       expect(Math.abs(repeat.txs[0]!.amount)).toBeGreaterThan(Math.abs(first.txs[0]!.amount));
 
       // a second infraction inside the window marks the rider a repeat offender

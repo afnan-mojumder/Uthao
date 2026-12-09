@@ -16,46 +16,42 @@
         "kind": "official",
         "costHint": 400,
         "requires": {
-          "minCash": 400
+          "minCash": 400,
+          "notFlags": { "policeRepeat": true }
         },
         "effects": [
-          {
-            "type": "outcome",
-            "table": [
-              {
-                "weight": 1,
-                "requires": { "notFlags": { "policeRepeat": true } },
-                "lineKey": "encounter.police_stop.outcome.fine_first",
-                "effects": [
-                  { "type": "money", "amount": -400, "kind": "fine" },
-                  { "type": "time", "min": 5 },
-                  { "type": "meter", "meter": "publicReputation", "delta": 3, "reasonKey": "karma.police_fine_paid" },
-                  { "type": "meter", "meter": "riderIntegrity", "delta": 2, "reasonKey": "karma.police_fine_paid" },
-                  { "type": "meter", "meter": "safetyRecord", "delta": -3, "reasonKey": "karma.police_fine_paid" },
-                  { "type": "flag", "key": "policeViolation", "value": false }
-                ]
-              },
-              {
-                "weight": 1,
-                "requires": { "flags": { "policeRepeat": true } },
-                "lineKey": "encounter.police_stop.outcome.fine_repeat",
-                "effects": [
-                  { "type": "money", "amount": -600, "kind": "fine" },
-                  { "type": "time", "min": 8 },
-                  { "type": "meter", "meter": "publicReputation", "delta": 2, "reasonKey": "karma.police_fine_paid" },
-                  { "type": "meter", "meter": "riderIntegrity", "delta": 2, "reasonKey": "karma.police_fine_paid" },
-                  { "type": "meter", "meter": "safetyRecord", "delta": -6, "reasonKey": "karma.police_fine_repeat" },
-                  { "type": "flag", "key": "policeViolation", "value": false }
-                ]
-              }
-            ]
-          }
+          { "type": "money", "amount": -400, "kind": "fine" },
+          { "type": "time", "min": 5 },
+          { "type": "meter", "meter": "publicReputation", "delta": 3, "reasonKey": "karma.police_fine_paid" },
+          { "type": "meter", "meter": "riderIntegrity", "delta": 2, "reasonKey": "karma.police_fine_paid" },
+          { "type": "meter", "meter": "safetyRecord", "delta": -3, "reasonKey": "karma.police_fine_paid" },
+          { "type": "flag", "key": "policeViolation", "value": false }
+        ]
+      },
+      {
+        "id": "pay_fine_repeat",
+        "labelKey": "encounter.police_stop.choice.pay_fine_repeat",
+        "kind": "official",
+        "costHint": 600,
+        "requires": {
+          "minCash": 600,
+          "flags": { "policeRepeat": true }
+        },
+        "effects": [
+          { "type": "money", "amount": -600, "kind": "fine" },
+          { "type": "time", "min": 8 },
+          { "type": "meter", "meter": "publicReputation", "delta": 2, "reasonKey": "karma.police_fine_paid" },
+          { "type": "meter", "meter": "riderIntegrity", "delta": 2, "reasonKey": "karma.police_fine_paid" },
+          { "type": "meter", "meter": "safetyRecord", "delta": -6, "reasonKey": "karma.police_fine_repeat" },
+          { "type": "flag", "key": "policeViolation", "value": false }
         ]
       },
       {
         "id": "accept_warning",
         "labelKey": "encounter.police_stop.choice.accept_warning",
         "kind": "official",
+        "costHint": 400,
+        "riskKey": "encounter.police_stop.risk.warning",
         "requires": { "notFlags": { "policeRepeat": true } },
         "effects": [
           {
@@ -98,6 +94,7 @@
         "id": "explain",
         "labelKey": "encounter.police_stop.choice.explain",
         "kind": "neutral",
+        "riskKey": "encounter.police_stop.risk.explain",
         "effects": [
           {
             "type": "outcome",
