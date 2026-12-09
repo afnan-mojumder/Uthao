@@ -107,7 +107,7 @@
         "id": "obj_m3_hospital_flag",
         "descKey": "obj_m3_hospital_flag_desc",
         "type": "flag",
-        "key": "helpedHospitalFree",
+        "key": "hospital_emergency_handled",
         "value": true
       }
     ],

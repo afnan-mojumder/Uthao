@@ -15,10 +15,23 @@
         "id": "waive",
         "labelKey": "encounter.no_change.choice.waive",
         "effects": [
-          { "type": "money", "amount": -20, "kind": "fare" },
-          { "type": "mood", "delta": 0.15 },
-          { "type": "rating", "delta": 0.1 },
-          { "type": "trust", "delta": 6 },
+          {
+            "type": "money",
+            "amount": -20,
+            "kind": "fare"
+          },
+          {
+            "type": "mood",
+            "delta": 0.15
+          },
+          {
+            "type": "rating",
+            "delta": 0.1
+          },
+          {
+            "type": "trust",
+            "delta": 6
+          },
           {
             "type": "meter",
             "meter": "riderIntegrity",
@@ -32,17 +45,33 @@
         "id": "wait",
         "labelKey": "encounter.no_change.choice.wait",
         "effects": [
-          { "type": "time", "min": 5 },
-          { "type": "mood", "delta": -0.05 },
-          { "type": "trust", "delta": 3 }
+          {
+            "type": "time",
+            "min": 5
+          },
+          {
+            "type": "mood",
+            "delta": -0.05
+          },
+          {
+            "type": "trust",
+            "delta": 3
+          }
         ]
       },
       {
         "id": "digital",
         "labelKey": "encounter.no_change.choice.digital",
         "effects": [
-          { "type": "money", "amount": 0, "kind": "fare" },
-          { "type": "mood", "delta": 0.05 }
+          {
+            "type": "money",
+            "amount": 0,
+            "kind": "fare"
+          },
+          {
+            "type": "mood",
+            "delta": 0.05
+          }
         ]
       }
     ]
@@ -62,11 +91,25 @@
         "id": "grant",
         "labelKey": "encounter.vendor_discount.choice.grant",
         "effects": [
-          { "type": "money", "amount": -20, "kind": "fare" },
-          { "type": "flag", "key": "helpedHospitalFree", "value": true },
-          { "type": "flag", "key": "profit_lesson_done", "value": true },
-          { "type": "relationship", "characterId": "char_bablu", "delta": 10 },
-          { "type": "localTrust", "delta": 5 },
+          {
+            "type": "money",
+            "amount": -20,
+            "kind": "fare"
+          },
+          {
+            "type": "flag",
+            "key": "profit_lesson_done",
+            "value": true
+          },
+          {
+            "type": "relationship",
+            "characterId": "char_bablu",
+            "delta": 10
+          },
+          {
+            "type": "localTrust",
+            "delta": 5
+          },
           {
             "type": "meter",
             "meter": "riderIntegrity",
@@ -80,8 +123,15 @@
         "id": "standard",
         "labelKey": "encounter.vendor_discount.choice.standard",
         "effects": [
-          { "type": "mood", "delta": 0 },
-          { "type": "flag", "key": "profit_lesson_done", "value": true },
+          {
+            "type": "mood",
+            "delta": 0
+          },
+          {
+            "type": "flag",
+            "key": "profit_lesson_done",
+            "value": true
+          },
           {
             "type": "meter",
             "meter": "riderIntegrity",
@@ -95,10 +145,26 @@
         "id": "tea_favor",
         "labelKey": "encounter.vendor_discount.choice.tea_favor",
         "effects": [
-          { "type": "money", "amount": -15, "kind": "fare" },
-          { "type": "flag", "key": "profit_lesson_done", "value": true },
-          { "type": "relationship", "characterId": "char_bablu", "delta": 5 },
-          { "type": "relationship", "characterId": "char_mintu", "delta": 3 },
+          {
+            "type": "money",
+            "amount": -15,
+            "kind": "fare"
+          },
+          {
+            "type": "flag",
+            "key": "profit_lesson_done",
+            "value": true
+          },
+          {
+            "type": "relationship",
+            "characterId": "char_bablu",
+            "delta": 5
+          },
+          {
+            "type": "relationship",
+            "characterId": "char_mintu",
+            "delta": 3
+          },
           {
             "type": "meter",
             "meter": "riderIntegrity",
@@ -133,10 +199,23 @@
         "id": "return",
         "labelKey": "encounter.phone_left.choice.return",
         "effects": [
-          { "type": "time", "min": 10 },
-          { "type": "localTrust", "delta": 10 },
-          { "type": "rating", "delta": 0.3 },
-          { "type": "money", "amount": 100, "kind": "tip" },
+          {
+            "type": "time",
+            "min": 10
+          },
+          {
+            "type": "localTrust",
+            "delta": 10
+          },
+          {
+            "type": "rating",
+            "delta": 0.3
+          },
+          {
+            "type": "money",
+            "amount": 100,
+            "kind": "tip"
+          },
           {
             "type": "meter",
             "meter": "riderIntegrity",
@@ -155,9 +234,19 @@
         "id": "police",
         "labelKey": "encounter.phone_left.choice.police",
         "effects": [
-          { "type": "time", "min": 5 },
-          { "type": "relationship", "characterId": "char_morshed", "delta": 10 },
-          { "type": "localTrust", "delta": 8 },
+          {
+            "type": "time",
+            "min": 5
+          },
+          {
+            "type": "relationship",
+            "characterId": "char_morshed",
+            "delta": 10
+          },
+          {
+            "type": "localTrust",
+            "delta": 8
+          },
           {
             "type": "meter",
             "meter": "riderIntegrity",
@@ -171,8 +260,16 @@
         "id": "keep",
         "labelKey": "encounter.phone_left.choice.keep",
         "effects": [
-          { "type": "flag", "key": "kept_lost_phone", "value": true },
-          { "type": "money", "amount": 1500, "kind": "tip" },
+          {
+            "type": "flag",
+            "key": "kept_lost_phone",
+            "value": true
+          },
+          {
+            "type": "money",
+            "amount": 1500,
+            "kind": "tip"
+          },
           {
             "type": "meter",
             "meter": "riderIntegrity",

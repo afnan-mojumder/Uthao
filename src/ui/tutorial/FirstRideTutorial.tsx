@@ -62,8 +62,8 @@ const TUTORIAL_STEP_NUM: Partial<Record<TutorialStep, number>> = {
   bike_inspection: 4,
   tea_stall: 5,
   open_app: 6,
-  negotiation: 7,
-  receipt: 8,
+  negotiation: 8,
+  receipt: 10,
 };
 
 function TutorialHeader({
@@ -107,7 +107,7 @@ function TutorialHeader({
               fontWeight: 700,
             }}
           >
-            {localDigits(stepNum)}/{localDigits(8)}
+            {localDigits(stepNum)}/{localDigits(10)}
           </span>
         )}
       </div>

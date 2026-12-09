@@ -606,5 +606,13 @@
   "hud.status.available": "Available",
   "save.auto_protected": "Auto Only",
   "mission.failed_impossible": "Mission missed: {mission}. \"{objective}\" can no longer be completed. The story goes on without it.",
-  "mission.failed_deadline": "Mission missed: {mission}. \"{objective}\" was not done in time. The story goes on without it."
+  "mission.failed_deadline": "Mission missed: {mission}. \"{objective}\" was not done in time. The story goes on without it.",
+  "karma.gridlock_side_streets": "Cut through side streets in a jam",
+  "karma.hospital_free": "Took an emergency passenger to hospital free",
+  "karma.hospital_fair": "Took an emergency passenger to hospital",
+  "karma.hospital_called": "Called an ambulance for a stranger",
+  "karma.hospital_walked_on": "Rode past a medical emergency",
+  "karma.promise_kept": "Kept a promise to a regular",
+  "karma.promise_broken": "Broke a promise to a regular for quick money",
+  "karma.regular_apologized": "Apologized to a regular"
 }

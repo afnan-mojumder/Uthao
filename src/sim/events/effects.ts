@@ -194,6 +194,12 @@ export function applyEffect(effect: Effect, ctx: EffectContext): void {
       break;
     }
 
+    case 'promise': {
+      if (effect.outcome === 'kept') ctx.gameManager.reputationSystem.recordPromiseKept();
+      else ctx.gameManager.reputationSystem.recordPromiseBroken();
+      break;
+    }
+
     case 'route': {
       if (effect.action === 'avoid') {
         ctx.avoidSegments?.add(effect.ref);

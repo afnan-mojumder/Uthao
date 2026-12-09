@@ -7,7 +7,9 @@
       "hasPassenger": true,
       "minTripDistanceM": 30,
       "passengerLocalKnowledgeMin": 0.5,
-      "tags": ["market"]
+      "tags": [
+        "market"
+      ]
     },
     "presentation": "inline",
     "weight": 10,
@@ -19,10 +21,23 @@
         "id": "follow",
         "labelKey": "encounter.market_detour.choice.follow",
         "effects": [
-          { "type": "route", "action": "forceVia", "ref": "market" },
-          { "type": "time", "min": 5 },
-          { "type": "mood", "delta": 0.1 },
-          { "type": "trust", "delta": 5 }
+          {
+            "type": "route",
+            "action": "forceVia",
+            "ref": "market"
+          },
+          {
+            "type": "time",
+            "min": 5
+          },
+          {
+            "type": "mood",
+            "delta": 0.1
+          },
+          {
+            "type": "trust",
+            "delta": 5
+          }
         ]
       },
       {
@@ -32,8 +47,14 @@
           "minTrust": 40
         },
         "effects": [
-          { "type": "mood", "delta": 0 },
-          { "type": "trust", "delta": 2 }
+          {
+            "type": "mood",
+            "delta": 0
+          },
+          {
+            "type": "trust",
+            "delta": 2
+          }
         ]
       },
       {
@@ -43,17 +64,33 @@
           "maxTrust": 39
         },
         "effects": [
-          { "type": "mood", "delta": -0.1 },
-          { "type": "trust", "delta": -2 }
+          {
+            "type": "mood",
+            "delta": -0.1
+          },
+          {
+            "type": "trust",
+            "delta": -2
+          }
         ]
       },
       {
         "id": "own_route",
         "labelKey": "encounter.market_detour.choice.own",
         "effects": [
-          { "type": "mood", "delta": -0.15 },
-          { "type": "trust", "delta": -5 },
-          { "type": "flag", "key": "market_detour_ignored", "value": true }
+          {
+            "type": "mood",
+            "delta": -0.15
+          },
+          {
+            "type": "trust",
+            "delta": -5
+          },
+          {
+            "type": "flag",
+            "key": "market_detour_ignored",
+            "value": true
+          }
         ]
       }
     ]
@@ -65,7 +102,10 @@
       "phase": "onTrip",
       "hasPassenger": true,
       "minTripDistanceM": 30,
-      "weather": ["lightRain", "heavyRain"]
+      "weather": [
+        "lightRain",
+        "heavyRain"
+      ]
     },
     "presentation": "inline",
     "weight": 12,
@@ -77,26 +117,51 @@
         "id": "cautious",
         "labelKey": "encounter.sudden_rain.choice.cautious",
         "effects": [
-          { "type": "time", "min": 4 },
-          { "type": "mood", "delta": 0.05 },
-          { "type": "trust", "delta": 3 }
+          {
+            "type": "time",
+            "min": 4
+          },
+          {
+            "type": "mood",
+            "delta": 0.05
+          },
+          {
+            "type": "trust",
+            "delta": 3
+          }
         ]
       },
       {
         "id": "shelter",
         "labelKey": "encounter.sudden_rain.choice.shelter",
         "effects": [
-          { "type": "time", "min": 12 },
-          { "type": "mood", "delta": -0.15 }
+          {
+            "type": "time",
+            "min": 12
+          },
+          {
+            "type": "mood",
+            "delta": -0.15
+          }
         ]
       },
       {
         "id": "push_fast",
         "labelKey": "encounter.sudden_rain.choice.push_fast",
         "effects": [
-          { "type": "time", "min": -2 },
-          { "type": "injury", "severity": 10 },
-          { "type": "money", "amount": 30, "kind": "tip" }
+          {
+            "type": "time",
+            "min": -2
+          },
+          {
+            "type": "injury",
+            "severity": 10
+          },
+          {
+            "type": "money",
+            "amount": 30,
+            "kind": "tip"
+          }
         ]
       }
     ]
@@ -108,7 +173,10 @@
       "phase": "onTrip",
       "hasPassenger": true,
       "minTripDistanceM": 30,
-      "requiresAnchorKind": ["market", "teaStall"]
+      "requiresAnchorKind": [
+        "market",
+        "teaStall"
+      ]
     },
     "presentation": "inline",
     "weight": 8,
@@ -120,10 +188,22 @@
         "id": "agree",
         "labelKey": "encounter.extra_stop.choice.agree",
         "effects": [
-          { "type": "time", "min": 4 },
-          { "type": "mood", "delta": 0.15 },
-          { "type": "rating", "delta": 0.1 },
-          { "type": "trust", "delta": 4 },
+          {
+            "type": "time",
+            "min": 4
+          },
+          {
+            "type": "mood",
+            "delta": 0.15
+          },
+          {
+            "type": "rating",
+            "delta": 0.1
+          },
+          {
+            "type": "trust",
+            "delta": 4
+          },
           {
             "type": "meter",
             "meter": "publicReputation",
@@ -136,16 +216,29 @@
         "id": "fee",
         "labelKey": "encounter.extra_stop.choice.fee",
         "effects": [
-          { "type": "time", "min": 3 },
-          { "type": "money", "amount": 30, "kind": "fare" },
-          { "type": "mood", "delta": -0.05 }
+          {
+            "type": "time",
+            "min": 3
+          },
+          {
+            "type": "money",
+            "amount": 30,
+            "kind": "fare"
+          },
+          {
+            "type": "mood",
+            "delta": -0.05
+          }
         ]
       },
       {
         "id": "refuse",
         "labelKey": "encounter.extra_stop.choice.refuse",
         "effects": [
-          { "type": "mood", "delta": -0.1 }
+          {
+            "type": "mood",
+            "delta": -0.1
+          }
         ]
       }
     ]
@@ -168,10 +261,23 @@
         "id": "speed",
         "labelKey": "encounter.urgent_exam.choice.speed",
         "effects": [
-          { "type": "time", "min": -3 },
-          { "type": "money", "amount": 50, "kind": "tip" },
-          { "type": "mood", "delta": 0.2 },
-          { "type": "localTrust", "delta": 2 },
+          {
+            "type": "time",
+            "min": -3
+          },
+          {
+            "type": "money",
+            "amount": 50,
+            "kind": "tip"
+          },
+          {
+            "type": "mood",
+            "delta": 0.2
+          },
+          {
+            "type": "localTrust",
+            "delta": 2
+          },
           {
             "type": "meter",
             "meter": "safetyRecord",
@@ -184,15 +290,30 @@
         "id": "steady",
         "labelKey": "encounter.urgent_exam.choice.steady",
         "effects": [
-          { "type": "mood", "delta": 0.05 }
+          {
+            "type": "mood",
+            "delta": 0.05
+          },
+          {
+            "type": "flag",
+            "key": "pressuredSpeeding",
+            "value": "refused"
+          }
         ]
       },
       {
         "id": "refuse",
         "labelKey": "encounter.urgent_exam.choice.refuse",
         "effects": [
-          { "type": "mood", "delta": -0.15 },
-          { "type": "flag", "key": "pressuredSpeeding", "value": "refused" },
+          {
+            "type": "mood",
+            "delta": -0.15
+          },
+          {
+            "type": "flag",
+            "key": "pressuredSpeeding",
+            "value": "refused"
+          },
           {
             "type": "meter",
             "meter": "safetyRecord",
@@ -210,7 +331,9 @@
       "phase": "onTrip",
       "hasPassenger": true,
       "minTripDistanceM": 30,
-      "requiresRoadEventKind": ["stalled_vehicle"]
+      "requiresRoadEventKind": [
+        "stalled_vehicle"
+      ]
     },
     "weight": 8,
     "cooldownMin": 60,
@@ -221,8 +344,14 @@
         "id": "sidewalk",
         "labelKey": "encounter.bus_block.choice.sidewalk",
         "effects": [
-          { "type": "injury", "severity": 5 },
-          { "type": "mood", "delta": 0.1 },
+          {
+            "type": "injury",
+            "severity": 5
+          },
+          {
+            "type": "mood",
+            "delta": 0.1
+          },
           {
             "type": "meter",
             "meter": "safetyRecord",
@@ -241,8 +370,14 @@
         "id": "wait",
         "labelKey": "encounter.bus_block.choice.wait",
         "effects": [
-          { "type": "time", "min": 6 },
-          { "type": "mood", "delta": -0.05 },
+          {
+            "type": "time",
+            "min": 6
+          },
+          {
+            "type": "mood",
+            "delta": -0.05
+          },
           {
             "type": "meter",
             "meter": "safetyRecord",
@@ -255,8 +390,14 @@
         "id": "honk",
         "labelKey": "encounter.bus_block.choice.honk",
         "effects": [
-          { "type": "time", "min": 2 },
-          { "type": "mood", "delta": 0.05 }
+          {
+            "type": "time",
+            "min": 2
+          },
+          {
+            "type": "mood",
+            "delta": 0.05
+          }
         ]
       }
     ]
@@ -268,7 +409,11 @@
       "phase": "onTrip",
       "hasPassenger": true,
       "minTripDistanceM": 30,
-      "requiresAnchorKind": ["pharmacy", "hospital", "market"]
+      "requiresAnchorKind": [
+        "pharmacy",
+        "hospital",
+        "market"
+      ]
     },
     "presentation": "inline",
     "weight": 8,
@@ -280,20 +425,46 @@
         "id": "fee",
         "labelKey": "encounter.wait_errand.choice.fee",
         "effects": [
-          { "type": "time", "min": 5 },
-          { "type": "money", "amount": 30, "kind": "fare" },
-          { "type": "mood", "delta": 0.1 }
+          {
+            "type": "time",
+            "min": 5
+          },
+          {
+            "type": "money",
+            "amount": 30,
+            "kind": "fare"
+          },
+          {
+            "type": "mood",
+            "delta": 0.1
+          }
         ]
       },
       {
         "id": "free",
         "labelKey": "encounter.wait_errand.choice.free",
         "effects": [
-          { "type": "time", "min": 5 },
-          { "type": "mood", "delta": 0.2 },
-          { "type": "rating", "delta": 0.2 },
-          { "type": "trust", "delta": 4 },
-          { "type": "relationship", "characterId": "char_rahim", "delta": 5 },
+          {
+            "type": "time",
+            "min": 5
+          },
+          {
+            "type": "mood",
+            "delta": 0.2
+          },
+          {
+            "type": "rating",
+            "delta": 0.2
+          },
+          {
+            "type": "trust",
+            "delta": 4
+          },
+          {
+            "type": "relationship",
+            "characterId": "char_rahim",
+            "delta": 5
+          },
           {
             "type": "meter",
             "meter": "riderIntegrity",
@@ -314,8 +485,85 @@
         "id": "end",
         "labelKey": "encounter.wait_errand.choice.end",
         "effects": [
-          { "type": "endTrip", "paid": true },
-          { "type": "mood", "delta": -0.05 }
+          {
+            "type": "endTrip",
+            "paid": true
+          },
+          {
+            "type": "mood",
+            "delta": -0.05
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "enc_rush_gridlock",
+    "category": "route",
+    "trigger": {
+      "phase": "onTrip",
+      "hasPassenger": true,
+      "minTripDistanceM": 30,
+      "chapter": 2,
+      "hours": [
+        7,
+        10
+      ]
+    },
+    "presentation": "inline",
+    "weight": 10,
+    "cooldownMin": 120,
+    "oncePerDay": false,
+    "lineKey": "encounter.rush_gridlock.title",
+    "choices": [
+      {
+        "id": "wait_it_out",
+        "labelKey": "encounter.rush_gridlock.choice.wait_it_out",
+        "effects": [
+          {
+            "type": "time",
+            "min": 18
+          },
+          {
+            "type": "money",
+            "amount": -30,
+            "kind": "fuel"
+          },
+          {
+            "type": "mood",
+            "delta": -0.1
+          },
+          {
+            "type": "flag",
+            "key": "profit_lesson_done",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "side_streets",
+        "labelKey": "encounter.rush_gridlock.choice.side_streets",
+        "effects": [
+          {
+            "type": "time",
+            "min": 9
+          },
+          {
+            "type": "money",
+            "amount": -20,
+            "kind": "fuel"
+          },
+          {
+            "type": "meter",
+            "meter": "safetyRecord",
+            "delta": -2,
+            "reasonKey": "karma.gridlock_side_streets"
+          },
+          {
+            "type": "flag",
+            "key": "profit_lesson_done",
+            "value": true
+          }
         ]
       }
     ]

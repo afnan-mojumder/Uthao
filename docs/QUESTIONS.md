@@ -47,3 +47,7 @@ Please have a native speaker review the following files for natural colloquial D
 - [x] @afnan: T9.21 bn `career_choice_prototype_notice` (data/dialogue/bn/endings.json) is first-draft Bangla; native review needed. (resolved in P7.2)
 - [x] @afnan: T9.16 bn strings for menu.new_career_confirm* are first-draft Bangla; native review needed. (resolved in P7.2)
 - [x] @afnan: T9.26 bn `settings.reduce_motion` and `settings.colorblind_route` (data/dialogue/bn/ui.json) are first-draft Bangla; native review needed. (resolved in P7.2: verified `settings.reduce_motion`, `settings.colorblind_route`, and `settings.high_contrast` in `data/dialogue/bn/ui.json`)
+
+## T11.2 Campaign content Bangla needs native review
+- [ ] @afnan: T11.2 new first-draft Bangla in `data/dialogue/bn/encounters.json`: `encounter.rush_gridlock.*`, `encounter.hospital_emergency.*`, `encounter.regular_remembers_warm.*`, `encounter.regular_remembers_cool.*`, `encounter.m5_linked_conflict.*`, `encounter.mintu_tip.*` (including `.outcome.busy` and `.outcome.wrong`). Native review needed for tone and dialect (Mintu's lines especially).
+- [ ] @afnan: T11.2 new first-draft Bangla in `data/dialogue/bn/ui.json`: `karma.gridlock_side_streets`, `karma.hospital_free`, `karma.hospital_fair`, `karma.hospital_called`, `karma.hospital_walked_on`, `karma.promise_kept`, `karma.promise_broken`, `karma.regular_apologized`; and rewritten `obj_m3_hospital_flag_desc` in `data/dialogue/bn/missions.json`. Native review needed.

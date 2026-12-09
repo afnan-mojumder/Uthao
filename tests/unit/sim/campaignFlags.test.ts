@@ -53,10 +53,10 @@ describe('campaign objectives completed through real encounter choices', () => {
     expect(objectiveDone(gm, 'm3_faster_bhai', 'obj_m3_pressure_flag')).toBe(true);
   });
 
-  it('Chapter 3: waiving the fare completes the hospital run flag', () => {
+  it('Chapter 3: the hospital emergency encounter completes the hospital run flag', () => {
     const gm = newGame(['m3_hospital_run']);
 
-    resolve(gm, 'enc_vendor_discount', 'grant');
+    resolve(gm, 'enc_hospital_emergency', 'rush_free');
 
     expect(objectiveDone(gm, 'm3_hospital_run', 'obj_m3_hospital_flag')).toBe(true);
   });

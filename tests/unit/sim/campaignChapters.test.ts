@@ -388,7 +388,7 @@ describe('Campaign Chapters 2–6, Side Missions, and Endless Mode (T5.4)', () =
     expect(gm.missionManager.isMissionActive('m3_hospital_run')).toBe(true);
     const dhanbaghHospital = network.getPois().find((p) => p.kind === 'hospital' && network.getNodeDistrict(p.nodeId) === 'dhanbagh')!;
     completeLiveRide('art_n_1', dhanbaghHospital.nodeId, { fare: 250 });
-    resolveEnc('enc_vendor_discount', 'grant');
+    resolveEnc('enc_hospital_emergency', 'rush_free');
     expect(gm.missionManager.isMissionCompleted('m3_hospital_run')).toBe(true);
     expect(gm.story.currentChapter).toBe(4);
 

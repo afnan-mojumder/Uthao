@@ -317,6 +317,10 @@ export const BaseEffectSchema = z.discriminatedUnion('type', [
     value: z.union([z.boolean(), z.number(), z.string()]),
   }),
   z.object({
+    type: z.literal('promise'),
+    outcome: z.enum(['kept', 'broken']),
+  }),
+  z.object({
     type: z.literal('route'),
     action: z.enum(['avoid', 'forceVia', 'closeSegment']),
     ref: z.string(),

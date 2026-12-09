@@ -14,23 +14,42 @@
         "id": "accept",
         "labelKey": "encounter.regular_direct_call.choice.accept",
         "effects": [
-          { "type": "flag", "key": "direct_trip_accepted", "value": true },
-          { "type": "money", "amount": 150, "kind": "fare" },
-          { "type": "relationship", "characterId": "char_tanvir", "delta": 5 }
+          {
+            "type": "flag",
+            "key": "direct_trip_accepted",
+            "value": true
+          },
+          {
+            "type": "money",
+            "amount": 150,
+            "kind": "fare"
+          },
+          {
+            "type": "relationship",
+            "characterId": "char_tanvir",
+            "delta": 5
+          }
         ]
       },
       {
         "id": "decline",
         "labelKey": "encounter.regular_direct_call.choice.decline",
         "effects": [
-          { "type": "mood", "delta": 0 }
+          {
+            "type": "mood",
+            "delta": 0
+          }
         ]
       },
       {
         "id": "mintu",
         "labelKey": "encounter.regular_direct_call.choice.mintu",
         "effects": [
-          { "type": "relationship", "characterId": "char_mintu", "delta": 3 }
+          {
+            "type": "relationship",
+            "characterId": "char_mintu",
+            "delta": 3
+          }
         ]
       }
     ]
@@ -50,16 +69,403 @@
         "id": "accept",
         "labelKey": "encounter.friend_package.choice.accept",
         "effects": [
-          { "type": "time", "min": 12 },
-          { "type": "money", "amount": 120, "kind": "fare" },
-          { "type": "relationship", "characterId": "char_mintu", "delta": 5 }
+          {
+            "type": "time",
+            "min": 12
+          },
+          {
+            "type": "money",
+            "amount": 120,
+            "kind": "fare"
+          },
+          {
+            "type": "relationship",
+            "characterId": "char_mintu",
+            "delta": 5
+          }
         ]
       },
       {
         "id": "decline",
         "labelKey": "encounter.friend_package.choice.decline",
         "effects": [
-          { "type": "mood", "delta": 0 }
+          {
+            "type": "mood",
+            "delta": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "enc_hospital_emergency",
+    "category": "passenger",
+    "trigger": {
+      "phase": "roaming",
+      "chapter": 3,
+      "notFlags": {
+        "hospital_emergency_handled": true
+      }
+    },
+    "weight": 14,
+    "cooldownMin": 120,
+    "oncePerDay": false,
+    "lineKey": "encounter.hospital_emergency.title",
+    "choices": [
+      {
+        "id": "rush_free",
+        "labelKey": "encounter.hospital_emergency.choice.rush_free",
+        "effects": [
+          {
+            "type": "time",
+            "min": 14
+          },
+          {
+            "type": "localTrust",
+            "delta": 8
+          },
+          {
+            "type": "meter",
+            "meter": "riderIntegrity",
+            "delta": 6,
+            "reasonKey": "karma.hospital_free"
+          },
+          {
+            "type": "flag",
+            "key": "helpedHospitalFree",
+            "value": true
+          },
+          {
+            "type": "flag",
+            "key": "hospital_emergency_handled",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "rush_fair",
+        "labelKey": "encounter.hospital_emergency.choice.rush_fair",
+        "effects": [
+          {
+            "type": "time",
+            "min": 14
+          },
+          {
+            "type": "money",
+            "amount": 180,
+            "kind": "fare"
+          },
+          {
+            "type": "meter",
+            "meter": "riderIntegrity",
+            "delta": 2,
+            "reasonKey": "karma.hospital_fair"
+          },
+          {
+            "type": "flag",
+            "key": "hospital_emergency_handled",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "call_ambulance",
+        "labelKey": "encounter.hospital_emergency.choice.call_ambulance",
+        "effects": [
+          {
+            "type": "time",
+            "min": 6
+          },
+          {
+            "type": "meter",
+            "meter": "publicReputation",
+            "delta": 2,
+            "reasonKey": "karma.hospital_called"
+          },
+          {
+            "type": "flag",
+            "key": "hospital_emergency_handled",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "walk_on",
+        "labelKey": "encounter.hospital_emergency.choice.walk_on",
+        "kind": "neutral",
+        "effects": [
+          {
+            "type": "meter",
+            "meter": "publicReputation",
+            "delta": -3,
+            "reasonKey": "karma.hospital_walked_on"
+          },
+          {
+            "type": "flag",
+            "key": "hospital_emergency_declined",
+            "value": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "enc_regular_remembers_warm",
+    "category": "passenger",
+    "trigger": {
+      "phase": "roaming",
+      "chapter": [
+        5,
+        6
+      ],
+      "flags": {
+        "helpedHospitalFree": true
+      },
+      "notFlags": {
+        "regular_remembers_warm_seen": true
+      }
+    },
+    "weight": 12,
+    "cooldownMin": 240,
+    "oncePerDay": true,
+    "lineKey": "encounter.regular_remembers_warm.title",
+    "choices": [
+      {
+        "id": "accept_tea",
+        "labelKey": "encounter.regular_remembers_warm.choice.accept_tea",
+        "effects": [
+          {
+            "type": "time",
+            "min": 5
+          },
+          {
+            "type": "relationship",
+            "characterId": "char_ferdousi",
+            "delta": 5
+          },
+          {
+            "type": "flag",
+            "key": "regular_remembers_warm_seen",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "wave_on",
+        "labelKey": "encounter.regular_remembers_warm.choice.wave_on",
+        "effects": [
+          {
+            "type": "flag",
+            "key": "regular_remembers_warm_seen",
+            "value": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "enc_regular_remembers_cool",
+    "category": "passenger",
+    "trigger": {
+      "phase": "roaming",
+      "chapter": [
+        5,
+        6
+      ],
+      "flags": {
+        "market_detour_ignored": true
+      },
+      "notFlags": {
+        "regular_remembers_cool_seen": true
+      }
+    },
+    "weight": 12,
+    "cooldownMin": 240,
+    "oncePerDay": true,
+    "lineKey": "encounter.regular_remembers_cool.title",
+    "choices": [
+      {
+        "id": "apologize",
+        "labelKey": "encounter.regular_remembers_cool.choice.apologize",
+        "effects": [
+          {
+            "type": "relationship",
+            "characterId": "char_tanvir",
+            "delta": 3
+          },
+          {
+            "type": "meter",
+            "meter": "riderIntegrity",
+            "delta": 2,
+            "reasonKey": "karma.regular_apologized",
+            "subjectId": "char_tanvir"
+          },
+          {
+            "type": "flag",
+            "key": "regular_remembers_cool_seen",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "shrug",
+        "labelKey": "encounter.regular_remembers_cool.choice.shrug",
+        "effects": [
+          {
+            "type": "relationship",
+            "characterId": "char_tanvir",
+            "delta": -3
+          },
+          {
+            "type": "flag",
+            "key": "regular_remembers_cool_seen",
+            "value": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "enc_m5_linked_conflict",
+    "category": "passenger",
+    "trigger": {
+      "phase": "roaming",
+      "chapter": 5,
+      "notFlags": {
+        "m5_linked_conflict_resolved": true
+      }
+    },
+    "weight": 12,
+    "cooldownMin": 240,
+    "oncePerDay": false,
+    "lineKey": "encounter.m5_linked_conflict.title",
+    "choices": [
+      {
+        "id": "keep_promise",
+        "labelKey": "encounter.m5_linked_conflict.choice.keep_promise",
+        "effects": [
+          {
+            "type": "time",
+            "min": 10
+          },
+          {
+            "type": "relationship",
+            "characterId": "char_ferdousi",
+            "delta": 10
+          },
+          {
+            "type": "meter",
+            "meter": "publicReputation",
+            "delta": 3,
+            "reasonKey": "karma.promise_kept",
+            "subjectId": "char_ferdousi"
+          },
+          {
+            "type": "promise",
+            "outcome": "kept"
+          },
+          {
+            "type": "flag",
+            "key": "m5_linked_conflict_resolved",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "break_promise",
+        "labelKey": "encounter.m5_linked_conflict.choice.break_promise",
+        "kind": "neutral",
+        "effects": [
+          {
+            "type": "money",
+            "amount": 250,
+            "kind": "fare"
+          },
+          {
+            "type": "relationship",
+            "characterId": "char_ferdousi",
+            "delta": -15
+          },
+          {
+            "type": "meter",
+            "meter": "riderIntegrity",
+            "delta": -6,
+            "reasonKey": "karma.promise_broken",
+            "subjectId": "char_ferdousi"
+          },
+          {
+            "type": "promise",
+            "outcome": "broken"
+          },
+          {
+            "type": "flag",
+            "key": "m5_linked_conflict_resolved",
+            "value": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "enc_mintu_tip",
+    "category": "passenger",
+    "trigger": {
+      "phase": "roaming"
+    },
+    "weight": 7,
+    "cooldownMin": 240,
+    "oncePerDay": false,
+    "lineKey": "encounter.mintu_tip.title",
+    "choices": [
+      {
+        "id": "follow_tip",
+        "labelKey": "encounter.mintu_tip.choice.follow_tip",
+        "effects": [
+          {
+            "type": "outcome",
+            "table": [
+              {
+                "weight": 65,
+                "lineKey": "encounter.mintu_tip.outcome.busy",
+                "effects": [
+                  {
+                    "type": "time",
+                    "min": 10
+                  },
+                  {
+                    "type": "money",
+                    "amount": 90,
+                    "kind": "fare"
+                  }
+                ]
+              },
+              {
+                "weight": 35,
+                "lineKey": "encounter.mintu_tip.outcome.wrong",
+                "effects": [
+                  {
+                    "type": "time",
+                    "min": 20
+                  },
+                  {
+                    "type": "money",
+                    "amount": -25,
+                    "kind": "fuel"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ignore",
+        "labelKey": "encounter.mintu_tip.choice.ignore",
+        "effects": [
+          {
+            "type": "mood",
+            "delta": 0
+          }
         ]
       }
     ]

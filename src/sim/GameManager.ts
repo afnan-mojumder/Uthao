@@ -461,9 +461,15 @@ export class GameManager {
       this.isNavigating = true;
     });
 
-    this.bus.on('ride/completed', () => {
+    this.bus.on('ride/completed', (ev) => {
       this.todayCompletedRides++;
       this.isNavigating = false;
+      // A named passenger's trust follows how the trip went: a crash costs it, a well-rated reliable trip earns it.
+      if (ev.passengerCharacterId) {
+        const rating = ev.receipt.rating;
+        const delta = ev.crashed ? -6 : rating !== null && rating >= 4 ? 2 : rating !== null && rating <= 2 ? -3 : 0;
+        if (delta !== 0) this.reputationSystem.changePassengerTrust(ev.passengerCharacterId, delta);
+      }
     });
 
     this.bus.on('ride/cancelled', ({ requestId }) => {
@@ -1217,6 +1223,10 @@ export class GameManager {
           kind,
           amount: -amount,
         });
+        // Ma notices when the household is paid: more for a bigger share, never more than +5 at once.
+        if (kind === 'family') {
+          this.reputationSystem.changeRelationship('char_ma', Math.min(5, Math.ceil(amount / 200)));
+        }
         this.syncEconomy();
         this.emitDaySummaryIfEnded();
         return { success: true };
