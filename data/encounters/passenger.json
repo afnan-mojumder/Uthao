@@ -378,7 +378,7 @@
         "effects": [
           {
             "type": "spawnRequest",
-            "templateId": "app"
+            "templateId": "street"
           },
           {
             "type": "relationship",

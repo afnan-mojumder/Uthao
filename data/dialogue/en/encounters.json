@@ -123,6 +123,6 @@
   "encounter.mintu_tip.title": "Mintu texts: 'Dost, big crowd at the Fulgate bus stand right now. Go go!'",
   "encounter.mintu_tip.choice.follow_tip": "Trust Mintu and ride over (about 10-20 min, ৳25 of fuel)",
   "encounter.mintu_tip.choice.ignore": "Stay where you are",
-  "encounter.mintu_tip.outcome.busy": "Mintu was right. A passenger flags you down at the stand and you take a new ride.",
+  "encounter.mintu_tip.outcome.busy": "Mintu was right. There are passengers here, and a new ride offer comes in.",
   "encounter.mintu_tip.outcome.wrong": "Mintu got it wrong this time. The crowd had gone and you lost 20 minutes and the fuel."
 }
