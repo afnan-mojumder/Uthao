@@ -153,6 +153,16 @@ export class EconomyManager {
     if (this.settled.has(s.requestId)) return null;
     this.settled.add(s.requestId);
 
+    // Accident costs posted while the trip ran are already on the ledger under this requestId;
+    // fold them into the receipt (without re-posting) so net + fuelCost still equals the ledger sum.
+    let paidCompensation = 0;
+    let paidMedical = 0;
+    for (const t of this.ledger) {
+      if (t.requestId !== s.requestId) continue;
+      if (t.kind === 'compensation') paidCompensation -= t.amount;
+      else if (t.kind === 'medical') paidMedical -= t.amount;
+    }
+
     const r = buildReceipt({
       requestId: s.requestId,
       fare: s.fare,
@@ -160,9 +170,9 @@ export class EconomyManager {
       bonus: s.bonus,
       bookingType: s.bookingType,
       fuelLiters: s.fuelLiters,
-      otherCosts: s.otherCosts,
+      otherCosts: s.otherCosts + paidMedical,
       penalties: s.penalties,
-      compensation: s.compensation,
+      compensation: s.compensation + paidCompensation,
       durationMin: s.durationMin,
       distanceKm: s.distanceKm,
       rating: s.rating,
@@ -174,9 +184,9 @@ export class EconomyManager {
       ['tip', r.tip],
       ['bonus', r.bonus],
       ['commission', -r.commission],
-      ['maintenance', -r.otherCosts],
+      ['maintenance', -(r.otherCosts - paidMedical)],
       ['fine', -r.penalties],
-      ['compensation', -r.compensation],
+      ['compensation', -(r.compensation - paidCompensation)],
     ];
     for (const [kind, amount] of rows) {
       if (amount === 0) continue;

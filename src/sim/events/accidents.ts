@@ -14,7 +14,16 @@ export interface AccidentContext {
   witnesses?: number;
   speeding?: boolean;
   wrongWay?: boolean;
+  /** Posted limit on the road where it happened; speeding is derived from it when `speeding` is unset. */
+  speedLimitKmh?: number;
+  /** A traffic infraction was recorded in the 5 s before the impact. */
+  recentInfraction?: boolean;
+  /** Brake condition 0..100; worn brakes add to the rider's share. */
+  brakeCondition?: number;
 }
+
+/** At or above this share the rider owes the other party compensation (MASTER §13). */
+export const ACCIDENT_FAULT_THRESHOLD = 0.4;
 
 export interface AccidentReport {
   id: string;
@@ -76,6 +85,9 @@ export function assessAccident(
     bikeDamage = Math.round(clamp(relSpeed * 0.75, 25, 55));
   }
 
+  const speeding =
+    ctx.speeding ?? (ctx.speedLimitKmh !== undefined && bikeSpeed > ctx.speedLimitKmh + 8);
+  const wornBrakes = (ctx.brakeCondition ?? 100) < 30;
   let responsibility: number;
   if (otherParty) {
     if (bikeSpeed <= 2 && !ctx.wrongWay) {
@@ -84,8 +96,10 @@ export function assessAccident(
     } else {
       const baseShare = bikeSpeed / Math.max(1, bikeSpeed + otherSpeed);
       let adj = baseShare;
-      if (ctx.speeding) adj += 0.2;
+      if (speeding) adj += 0.2;
       if (ctx.wrongWay) adj += 0.2;
+      if (ctx.recentInfraction) adj += 0.15;
+      if (wornBrakes) adj += 0.1;
       if (wet) adj -= 0.1;
       responsibility = Math.round(clamp(adj, 0.1, 1.0) * 100) / 100;
     }
@@ -93,7 +107,9 @@ export function assessAccident(
     let staticFault = 0.85;
     if (wet) staticFault -= 0.1;
     if (ctx.bikeCondition < 30) staticFault -= 0.1;
-    if (ctx.speeding) staticFault += 0.1;
+    if (speeding) staticFault += 0.1;
+    if (ctx.recentInfraction) staticFault += 0.05;
+    if (wornBrakes) staticFault += 0.05;
     responsibility = Math.round(clamp(staticFault, 0.5, 1.0) * 100) / 100;
   }
 

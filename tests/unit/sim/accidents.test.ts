@@ -164,7 +164,7 @@ describe('Accidents & Passenger Safety (P4.5 / T10.4)', () => {
     expect(started).toEqual([]);
   });
 
-  it('high-speed static crash interrupts via RideManager.interrupt(), charges compensation, and resumes via resumeTrip()', () => {
+  it('high-speed crash into another vehicle (rider at fault) interrupts, charges compensation, and resumes via resumeTrip()', () => {
     const { gm, session } = makeActiveRideSession();
     gm.economyManager.cash = 1000;
     gm.economy.cash = 1000;
@@ -172,11 +172,11 @@ describe('Accidents & Passenger Safety (P4.5 / T10.4)', () => {
     const txs: Array<{ kind: string; amount: number }> = [];
     gm.bus.on('economy/transaction', ({ tx }) => txs.push({ kind: tx.kind, amount: tx.amount }));
 
-    // Moderate high-speed static crash (32 km/h -> moderate severity, non-serious injury)
+    // Moderate high-speed crash into another vehicle (32 km/h -> moderate severity, rider at fault)
     gm.bus.emit('bike/collision', {
       severity: 'crash',
       relSpeedKmh: 32,
-      otherKind: 'static',
+      otherKind: 'traffic',
       otherParty: true,
       bikeSpeedKmh: 32,
       otherSpeedKmh: 0,
@@ -312,7 +312,7 @@ describe('Accidents & Passenger Safety (P4.5 / T10.4)', () => {
     gm.bus.emit('bike/collision', {
       severity: 'crash',
       relSpeedKmh: 32,
-      otherKind: 'static',
+      otherKind: 'traffic',
       otherParty: true,
       bikeSpeedKmh: 32,
       otherSpeedKmh: 0,
@@ -342,5 +342,168 @@ describe('Accidents & Passenger Safety (P4.5 / T10.4)', () => {
     });
     expect(res.success).toBe(true);
     expect(session.ride.getTripState()).toBe('EnRouteToDestination');
+  });
+
+  it('bump at low speed is minor, offers a quick recovery and the trip can resume', () => {
+    const minor = assessAccident(
+      { severity: 'bump', relSpeedKmh: 12, otherKind: 'traffic', otherParty: true, bikeSpeedKmh: 12, otherSpeedKmh: 0 },
+      { bikeSpeedKmh: 12, hasPassenger: true, wet: false, bikeCondition: 90 }
+    );
+    expect(minor.severity).toBe('minor');
+    expect(minor.riderInjury).toBe(0);
+    expect(minor.passengerInjury).toBe(0);
+
+    const { gm, session } = makeActiveRideSession();
+    gm.bus.emit('bike/collision', { severity: 'bump', relSpeedKmh: 12, otherKind: 'traffic', otherParty: true });
+    expect(session.ride.getTripState()).toBe('EnRouteToDestination');
+    expect(gm.eventDirector.activeEncounter).toBeNull();
+    expect(gm.dispatch({ type: 'recoverBike' }).success).toBe(true);
+    expect(session.ride.getTripState()).toBe('EnRouteToDestination');
+  });
+
+  it('a high-speed crash stops the bike, shows status and interrupts the trip', () => {
+    const { gm, session } = makeActiveRideSession();
+    session.bike.speed = 9;
+    gm.bus.emit('bike/collision', {
+      severity: 'crash', relSpeedKmh: 32, otherKind: 'traffic', otherParty: true, bikeSpeedKmh: 32, otherSpeedKmh: 0,
+    });
+    expect(session.ride.getTripState()).toBe('EmergencyInterrupted');
+    // status: the card is open on the real encounter and the flags it reads are set
+    expect(gm.eventDirector.activeEncounter?.encounterId).toBe('enc_accident_aftermath');
+    expect(gm.story.branchFlags['accidentSeverity']).toBe('moderate');
+    // the bike is stopped at the moment of impact (MASTER 13 step 1)
+    expect(session.bike.speed).toBe(0);
+  });
+
+  it('an NPC-fault collision gives low responsibility and no compensation demand', () => {
+    const { gm, session } = makeActiveRideSession();
+    gm.economyManager.cash = 1000;
+    gm.economy.cash = 1000;
+    gm.bus.emit('bike/collision', {
+      severity: 'crash', relSpeedKmh: 38, otherKind: 'traffic', otherParty: true, bikeSpeedKmh: 0, otherSpeedKmh: 38,
+    });
+    expect(gm.story.branchFlags['accidentResponsibility'] as number).toBeLessThanOrEqual(0.2);
+    const enc = gm.eventDirector.activeEncounter;
+    expect(enc?.encounterId).toBe('enc_accident_npc_fault');
+    const ids = enc!.choices.map((c) => c.id);
+    expect(ids).not.toContain('check_and_settle');
+    expect(ids).not.toContain('flee_scene');
+    const txs: string[] = [];
+    gm.bus.on('economy/transaction', ({ tx }) => txs.push(tx.kind));
+    gm.dispatch({ type: 'chooseEncounterOption', instanceId: enc!.id, choiceId: 'exchange_details' });
+    expect(txs).not.toContain('compensation');
+    expect(session.ride.getTripState()).toBe('EnRouteToDestination');
+  });
+
+  it('responsibility follows speed over the limit, a recent infraction, wet road, worn brakes; never random', () => {
+    const ev = { severity: 'crash' as const, relSpeedKmh: 30, otherKind: 'traffic', otherParty: true, bikeSpeedKmh: 20, otherSpeedKmh: 30 };
+    const base = { bikeSpeedKmh: 20, otherSpeedKmh: 30, hasPassenger: false, wet: false, bikeCondition: 90 };
+    const r0 = assessAccident(ev, base).responsibility;
+    expect(assessAccident(ev, base).responsibility).toBe(r0);
+    expect(assessAccident(ev, { ...base, speedLimitKmh: 5 }).responsibility).toBeGreaterThan(r0);
+    expect(assessAccident(ev, { ...base, recentInfraction: true }).responsibility).toBeGreaterThan(r0);
+    expect(assessAccident(ev, { ...base, brakeCondition: 10 }).responsibility).toBeGreaterThan(r0);
+    expect(assessAccident(ev, { ...base, wet: true }).responsibility).toBeLessThan(r0);
+  });
+
+  it('taking responsibility costs money but reduces reputation loss vs. leaving', () => {
+    const run = (choiceId: string) => {
+      const { gm } = makeActiveRideSession();
+      gm.economyManager.cash = 1000;
+      gm.economy.cash = 1000;
+      gm.bus.emit('bike/collision', {
+        severity: 'crash', relSpeedKmh: 32, otherKind: 'traffic', otherParty: true, bikeSpeedKmh: 32, otherSpeedKmh: 0,
+      });
+      const enc = gm.eventDirector.activeEncounter!;
+      const before = gm.reputationSystem.getMeter('publicReputation');
+      const cash = gm.economyManager.cash;
+      expect(gm.dispatch({ type: 'chooseEncounterOption', instanceId: enc.id, choiceId }).success).toBe(true);
+      return {
+        repDelta: gm.reputationSystem.getMeter('publicReputation') - before,
+        spent: cash - gm.economyManager.cash,
+      };
+    };
+    const settle = run('check_and_settle');
+    const flee = run('flee_scene');
+    expect(settle.spent).toBe(300);
+    expect(flee.spent).toBe(0);
+    expect(settle.repDelta).toBeGreaterThan(flee.repDelta);
+    expect(flee.repDelta).toBeLessThan(0);
+  });
+
+  it('medical and compensation post ledger rows and appear on the receipt', () => {
+    // compensation: tagged to the trip, then folded into the receipt when the trip completes
+    const { gm, session } = makeActiveRideSession();
+    gm.economyManager.cash = 1000;
+    gm.economy.cash = 1000;
+    gm.bus.emit('bike/collision', {
+      severity: 'crash', relSpeedKmh: 32, otherKind: 'traffic', otherParty: true, bikeSpeedKmh: 32, otherSpeedKmh: 0,
+    });
+    const enc = gm.eventDirector.activeEncounter!;
+    gm.dispatch({ type: 'chooseEncounterOption', instanceId: enc.id, choiceId: 'check_and_settle' });
+    const rows = gm.economyManager.ledgerFor('req_acc_test');
+    expect(rows.some((t) => t.kind === 'compensation' && t.amount === -300)).toBe(true);
+
+    let receipt: { compensation: number; net: number; fuelCost: number } | null = null;
+    gm.bus.on('ride/completed', (e) => (receipt = e.receipt));
+    const destId = session.ride.getActiveRequest()!.destinationNodeId;
+    const dest = session.road.getNode(destId)!;
+    session.bike.x = dest.x;
+    session.bike.z = dest.z;
+    session.bike.speed = 0;
+    for (let i = 0; i < 400 && !receipt; i++) session.step({ throttle: 0, brake: 1, steer: 0 }, SIM_DT);
+    expect(receipt).not.toBeNull();
+    const r = receipt!;
+    expect(r.compensation).toBe(300);
+    const sum = gm.economyManager.ledgerFor('req_acc_test').reduce((a, t) => a + t.amount, 0);
+    expect(r.net + r.fuelCost).toBe(sum);
+
+    // medical: serious crash, posted against the trip it ended
+    const b = makeActiveRideSession({ seed: 41 });
+    b.gm.economyManager.cash = 1000;
+    b.gm.economy.cash = 1000;
+    b.gm.bus.emit('bike/collision', {
+      severity: 'crash', relSpeedKmh: 55, otherKind: 'static', otherParty: false, bikeSpeedKmh: 55, otherSpeedKmh: 0,
+    });
+    b.gm.dispatch({
+      type: 'chooseEncounterOption', instanceId: b.gm.eventDirector.activeEncounter!.id, choiceId: 'call_medical',
+    });
+    expect(
+      b.gm.economyManager.ledgerFor('req_acc_test').some((t) => t.kind === 'medical' && t.amount === -250)
+    ).toBe(true);
+  });
+
+  it('serious injury cancels or fails the trip; never continues as if nothing happened', () => {
+    for (const choiceId of ['call_medical', 'check_self_continue']) {
+      const { gm, session } = makeActiveRideSession();
+      gm.economyManager.cash = 1000;
+      gm.economy.cash = 1000;
+      gm.bus.emit('bike/collision', {
+        severity: 'crash', relSpeedKmh: 55, otherKind: 'static', otherParty: false, bikeSpeedKmh: 55, otherSpeedKmh: 0,
+      });
+      expect(session.ride.getTripState()).toBe('EmergencyInterrupted');
+      gm.dispatch({ type: 'chooseEncounterOption', instanceId: gm.eventDirector.activeEncounter!.id, choiceId });
+      expect(['Cancelled', 'Failed', 'Idle']).toContain(session.ride.getTripState());
+      expect(session.ride.getActiveRequest()).toBeNull();
+    }
+  });
+
+  it('a bad accident leaves a recovery path', () => {
+    // broke rider: medical is not offered (cannot be paid), yet the card still resolves
+    const { gm, session } = makeActiveRideSession();
+    gm.economyManager.cash = 100;
+    gm.economy.cash = 100;
+    gm.bus.emit('bike/collision', {
+      severity: 'crash', relSpeedKmh: 55, otherKind: 'static', otherParty: false, bikeSpeedKmh: 55, otherSpeedKmh: 0,
+    });
+    const enc = gm.eventDirector.activeEncounter!;
+    expect(enc.choices.length).toBeGreaterThan(0);
+    expect(enc.choices.some((c) => c.id === 'call_medical')).toBe(false);
+    gm.dispatch({ type: 'chooseEncounterOption', instanceId: enc.id, choiceId: enc.choices[0]!.id });
+    expect(session.ride.getActiveRequest()).toBeNull();
+    expect(gm.eventDirector.activeEncounter).toBeNull();
+    // the bike can be put back on the road and the rider is free to take the next ride
+    expect(gm.dispatch({ type: 'recoverBike' }).success).toBe(true);
+    expect(['Idle', 'Cancelled', 'Failed']).toContain(session.ride.getTripState());
   });
 });

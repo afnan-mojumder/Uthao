@@ -149,7 +149,7 @@ describe('Encounter-to-Mission flow & reach objective', () => {
     const gm2 = new GameManager({ seed: 11, mode: 'career', data: {} });
     gm2.eventDirector.enabled = true;
     new GameSession({ gm: gm2, road, autoRequests: false });
-    gm2.bus.emit('bike/collision', { severity: 'crash', relSpeedKmh: 34, otherKind: 'traffic' });
+    gm2.bus.emit('bike/collision', { severity: 'crash', relSpeedKmh: 34, otherKind: 'traffic', otherParty: true, bikeSpeedKmh: 34, otherSpeedKmh: 0 });
     expect(gm2.eventDirector.activeEncounter?.encounterId).toBe('enc_accident_aftermath');
     gm2.dispatch({
       type: 'chooseEncounterOption',

@@ -871,7 +871,7 @@ describe('P4.4 Live EncounterContext in GameSession & day-rollover accident rese
     // Day 1 late evening accident at 22:30 (1350 min)
     s.gm.clock.day = 1;
     s.gm.clock.minutes = 22 * 60 + 30;
-    s.gm.bus.emit('bike/collision', { severity: 'crash', relSpeedKmh: 35, otherKind: 'traffic' });
+    s.gm.bus.emit('bike/collision', { severity: 'crash', relSpeedKmh: 35, otherKind: 'traffic', otherParty: true, bikeSpeedKmh: 35, otherSpeedKmh: 0 });
     expect(started).toEqual(['enc_accident_aftermath']);
 
     // Resolve accident encounter
@@ -888,7 +888,7 @@ describe('P4.4 Live EncounterContext in GameSession & day-rollover accident rese
     expect(s.gm.clock.minutes).toBe(7 * 60);
 
     // Accident on Day 2 morning must NOT be suppressed by Day 1's 22:30 lastAccidentEncounterMin
-    s.gm.bus.emit('bike/collision', { severity: 'crash', relSpeedKmh: 35, otherKind: 'traffic' });
+    s.gm.bus.emit('bike/collision', { severity: 'crash', relSpeedKmh: 35, otherKind: 'traffic', otherParty: true, bikeSpeedKmh: 35, otherSpeedKmh: 0 });
     expect(started).toEqual(['enc_accident_aftermath', 'enc_accident_aftermath']);
 
     // Verify lastPunctureMin stays monotonic across midnight (e.g. 23:30 Day 1 -> 00:30 Day 2 is 60 min < 180 min)

@@ -88,6 +88,11 @@ export function applyEffect(effect: Effect, ctx: EffectContext): void {
         minute: ctx.gameManager.clock.minutes,
         kind: isEventIncome ? 'event' : effect.kind,
         amount: effect.amount,
+        // Accident costs belong to the trip they happened on, so its receipt can show them.
+        requestId:
+          effect.kind === 'compensation' || effect.kind === 'medical'
+            ? ctx.rideManager?.getActiveRequest()?.requestId
+            : undefined,
       });
       // Synchronize economy snapshot
       ctx.gameManager.economy.cash = ctx.economyManager.cash;

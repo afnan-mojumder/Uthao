@@ -3,7 +3,11 @@
     "id": "enc_accident_aftermath",
     "category": "accident",
     "trigger": {
-      "custom": "accident", "flags": { "accidentOtherParty": true }
+      "custom": "accident",
+      "flags": {
+        "accidentOtherParty": true,
+        "accidentAtFault": true
+      }
     },
     "weight": 5,
     "cooldownMin": 60,
@@ -19,12 +23,36 @@
           "minCash": 300
         },
         "effects": [
-          { "type": "money", "amount": -300, "kind": "compensation" },
-          { "type": "time", "min": 10 },
-          { "type": "meter", "meter": "publicReputation", "delta": 4, "reasonKey": "karma.accident_settled" },
-          { "type": "meter", "meter": "riderIntegrity", "delta": 3, "reasonKey": "karma.accident_settled" },
-          { "type": "startMission", "missionId": "side_accident_inspection" },
-          { "type": "flag", "key": "accident", "value": false }
+          {
+            "type": "money",
+            "amount": -300,
+            "kind": "compensation"
+          },
+          {
+            "type": "time",
+            "min": 10
+          },
+          {
+            "type": "meter",
+            "meter": "publicReputation",
+            "delta": 4,
+            "reasonKey": "karma.accident_settled"
+          },
+          {
+            "type": "meter",
+            "meter": "riderIntegrity",
+            "delta": 3,
+            "reasonKey": "karma.accident_settled"
+          },
+          {
+            "type": "startMission",
+            "missionId": "side_accident_inspection"
+          },
+          {
+            "type": "flag",
+            "key": "accident",
+            "value": false
+          }
         ]
       },
       {
@@ -33,16 +61,46 @@
         "kind": "official",
         "costHint": 250,
         "requires": {
-          "flags": { "accidentSerious": true }
+          "flags": {
+            "accidentSerious": true
+          },
+          "minCash": 250
         },
         "effects": [
-          { "type": "money", "amount": -250, "kind": "medical" },
-          { "type": "time", "min": 20 },
-          { "type": "meter", "meter": "publicReputation", "delta": 5, "reasonKey": "karma.accident_medical" },
-          { "type": "meter", "meter": "riderIntegrity", "delta": 4, "reasonKey": "karma.accident_medical" },
-          { "type": "endTrip", "paid": false },
-          { "type": "startMission", "missionId": "side_accident_inspection" },
-          { "type": "flag", "key": "accident", "value": false }
+          {
+            "type": "money",
+            "amount": -250,
+            "kind": "medical"
+          },
+          {
+            "type": "time",
+            "min": 20
+          },
+          {
+            "type": "meter",
+            "meter": "publicReputation",
+            "delta": 5,
+            "reasonKey": "karma.accident_medical"
+          },
+          {
+            "type": "meter",
+            "meter": "riderIntegrity",
+            "delta": 4,
+            "reasonKey": "karma.accident_medical"
+          },
+          {
+            "type": "endTrip",
+            "paid": false
+          },
+          {
+            "type": "startMission",
+            "missionId": "side_accident_inspection"
+          },
+          {
+            "type": "flag",
+            "key": "accident",
+            "value": false
+          }
         ]
       },
       {
@@ -50,10 +108,25 @@
         "labelKey": "encounter.accident.choice.apologize",
         "kind": "neutral",
         "effects": [
-          { "type": "time", "min": 6 },
-          { "type": "meter", "meter": "publicReputation", "delta": -1, "reasonKey": "karma.accident_minor" },
-          { "type": "rating", "delta": -0.2 },
-          { "type": "flag", "key": "accident", "value": false }
+          {
+            "type": "time",
+            "min": 6
+          },
+          {
+            "type": "meter",
+            "meter": "publicReputation",
+            "delta": -1,
+            "reasonKey": "karma.accident_minor"
+          },
+          {
+            "type": "rating",
+            "delta": -0.2
+          },
+          {
+            "type": "flag",
+            "key": "accident",
+            "value": false
+          }
         ]
       },
       {
@@ -62,13 +135,42 @@
         "kind": "illicit",
         "riskKey": "encounter.accident.risk.flee",
         "effects": [
-          { "type": "meter", "meter": "publicReputation", "delta": -8, "reasonKey": "karma.fled_accident" },
-          { "type": "meter", "meter": "criminalExposure", "delta": 12, "reasonKey": "karma.fled_accident" },
-          { "type": "meter", "meter": "evidenceExposure", "delta": 8, "reasonKey": "karma.fled_accident" },
-          { "type": "rating", "delta": -0.5 },
-          { "type": "flag", "key": "fledAccident", "value": true },
-          { "type": "flag", "key": "accident", "value": false },
-          { "type": "endTrip", "paid": false }
+          {
+            "type": "meter",
+            "meter": "publicReputation",
+            "delta": -8,
+            "reasonKey": "karma.fled_accident"
+          },
+          {
+            "type": "meter",
+            "meter": "criminalExposure",
+            "delta": 12,
+            "reasonKey": "karma.fled_accident"
+          },
+          {
+            "type": "meter",
+            "meter": "evidenceExposure",
+            "delta": 8,
+            "reasonKey": "karma.fled_accident"
+          },
+          {
+            "type": "rating",
+            "delta": -0.5
+          },
+          {
+            "type": "flag",
+            "key": "fledAccident",
+            "value": true
+          },
+          {
+            "type": "flag",
+            "key": "accident",
+            "value": false
+          },
+          {
+            "type": "endTrip",
+            "paid": false
+          }
         ]
       }
     ]
@@ -77,7 +179,10 @@
     "id": "enc_accident_solo",
     "category": "accident",
     "trigger": {
-      "custom": "accident", "flags": { "accidentOtherParty": false }
+      "custom": "accident",
+      "flags": {
+        "accidentOtherParty": false
+      }
     },
     "weight": 5,
     "cooldownMin": 60,
@@ -89,8 +194,15 @@
         "labelKey": "encounter.accident_solo.choice.check",
         "kind": "neutral",
         "effects": [
-          { "type": "time", "min": 5 },
-          { "type": "flag", "key": "accident", "value": false }
+          {
+            "type": "time",
+            "min": 5
+          },
+          {
+            "type": "flag",
+            "key": "accident",
+            "value": false
+          }
         ]
       },
       {
@@ -99,16 +211,127 @@
         "kind": "official",
         "costHint": 250,
         "requires": {
-          "flags": { "accidentSerious": true }
+          "flags": {
+            "accidentSerious": true
+          },
+          "minCash": 250
         },
         "effects": [
-          { "type": "money", "amount": -250, "kind": "medical" },
-          { "type": "time", "min": 20 },
-          { "type": "meter", "meter": "publicReputation", "delta": 5, "reasonKey": "karma.accident_medical" },
-          { "type": "meter", "meter": "riderIntegrity", "delta": 4, "reasonKey": "karma.accident_medical" },
-          { "type": "endTrip", "paid": false },
-          { "type": "startMission", "missionId": "side_accident_inspection" },
-          { "type": "flag", "key": "accident", "value": false }
+          {
+            "type": "money",
+            "amount": -250,
+            "kind": "medical"
+          },
+          {
+            "type": "time",
+            "min": 20
+          },
+          {
+            "type": "meter",
+            "meter": "publicReputation",
+            "delta": 5,
+            "reasonKey": "karma.accident_medical"
+          },
+          {
+            "type": "meter",
+            "meter": "riderIntegrity",
+            "delta": 4,
+            "reasonKey": "karma.accident_medical"
+          },
+          {
+            "type": "endTrip",
+            "paid": false
+          },
+          {
+            "type": "startMission",
+            "missionId": "side_accident_inspection"
+          },
+          {
+            "type": "flag",
+            "key": "accident",
+            "value": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "enc_accident_npc_fault",
+    "category": "accident",
+    "trigger": {
+      "custom": "accident",
+      "flags": {
+        "accidentOtherParty": true,
+        "accidentAtFault": false
+      }
+    },
+    "weight": 5,
+    "cooldownMin": 60,
+    "oncePerDay": false,
+    "lineKey": "encounter.accident_npc.title",
+    "choices": [
+      {
+        "id": "exchange_details",
+        "labelKey": "encounter.accident_npc.choice.exchange",
+        "kind": "neutral",
+        "effects": [
+          {
+            "type": "time",
+            "min": 8
+          },
+          {
+            "type": "flag",
+            "key": "accident",
+            "value": false
+          }
+        ]
+      },
+      {
+        "id": "call_medical",
+        "labelKey": "encounter.accident.choice.medical",
+        "kind": "official",
+        "costHint": 250,
+        "requires": {
+          "flags": {
+            "accidentSerious": true
+          },
+          "minCash": 250
+        },
+        "effects": [
+          {
+            "type": "money",
+            "amount": -250,
+            "kind": "medical"
+          },
+          {
+            "type": "time",
+            "min": 20
+          },
+          {
+            "type": "meter",
+            "meter": "publicReputation",
+            "delta": 5,
+            "reasonKey": "karma.accident_medical"
+          },
+          {
+            "type": "meter",
+            "meter": "riderIntegrity",
+            "delta": 4,
+            "reasonKey": "karma.accident_medical"
+          },
+          {
+            "type": "endTrip",
+            "paid": false
+          },
+          {
+            "type": "startMission",
+            "missionId": "side_accident_inspection"
+          },
+          {
+            "type": "flag",
+            "key": "accident",
+            "value": false
+          }
         ]
       }
     ]

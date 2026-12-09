@@ -7,7 +7,7 @@ import type { SegmentElevationHit } from './road/spatial';
 import { encounterPhaseFor, type RidePhaseInput } from './events/phase';
 import type { EncounterContext, EncounterPhase } from './events/conditions';
 import { ViolationMonitor } from './events/violations';
-import { assessAccident } from './events/accidents';
+import { ACCIDENT_FAULT_THRESHOLD, assessAccident } from './events/accidents';
 import { getCharacter } from './passenger/PassengerAI';
 import type { PhysicsWorld, DynamicObb, StaticBoxHandle } from '../physics/PhysicsWorld';
 import { MotorcycleController } from '../physics/MotorcycleController';
@@ -123,7 +123,9 @@ export interface GameSessionOptions {
  * Vitest, and bots drive the exact same loop.
  */
 function isAccidentEncounterId(id: string | undefined): boolean {
-  return id === 'enc_accident_aftermath' || id === 'enc_accident_solo';
+  return (
+    id === 'enc_accident_aftermath' || id === 'enc_accident_solo' || id === 'enc_accident_npc_fault'
+  );
 }
 
 export class GameSession {
@@ -291,6 +293,9 @@ export class GameSession {
   private lastAccidentEncounterMin = -Infinity;
   private lastPunctureMin = -Infinity;
   private accidentSeq = 0;
+  /** Sim seconds since boot, and when the last infraction was recorded (accident fault looks back 5 s). */
+  private simTimeS = 0;
+  private lastInfractionS = -Infinity;
   private lastStepSegment: RoadSegment | null = null;
   private readonly violationMonitor = new ViolationMonitor();
   private readonly onInfraction = (kind: BikeInfractionKind, segmentId: string): void => {
@@ -565,6 +570,9 @@ export class GameSession {
       this.bike = createDefaultBikeState();
     }
 
+    this.gm.bus.on('bike/infraction', () => {
+      this.lastInfractionS = this.simTimeS;
+    });
     this.gm.bus.on('bike/collision', (ev) => {
       if (ev.severity !== 'crash') return;
       this.traffic.pedestrians.reportAccident(this.bike.x, this.bike.z);
@@ -576,6 +584,9 @@ export class GameSession {
         wet: this.env.wet,
         bikeCondition: this.gm.economyManager.motorcycleCondition,
         pedestrianDensity: this.lastStepSegment?.pedestrianDensity ?? 0.3,
+        speedLimitKmh: this.lastStepSegment?.speedLimit,
+        recentInfraction: this.simTimeS - this.lastInfractionS <= 5,
+        brakeCondition: this.gm.economyManager.brakesCondition,
       });
 
       const nextCond = Math.max(0, this.gm.economyManager.motorcycleCondition - report.bikeDamage);
@@ -589,8 +600,18 @@ export class GameSession {
       this.gm.story.branchFlags['accidentSerious'] = isSerious;
       this.gm.story.branchFlags['accidentOtherParty'] = report.otherParty;
       this.gm.story.branchFlags['accidentResponsibility'] = report.responsibility;
+      // Compensation is only ever demanded when another party is hurt/affected AND the rider is meaningfully to blame.
+      const atFault = report.otherParty && report.responsibility >= ACCIDENT_FAULT_THRESHOLD;
+      this.gm.story.branchFlags['accidentAtFault'] = atFault;
 
-      const started = this.maybeStartAccidentEncounter(!report.otherParty, isSerious);
+      const encId = !report.otherParty
+        ? 'enc_accident_solo'
+        : atFault
+          ? 'enc_accident_aftermath'
+          : 'enc_accident_npc_fault';
+      const started = this.maybeStartAccidentEncounter(encId, isSerious);
+      // MASTER §13 step 1: stop the bike; the rider stays put while the aftermath is handled.
+      this.bike.speed = 0;
       if (started) {
         this.ride.interrupt();
       } else if (isSerious) {
@@ -600,6 +621,7 @@ export class GameSession {
           minute: this.gm.clock.minutes,
           kind: 'medical',
           amount: -250,
+          requestId: this.ride.getActiveRequest()?.requestId,
         });
         const req = this.ride.getActiveRequest();
         if (req) {
@@ -1511,7 +1533,7 @@ export class GameSession {
   }
 
   /** Serious crashes bypass the 60-min cooldown; they only need no other active encounter. */
-  private maybeStartAccidentEncounter(solo: boolean, serious: boolean): boolean {
+  private maybeStartAccidentEncounter(id: string, serious: boolean): boolean {
     if (
       this.gm.eventDirector.enabled &&
       this.gm.eventDirector.activeEncounter === null &&
@@ -1519,7 +1541,6 @@ export class GameSession {
     ) {
       this.lastAccidentEncounterMin = this.gm.clock.minutes;
       const ctx = this.buildEncounterContext(this.lastStepSegment, this.ride.getActiveRequest());
-      const id = solo ? 'enc_accident_solo' : 'enc_accident_aftermath';
       return this.gm.eventDirector.forceStart(id, this.gm.bus, ctx) !== null;
     }
     return false;
@@ -2913,6 +2934,7 @@ export class GameSession {
   /** Advances clock/weather/encounters, bike physics, traffic and ride state
    * by one tick, then (when enabled) offers any newly generated requests. */
   step(input: BikeInput, dt: number = SIM_DT): void {
+    this.simTimeS += dt;
     this.syncLocation();
     const activeReq = this.ride.getActiveRequest();
     const segHit = this.road.segmentAtElevation(
