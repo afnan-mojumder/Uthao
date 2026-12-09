@@ -254,8 +254,7 @@ export function generateBalanceReport(): string {
   return md;
 }
 
-// Run when executed directly
-const report = generateBalanceReport();
-const balancePath = path.resolve('docs/BALANCE.md');
-fs.writeFileSync(balancePath, report, 'utf-8');
-console.log(report);
+/** Regenerates docs/BALANCE.md; run via `npm run balance:report`. */
+export function writeBalanceReport(): void {
+  fs.writeFileSync(path.resolve('docs/BALANCE.md'), generateBalanceReport(), 'utf-8');
+}

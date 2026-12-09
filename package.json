@@ -12,7 +12,7 @@
     "test": "vitest run",
     "e2e": "playwright test",
     "balance": "vitest run tests/balance",
-    "balance:report": "npx vite-node scripts/balance-report.ts",
+    "balance:report": "BALANCE_REPORT=1 vitest run tests/balance/report.test.ts",
     "assets": "node scripts/fetch-assets.mjs && node scripts/optimize-assets.mjs"
   },
   "devDependencies": {
