@@ -36,7 +36,9 @@
     ],
     "unlocks": [
       "m3_faster_bhai"
-    ]
+    ],
+    "recovery": "retry",
+    "cancellation": "ride_cancel_no_progress"
   },
   {
     "id": "m3_faster_bhai",
@@ -80,7 +82,9 @@
     ],
     "unlocks": [
       "m3_hospital_run"
-    ]
+    ],
+    "recovery": "retry",
+    "cancellation": "ride_cancel_no_progress"
   },
   {
     "id": "m3_hospital_run",
@@ -125,6 +129,8 @@
     ],
     "unlocks": [
       "m4_unfamiliar_ground"
-    ]
+    ],
+    "recovery": "retry",
+    "cancellation": "ride_cancel_no_progress"
   }
 ]

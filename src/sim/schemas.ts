@@ -506,6 +506,26 @@ export const MissionDefSchema = z.object({
   onFail: z.array(EffectSchema).optional(),
   unlocks: z.array(z.string()).default([]),
   triggerOnly: z.boolean().optional(),
+  /**
+   * MASTER §15 recovery. `retry`: nothing can make the objectives impossible, the player keeps trying.
+   * `fail_forward`: a one-shot choice or deadline can make them impossible, so the mission resolves as
+   * failed (onFail applied) and the chain continues instead of leaving a dead objective.
+   */
+  recovery: z.enum(['retry', 'fail_forward']),
+  /** MASTER §15 cancellation. A cancelled ride gives a ride objective no progress and the mission stays active. */
+  cancellation: z.enum(['ride_cancel_no_progress', 'not_applicable']),
+}).superRefine((m, ctx) => {
+  const oneShot = m.objectives.some(
+    (o) => !o.optional && (o.type === 'survive' || o.type === 'choose') && o.choiceIds !== undefined
+  );
+  const canFail = oneShot || (m.failConditions?.length ?? 0) > 0;
+  if (canFail && m.recovery !== 'fail_forward') {
+    ctx.addIssue({ code: 'custom', path: ['recovery'], message: 'a mission that can become impossible needs recovery "fail_forward"' });
+  }
+  const rides = m.objectives.some((o) => o.type === 'completeRides' || o.type === 'rideWith');
+  if (rides && m.cancellation !== 'ride_cancel_no_progress') {
+    ctx.addIssue({ code: 'custom', path: ['cancellation'], message: 'a ride mission must declare "ride_cancel_no_progress"' });
+  }
 });
 
 export type MissionDef = z.infer<typeof MissionDefSchema>;

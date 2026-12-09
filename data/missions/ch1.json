@@ -31,7 +31,11 @@
         "value": true
       }
     ],
-    "unlocks": ["m1_fill_up"]
+    "unlocks": [
+      "m1_fill_up"
+    ],
+    "recovery": "retry",
+    "cancellation": "ride_cancel_no_progress"
   },
   {
     "id": "m1_fill_up",
@@ -39,7 +43,9 @@
     "day": 1,
     "titleKey": "mission_m1_fill_up_title",
     "descKey": "mission_m1_fill_up_desc",
-    "prerequisites": ["m1_first_ride"],
+    "prerequisites": [
+      "m1_first_ride"
+    ],
     "objectives": [
       {
         "id": "obj_m1_fuel",
@@ -71,7 +77,11 @@
         "value": true
       }
     ],
-    "unlocks": ["m1_household"]
+    "unlocks": [
+      "m1_household"
+    ],
+    "recovery": "retry",
+    "cancellation": "ride_cancel_no_progress"
   },
   {
     "id": "m1_household",
@@ -79,7 +89,9 @@
     "day": 2,
     "titleKey": "mission_m1_household_title",
     "descKey": "mission_m1_household_desc",
-    "prerequisites": ["m1_fill_up"],
+    "prerequisites": [
+      "m1_fill_up"
+    ],
     "objectives": [
       {
         "id": "obj_m1_earn",
@@ -133,6 +145,10 @@
         "value": true
       }
     ],
-    "unlocks": ["m2_rush_hustle"]
+    "unlocks": [
+      "m2_rush_hustle"
+    ],
+    "recovery": "fail_forward",
+    "cancellation": "not_applicable"
   }
 ]

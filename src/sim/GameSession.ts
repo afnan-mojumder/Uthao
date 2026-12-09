@@ -3509,6 +3509,11 @@ export class GameSession {
     return settled;
   }
 
+  /** Day 20: career choices, then the ending (the sim opens it when m6_decision starts; this is the explicit entry). */
+  beginFinale(): void {
+    this.gm.beginFinale();
+  }
+
   /** T7.4: converts the running session to a true endless one (no missions,
    * no ending checks), replacing the old `screenSignal.value = 'game'` UI-only
    * hack used for both the main menu's "Endless" and post-ending "Enter

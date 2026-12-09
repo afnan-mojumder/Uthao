@@ -46,6 +46,8 @@ describe('Encounter-to-Mission flow & reach objective', () => {
       ],
       rewards: [{ type: 'money', amount: 150, kind: 'reward' }],
       unlocks: [],
+      recovery: 'retry',
+      cancellation: 'not_applicable',
     };
 
     const encounter: EncounterDef = {

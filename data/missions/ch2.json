@@ -36,7 +36,9 @@
     ],
     "unlocks": [
       "m2_profit_lesson"
-    ]
+    ],
+    "recovery": "retry",
+    "cancellation": "ride_cancel_no_progress"
   },
   {
     "id": "m2_profit_lesson",
@@ -75,7 +77,9 @@
     ],
     "unlocks": [
       "m2_regular_faces"
-    ]
+    ],
+    "recovery": "retry",
+    "cancellation": "ride_cancel_no_progress"
   },
   {
     "id": "m2_regular_faces",
@@ -113,7 +117,9 @@
     ],
     "unlocks": [
       "m2_evening_rush"
-    ]
+    ],
+    "recovery": "retry",
+    "cancellation": "not_applicable"
   },
   {
     "id": "m2_evening_rush",
@@ -152,6 +158,8 @@
     ],
     "unlocks": [
       "m3_first_monsoon"
-    ]
+    ],
+    "recovery": "retry",
+    "cancellation": "ride_cancel_no_progress"
   }
 ]

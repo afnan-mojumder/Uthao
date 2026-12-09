@@ -31,7 +31,9 @@
     ],
     "unlocks": [
       "m6_test_ride"
-    ]
+    ],
+    "recovery": "retry",
+    "cancellation": "not_applicable"
   },
   {
     "id": "m6_test_ride",
@@ -64,7 +66,9 @@
     ],
     "unlocks": [
       "m6_decision"
-    ]
+    ],
+    "recovery": "retry",
+    "cancellation": "ride_cancel_no_progress"
   },
   {
     "id": "m6_decision",
@@ -95,6 +99,8 @@
         "value": true
       }
     ],
-    "unlocks": []
+    "unlocks": [],
+    "recovery": "retry",
+    "cancellation": "not_applicable"
   }
 ]

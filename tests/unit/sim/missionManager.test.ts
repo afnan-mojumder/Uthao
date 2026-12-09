@@ -7,6 +7,7 @@ import ch1Missions from '../../../data/missions/ch1.json';
 import ch2Missions from '../../../data/missions/ch2.json';
 import ch4Missions from '../../../data/missions/ch4.json';
 import endingsData from '../../../data/endings.json';
+import { MissionDefSchema } from '../../../src/sim/schemas';
 import type { MissionDef, EndingDef } from '../../../src/sim/schemas';
 
 describe('MissionManager (T4.7)', () => {
@@ -453,5 +454,35 @@ describe('MissionManager (T4.7)', () => {
     });
     bareMgr.completeMission('m1_first_ride');
     expect(bareStory.characterRelationships['char_nabila']).toBeUndefined();
+  });
+
+  it('a mission whose objective cannot complete after a failure offers recovery', () => {
+    manager.activateMission('m4_wrong_pickup');
+    const failed: string[] = [];
+    bus.on('mission/failed', ({ missionId }) => failed.push(missionId));
+    // Cancelling the wrong-pickup encounter is not surviving it: the objective can never complete.
+    bus.emit('encounter/resolved', {
+      instanceId: 'enc_wrong_pickup_pin#1',
+      encounterId: 'enc_wrong_pickup_pin',
+      choiceId: 'cancel',
+    } as never);
+    expect(failed).toEqual(['m4_wrong_pickup']);
+    expect(manager.isMissionActive('m4_wrong_pickup')).toBe(false);
+    // The chain moves on instead of leaving a dead objective.
+    expect(manager.getCompletedMissions()).toContain('m4_wrong_pickup');
+    story.currentChapter = 4;
+    bus.emit('day/started', { day: 12 });
+    expect(manager.isMissionActive('m4_home_safe')).toBe(true);
+  });
+
+  it('every mission declares recovery and cancellation, and validation enforces them', () => {
+    for (const m of allMissions) {
+      expect(MissionDefSchema.safeParse(m).success, m.id).toBe(true);
+    }
+    const noRecovery: Record<string, unknown> = { ...(allMissions[0] as MissionDef) };
+    delete noRecovery.recovery;
+    expect(MissionDefSchema.safeParse(noRecovery).success).toBe(false);
+    const bad = { ...(allMissions.find((m) => m.id === 'm4_wrong_pickup') as MissionDef), recovery: 'retry' };
+    expect(MissionDefSchema.safeParse(bad).success).toBe(false);
   });
 });

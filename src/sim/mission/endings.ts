@@ -16,6 +16,7 @@ export interface EndingEvaluationContext {
   rating: number;
   localTrust: number;
   safetyRecord: SafetyRecord;
+  /** @deprecated Display only (identity tendencies). Endings are decided on `meters`. */
   riskScore: number;
   meters?: Partial<Record<MeterId, number>>;
   promises: { kept: number; broken: number };
@@ -170,7 +171,7 @@ export function evaluateEnding(ctx: EndingEvaluationContext): EndingResult {
   // 2. Fast Money: joinedScheme OR risky/illicit high-exposure hustle for big cash
   else if (
     story.branchFlags['joinedScheme'] === true ||
-    (riskScore >= 8 && publicReputation < 40 && decisionSavings >= 20000) ||
+    (riderIntegrity < 40 && publicReputation < 40 && decisionSavings >= 20000) ||
     highCriminalHustle
   ) {
     endingId = 'fast_money';
@@ -213,7 +214,7 @@ export function evaluateEnding(ctx: EndingEvaluationContext): EndingResult {
       savings: economy.savings,
       debt: economy.debt,
       rating,
-      localTrust,
+      localTrust: publicReputation,
       completedMissions: story.completedMissions.length,
     },
   };

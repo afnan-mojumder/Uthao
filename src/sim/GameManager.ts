@@ -84,6 +84,7 @@ const DEFAULT_CAMPAIGN_MISSIONS: MissionDef[] = [
 
 /** The mission where the player commits to a career; its flag ends the campaign. */
 const CAREER_DECISION_MISSION = 'm6_decision';
+const FINAL_DAY = 20;
 
 export interface BikePoseSnapshot {
   x: number;
@@ -427,6 +428,7 @@ export class GameManager {
     // The career decision is offered as its mission starts, with the real standing.
     this.bus.on('mission/activated', ({ missionId }) => {
       if (missionId === CAREER_DECISION_MISSION) {
+        // m6_decision is a Day 20 mission (data), so this is the live finale entry.
         this.offerCareerDecision();
       } else if (
         missionId === 'm4_home_safe' &&
@@ -815,6 +817,16 @@ export class GameManager {
       careerSavings: this.story.branchFlags.career_choice_savings as number | undefined,
       appSuspended: rep.isAppSuspended(this.clock.day) || this.story.branchFlags.appSuspended === true,
     };
+  }
+
+  /**
+   * Day 20 finale: offers the career choices with the real standing; once the choice is made,
+   * judges the ending. Never fires before the final day or in endless mode.
+   */
+  beginFinale(): void {
+    if (this.mode === 'endless' || this.clock.day < FINAL_DAY) return;
+    if (this.story.branchFlags['ch6_decision_made']) this.reachFinalEnding();
+    else this.offerCareerDecision();
   }
 
   /** Shows the player's standing and the career options when the decision mission starts. */

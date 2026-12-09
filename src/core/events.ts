@@ -136,6 +136,8 @@ export interface GameEvents extends Record<string, unknown> {
     progress: number;
   };
   'mission/completed': { missionId: string };
+  /** A mission that can no longer be completed was resolved as failed (its onFail applied, the chain continues). */
+  'mission/failed': { missionId: string };
   'world/weatherChanged': { from: WeatherKind; to: WeatherKind };
   'world/roadEvent': { event: RoadEvent };
   'bike/collision': {

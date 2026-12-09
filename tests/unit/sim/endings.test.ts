@@ -268,4 +268,82 @@ describe('All Five Endings Evaluation (T5.5)', () => {
       }, 'continue')
     ).toBe('fresh_start');
   });
+
+  describe('T11.1 live finale', () => {
+    const meters = (o: Partial<Record<string, number>> = {}) => ({
+      riderIntegrity: 60, publicReputation: 75, platformStanding: 80,
+      criminalExposure: 0, evidenceExposure: 0, safetyRecord: 80, ...o,
+    });
+    const ctx = (over: Partial<EndingEvaluationContext> = {}): EndingEvaluationContext => ({
+      day: 20,
+      economy: { ...baseEconomy, savings: 2000, cash: 300 },
+      story: { ...baseStory, characterRelationships: { char_ma: 25, char_kamal: 10 }, branchFlags: {} },
+      rating: 4.8,
+      localTrust: 75,
+      safetyRecord: baseSafety,
+      riskScore: 0,
+      meters: meters(),
+      promises: { kept: 3, broken: 0 },
+      careerChoice: 'continue',
+      ...over,
+    });
+
+    it('no ending fires before Day 20; Day 6 no longer ends the game', () => {
+      const gm = new GameManager({ seed: 7, mode: 'career', data: {} });
+      const endings: string[] = [];
+      gm.bus.on('ending/reached', (ev) => endings.push(ev.endingId));
+      for (const day of [2, 6, 7, 19]) {
+        gm.clock.day = day;
+        gm.bus.emit('day/started', { day });
+        gm.beginFinale();
+      }
+      expect(endings).toEqual([]);
+      gm.clock.day = 20;
+      gm.beginFinale();
+      expect(endings.length).toBe(1);
+    });
+
+    it('a low-cash, high-trust, safe rider reaches Trusted Local', () => {
+      expect(evaluateEnding(ctx()).endingId).toBe('trusted_local');
+    });
+
+    it('Fast Money requires risky choices and carries relationship losses', () => {
+      const rich = { ...baseEconomy, savings: 22000, cash: 5000 };
+      expect(evaluateEnding(ctx({ economy: rich })).endingId).not.toBe('fast_money');
+      const risky = ctx({
+        economy: rich,
+        rating: 4.2,
+        meters: meters({ riderIntegrity: 20, publicReputation: 30, criminalExposure: 50, evidenceExposure: 45 }),
+      });
+      expect(evaluateEnding(risky).endingId).toBe('fast_money');
+      // The ending's own text names what it costs.
+      expect(enEndings['ending_fast_money_desc' as keyof typeof enEndings]).toMatch(/never forget/);
+    });
+
+    it('Workshop reads char_kamal', () => {
+      const rich = { ...baseEconomy, savings: 30000 };
+      const rel = (k: number) =>
+        ctx({ economy: rich, careerChoice: 'workshop', careerSavings: 30000,
+          story: { ...baseStory, characterRelationships: { char_kamal: k }, branchFlags: {} } });
+      expect(evaluateEnding(rel(29)).endingId).not.toBe('workshop_owner');
+      expect(evaluateEnding(rel(30)).endingId).toBe('workshop_owner');
+    });
+
+    it('cash alone never decides: same cash with different meters gives different endings', () => {
+      const economy = { ...baseEconomy, savings: 3000, cash: 3000 };
+      const safe = evaluateEnding(ctx({ economy })).endingId;
+      const unsafe = evaluateEnding(ctx({ economy, meters: meters({ safetyRecord: 10 }) })).endingId;
+      expect(safe).toBe('trusted_local');
+      expect(unsafe).toBe('fresh_start');
+    });
+
+    it('Endless mode has no finale', () => {
+      const gm = new GameManager({ seed: 7, mode: 'endless', data: {} });
+      const endings: string[] = [];
+      gm.bus.on('ending/reached', (ev) => endings.push(ev.endingId));
+      gm.clock.day = 20;
+      gm.beginFinale();
+      expect(endings).toEqual([]);
+    });
+  });
 });

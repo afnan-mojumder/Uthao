@@ -363,6 +363,12 @@ export function bindUi(session: GameSession, saveSystem?: SaveSystem): () => voi
         syncMapLive();
       })
     );
+    unsubscribers.push(
+      gm.bus.on('mission/failed', () => {
+        syncJournal();
+        syncMapLive();
+      })
+    );
     unsubscribers.push(gm.bus.on('character/contactAdded', syncJournal));
     unsubscribers.push(gm.bus.on('upgrade/purchased', syncJournal));
     unsubscribers.push(gm.bus.on('world/roadEvent', syncMapLive));

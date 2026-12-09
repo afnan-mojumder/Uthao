@@ -259,6 +259,9 @@ export class MissionManager {
         }
 
         this.checkMissionCompletion(missionId);
+        if (this.activeMissionIds.has(missionId) && this.isImpossibleAfter(def, objMap, encounterId ?? instanceId)) {
+          this.failMission(missionId, def.onFail);
+        }
       }
     });
 
@@ -623,6 +626,23 @@ export class MissionManager {
     }
   }
 
+  /** A one-shot encounter was resolved with a choice its objective does not accept: it can never complete. */
+  private isImpossibleAfter(
+    def: MissionDef,
+    objMap: Map<string, ObjectiveState>,
+    encounterId: string
+  ): boolean {
+    if (def.recovery !== 'fail_forward') return false;
+    return def.objectives.some(
+      (o) =>
+        !o.optional &&
+        (o.type === 'survive' || o.type === 'choose') &&
+        o.encounterId === encounterId &&
+        o.choiceIds !== undefined &&
+        !objMap.get(o.id)?.completed
+    );
+  }
+
   private failMission(missionId: string, onFail?: Effect[]): void {
     this.activeMissionIds.delete(missionId);
     this.storyState.activeMissions = this.storyState.activeMissions.filter((id) => id !== missionId);
@@ -637,6 +657,7 @@ export class MissionManager {
       this.applyEffects(onFail);
     }
 
+    this.bus.emit('mission/failed', { missionId });
     this.advanceChapterForMission(missionId);
     const def = this.missions.get(missionId);
     if (def) {

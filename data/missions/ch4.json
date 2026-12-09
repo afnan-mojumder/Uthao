@@ -35,7 +35,9 @@
     ],
     "unlocks": [
       "m4_wrong_pickup"
-    ]
+    ],
+    "recovery": "retry",
+    "cancellation": "ride_cancel_no_progress"
   },
   {
     "id": "m4_wrong_pickup",
@@ -52,7 +54,10 @@
         "descKey": "obj_m4_survive_desc",
         "type": "survive",
         "encounterId": "enc_wrong_pickup_pin",
-        "choiceIds": ["drive", "walk"]
+        "choiceIds": [
+          "drive",
+          "walk"
+        ]
       },
       {
         "id": "obj_m4_police",
@@ -85,7 +90,9 @@
     ],
     "unlocks": [
       "m4_home_safe"
-    ]
+    ],
+    "recovery": "fail_forward",
+    "cancellation": "not_applicable"
   },
   {
     "id": "m4_home_safe",
@@ -123,6 +130,8 @@
     ],
     "unlocks": [
       "m5_calls"
-    ]
+    ],
+    "recovery": "retry",
+    "cancellation": "not_applicable"
   }
 ]

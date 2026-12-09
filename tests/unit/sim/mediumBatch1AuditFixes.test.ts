@@ -98,6 +98,8 @@ describe('Medium Batch 1 Audit Fixes (M1 - M11)', () => {
         unlocks: ['m_second'],
         objectives: [{ id: 'obj_1', type: 'completeRides', count: 1, descKey: 'd1' }],
         rewards: [{ type: 'startMission', missionId: 'm_second' }],
+        recovery: 'retry',
+        cancellation: 'ride_cancel_no_progress',
       },
       {
         id: 'm_second',
@@ -109,6 +111,8 @@ describe('Medium Batch 1 Audit Fixes (M1 - M11)', () => {
         unlocks: [],
         objectives: [{ id: 'obj_2', type: 'completeRides', count: 1, descKey: 'd2' }],
         rewards: [],
+        recovery: 'retry',
+        cancellation: 'ride_cancel_no_progress',
       },
     ];
     const gm = new GameManager({

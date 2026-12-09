@@ -34,7 +34,9 @@
     ],
     "unlocks": [
       "m5_promise"
-    ]
+    ],
+    "recovery": "retry",
+    "cancellation": "ride_cancel_no_progress"
   },
   {
     "id": "m5_promise",
@@ -78,7 +80,9 @@
     ],
     "unlocks": [
       "m5_package"
-    ]
+    ],
+    "recovery": "retry",
+    "cancellation": "ride_cancel_no_progress"
   },
   {
     "id": "m5_package",
@@ -116,7 +120,9 @@
     ],
     "unlocks": [
       "m5_linked_jobs"
-    ]
+    ],
+    "recovery": "retry",
+    "cancellation": "ride_cancel_no_progress"
   },
   {
     "id": "m5_linked_jobs",
@@ -153,6 +159,8 @@
     ],
     "unlocks": [
       "m6_kamal_offer"
-    ]
+    ],
+    "recovery": "retry",
+    "cancellation": "ride_cancel_no_progress"
   }
 ]
