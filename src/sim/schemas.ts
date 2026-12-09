@@ -226,6 +226,8 @@ export const ConditionSchema = z.object({
   minMood: z.number().optional(),
   maxMood: z.number().optional(),
   minCash: z.number().optional(),
+  /** Active ride's offered fare must be at least this (a "high fare" beat). */
+  minFare: z.number().optional(),
   maxCash: z.number().optional(),
   minSpeed: z.number().optional(),
   maxSpeed: z.number().optional(),

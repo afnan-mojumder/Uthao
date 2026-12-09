@@ -377,9 +377,8 @@
         "kind": "neutral",
         "effects": [
           {
-            "type": "money",
-            "amount": 250,
-            "kind": "fare"
+            "type": "spawnRequest",
+            "templateId": "app"
           },
           {
             "type": "relationship",
@@ -410,7 +409,11 @@
     "id": "enc_mintu_tip",
     "category": "passenger",
     "trigger": {
-      "phase": "roaming"
+      "phase": "roaming",
+      "chapter": [
+        2,
+        6
+      ]
     },
     "weight": 7,
     "cooldownMin": 240,
@@ -421,6 +424,11 @@
         "id": "follow_tip",
         "labelKey": "encounter.mintu_tip.choice.follow_tip",
         "effects": [
+          {
+            "type": "money",
+            "amount": -25,
+            "kind": "fuel"
+          },
           {
             "type": "outcome",
             "table": [
@@ -433,9 +441,8 @@
                     "min": 10
                   },
                   {
-                    "type": "money",
-                    "amount": 90,
-                    "kind": "fare"
+                    "type": "spawnRequest",
+                    "templateId": "street"
                   }
                 ]
               },
@@ -446,17 +453,16 @@
                   {
                     "type": "time",
                     "min": 20
-                  },
-                  {
-                    "type": "money",
-                    "amount": -25,
-                    "kind": "fuel"
                   }
                 ]
               }
             ]
           }
-        ]
+        ],
+        "costHint": 25,
+        "requires": {
+          "minCash": 25
+        }
       },
       {
         "id": "ignore",

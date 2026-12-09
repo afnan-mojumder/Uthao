@@ -298,6 +298,12 @@
             "type": "flag",
             "key": "pressuredSpeeding",
             "value": "refused"
+          },
+          {
+            "type": "meter",
+            "meter": "safetyRecord",
+            "delta": 2,
+            "reasonKey": "karma.safe_refusal"
           }
         ]
       },
@@ -508,7 +514,8 @@
       "hours": [
         7,
         10
-      ]
+      ],
+      "minFare": 250
     },
     "presentation": "inline",
     "weight": 10,
@@ -523,11 +530,6 @@
           {
             "type": "time",
             "min": 18
-          },
-          {
-            "type": "money",
-            "amount": -30,
-            "kind": "fuel"
           },
           {
             "type": "mood",
@@ -547,11 +549,6 @@
           {
             "type": "time",
             "min": 9
-          },
-          {
-            "type": "money",
-            "amount": -20,
-            "kind": "fuel"
           },
           {
             "type": "meter",

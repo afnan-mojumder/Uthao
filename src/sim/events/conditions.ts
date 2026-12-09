@@ -140,6 +140,10 @@ export function evaluateCondition(
     return false;
   }
 
+  if (cond.minFare !== undefined && (ctx.activeRequest?.initialFare ?? 0) < cond.minFare) {
+    return false;
+  }
+
   if (cond.maxCash !== undefined && ctx.cash > cond.maxCash) {
     return false;
   }

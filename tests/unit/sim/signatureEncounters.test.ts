@@ -132,7 +132,7 @@ describe('T4.5 Remaining Signature Situations', () => {
         passengerId: 'p_test',
         pickupNodeId: 'node_1',
         destinationNodeId: 'node_2',
-        initialFare: 100,
+        initialFare: trig.minFare ?? 100,
         estimatedDistance: 2.0,
         estimatedDuration: 10,
         requestedArrivalTime: null,

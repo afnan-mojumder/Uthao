@@ -1,6 +1,9 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { GameManager } from '../../../src/sim/GameManager';
+import { evaluateCondition, type EncounterContext } from '../../../src/sim/events/conditions';
+import { receipt } from '../../../src/sim/economy/fuel';
+import type { Condition } from '../../../src/sim/schemas';
 import type { MissionDef } from '../../../src/sim/schemas';
 import ch1 from '../../../data/missions/ch1.json';
 import ch2 from '../../../data/missions/ch2.json';
@@ -132,18 +135,36 @@ describe('T11.2 chapter 1 (days 1-3)', () => {
 });
 
 describe('T11.2 chapter 2 (days 4-6)', () => {
-  it('a high fare stuck in rush-hour gridlock loses money, and the player sees why', () => {
+  it('a high fare stuck in rush-hour gridlock earns less per hour than short rides, and only high fares trigger it', () => {
     const e = enc('enc_rush_gridlock')!;
     expect(e).toBeDefined();
-    expect(e.trigger['chapter']).toEqual(2);
-    for (const c of e.choices) {
-      expect(flat(c.effects)).toContain('"kind":"fuel"');
-      expect(flat(c.effects)).toContain('"time"');
-    }
+    const trig = e.trigger as Condition;
+    expect(trig.chapter).toEqual(2);
+    expect(trig.minFare).toBeGreaterThanOrEqual(250);
+    const ctx = (fare: number): EncounterContext =>
+      ({
+        phase: 'onTrip', minute: 8 * 60, day: 4, weather: 'clear', chapter: 2, flags: {}, relationships: {},
+        cash: 500, speedKmh: 0, bikeCondition: 100, tripDistanceM: 100,
+        activeRequest: { initialFare: fare, status: 'OnTrip' },
+        passenger: { id: 'p', trust: 50, mood: 0.5 },
+      }) as unknown as EncounterContext;
+    expect(evaluateCondition(trig, ctx(120))).toBe(false);
+    expect(evaluateCondition(trig, ctx(400))).toBe(true);
+
+    // Net per hour through the real receipt maths. The jam adds its real minutes to the long ride.
+    const lostMin = (choice: string) =>
+      e.choices.find((c) => c.id === choice)!.effects.filter((x) => x['type'] === 'time').reduce((n, x) => n + (x['min'] as number), 0);
+    // no cash is debited by the encounter: the cost is the clock (the fare line stays true)
+    for (const c of e.choices) expect(flat(c.effects)).not.toContain('"money"');
+    expect(lostMin('wait_it_out')).toBeGreaterThan(0);
+    const longNet = receipt({ requestId: 'a', fare: 400, bookingType: 'app', durationMin: 25, distanceKm: 7, idleMin: lostMin('wait_it_out') });
+    const longPerHour = longNet.net / ((25 + lostMin('wait_it_out')) / 60);
+    const shortNet = receipt({ requestId: 'b', fare: 150, bookingType: 'app', durationMin: 12, distanceKm: 3 });
+    const shortPerHour = (shortNet.net * 2) / (24 / 60);
+    expect(longPerHour).toBeLessThan(shortPerHour);
+
     const gm = newGame(['m2_profit_lesson']);
-    const cash = gm.economyManager.cash;
     resolve(gm, 'enc_rush_gridlock', 'wait_it_out');
-    expect(gm.economyManager.cash).toBeLessThan(cash);
     expect(objDone(gm, 'm2_profit_lesson', 'obj_m2_profit_flag')).toBe(true);
     hasText('encounter.rush_gridlock.title');
   });
@@ -163,6 +184,9 @@ describe('T11.2 chapter 3 (days 7-9)', () => {
       resolve(gm, 'enc_urgent_exam', choice);
       expect(objDone(gm, 'm3_faster_bhai', 'obj_m3_pressure_flag'), choice).toBe(true);
     }
+    const safety = (id: string) =>
+      flat(enc('enc_urgent_exam')!.choices.find((c) => c.id === id)!.effects.filter((x) => x['type'] === 'meter'));
+    expect(safety('steady')).toBe(safety('refuse'));
     const gm = newGame(['m3_faster_bhai']);
     resolve(gm, 'enc_urgent_exam', 'speed');
     expect(objDone(gm, 'm3_faster_bhai', 'obj_m3_pressure_flag')).toBe(false);
@@ -250,6 +274,10 @@ describe('T11.2 chapter 5 (days 13-16)', () => {
     resolve(b, 'enc_m5_linked_conflict', broken.id);
     expect(b.reputationSystem.getPromisesRecord()).toEqual({ kept: 0, broken: 1 });
     expect(b.reputationSystem.getRelationship('char_ferdousi')).toBeLessThan(rel);
+    // breaking it is paid by a real ride request, never by free cash
+    expect(flat(broken.effects)).toContain('"spawnRequest"');
+    expect(flat(broken.effects)).not.toContain('"money"');
+    expect(enEnc[broken.labelKey as keyof typeof enEnc]).toMatch(/other job/i);
   });
 });
 
@@ -304,24 +332,52 @@ describe('T11.2 character rules', () => {
     expect(src).toMatch(/changePassengerTrust\(trustSubjectId, -5\)/);
   });
 
-  it('Mintu: his tips are sometimes wrong, and the player can see that on the outcome', () => {
+  it('Mintu: his tips are sometimes wrong, cost what they say, and the good one is a real ride', () => {
     const e = enc('enc_mintu_tip')!;
     expect(e).toBeDefined();
-    const follow = e.choices.find((c) => c.id === 'follow_tip')!;
+    expect(e.trigger['chapter']).toEqual([2, 6]);
+    const follow = e.choices.find((c) => c.id === 'follow_tip')! as (typeof e.choices)[number] & { costHint: number; requires: { minCash: number } };
+    const debit = follow.effects.find((x) => x['type'] === 'money')!;
+    // shown cost = cash gate = charge
+    expect(-(debit['amount'] as number)).toBe(follow.costHint);
+    expect(follow.requires.minCash).toBe(follow.costHint);
+    expect(enEnc['encounter.mintu_tip.choice.follow_tip']).toContain(String(follow.costHint));
     const table = (follow.effects.find((x) => x['type'] === 'outcome') as unknown as {
       table: { weight: number; lineKey: string; effects: Record<string, unknown>[] }[];
     }).table;
-    expect(table.length).toBeGreaterThanOrEqual(2);
-    const good = table.filter((o) => flat(o.effects).includes('"amount":') && !/"amount":-/.test(flat(o.effects)));
-    const wrong = table.filter((o) => /"amount":-/.test(flat(o.effects)));
+    const good = table.filter((o) => flat(o.effects).includes('"spawnRequest"'));
+    const wrong = table.filter((o) => !flat(o.effects).includes('"spawnRequest"'));
     expect(good.length).toBeGreaterThan(0);
     expect(wrong.length).toBeGreaterThan(0);
-    const total = table.reduce((s, o) => s + o.weight, 0);
-    const wrongShare = wrong.reduce((s, o) => s + o.weight, 0) / total;
+    for (const o of table) expect(flat(o.effects)).not.toContain('"money"');
+    const total = table.reduce((n, o) => n + o.weight, 0);
+    const wrongShare = wrong.reduce((n, o) => n + o.weight, 0) / total;
     expect(wrongShare).toBeGreaterThanOrEqual(0.2);
     expect(wrongShare).toBeLessThanOrEqual(0.5);
     for (const o of table) hasText(o.lineKey);
     for (const k of encKeys(e)) hasText(k);
+  });
+
+  it('a broke rider is never charged for a tip: the costed choice is hidden and the free one stays', () => {
+    const ctx = (cash: number): EncounterContext =>
+      ({ phase: 'roaming', minute: 600, day: 5, weather: 'clear', chapter: 3, flags: {}, relationships: {}, cash, speedKmh: 0, bikeCondition: 100 }) as unknown as EncounterContext;
+    for (const [cash, expectFollow] of [[10, false], [25, true]] as const) {
+      const gm = newGame();
+      const inst = gm.eventDirector.forceStart('enc_mintu_tip', gm.bus, ctx(cash))!;
+      const ids = inst.choices.map((c: { id: string }) => c.id);
+      expect(ids.includes('follow_tip'), `cash ${cash}`).toBe(expectFollow);
+      expect(ids).toContain('ignore');
+      const before = gm.economyManager.cash;
+      expect(gm.dispatch({ type: 'chooseEncounterOption', instanceId: inst.id, choiceId: 'ignore' }).success).toBe(true);
+      expect(gm.economyManager.cash).toBe(before);
+    }
+    // and with the cash, the charge is exactly the shown 25 and never makes debt
+    const gm = newGame();
+    gm.economyManager.cash = 25;
+    const inst = gm.eventDirector.forceStart('enc_mintu_tip', gm.bus, ctx(25))!;
+    expect(gm.dispatch({ type: 'chooseEncounterOption', instanceId: inst.id, choiceId: 'follow_tip' }).success).toBe(true);
+    expect(gm.economyManager.cash).toBe(0);
+    expect(gm.economyManager.debt).toBe(0);
   });
 
   it('Kamal: offers a partnership that the workshop ending then honours', () => {
