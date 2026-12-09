@@ -677,13 +677,18 @@ export class ReputationSystem {
       return this.getPassengerTrust(passengerId);
     }
     const before = this.getPassengerTrust(passengerId);
+    // Same gates as RequestGenerator.canEmitRecurringRequest (relationship + trust).
+    const wasEligible =
+      this.getRelationship(normalizePassengerTrustId(passengerId)) >=
+        BALANCE.TRUST.directBookingMinRelationship &&
+      before >= BALANCE.KARMA.directBookingMinTrust;
     this.setPassengerTrust(passengerId, before + delta);
     const after = this.getPassengerTrust(passengerId);
     // T13.3: tell the player why a regular stopped booking them directly
     // (RequestGenerator.canEmitRecurringRequest refuses below this trust).
     if (
       normalizePassengerTrustId(passengerId).startsWith('char_') &&
-      before >= BALANCE.KARMA.directBookingMinTrust &&
+      wasEligible &&
       after < BALANCE.KARMA.directBookingMinTrust
     ) {
       this.bus?.emit('ui/dialogue', {

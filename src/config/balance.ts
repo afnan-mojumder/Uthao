@@ -241,6 +241,8 @@ export const BALANCE = {
     localTrustMax: 100,
     relationshipMin: -100,
     relationshipMax: 100,
+    /** Relationship a recurring passenger needs before direct-booking you. */
+    directBookingMinRelationship: 15,
   },
   KARMA: {
     min: 0,

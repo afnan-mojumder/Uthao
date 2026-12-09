@@ -138,7 +138,7 @@ export class RequestGenerator {
     // GDD §6 / T4.3: regular requests appear only after threshold (relationship >= 15)
     // and while recurring passengerTrust remains >= 25.
     const rel = this.getRelationship(characterId);
-    if (rel < 15) {
+    if (rel < BALANCE.TRUST.directBookingMinRelationship) {
       return false;
     }
     if (this.reputationSystem && this.reputationSystem.getPassengerTrust(characterId) < BALANCE.KARMA.directBookingMinTrust) {

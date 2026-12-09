@@ -442,19 +442,35 @@ describe('T4.5 Remaining Signature Situations', () => {
         }
         expect(choice.effects.some((e) => e.type === 'trust' && e.delta > 0)).toBe(true);
       }
-      // Trust gained keeps a regular booking directly.
+      // Trust gained brings a regular back to direct-booking.
       const { gm, effectCtx } = createTestSetup([]);
       gm.reputationSystem.setRelationship('char_tanvir', 30);
-      gm.reputationSystem.setPassengerTrust('char_tanvir', 26);
+      gm.reputationSystem.setPassengerTrust('char_tanvir', 23);
       const net = RoadNetwork.fromDistricts([testloopData as DistrictData]);
       const gen = new RequestGenerator(net, new Rng(1), { reputationSystem: gm.reputationSystem });
+      expect(gen.canEmitRecurringRequest('char_tanvir', 540)).toBe(false);
       const waive = allEncounters.find((e) => e.id === 'enc_no_change')!.choices[0]!;
-      applyEffects(waive.effects.filter((e) => e.type === 'trust'), {
+      applyEffects(waive.effects, {
         ...effectCtx,
         rideManager: { getActiveRequest: () => ({ characterId: 'char_tanvir', passengerId: 'p' }) },
       } as unknown as EffectContext);
-      expect(gm.reputationSystem.getPassengerTrust('char_tanvir')).toBeGreaterThan(26);
+      expect(gm.reputationSystem.getPassengerTrust('char_tanvir')).toBeGreaterThanOrEqual(25);
       expect(gen.canEmitRecurringRequest('char_tanvir', 540)).toBe(true);
+    });
+
+    it('the stopped-booking toast fires only for passengers who could have direct-booked', () => {
+      const gm = new GameManager({ seed: 7, mode: 'career', data: { encounters: [] } });
+      const rep = gm.reputationSystem;
+      const lines: string[] = [];
+      gm.bus.on('ui/dialogue', (e) => lines.push(e.lineKey));
+      rep.setRelationship('char_rahim', 5); // below the direct-booking relationship gate
+      rep.setPassengerTrust('char_rahim', 50);
+      rep.changePassengerTrust('char_rahim', -30);
+      expect(lines).not.toContain('toast.passenger.stopped_booking');
+      rep.setRelationship('char_tanvir', 30);
+      rep.setPassengerTrust('char_tanvir', 50);
+      rep.changePassengerTrust('char_tanvir', -30);
+      expect(lines.filter((l) => l === 'toast.passenger.stopped_booking')).toHaveLength(1);
     });
   });
 });
