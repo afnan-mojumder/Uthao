@@ -55,6 +55,7 @@ import {
   karmaPanelSignal,
   karmaDataSignal,
   uiSheetSignal,
+  togglePanel,
   mapNetworkSignal,
   mapWorldSignal,
   mapLiveSignal,
@@ -184,21 +185,21 @@ export function App(): JSX.Element {
         if (journalSignal.value && !hasBlockingOverlay('journal')) {
           journalSignal.value = false;
         } else if (!uiModalOpen(showSettingsRef.current)) {
-          journalSignal.value = true;
+          togglePanel(journalSignal);
         }
       }
       if (pressed(bound.karma) && screenSignal.value === 'game') {
         if (karmaPanelSignal.value && !hasBlockingOverlay('karma')) {
           karmaPanelSignal.value = false;
         } else if (!uiModalOpen(showSettingsRef.current)) {
-          karmaPanelSignal.value = true;
+          togglePanel(karmaPanelSignal);
         }
       }
       if (pressed(bound.uiSheet) && screenSignal.value === 'game') {
         if (uiSheetSignal.value && !hasBlockingOverlay('uiSheet')) {
           uiSheetSignal.value = false;
         } else if (!uiModalOpen(showSettingsRef.current)) {
-          uiSheetSignal.value = true;
+          togglePanel(uiSheetSignal);
         }
       }
       if (pressed(bound.mute) && screenSignal.value === 'game' && !uiModalOpen(showSettingsRef.current)) {

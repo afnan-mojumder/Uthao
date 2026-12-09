@@ -8,6 +8,8 @@
   "touch.phone": "Phone",
   "touch.garage": "Garage",
   "touch.journal": "Journal",
+  "panel.refuse_moving": "Panels open only while stopped. Pull over first.",
+  "touch.ui_sheet": "UI Sheet",
   "touch.karma": "Karma",
   "touch.horn": "Horn (hold)",
   "touch.camera": "Camera (hold)",

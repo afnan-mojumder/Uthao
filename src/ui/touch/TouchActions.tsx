@@ -10,6 +10,7 @@ import {
   IconPhone,
   IconScroll,
   IconShield,
+  IconSliders,
   IconTurnLeft,
   IconTurnRight,
   IconTurnStraight,
@@ -350,6 +351,17 @@ export function TouchActions(): JSX.Element {
           onClick={() => tapCode(bindings.keyboard.karma[0] ?? 'KeyK')}
         >
           <IconShield size={18} />
+        </button>
+        <button
+          type="button"
+          className="uthao-touch-icon-btn"
+          data-testid="touch-btn-ui-sheet"
+          aria-label={t('touch.ui_sheet')}
+          title={t('touch.ui_sheet')}
+          style={iconStyle}
+          onClick={() => tapCode(bindings.keyboard.uiSheet[0] ?? 'KeyU')}
+        >
+          <IconSliders size={18} />
         </button>
         <button
           type="button"

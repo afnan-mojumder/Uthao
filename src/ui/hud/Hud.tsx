@@ -19,6 +19,7 @@ import {
   journalSignal,
   karmaPanelSignal,
   uiSheetSignal,
+  togglePanel,
   type HudState,
   type HudPassengerInfo,
   type HudNavigationTurn,
@@ -317,7 +318,7 @@ function QuickActions({ state, compact = false }: { state: HudState; compact?: b
               type="button"
               data-testid="hud-shortcut-journal"
               onClick={() => {
-                journalSignal.value = !journalSignal.value;
+                togglePanel(journalSignal);
               }}
               style={{
                 ...quickBtnStyle,
@@ -337,7 +338,7 @@ function QuickActions({ state, compact = false }: { state: HudState; compact?: b
               type="button"
               data-testid="hud-shortcut-karma"
               onClick={() => {
-                karmaPanelSignal.value = !karmaPanelSignal.value;
+                togglePanel(karmaPanelSignal);
               }}
               style={{
                 ...quickBtnStyle,
@@ -357,7 +358,7 @@ function QuickActions({ state, compact = false }: { state: HudState; compact?: b
               type="button"
               data-testid="hud-shortcut-ui-sheet"
               onClick={() => {
-                uiSheetSignal.value = !uiSheetSignal.value;
+                togglePanel(uiSheetSignal);
               }}
               style={{
                 ...quickBtnStyle,

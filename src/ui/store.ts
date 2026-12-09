@@ -1181,6 +1181,18 @@ export function showDeliveryNotice(
   }, DELIVERY_NOTICE_MS);
 }
 
+/** Panels (UI Sheet, Story, Karma) only open while the bike is stopped. */
+const PANEL_MAX_OPEN_KMH = 1;
+
+/** Toggle a panel signal: closing always works; opening is refused with a toast while the bike moves. */
+export function togglePanel(sig: { value: boolean }): void {
+  if (!sig.value && hudSignal.value.speedKmh > PANEL_MAX_OPEN_KMH) {
+    showDeliveryNotice('panel.refuse_moving');
+    return;
+  }
+  sig.value = !sig.value;
+}
+
 function showImpact(kind: NonNullable<ImpactState['kind']>): void {
   impactSignal.value = { kind, seq: impactSignal.value.seq + 1 };
   if (impactClearTimer !== undefined) clearTimeout(impactClearTimer);

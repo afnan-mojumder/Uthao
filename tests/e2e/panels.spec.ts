@@ -155,6 +155,43 @@ test.describe('P6.3 UiSheet, KarmaPanel, Journal & Hotkeys E2E', () => {
     await expect(page.getByTestId('karma-events-list')).toContainText(/9|৯/);
   });
 
+  test('after a choice, the Karma panel shows the change and its reason @dev-only', async ({ page }) => {
+    test.setTimeout(60000);
+    await page.goto('/?debug=1&encounters=0');
+    await page.waitForSelector('#game-canvas', { timeout: 30000 });
+    await expect(page.locator('#hud')).toBeVisible({ timeout: 15000 });
+
+    const started = await page.evaluate(() =>
+      (window as unknown as { __uthao: { startEncounter: (id: string) => boolean } }).__uthao.startEncounter(
+        'enc_police_checkpoint'
+      )
+    );
+    expect(started).toBe(true);
+    await page.getByTestId('choice-btn-1').click();
+    await expect(page.getByTestId('choice-card')).toHaveCount(0, { timeout: 10000 });
+
+    await page.keyboard.press('KeyK');
+    await expect(page.getByTestId('karma-panel')).toBeVisible({ timeout: 5000 });
+    const log = page.getByTestId('karma-events-list');
+    await expect(log).toContainText(/3|৩/);
+    await expect(log).toContainText(/Cooperated at police checkpoint|পুলিশ চেকপোস্টে সহযোগিতা/);
+  });
+
+  test('opening a panel while the bike moves is refused with a toast @dev-only', async ({ page }) => {
+    test.setTimeout(60000);
+    await page.goto('/?debug=1&encounters=0');
+    await page.waitForSelector('#game-canvas', { timeout: 30000 });
+    await expect(page.locator('#hud')).toBeVisible({ timeout: 15000 });
+    await page.evaluate(() => {
+      const ui = (window as unknown as { __uthaoUi: { hudSignal: { value: Record<string, unknown> } } }).__uthaoUi;
+      ui.hudSignal.value = { ...ui.hudSignal.value, speedKmh: 30 };
+      // Same tick, so the frame loop cannot reset the speed before the key lands.
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', code: 'KeyK' }));
+    });
+    await expect(page.getByTestId('karma-panel')).toHaveCount(0);
+    await expect(page.getByText(/Panels open only while stopped|চলার সময় প্যানেল/)).toBeVisible({ timeout: 5000 });
+  });
+
   test('7-district World Map renders all 7 districts, prototype badge, road/river/greenery legend, tea filter & closest node selection', async ({
     page,
   }) => {

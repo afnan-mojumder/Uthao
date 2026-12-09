@@ -8,6 +8,8 @@
   "touch.phone": "ফোন",
   "touch.garage": "গ্যারেজ",
   "touch.journal": "জার্নাল",
+  "panel.refuse_moving": "বাইক চলার সময় প্যানেল খোলা যাবে না। আগে থামুন।",
+  "touch.ui_sheet": "প্যানেল শীট",
   "touch.karma": "কর্মফল",
   "touch.horn": "হর্ন (চেপে ধরুন)",
   "touch.camera": "ক্যামেরা (চেপে ধরুন)",
