@@ -173,6 +173,7 @@ export interface PhoneState {
   activeRide?: PhoneActiveRideSummary | null;
   quickChatLog?: PhoneQuickChatMsg[];
   noticeKey?: string | null;
+  noticeVars?: Record<string, string | number> | null;
 }
 
 export interface NegotiationUiState {
@@ -702,6 +703,7 @@ export const phoneSignal = signal<PhoneState>({
   activeRide: null,
   quickChatLog: [],
   noticeKey: null,
+  noticeVars: null,
 });
 
 export const phoneTabSignal = signal<'requests' | 'history' | 'earnings' | 'contacts' | 'deliveries'>('requests');
@@ -897,6 +899,7 @@ export function exitToTitle(): void {
     activeRide: null,
     quickChatLog: [],
     noticeKey: null,
+    noticeVars: null,
   };
   dialogueSubtitleSignal.value = null;
   resetHudState();
@@ -1207,7 +1210,8 @@ let phoneNoticeClearTimer: ReturnType<typeof setTimeout> | undefined;
 /** Displays a transient inline status notice inside the Phone modal (never hidden behind it). */
 export function showPhoneNotice(
   messageKey: string | null,
-  durationMs: number = PHONE_NOTICE_MS
+  durationMs: number = PHONE_NOTICE_MS,
+  vars?: Record<string, string | number>
 ): void {
   if (phoneNoticeClearTimer !== undefined) {
     clearTimeout(phoneNoticeClearTimer);
@@ -1216,10 +1220,11 @@ export function showPhoneNotice(
   phoneSignal.value = {
     ...phoneSignal.value,
     noticeKey: messageKey,
+    noticeVars: messageKey !== null ? (vars ?? null) : null,
   };
   if (messageKey !== null) {
     phoneNoticeClearTimer = setTimeout(() => {
-      phoneSignal.value = { ...phoneSignal.value, noticeKey: null };
+      phoneSignal.value = { ...phoneSignal.value, noticeKey: null, noticeVars: null };
       phoneNoticeClearTimer = undefined;
     }, durationMs);
   }
@@ -1321,7 +1326,7 @@ function resetTransientUiState(): void {
     phoneNoticeClearTimer = undefined;
   }
   deliveryNoticeSignal.value = { messageKey: null, vars: undefined, seq: deliveryNoticeSignal.value.seq };
-  phoneSignal.value = { ...phoneSignal.value, noticeKey: null };
+  phoneSignal.value = { ...phoneSignal.value, noticeKey: null, noticeVars: null };
   encounterCueSignal.value = { cueKey: null, encounterId: undefined, seq: encounterCueSignal.value.seq };
   rideWaitSignal.value = null;
   inActiveTrip = false;

@@ -55,6 +55,7 @@ export interface PhoneProps {
   activeRide?: PhoneActiveRideSummary | null;
   quickChatLog?: PhoneQuickChatMsg[];
   noticeKey?: string | null;
+  noticeVars?: Record<string, string | number> | null;
   activeTab?: PhoneTab;
   onSelectTab?: (tab: PhoneTab) => void;
   onAcceptRequest?: (requestId: string) => void;
@@ -82,6 +83,7 @@ export function Phone({
   activeRide = null,
   quickChatLog = [],
   noticeKey = null,
+  noticeVars = null,
   activeTab: propActiveTab,
   onSelectTab,
   onAcceptRequest,
@@ -425,7 +427,17 @@ export function Phone({
               flexShrink: 0,
             }}
           >
-            {t(noticeKey)}
+            {t(
+              noticeKey,
+              noticeVars
+                ? Object.fromEntries(
+                    Object.entries(noticeVars).map(([k, v]) => [
+                      k,
+                      typeof v === 'number' ? localDigits(v) : v,
+                    ])
+                  )
+                : undefined
+            )}
           </div>
         )}
 

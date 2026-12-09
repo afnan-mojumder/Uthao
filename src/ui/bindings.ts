@@ -559,10 +559,9 @@ export function bindUi(
       showDeliveryNotice('delivery.blocked_active_ride');
       if (phoneSignal.value.open) showPhoneNotice('delivery.blocked_active_ride');
     } else if (!res.success && res.reason === 'Luggage capacity full') {
-      showDeliveryNotice('delivery.luggage_full', {
-        max: gm.deliveryManager.getMaxCapacity(),
-      });
-      if (phoneSignal.value.open) showPhoneNotice('delivery.luggage_full');
+      const max = gm.deliveryManager.getMaxCapacity();
+      showDeliveryNotice('delivery.luggage_full', { max });
+      if (phoneSignal.value.open) showPhoneNotice('delivery.luggage_full', undefined, { max });
     }
   });
 

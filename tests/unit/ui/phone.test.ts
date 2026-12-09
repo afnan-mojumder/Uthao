@@ -4,6 +4,7 @@ import {
   choiceSignal,
   deliveryNoticeSignal,
   bindEventBusToStore,
+  showPhoneNotice,
   tickPhoneOffers,
   setRequestDispatchers,
   onAcceptRequestCallback,
@@ -363,6 +364,44 @@ describe('T2.4 Phone Store & Logic', () => {
     const html = JSON.stringify(vnode);
     expect(html).toContain('phone-notice-banner');
     expect(html).toContain('Finish your active ride before calling a regular.');
+
+    unbind();
+  });
+
+  it('Fix Round 2: interpolates noticeVars (e.g. delivery.luggage_full {max}) inside phone-notice-banner', () => {
+    const bus = new EventBus<GameEvents>();
+    const unbind = bindEventBusToStore(bus);
+
+    setLanguage('en');
+    const enVnode = Phone({
+      isOpen: true,
+      onClose: vi.fn(),
+      activeTab: 'deliveries',
+      noticeKey: 'delivery.luggage_full',
+      noticeVars: { max: 2 },
+    });
+    const enHtml = JSON.stringify(enVnode);
+    expect(enHtml).toContain('Luggage Full (Max 2)');
+    expect(enHtml).not.toContain('{max}');
+
+    setLanguage('bn');
+    const bnVnode = Phone({
+      isOpen: true,
+      onClose: vi.fn(),
+      activeTab: 'deliveries',
+      noticeKey: 'delivery.luggage_full',
+      noticeVars: { max: 2 },
+    });
+    const bnHtml = JSON.stringify(bnVnode);
+    expect(bnHtml).toContain('২');
+    expect(bnHtml).not.toContain('{max}');
+
+    showPhoneNotice('delivery.luggage_full', 3500, { max: 3 });
+    expect(phoneSignal.value.noticeKey).toBe('delivery.luggage_full');
+    expect(phoneSignal.value.noticeVars).toEqual({ max: 3 });
+    showPhoneNotice(null);
+    expect(phoneSignal.value.noticeKey).toBeNull();
+    expect(phoneSignal.value.noticeVars).toBeNull();
 
     unbind();
   });

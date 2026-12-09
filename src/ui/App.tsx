@@ -453,7 +453,7 @@ export function App(): JSX.Element {
           <Phone
             isOpen={true}
             onClose={() => {
-              phoneSignal.value = { ...phoneSignal.value, open: false, noticeKey: null };
+              phoneSignal.value = { ...phoneSignal.value, open: false, noticeKey: null, noticeVars: null };
             }}
             phoneBattery={phoneSignal.value.phoneBattery}
             incomingRequest={phoneSignal.value.incomingRequest}
@@ -468,6 +468,7 @@ export function App(): JSX.Element {
             activeRide={phoneSignal.value.activeRide}
             quickChatLog={phoneSignal.value.quickChatLog}
             noticeKey={phoneSignal.value.noticeKey}
+            noticeVars={phoneSignal.value.noticeVars}
             onAcceptRequest={(id) => onAcceptRequestCallback?.(id)}
             onDeclineRequest={(id) => onDeclineRequestCallback?.(id)}
             onAcceptDelivery={(jobId) => onAcceptDeliveryCallback?.(jobId)}
