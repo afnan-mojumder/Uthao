@@ -247,6 +247,8 @@ export const BALANCE = {
     max: 100,
     logCapacity: 200,
     defaultPassengerTrust: 50,
+    /** Recurring passengers stop direct-booking below this trust. */
+    directBookingMinTrust: 25,
     platformSuspensionStandingThreshold: 20,
     platformReinstatementStanding: 25,
     starts: {

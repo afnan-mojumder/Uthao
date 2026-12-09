@@ -4,6 +4,8 @@ import { Rng } from '../../src/core/rng';
 import { BALANCE } from '../../src/config/balance';
 import {
   smartProStrategy,
+  exploiterStrategy,
+  runHeadlessCampaign,
   alwaysMaxCounterStrategy,
   recklessStrategy,
   acceptAllStrategy,
@@ -129,5 +131,32 @@ describe('Balance Tests v1 (T2.9)', () => {
     }
 
     expect(acceptAllTotalNet / numDays).toBeLessThanOrEqual(smartTotalNet / numDays);
+  });
+  it('exploiting is not reliably profitable', { timeout: 600000 }, () => {
+    // T13.3: 200 seeds x 20 days through the real negotiation/settlement code.
+    const seeds = 200;
+    const days = 20;
+    const nets = (strat: typeof smartProStrategy) => {
+      const out: number[] = [];
+      for (let seed = 1; seed <= seeds; seed++) {
+        const r = runHeadlessCampaign(strat, network, seed, days);
+        out.push(r.dailyNets.reduce((a, b) => a + b, 0));
+      }
+      return out;
+    };
+    const mean = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
+    const variance = (xs: number[]) => {
+      const m = mean(xs);
+      return xs.reduce((a, b) => a + (b - m) ** 2, 0) / xs.length;
+    };
+    const t0 = Date.now();
+    const honest = nets(smartProStrategy);
+    const exploit = nets(exploiterStrategy);
+    // eslint-disable-next-line no-console
+    console.log(
+      `T13.3 honest mean=${mean(honest).toFixed(1)} var=${variance(honest).toFixed(0)} | exploit mean=${mean(exploit).toFixed(1)} var=${variance(exploit).toFixed(0)} | ${Date.now() - t0}ms`
+    );
+    expect(mean(exploit)).toBeLessThanOrEqual(mean(honest) * 1.1);
+    expect(variance(exploit)).toBeGreaterThan(variance(honest));
   });
 });

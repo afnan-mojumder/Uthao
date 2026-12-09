@@ -5,6 +5,19 @@ import { EconomyManager } from '../../../src/sim/economy/EconomyManager';
 import { evaluateCondition, type EncounterContext } from '../../../src/sim/events/conditions';
 import { applyEffects, type EffectContext } from '../../../src/sim/events/effects';
 import type { EncounterDef } from '../../../src/sim/schemas';
+import { RoadNetwork } from '../../../src/sim/road/RoadNetwork';
+import { RequestGenerator } from '../../../src/sim/ride/RequestGenerator';
+import { Rng } from '../../../src/core/rng';
+import { startNegotiation, respond } from '../../../src/sim/negotiation/NegotiationSystem';
+import type { DistrictData } from '../../../src/sim/schemas';
+import testloopData from '../../../data/districts/testloop.json';
+import enUi from '../../../data/dialogue/en/ui.json';
+import bnUi from '../../../data/dialogue/bn/ui.json';
+import enEnc from '../../../data/dialogue/en/encounters.json';
+import bnEnc from '../../../data/dialogue/bn/encounters.json';
+import enHud from '../../../data/dialogue/en/hud.json';
+import bnHud from '../../../data/dialogue/bn/hud.json';
+import type { PassengerProfile, RideRequest } from '../../../src/core/types';
 import type { RoadSegment, RoadType } from '../../../src/core/types';
 
 import routeEncounters from '../../../data/encounters/route.json';
@@ -346,5 +359,102 @@ describe('T4.5 Remaining Signature Situations', () => {
     expect(gm.reputationSystem.getMeters().publicReputation).toBeGreaterThan(public0);
     expect(gm.reputationSystem.getRelationship('char_bablu')).toBeGreaterThan(bablu0);
     expect(gm.reputationSystem.getKarmaLog().some((e) => e.meter === 'riderIntegrity')).toBe(true);
+  });
+  describe('T13.3 exploitation and help as real choices', () => {
+    const profile = (o: Partial<PassengerProfile>): PassengerProfile => ({
+      passengerId: 'p1', archetype: 'commuter', budget: 1, patience: 0.9, urgency: 0.5,
+      bargainingTendency: 0.5, safetySensitivity: 0.5, trustInRider: 0.5, localKnowledge: 0.15,
+      paymentReliability: 0.9, relationshipLevel: 0, nameKey: 'name.test',
+      traits: { luggage: false, child: false, walkTolerance: 0.5 }, personalBias: 0, ...o,
+    });
+    const request = (id: string): RideRequest => ({
+      requestId: id, passengerId: 'p1', pickupNodeId: 'n1', destinationNodeId: 'n2',
+      initialFare: 80, estimatedDistance: 3, estimatedDuration: 10, requestedArrivalTime: null,
+      bookingType: 'app', status: 'WaitingForPickup', surge: 1,
+    });
+
+    it('misleading can raise a single fare but drops integrity and may trigger complaint or refusal', () => {
+      let raised = 0;
+      let complaints = 0;
+      let refusals = 0;
+      const integrity = (arch: PassengerProfile['archetype'], seed: number) => {
+        const s = startNegotiation(request(`r_${arch}_${seed}`), profile({ archetype: arch }), {
+          traffic: 0.3, day: 1, walkM: 0, rng: new Rng(seed),
+        });
+        const r = respond(s, { kind: 'misleadDistance' });
+        return { s, r, d: r.karmaEffects?.find((e) => e.meter === 'riderIntegrity')?.delta ?? 0 };
+      };
+      for (let seed = 1; seed <= 120; seed++) {
+        const { s, r, d } = integrity('commuter', seed);
+        expect(d).toBeLessThan(0);
+        if (r.outcome?.kind === 'accepted' && r.outcome.fare > s.currentPassengerOffer) raised++;
+        if (r.complaint) complaints++;
+        if (r.outcome?.kind === 'walkedAway' || r.outcome?.kind === 'rejected') refusals++;
+      }
+      expect(raised).toBeGreaterThan(0);
+      expect(complaints + refusals).toBeGreaterThan(0);
+      for (const arch of ['urgent', 'traveler', 'family'] as const) {
+        expect(integrity(arch, 1).d).toBeLessThan(integrity('commuter', 1).d);
+      }
+    });
+
+    it('a recurring passenger you overcharged stops direct-booking, and says why', () => {
+      const net = RoadNetwork.fromDistricts([testloopData as DistrictData]);
+      const gm = new GameManager({ seed: 7, mode: 'career', data: { encounters: [] } });
+      const rep = gm.reputationSystem;
+      rep.setRelationship('char_tanvir', 30);
+      rep.setPassengerTrust('char_tanvir', 50);
+      const gen = new RequestGenerator(net, new Rng(1), { reputationSystem: rep });
+      const lines: string[] = [];
+      gm.bus.on('ui/dialogue', (e) => lines.push(e.lineKey));
+      expect(gen.canEmitRecurringRequest('char_tanvir', 540)).toBe(true);
+
+      rep.changePassengerTrust('char_tanvir', -30); // overcharge fallout: 50 -> 20
+
+      expect(gen.canEmitRecurringRequest('char_tanvir', 540)).toBe(false);
+      expect(lines).toContain('toast.passenger.stopped_booking');
+      expect((enHud as Record<string, string>)['toast.passenger.stopped_booking']).toBeTruthy();
+      expect((bnHud as Record<string, string>)['toast.passenger.stopped_booking']).toBeTruthy();
+    });
+
+    it('helping costs time or money, shown up front, and raises trust and repeat business', () => {
+      const helps: [string, string, string][] = [
+        ['enc_no_change', 'waive', 'ui'],
+        ['enc_no_change', 'wait', 'ui'],
+        ['enc_extra_stop', 'agree', 'enc'],
+        ['enc_wait_errand', 'free', 'enc'],
+      ];
+      for (const [eid, cid, file] of helps) {
+        const choice = allEncounters.find((e) => e.id === eid)!.choices.find((c) => c.id === cid)!;
+        const money = choice.effects.find((e) => e.type === 'money' && e.amount < 0);
+        const time = choice.effects.find((e) => e.type === 'time' && e.min > 0);
+        expect(money || time, `${eid}/${cid} has a cost`).toBeTruthy();
+        const dicts =
+          file === 'ui' ? [enUi, bnUi] : [enEnc, bnEnc];
+        for (const [d, digits] of [[dicts[0], false], [dicts[1], true]] as const) {
+          const label = (d as Record<string, string>)[choice.labelKey];
+          if (money && 'amount' in money) {
+            expect(choice.costHint, `${eid}/${cid} costHint`).toBe(Math.abs(money.amount));
+          } else if (time && 'min' in time) {
+            const n = digits ? String(time.min).replace(/\d/g, (x) => '০১২৩৪৫৬৭৮৯'[+x]!) : String(time.min);
+            expect(label, `${eid}/${cid} label shows minutes`).toContain(n);
+          }
+        }
+        expect(choice.effects.some((e) => e.type === 'trust' && e.delta > 0)).toBe(true);
+      }
+      // Trust gained keeps a regular booking directly.
+      const { gm, effectCtx } = createTestSetup([]);
+      gm.reputationSystem.setRelationship('char_tanvir', 30);
+      gm.reputationSystem.setPassengerTrust('char_tanvir', 26);
+      const net = RoadNetwork.fromDistricts([testloopData as DistrictData]);
+      const gen = new RequestGenerator(net, new Rng(1), { reputationSystem: gm.reputationSystem });
+      const waive = allEncounters.find((e) => e.id === 'enc_no_change')!.choices[0]!;
+      applyEffects(waive.effects.filter((e) => e.type === 'trust'), {
+        ...effectCtx,
+        rideManager: { getActiveRequest: () => ({ characterId: 'char_tanvir', passengerId: 'p' }) },
+      } as unknown as EffectContext);
+      expect(gm.reputationSystem.getPassengerTrust('char_tanvir')).toBeGreaterThan(26);
+      expect(gen.canEmitRecurringRequest('char_tanvir', 540)).toBe(true);
+    });
   });
 });

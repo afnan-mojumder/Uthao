@@ -17,15 +17,24 @@
         "effects": [
           { "type": "money", "amount": -20, "kind": "fare" },
           { "type": "mood", "delta": 0.15 },
-          { "type": "rating", "delta": 0.1 }
-        ]
+          { "type": "rating", "delta": 0.1 },
+          { "type": "trust", "delta": 6 },
+          {
+            "type": "meter",
+            "meter": "riderIntegrity",
+            "delta": 3,
+            "reasonKey": "karma.no_change_waived"
+          }
+        ],
+        "costHint": 20
       },
       {
         "id": "wait",
         "labelKey": "encounter.no_change.choice.wait",
         "effects": [
           { "type": "time", "min": 5 },
-          { "type": "mood", "delta": -0.05 }
+          { "type": "mood", "delta": -0.05 },
+          { "type": "trust", "delta": 3 }
         ]
       },
       {

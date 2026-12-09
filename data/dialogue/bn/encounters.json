@@ -10,7 +10,7 @@
   "encounter.sudden_rain.choice.push_fast": "ভালো টিপসের আশায় দ্রুত টানুন (চরম পিছলে পড়ার ঝুঁকি)",
 
   "encounter.extra_stop.title": "যাত্রী আবদার করল: 'ভাই, রাস্তার পাশের দোকানটায় একটু ২ মিনিট থামবেন? ওষুধটা নিয়া আসি...'",
-  "encounter.extra_stop.choice.agree": "কোনো অতিরিক্ত টাকা না চেয়ে হাসিমুখে রাজি হন",
+  "encounter.extra_stop.choice.agree": "কোনো অতিরিক্ত টাকা না চেয়ে হাসিমুখে রাজি হন (৪ মিনিট)",
   "encounter.extra_stop.choice.fee": "অতিরিক্ত অপেক্ষার জন্য ৩০ টাকা চেয়ে নিন",
   "encounter.extra_stop.choice.refuse": "সময়ের টানাটানির কারণে ভদ্রভাবে অপারগতা জানান",
 
@@ -61,7 +61,7 @@
 
   "encounter.wait_errand.title": "যাত্রী বলল: 'ফার্মেসী থেকে ওষুধটা নিয়া আসি, ৫ মিনিট একটু দাঁড়াবেন ভাই?'",
   "encounter.wait_errand.choice.fee": "৩০ টাকা ওয়েটিং চার্জের শর্তে অপেক্ষা করতে রাজি হন",
-  "encounter.wait_errand.choice.free": "কোনো অতিরিক্ত টাকা না চেয়ে মন খুলে অপেক্ষা করুন",
+  "encounter.wait_errand.choice.free": "কোনো অতিরিক্ত টাকা না চেয়ে মন খুলে অপেক্ষা করুন (৫ মিনিট)",
   "encounter.wait_errand.choice.end": "এখানেই ট্রিপ শেষ করে দিন যাতে পরে আবার বুক করতে পারে",
 
   "encounter.police_stop.title": "ট্রাফিক সার্জেন্ট রাস্তায় হাত তুলে সিগন্যাল ও কাগজপত্র চেক করার জন্য আপনাকে থামালেন!",

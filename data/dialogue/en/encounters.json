@@ -10,7 +10,7 @@
   "encounter.sudden_rain.choice.push_fast": "Push through at full speed for a rush tip (High slip risk)",
 
   "encounter.extra_stop.title": "Passenger asks: 'Bhai, could you stop at that shop for 2 minutes on the way?'",
-  "encounter.extra_stop.choice.agree": "Agree cheerfully without asking for extra money",
+  "encounter.extra_stop.choice.agree": "Agree cheerfully without asking for extra money (4 min)",
   "encounter.extra_stop.choice.fee": "Request a small ৳30 waiting compensation",
   "encounter.extra_stop.choice.refuse": "Politely decline due to tight schedule",
 
@@ -61,7 +61,7 @@
 
   "encounter.wait_errand.title": "Passenger asks: 'Wait here 5 minutes while I buy medicine, okay?'",
   "encounter.wait_errand.choice.fee": "Agree with a ৳30 waiting fee",
-  "encounter.wait_errand.choice.free": "Wait generously without extra charge",
+  "encounter.wait_errand.choice.free": "Wait generously without extra charge (5 min)",
   "encounter.wait_errand.choice.end": "End the trip here so they can book another later",
 
   "encounter.police_stop.title": "A traffic sergeant steps into the lane and waves you over for a signal & document check!",

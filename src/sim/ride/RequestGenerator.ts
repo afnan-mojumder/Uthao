@@ -1,5 +1,6 @@
 import { isPickupSegment, type RoadNetwork } from '../road/RoadNetwork';
 import { nearestPlaceKey } from './rideView';
+import { BALANCE } from '../../config/balance';
 import type { Rng } from '../../core/rng';
 import type {
   ArchetypeId,
@@ -140,7 +141,7 @@ export class RequestGenerator {
     if (rel < 15) {
       return false;
     }
-    if (this.reputationSystem && this.reputationSystem.getPassengerTrust(characterId) < 25) {
+    if (this.reputationSystem && this.reputationSystem.getPassengerTrust(characterId) < BALANCE.KARMA.directBookingMinTrust) {
       return false;
     }
     if (

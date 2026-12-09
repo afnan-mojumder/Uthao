@@ -123,6 +123,7 @@
           { "type": "time", "min": 4 },
           { "type": "mood", "delta": 0.15 },
           { "type": "rating", "delta": 0.1 },
+          { "type": "trust", "delta": 4 },
           {
             "type": "meter",
             "meter": "publicReputation",
@@ -291,6 +292,7 @@
           { "type": "time", "min": 5 },
           { "type": "mood", "delta": 0.2 },
           { "type": "rating", "delta": 0.2 },
+          { "type": "trust", "delta": 4 },
           { "type": "relationship", "characterId": "char_rahim", "delta": 5 },
           {
             "type": "meter",

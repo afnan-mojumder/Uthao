@@ -676,9 +676,23 @@ export class ReputationSystem {
     if (!Number.isFinite(delta) || delta === 0) {
       return this.getPassengerTrust(passengerId);
     }
-    const next = this.getPassengerTrust(passengerId) + delta;
-    this.setPassengerTrust(passengerId, next);
-    return this.getPassengerTrust(passengerId);
+    const before = this.getPassengerTrust(passengerId);
+    this.setPassengerTrust(passengerId, before + delta);
+    const after = this.getPassengerTrust(passengerId);
+    // T13.3: tell the player why a regular stopped booking them directly
+    // (RequestGenerator.canEmitRecurringRequest refuses below this trust).
+    if (
+      normalizePassengerTrustId(passengerId).startsWith('char_') &&
+      before >= BALANCE.KARMA.directBookingMinTrust &&
+      after < BALANCE.KARMA.directBookingMinTrust
+    ) {
+      this.bus?.emit('ui/dialogue', {
+        speakerKey: 'hud.objective',
+        lineKey: 'toast.passenger.stopped_booking',
+        durationMs: 6000,
+      });
+    }
+    return after;
   }
 
   getAllPassengerTrust(): Record<string, number> {
