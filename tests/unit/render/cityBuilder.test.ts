@@ -578,6 +578,10 @@ describe('P2.3 CityBuilder Facades, POIs, Traffic Signals, Connectors & Shared M
 });
 
 describe('T12.4 World Audit: Kerb Colliders, Grounding, Facade Variety & POI Clearance', () => {
+  afterEach(() => {
+    assetManager.clearCache();
+  });
+
   const allDistricts: DistrictData[] = [
     mirparaData,
     fulgateData,
@@ -695,7 +699,6 @@ describe('T12.4 World Audit: Kerb Colliders, Grounding, Facade Variety & POI Cle
     glbRes.group.updateMatrixWorld(true);
     const glbBox = new THREE.Box3().setFromObject(glbRes.group.children[1]!);
     expect(glbBox.min.y).toBeCloseTo(0, 3);
-    assetManager.clearCache();
   }, 15000);
 
   it('every district has >= 4 distinct facades and procedural buildings have side windows + detail without oversized blocks', () => {
@@ -746,27 +749,101 @@ describe('T12.4 World Audit: Kerb Colliders, Grounding, Facade Variety & POI Cle
     expect(winBox.max.x).toBeGreaterThan(bWidth * 0.45);
   });
 
-  it('ground POI props (teaStall, fuel, garage) never overlap any building lot across all 7 districts', async () => {
+  it('ground POI props (teaStall, fuel, garage) never overlap any building lot or road carriageway across all 7 districts', async () => {
+    const obbOverlaps = (
+      ax: number,
+      az: number,
+      ahx: number,
+      ahz: number,
+      ayaw: number,
+      bx: number,
+      bz: number,
+      bhx: number,
+      bhz: number,
+      byaw: number
+    ): boolean => {
+      const aux = Math.cos(ayaw);
+      const auz = -Math.sin(ayaw);
+      const avx = Math.sin(ayaw);
+      const avz = Math.cos(ayaw);
+      const bux = Math.cos(byaw);
+      const buz = -Math.sin(byaw);
+      const bvx = Math.sin(byaw);
+      const bvz = Math.cos(byaw);
+      const dx = bx - ax;
+      const dz = bz - az;
+      const sep = (tx: number, tz: number) => {
+        const dist = Math.abs(dx * tx + dz * tz);
+        const rA = ahx * Math.abs(aux * tx + auz * tz) + ahz * Math.abs(avx * tx + avz * tz);
+        const rB = bhx * Math.abs(bux * tx + buz * tz) + bhz * Math.abs(bvx * tx + bvz * tz);
+        return dist >= rA + rB - 1e-4;
+      };
+      return !(sep(aux, auz) || sep(avx, avz) || sep(bux, buz) || sep(bvx, bvz));
+    };
+
     for (const d of allDistricts) {
       const city = new CityBuilder();
       const physics = await PhysicsWorld.create();
       city.buildDistrict(d, physics);
       const lots = d.lots ?? [];
+      const nodeMap = new Map(d.nodes.map((n) => [n.nodeId, n]));
 
       for (const chunk of city.lodManager.chunks.values()) {
         for (const obj of chunk.root.children) {
-          if (
-            !obj.name.startsWith('poi_teaStall_') &&
-            !obj.name.startsWith('poi_fuel_') &&
-            !obj.name.startsWith('poi_garage_')
-          ) {
+          let halfX: number;
+          let halfZ: number;
+          if (obj.name.startsWith('poi_teaStall_')) {
+            halfX = 1.6;
+            halfZ = 1.58;
+          } else if (obj.name.startsWith('poi_fuel_')) {
+            halfX = 4.04;
+            halfZ = 3.04;
+          } else if (obj.name.startsWith('poi_garage_')) {
+            halfX = 2.1;
+            halfZ = 0.34;
+          } else {
             continue;
           }
+
           for (const lot of lots) {
-            const dx = Math.abs(obj.position.x - lot.x);
-            const dz = Math.abs(obj.position.z - lot.z);
-            const overlaps = dx < lot.width / 2 + 1.5 && dz < lot.depth / 2 + 1.5;
-            expect(overlaps, `${d.districtId} ${obj.name} overlaps ${lot.lotId}`).toBe(false);
+            const overlapsLot = obbOverlaps(
+              obj.position.x,
+              obj.position.z,
+              halfX,
+              halfZ,
+              obj.rotation.y,
+              lot.x,
+              lot.z,
+              lot.width / 2,
+              lot.depth / 2,
+              lot.facingHeading
+            );
+            expect(overlapsLot, `${d.districtId} ${obj.name} overlaps ${lot.lotId}`).toBe(false);
+          }
+
+          for (const seg of d.segments) {
+            if (seg.roadType === 'flyover') continue;
+            const sNode = nodeMap.get(seg.startNodeId);
+            const eNode = nodeMap.get(seg.endNodeId);
+            if (!sNode || !eNode) continue;
+            const dx = eNode.x - sNode.x;
+            const dz = eNode.z - sNode.z;
+            const len = Math.hypot(dx, dz);
+            if (len < 0.1) continue;
+
+            const overlapsRoad = obbOverlaps(
+              obj.position.x,
+              obj.position.z,
+              halfX,
+              halfZ,
+              obj.rotation.y,
+              (sNode.x + eNode.x) / 2,
+              (sNode.z + eNode.z) / 2,
+              getRoadWidth(seg) / 2,
+              len / 2,
+              Math.atan2(dx, dz)
+            );
+            expect(overlapsRoad, `${d.districtId} ${obj.name} overlaps road ${seg.segmentId}`).toBe(false);
           }
         }
       }
