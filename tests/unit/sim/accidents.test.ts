@@ -584,4 +584,21 @@ describe('Accidents & Passenger Safety (P4.5 / T10.4)', () => {
     expect(med.medical).toBe(250);
     expect(med.seen).toEqual([{ medical: 250, compensation: med.compensation }]);
   });
+
+  it('a later non-accident cancel does not claim the accident ended the trip', () => {
+    const { gm, session } = makeActiveRideSession();
+    gm.economyManager.cash = 1000;
+    gm.economy.cash = 1000;
+    gm.bus.emit('bike/collision', {
+      severity: 'crash', relSpeedKmh: 32, otherKind: 'traffic', otherParty: true, bikeSpeedKmh: 32, otherSpeedKmh: 0,
+    });
+    gm.dispatch({
+      type: 'chooseEncounterOption', instanceId: gm.eventDirector.activeEncounter!.id, choiceId: 'check_and_settle',
+    });
+    expect(session.ride.getTripState()).toBe('EnRouteToDestination');
+    const keys: string[] = [];
+    gm.bus.on('ui/dialogue', (ev) => keys.push(ev.lineKey));
+    session.ride.cancel('req_acc_test', 'rider', 'wait_cancelled');
+    expect(keys).not.toContain('toast.accident.tripCosts');
+  });
 });

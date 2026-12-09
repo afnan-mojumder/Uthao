@@ -504,7 +504,12 @@ export class GameSession {
         if (tx.kind === 'medical') medical -= tx.amount;
         else if (tx.kind === 'compensation') compensation -= tx.amount;
       }
-      if (medical + compensation > 0) {
+      // Only when the accident itself ended the trip: its own cancel reason, or an accident card's endTrip
+      // (the card still has `accident` set). A later no-show or expiry must not blame the accident.
+      const accidentEnded =
+        ev.reason === 'accident' ||
+        (ev.reason.startsWith('Encounter') && this.gm.story.branchFlags['accident'] === true);
+      if (accidentEnded && medical + compensation > 0) {
         this.gm.bus.emit('ui/dialogue', {
           speakerKey: 'hud.objective',
           lineKey: 'toast.accident.tripCosts',
