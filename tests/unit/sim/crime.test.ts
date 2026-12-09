@@ -15,9 +15,99 @@ import { GameManager } from '../../../src/sim/GameManager';
 import { EventBus, type GameEvents } from '../../../src/core/events';
 import { EconomyManager } from '../../../src/sim/economy/EconomyManager';
 import { Rng } from '../../../src/core/rng';
+import { GameSession } from '../../../src/sim/GameSession';
+import { RoadNetwork } from '../../../src/sim/road/RoadNetwork';
+import { SIM_DT } from '../../../src/config/constants';
 import type { RoadSegment, PlayerEconomy } from '../../../src/core/types';
 import type { EncounterContext } from '../../../src/sim/events/conditions';
 import type { DistrictData, EncounterDef } from '../../../src/sim/schemas';
+
+
+interface LiveAlleyOpts {
+  risk: number;
+  minute: number;
+  runSec?: number;
+  bikeX?: number;
+  deadEnd?: boolean;
+  trust?: number;
+  turnBackAfterCue?: boolean;
+}
+
+/** Drives a real GameSession (T10.1 path) down a main road into an alley. */
+function liveAlley(o: LiveAlleyOpts) {
+  const seg = (id: string, a: string, b: string, roadType: RoadSegment['roadType'], risk: number, tags: string[]): RoadSegment => ({
+    segmentId: id, startNodeId: a, endNodeId: b, width: 6, surfaceCondition: 0.8,
+    trafficDensity: 0.1, speedLimit: 30, turnRestrictions: [], motorcycleAccessible: true,
+    pedestrianDensity: 0.4, riskLevel: risk, oneWay: false, divided: false, lanes: 1,
+    roadType, floodSensitivity: 0.1, pickupPractical: true, district: 'puranpara', tags,
+  });
+  const district: DistrictData = {
+    districtId: 'puranpara', name: { bn: 'পুরানপাড়া', en: 'Puranpara' },
+    nodes: [
+      { nodeId: 'n_a', x: 0, z: 0, kind: 'junction' },
+      { nodeId: 'n_b', x: 200, z: 0, kind: 'junction' },
+      { nodeId: 'n_c', x: 400, z: 0, kind: 'junction' },
+      { nodeId: 'n_d', x: 600, z: 0, kind: 'junction' },
+    ],
+    segments: [
+      seg('seg_main', 'n_a', 'n_b', 'main', 0.1, []),
+      seg('seg_alley', 'n_b', 'n_c', 'alley', o.risk, o.deadEnd ? ['alley', 'deadend'] : ['alley']),
+      seg('seg_end', 'n_c', 'n_d', 'residential', 0.1, []),
+    ],
+    pois: [], lots: [],
+  } as DistrictData;
+  const def = (crimeEncounters as unknown as EncounterDef[]).find((d) => d.id === 'enc_dark_alley_blockage')!;
+  const gm = new GameManager({ seed: 17, mode: 'career', data: { encounters: [def] } });
+  gm.eventDirector.enabled = true;
+  const session = new GameSession({
+    gm, road: RoadNetwork.fromDistricts([district]), autoRequests: false, negotiation: false,
+  });
+  gm.clock.minutes = o.minute;
+  const sample = session.requests.sampleRequest(gm.clock.minutes, 'clear', 'app')!;
+  sample.request.pickupNodeId = 'n_a';
+  sample.request.destinationNodeId = 'n_d';
+  session.ride.offer(sample.request);
+  session.ride.accept(sample.request.requestId);
+  session.bike.x = 0; session.bike.z = 0; session.bike.speed = 0;
+  session.step({ throttle: 0, brake: 0, steer: 0 }, SIM_DT); // board
+  if (o.trust !== undefined) {
+    const id = sample.request.characterId ?? sample.request.passengerId;
+    const cur = gm.reputationSystem.getPassengerTrust(id);
+    gm.reputationSystem.changePassengerTrust(id, o.trust - cur);
+  }
+  session.bike.x = o.bikeX ?? 300; session.bike.z = 0; session.bike.speed = 0;
+
+  let simT = 0;
+  let cueAtSec: number | null = null;
+  let startedAtSec: number | null = null;
+  let cleared = false;
+  let choices: string[] = [];
+  let complyRiskKey: string | undefined;
+  let fleeRiskKey: string | undefined;
+  gm.bus.on('encounter/cue', () => { cueAtSec ??= simT; });
+  gm.bus.on('encounter/cueCleared', () => { cleared = true; });
+  gm.bus.on('encounter/started', ({ instance }) => {
+    startedAtSec ??= simT;
+    choices = instance.choices.map((c) => c.id);
+    complyRiskKey = instance.choices.find((c) => c.id === 'comply')?.riskKey;
+    fleeRiskKey = instance.choices.find((c) => c.id === 'try_flee')?.riskKey;
+  });
+  const ticks = Math.ceil((o.runSec ?? 5) / SIM_DT);
+  let turned = false;
+  for (let i = 0; i < ticks && startedAtSec === null; i++) {
+    session.step({ throttle: 0, brake: 0, steer: 0 }, SIM_DT);
+    simT += SIM_DT;
+    if (o.turnBackAfterCue && cueAtSec !== null && !turned) {
+      session.bike.x = 100; // back out onto the main road
+      turned = true;
+    }
+  }
+  return {
+    cueFor: gm.eventDirector.pendingCue?.encounterId ?? (cueAtSec !== null ? 'enc_dark_alley_blockage' : null),
+    cueAtSec, startedAtSec, cleared, choices, complyRiskKey, fleeRiskKey, gm,
+    passengerId: sample.request.characterId ?? sample.request.passengerId,
+  };
+}
 
 describe('Crime and Suspicious-Pickup System (T4.6)', () => {
   it('most risky-archetype rides are harmless (≥ 55% over 1k)', () => {
@@ -299,7 +389,7 @@ describe('Crime and Suspicious-Pickup System (T4.6)', () => {
     ).toBe(false);
   });
 
-  it('5000 ordinary Ch1 alley visits trigger 0 robberies', () => {
+  it('fires only from mission, location, time and risk flags', () => {
     const ch1Alleys = (mirparaData as DistrictData).segments.filter(
       (s) => s.roadType === 'alley'
     );
@@ -329,6 +419,11 @@ describe('Crime and Suspicious-Pickup System (T4.6)', () => {
         segment: seg,
       };
       const evalInst = director.evaluate(ctx);
+      // a severe encounter stages a cue first, so a staged cue is a robbery too
+      if (director.pendingCue) {
+        robberyCount++;
+        director.pendingCue = null;
+      }
       if (
         evalInst &&
         (evalInst.encounterId === 'enc_dark_alley_blockage' ||
@@ -350,6 +445,43 @@ describe('Crime and Suspicious-Pickup System (T4.6)', () => {
     }
 
     expect(robberyCount).toBe(0);
+
+    // The same live session path does stage the cue when every flag lines up,
+    // so the zero above is gating and not a dead harness.
+    expect(liveAlley({ risk: 0.8, minute: 21 * 60 }).cueFor).toBe('enc_dark_alley_blockage');
+    // ...and nothing on a quiet alley, by day, or on a main road.
+    expect(liveAlley({ risk: 0.1, minute: 21 * 60 }).cueFor).toBeNull();
+    expect(liveAlley({ risk: 0.8, minute: 12 * 60 }).cueFor).toBeNull();
+    expect(liveAlley({ risk: 0.8, minute: 21 * 60, bikeX: 100 }).cueFor).toBeNull();
+  });
+
+  it('cue precedes the event, and turning back avoids it', () => {
+    // Ignoring the cue: cue first, event at least 10 sim seconds later.
+    const stay = liveAlley({ risk: 0.8, minute: 21 * 60, runSec: 25 });
+    expect(stay.cueFor).toBe('enc_dark_alley_blockage');
+    expect(stay.startedAtSec).not.toBeNull();
+    expect(stay.startedAtSec! - stay.cueAtSec!).toBeGreaterThanOrEqual(10);
+
+    // Turning back out onto the main road during the cue window: no robbery.
+    const back = liveAlley({ risk: 0.8, minute: 21 * 60, runSec: 25, turnBackAfterCue: true });
+    expect(back.cueFor).toBe('enc_dark_alley_blockage');
+    expect(back.cleared).toBe(true);
+    expect(back.startedAtSec).toBeNull();
+  });
+
+  it('no escape path removes the leave option or makes it costly', () => {
+    const open = liveAlley({ risk: 0.8, minute: 21 * 60, runSec: 25, trust: 20 });
+    const dead = liveAlley({ risk: 0.8, minute: 21 * 60, runSec: 25, trust: 20, deadEnd: true });
+    const ids = (r: { choices: string[] }) => r.choices;
+    expect(ids(open)).toContain('try_flee');
+    // Dead end: the flee choice is gone, not offered as a free option...
+    expect(ids(dead)).not.toContain('try_flee');
+    // ...and the honest exits remain: turn back, or hand over cash with its cost shown.
+    expect(ids(dead)).toContain('turn_around');
+    expect(ids(dead)).toContain('comply');
+    expect(dead.complyRiskKey).toBe('encounter.crime.risk.comply');
+    // Where fleeing is offered, its risk is shown up front.
+    expect(open.fleeRiskKey).toBe('encounter.crime.risk.flee');
   });
 
   it('dark-alley robbery choices depend on hasEscapePath, witnesses, passengerTrust, and meterMax', () => {
@@ -477,8 +609,7 @@ describe('Crime and Suspicious-Pickup System (T4.6)', () => {
     ).toBe(false);
   });
 
-  it('comply loses cash via robbery tx without reputation hit; protect rewards trust and reputation', () => {
-    // 1. Comply
+  it('cooperating reduces harm, loses cash and creates no reputation penalty', () => {
     const gmComply = new GameManager({
       seed: 31,
       mode: 'career',
@@ -490,6 +621,7 @@ describe('Crime and Suspicious-Pickup System (T4.6)', () => {
     const txs: Array<{ kind: string; amount: number }> = [];
     gmComply.bus.on('economy/transaction', ({ tx }) => txs.push({ kind: tx.kind, amount: tx.amount }));
 
+    const bikeBefore = gmComply.economyManager.motorcycleCondition;
     const repBefore = gmComply.reputationSystem.getMeters().publicReputation;
     const integrityBefore = gmComply.reputationSystem.getMeters().riderIntegrity;
     const standingBefore = gmComply.reputationSystem.getMeters().platformStanding;
@@ -511,37 +643,55 @@ describe('Crime and Suspicious-Pickup System (T4.6)', () => {
     expect(gmComply.reputationSystem.getMeters().riderIntegrity).toBe(integrityBefore);
     expect(gmComply.reputationSystem.getMeters().platformStanding).toBe(standingBefore);
     expect(gmComply.reputationSystem.getAppRating()).toBe(ratingBefore);
+    // reduces harm: no bike damage, whereas the failed-flee outcome damages the bike
+    expect(gmComply.economyManager.motorcycleCondition).toBe(bikeBefore);
+    const fleeDef = (crimeEncounters as unknown as EncounterDef[])
+      .find((d) => d.id === 'enc_dark_alley_blockage')!
+      .choices.find((c) => c.id === 'try_flee')!;
+    const caught = JSON.stringify(fleeDef.effects);
+    expect(caught).toContain('"type":"injury"');
+    // the cost is stated up front and the result text is shown
+    const complyDef = (crimeEncounters as unknown as EncounterDef[])
+      .find((d) => d.id === 'enc_dark_alley_blockage')!
+      .choices.find((c) => c.id === 'comply')!;
+    expect(complyDef.riskKey).toBe('encounter.crime.risk.comply');
+  });
 
-    // 2. Protect
-    const gmProtect = new GameManager({
-      seed: 32,
-      mode: 'career',
-      data: { encounters: crimeEncounters } as never,
-    });
-    const instProtect = gmProtect.eventDirector.forceStart('enc_dark_alley_blockage', gmProtect.bus, {
-      phase: 'onTrip',
-      minute: 22 * 60,
-      day: 5,
-      weather: 'clear',
-      chapter: 3,
-      flags: {},
-      relationships: {},
-      cash: 800,
-      speedKmh: 0,
-      bikeCondition: 80,
-      hasEscapePath: true,
-      witnesses: 0,
-      passenger: { id: 'char_nabila', trust: 75, mood: 0.8 },
+  it('protecting a trusted passenger raises their trust and public reputation', () => {
+    // Live session path, so the trust effect resolves the real passenger of the ride.
+    const live = liveAlley({ risk: 0.8, minute: 21 * 60, runSec: 25, trust: 75 });
+    const gm = live.gm;
+    const inst = gm.eventDirector.activeEncounter;
+    expect(inst).not.toBeNull();
+    expect(inst!.choices.map((c) => c.id)).toContain('protect');
+    const pub0 = gm.reputationSystem.getMeters().publicReputation;
+    const int0 = gm.reputationSystem.getMeters().riderIntegrity;
+    const trust0 = gm.reputationSystem.getPassengerTrust(live.passengerId);
+    gm.dispatch({ type: 'chooseEncounterOption', instanceId: inst!.id, choiceId: 'protect' });
+    expect(gm.reputationSystem.getMeters().publicReputation).toBeGreaterThan(pub0);
+    expect(gm.reputationSystem.getMeters().riderIntegrity).toBeGreaterThan(int0);
+    expect(gm.reputationSystem.getPassengerTrust(live.passengerId)).toBeGreaterThan(trust0);
+  });
+
+  it('witnesses or a report can open a later investigation flag', () => {
+    const gm = new GameManager({ seed: 33, mode: 'career', data: { encounters: crimeEncounters } as never });
+    const inst = gm.eventDirector.forceStart('enc_dark_alley_blockage', gm.bus, {
+      phase: 'onTrip', minute: 22 * 60, day: 5, weather: 'clear', chapter: 3, flags: {},
+      relationships: {}, cash: 800, speedKmh: 0, bikeCondition: 80,
+      hasEscapePath: true, witnesses: 2, passenger: { id: 'p', trust: 20, mood: 0.5 },
     } as never);
-    expect(instProtect).not.toBeNull();
-    const pub0 = gmProtect.reputationSystem.getMeters().publicReputation;
-    const int0 = gmProtect.reputationSystem.getMeters().riderIntegrity;
-    gmProtect.dispatch({
-      type: 'chooseEncounterOption',
-      instanceId: instProtect!.id,
-      choiceId: 'protect',
-    });
-    expect(gmProtect.reputationSystem.getMeters().publicReputation).toBeGreaterThan(pub0);
-    expect(gmProtect.reputationSystem.getMeters().riderIntegrity).toBeGreaterThan(int0);
+    expect(inst!.choices.map((c) => c.id)).toContain('call_help');
+    expect(gm.story.branchFlags['robberyReported']).toBeUndefined();
+    gm.dispatch({ type: 'chooseEncounterOption', instanceId: inst!.id, choiceId: 'call_help' });
+    expect(gm.story.branchFlags['robberyReported']).toBe(true);
+
+    // With nobody around there is nobody to call and no report is possible.
+    const gm2 = new GameManager({ seed: 34, mode: 'career', data: { encounters: crimeEncounters } as never });
+    const lonely = gm2.eventDirector.forceStart('enc_dark_alley_blockage', gm2.bus, {
+      phase: 'onTrip', minute: 22 * 60, day: 5, weather: 'clear', chapter: 3, flags: {},
+      relationships: {}, cash: 800, speedKmh: 0, bikeCondition: 80,
+      hasEscapePath: true, witnesses: 0, passenger: { id: 'p', trust: 20, mood: 0.5 },
+    } as never);
+    expect(lonely!.choices.map((c) => c.id)).not.toContain('call_help');
   });
 });

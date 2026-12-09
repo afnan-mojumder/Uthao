@@ -531,6 +531,7 @@
   "journal.flag_label.tookRahimShortcut": "রহিমের ঝুঁকিপূর্ণ গলিপথ নিয়েছেন",
   "journal.flag_label.escapedRobbery": "ছিনতাইয়ের ফাঁদ থেকে নিরাপদে ফিরেছেন",
   "journal.flag_label.robberyComply": "প্রাণ বাঁচাতে নগদ টাকা ছেড়ে দিয়েছেন",
+  "journal.flag_label.robberyReported": "রাস্তার হামলার ঘটনা রিপোর্ট করেছেন (পরে তদন্ত হতে পারে)",
   "journal.flag_label.monsoon_survived": "প্রবল বর্ষার শিফট সামলেছেন",
   "journal.flag_label.puran_para_mastered": "পুরান ঢাকার অলিগলি আয়ত্ত করেছেন",
   "map.filter_all": "সব",

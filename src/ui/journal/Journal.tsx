@@ -64,6 +64,7 @@ const KNOWN_FLAG_KEYS = new Set([
   'tookRahimShortcut',
   'escapedRobbery',
   'robberyComply',
+  'robberyReported',
   'monsoon_survived',
   'puran_para_mastered',
 ]);

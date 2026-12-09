@@ -4,7 +4,9 @@
     "category": "crime",
     "trigger": {
       "phase": "atPickup",
-      "roadType": ["alley"]
+      "roadType": [
+        "alley"
+      ]
     },
     "weight": 8,
     "cooldownMin": 60,
@@ -15,22 +17,36 @@
         "id": "turn_around",
         "labelKey": "encounter.crime.choice.turn_around",
         "effects": [
-          { "type": "route", "action": "avoid", "ref": "active_segment" }
+          {
+            "type": "route",
+            "action": "avoid",
+            "ref": "active_segment"
+          }
         ]
       },
       {
         "id": "refuse_report",
         "labelKey": "encounter.crime.choice.refuse_report",
         "effects": [
-          { "type": "localTrust", "delta": 5 },
-          { "type": "endTrip", "paid": false }
+          {
+            "type": "localTrust",
+            "delta": 5
+          },
+          {
+            "type": "endTrip",
+            "paid": false
+          }
         ]
       },
       {
         "id": "proceed",
         "labelKey": "encounter.crime.choice.proceed",
         "effects": [
-          { "type": "flag", "key": "enteredSuspiciousZone", "value": true }
+          {
+            "type": "flag",
+            "key": "enteredSuspiciousZone",
+            "value": true
+          }
         ]
       }
     ]
@@ -40,8 +56,13 @@
     "category": "crime",
     "trigger": {
       "phase": "onTrip",
-      "roadType": ["alley"],
-      "hours": [20, 5],
+      "roadType": [
+        "alley"
+      ],
+      "hours": [
+        20,
+        5
+      ],
       "minRiskLevel": 0.15
     },
     "weight": 10,
@@ -55,7 +76,11 @@
         "labelKey": "encounter.crime.choice.turn_around",
         "kind": "neutral",
         "effects": [
-          { "type": "route", "action": "avoid", "ref": "active_segment" }
+          {
+            "type": "route",
+            "action": "avoid",
+            "ref": "active_segment"
+          }
         ]
       },
       {
@@ -67,7 +92,10 @@
           "hasEscapePath": true
         },
         "effects": [
-          { "type": "startMinigame", "kind": "flee" },
+          {
+            "type": "startMinigame",
+            "kind": "flee"
+          },
           {
             "type": "outcome",
             "table": [
@@ -75,17 +103,34 @@
                 "weight": 70,
                 "lineKey": "encounter.crime.outcome.flee_escaped",
                 "effects": [
-                  { "type": "time", "min": 2 },
-                  { "type": "flag", "key": "escapedRobbery", "value": true }
+                  {
+                    "type": "time",
+                    "min": 2
+                  },
+                  {
+                    "type": "flag",
+                    "key": "escapedRobbery",
+                    "value": true
+                  }
                 ]
               },
               {
                 "weight": 30,
                 "lineKey": "encounter.crime.outcome.flee_caught",
                 "effects": [
-                  { "type": "robbery" },
-                  { "type": "injury", "target": "bike", "severity": 8 },
-                  { "type": "flag", "key": "robberyComply", "value": true }
+                  {
+                    "type": "robbery"
+                  },
+                  {
+                    "type": "injury",
+                    "target": "bike",
+                    "severity": 8
+                  },
+                  {
+                    "type": "flag",
+                    "key": "robbed",
+                    "value": true
+                  }
                 ]
               }
             ]
@@ -100,12 +145,45 @@
           "passengerTrustMin": 50
         },
         "effects": [
-          { "type": "trust", "delta": 10 },
-          { "type": "meter", "meter": "publicReputation", "delta": 6, "reasonKey": "karma.protected_passenger" },
-          { "type": "meter", "meter": "riderIntegrity", "delta": 5, "reasonKey": "karma.protected_passenger" },
-          { "type": "rating", "delta": 0.2 },
-          { "type": "time", "min": 4 },
-          { "type": "flag", "key": "protectedPassenger", "value": true }
+          {
+            "type": "trust",
+            "delta": 10
+          },
+          {
+            "type": "meter",
+            "meter": "publicReputation",
+            "delta": 6,
+            "reasonKey": "karma.protected_passenger"
+          },
+          {
+            "type": "meter",
+            "meter": "riderIntegrity",
+            "delta": 5,
+            "reasonKey": "karma.protected_passenger"
+          },
+          {
+            "type": "rating",
+            "delta": 0.2
+          },
+          {
+            "type": "time",
+            "min": 4
+          },
+          {
+            "type": "flag",
+            "key": "protectedPassenger",
+            "value": true
+          },
+          {
+            "type": "outcome",
+            "table": [
+              {
+                "weight": 100,
+                "lineKey": "encounter.crime.outcome.protected",
+                "effects": []
+              }
+            ]
+          }
         ]
       },
       {
@@ -116,8 +194,32 @@
           "witnessesMin": 1
         },
         "effects": [
-          { "type": "time", "min": 2 },
-          { "type": "meter", "meter": "publicReputation", "delta": 5, "reasonKey": "karma.called_help" }
+          {
+            "type": "time",
+            "min": 2
+          },
+          {
+            "type": "meter",
+            "meter": "publicReputation",
+            "delta": 5,
+            "reasonKey": "karma.called_help"
+          },
+          {
+            "type": "outcome",
+            "table": [
+              {
+                "weight": 100,
+                "lineKey": "encounter.crime.outcome.help_called",
+                "effects": [
+                  {
+                    "type": "flag",
+                    "key": "robberyReported",
+                    "value": true
+                  }
+                ]
+              }
+            ]
+          }
         ]
       },
       {
@@ -125,9 +227,26 @@
         "labelKey": "encounter.crime.choice.comply",
         "kind": "neutral",
         "effects": [
-          { "type": "robbery" },
-          { "type": "flag", "key": "robberyComply", "value": true }
-        ]
+          {
+            "type": "robbery"
+          },
+          {
+            "type": "flag",
+            "key": "robberyComply",
+            "value": true
+          },
+          {
+            "type": "outcome",
+            "table": [
+              {
+                "weight": 100,
+                "lineKey": "encounter.crime.outcome.complied",
+                "effects": []
+              }
+            ]
+          }
+        ],
+        "riskKey": "encounter.crime.risk.comply"
       }
     ]
   },
@@ -136,9 +255,17 @@
     "category": "crime",
     "trigger": {
       "phase": "roaming",
-      "roadType": ["alley"],
-      "hours": [22, 5],
-      "chapter": [2, 6],
+      "roadType": [
+        "alley"
+      ],
+      "hours": [
+        22,
+        5
+      ],
+      "chapter": [
+        2,
+        6
+      ],
       "minRiskLevel": 0.15
     },
     "weight": 7,
@@ -152,7 +279,11 @@
         "labelKey": "encounter.crime.choice.turn_around",
         "kind": "neutral",
         "effects": [
-          { "type": "route", "action": "avoid", "ref": "active_segment" }
+          {
+            "type": "route",
+            "action": "avoid",
+            "ref": "active_segment"
+          }
         ]
       },
       {
@@ -164,7 +295,10 @@
           "hasEscapePath": true
         },
         "effects": [
-          { "type": "startMinigame", "kind": "flee" },
+          {
+            "type": "startMinigame",
+            "kind": "flee"
+          },
           {
             "type": "outcome",
             "table": [
@@ -172,17 +306,34 @@
                 "weight": 70,
                 "lineKey": "encounter.crime.outcome.flee_escaped",
                 "effects": [
-                  { "type": "time", "min": 2 },
-                  { "type": "flag", "key": "escapedRobbery", "value": true }
+                  {
+                    "type": "time",
+                    "min": 2
+                  },
+                  {
+                    "type": "flag",
+                    "key": "escapedRobbery",
+                    "value": true
+                  }
                 ]
               },
               {
                 "weight": 30,
                 "lineKey": "encounter.crime.outcome.flee_caught",
                 "effects": [
-                  { "type": "robbery" },
-                  { "type": "injury", "target": "bike", "severity": 8 },
-                  { "type": "flag", "key": "robbed", "value": true }
+                  {
+                    "type": "robbery"
+                  },
+                  {
+                    "type": "injury",
+                    "target": "bike",
+                    "severity": 8
+                  },
+                  {
+                    "type": "flag",
+                    "key": "robbed",
+                    "value": true
+                  }
                 ]
               }
             ]
@@ -197,8 +348,32 @@
           "witnessesMin": 1
         },
         "effects": [
-          { "type": "time", "min": 2 },
-          { "type": "meter", "meter": "publicReputation", "delta": 5, "reasonKey": "karma.called_help" }
+          {
+            "type": "time",
+            "min": 2
+          },
+          {
+            "type": "meter",
+            "meter": "publicReputation",
+            "delta": 5,
+            "reasonKey": "karma.called_help"
+          },
+          {
+            "type": "outcome",
+            "table": [
+              {
+                "weight": 100,
+                "lineKey": "encounter.crime.outcome.help_called",
+                "effects": [
+                  {
+                    "type": "flag",
+                    "key": "robberyReported",
+                    "value": true
+                  }
+                ]
+              }
+            ]
+          }
         ]
       },
       {
@@ -206,9 +381,26 @@
         "labelKey": "encounter.crime.choice.comply",
         "kind": "neutral",
         "effects": [
-          { "type": "robbery" },
-          { "type": "flag", "key": "robbed", "value": true }
-        ]
+          {
+            "type": "robbery"
+          },
+          {
+            "type": "flag",
+            "key": "robbed",
+            "value": true
+          },
+          {
+            "type": "outcome",
+            "table": [
+              {
+                "weight": 100,
+                "lineKey": "encounter.crime.outcome.complied",
+                "effects": []
+              }
+            ]
+          }
+        ],
+        "riskKey": "encounter.crime.risk.comply"
       }
     ]
   }

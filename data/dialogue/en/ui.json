@@ -531,6 +531,7 @@
   "journal.flag_label.tookRahimShortcut": "Took Rahim's Risky Back-Alley Route",
   "journal.flag_label.escapedRobbery": "Escaped Street Ambush Safely",
   "journal.flag_label.robberyComply": "Surrendered Cash to Avoid Harm",
+  "journal.flag_label.robberyReported": "Reported a Street Ambush (May Be Followed Up)",
   "journal.flag_label.monsoon_survived": "Weathered Severe Monsoon Shift",
   "journal.flag_label.puran_para_mastered": "Mastered Old Dhaka Narrow Alleys",
   "map.filter_all": "All",
