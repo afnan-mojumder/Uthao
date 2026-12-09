@@ -1165,10 +1165,18 @@ let impactClearTimer: ReturnType<typeof setTimeout> | undefined;
 let deliveryNoticeClearTimer: ReturnType<typeof setTimeout> | undefined;
 let encounterCueClearTimer: ReturnType<typeof setTimeout> | undefined;
 
+const MISSION_FAILED_NOTICE_MS = 6000;
+/** A longer notice holds the banner: a shorter one fired before this time is dropped, not shown. */
+let noticeHeldUntil = 0;
+
 export function showDeliveryNotice(
   messageKey: string,
-  vars?: Record<string, string | number>
+  vars?: Record<string, string | number>,
+  durationMs: number = DELIVERY_NOTICE_MS
 ): void {
+  const now = Date.now();
+  if (now < noticeHeldUntil && now + durationMs <= noticeHeldUntil) return;
+  noticeHeldUntil = now + durationMs;
   deliveryNoticeSignal.value = {
     messageKey,
     vars,
@@ -1178,7 +1186,7 @@ export function showDeliveryNotice(
   deliveryNoticeClearTimer = setTimeout(() => {
     deliveryNoticeSignal.value = { ...deliveryNoticeSignal.value, messageKey: null };
     deliveryNoticeClearTimer = undefined;
-  }, DELIVERY_NOTICE_MS);
+  }, durationMs);
 }
 
 /** Tells the player a mission was resolved as failed, which objective was missed, and that the story continues. */
@@ -1190,7 +1198,7 @@ export function showMissionFailedNotice(ev: {
   showDeliveryNotice(`mission.failed_${ev.reason}`, {
     mission: t(ev.titleKey),
     objective: t(ev.objectiveDescKey),
-  });
+  }, MISSION_FAILED_NOTICE_MS);
 }
 
 /** Panels (UI Sheet, Story, Karma) only open while the bike is stopped. */
