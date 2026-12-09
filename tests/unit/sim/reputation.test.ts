@@ -11,6 +11,11 @@ import { Rng } from '../../../src/core/rng';
 import { GameManager } from '../../../src/sim/GameManager';
 import { RideManager } from '../../../src/sim/ride/RideManager';
 import { applyEffect, type EffectContext } from '../../../src/sim/events/effects';
+import { GameSession } from '../../../src/sim/GameSession';
+import { respond, startNegotiation } from '../../../src/sim/negotiation/NegotiationSystem';
+import { generateProfile } from '../../../src/sim/passenger/profiles';
+import type { DistrictData } from '../../../src/sim/schemas';
+import testloopData from '../../../data/districts/testloop.json';
 import type { RideRequest } from '../../../src/core/types';
 
 describe('ReputationSystem (T4.2)', () => {
@@ -890,5 +895,76 @@ describe('P4.3: 8 bounded attributed karma meters, relationship seeding, single-
 
     expect(rep.getPassengerTrust('char_nabila')).toBe(nabilaTrust0);
     expect(rep.getRelationship('char_ma')).toBe(maRel0);
+  });
+});
+
+describe('T13.1: bounded attributed meters', () => {
+  it('clamps to 0..100 and logs the applied delta', () => {
+    const rep = new ReputationSystem();
+    rep.applyMeter('evidenceExposure', 500, 'r');
+    expect(rep.getMeters().evidenceExposure).toBe(100);
+    expect(rep.getKarmaLog(1)[0]!.applied).toBe(100);
+    expect(rep.getLocalTrust()).toBe(rep.getMeters().publicReputation);
+  });
+
+  it('every meter change has a reason', () => {
+    const bus = new EventBus<GameEvents>();
+    const rep = new ReputationSystem({ bus });
+    rep.startTrip({ requestId: 'req_reason' });
+    bus.emit('bike/nearMiss', { distanceM: 0.5, speedKmh: 30 });
+    bus.emit('bike/collision', { severity: 'crash', relSpeedKmh: 45 });
+    bus.emit('bike/infraction', { kind: 'redLight', segmentId: 's' });
+    bus.emit('reputation/changed', { delta: { localTrust: 3 } });
+    rep.applyMeter('riderIntegrity', -4, 'karma.x', 'char_a');
+    const log = rep.getKarmaLog();
+    expect(log.length).toBe(5);
+    for (const e of log) expect(e.reasonKey).toMatch(/^karma\.\w+/);
+  });
+
+  it('collisions, infractions and safe trips move safetyRecord through applyMeter', () => {
+    const bus = new EventBus<GameEvents>();
+    const rep = new ReputationSystem({ bus });
+    rep.startTrip({ requestId: 'req_t131' });
+    bus.emit('bike/collision', { severity: 'bump', relSpeedKmh: 12 });
+    bus.emit('bike/infraction', { kind: 'redLight', segmentId: 's' });
+    bus.emit('bike/collision', { severity: 'crash', relSpeedKmh: 45 });
+    expect(rep.getKarmaLog().map((e) => [e.meter, e.reasonKey])).toEqual([
+      ['safetyRecord', 'karma.collision_crash'],
+      ['safetyRecord', 'karma.infraction'],
+      ['safetyRecord', 'karma.collision_bump'],
+    ]);
+    const before = rep.getMeters().safetyRecord;
+    rep.startTrip({ requestId: 'req_t131b' });
+    rep.completeActiveTrip();
+    expect(rep.getMeters().safetyRecord).toBe(before + 2);
+    expect(rep.getKarmaLog(1)[0]!.reasonKey).toBe('karma.safe_trip');
+  });
+
+  it('complaints lower platformStanding; below 20 suspends the app', () => {
+    const road = RoadNetwork.fromDistricts([testloopData as DistrictData]);
+    const gm = new GameManager({ seed: 31, mode: 'career', data: {} });
+    const session = new GameSession({ gm, road, autoRequests: false });
+    const req: RideRequest = {
+      requestId: 'req_c', passengerId: 'p_c', pickupNodeId: 'a', destinationNodeId: 'b',
+      initialFare: 80, estimatedDistance: 3, estimatedDuration: 10,
+      requestedArrivalTime: null, bookingType: 'app', status: 'WaitingForPickup', surge: 1,
+    };
+    let complaints = 0;
+    for (let seed = 1; seed < 400 && !gm.reputationSystem.isAppSuspended(1); seed++) {
+      const profile = generateProfile('urgent', new Rng(seed), 'p_c');
+      const neg = startNegotiation(req, profile, { traffic: 0.3, day: 1, walkM: 0, rng: new Rng(seed) });
+      const res = respond(neg, { kind: 'misleadDistance' });
+      if (!res.complaint) continue;
+      const before = gm.reputationSystem.getMeters().platformStanding;
+      session.applyNegotiationResult(res);
+      complaints++;
+      expect(gm.reputationSystem.getMeters().platformStanding).toBeLessThan(before);
+    }
+    expect(complaints).toBeGreaterThan(0);
+    expect(gm.reputationSystem.getMeters().platformStanding).toBeLessThan(20);
+    expect(gm.reputationSystem.isAppSuspended(1)).toBe(true);
+    expect(
+      gm.reputationSystem.getKarmaLog().some((e) => e.meter === 'platformStanding' && e.reasonKey === 'karma.passenger_complaint')
+    ).toBe(true);
   });
 });

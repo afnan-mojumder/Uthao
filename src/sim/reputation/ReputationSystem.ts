@@ -633,6 +633,11 @@ export class ReputationSystem {
     return event;
   }
 
+  /** @deprecated Use getMeters().publicReputation. */
+  getLocalTrust(): number {
+    return this.meters.publicReputation;
+  }
+
   getMeter(meter: MeterId): number {
     return this.meters[meter];
   }
