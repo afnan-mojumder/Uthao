@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import { readFileSync } from 'node:fs';
 import crimeEncounters from '../../../data/encounters/crime.json';
 import mirparaData from '../../../data/districts/mirpara.json';
 import {
@@ -31,6 +32,8 @@ interface LiveAlleyOpts {
   deadEnd?: boolean;
   trust?: number;
   turnBackAfterCue?: boolean;
+  condition?: number;
+  seed?: number;
 }
 
 /** Drives a real GameSession (T10.1 path) down a main road into an alley. */
@@ -57,7 +60,11 @@ function liveAlley(o: LiveAlleyOpts) {
     pois: [], lots: [],
   } as DistrictData;
   const def = (crimeEncounters as unknown as EncounterDef[]).find((d) => d.id === 'enc_dark_alley_blockage')!;
-  const gm = new GameManager({ seed: 17, mode: 'career', data: { encounters: [def] } });
+  const gm = new GameManager({ seed: o.seed ?? 17, mode: 'career', data: { encounters: [def] } });
+  if (o.condition !== undefined) {
+    gm.economyManager.motorcycleCondition = o.condition;
+    gm.economy.motorcycleCondition = o.condition;
+  }
   gm.eventDirector.enabled = true;
   const session = new GameSession({
     gm, road: RoadNetwork.fromDistricts([district]), autoRequests: false, negotiation: false,
@@ -145,71 +152,10 @@ describe('Crime and Suspicious-Pickup System (T4.6)', () => {
       }
     }
 
-    // 2. Check dynamic segment crime evaluation via EventDirector
-    const director = new EventDirector({
-      definitions: crimeEncounters as unknown as EncounterDef[],
-      seed: 12345,
-    });
-
-    const dangerousSegment: RoadSegment = {
-      segmentId: 'alley_seg_99',
-      startNodeId: 'N1',
-      endNodeId: 'N2',
-      width: 4,
-      surfaceCondition: 0.5,
-      trafficDensity: 0.1,
-      speedLimit: 20,
-      turnRestrictions: [],
-      motorcycleAccessible: true,
-      pedestrianDensity: 0.2,
-      riskLevel: 0.9, // very dangerous segment
-      oneWay: false,
-      divided: false,
-      lanes: 1,
-      roadType: 'alley',
-      floodSensitivity: 0.1,
-      pickupPractical: true,
-      district: 'puranpara',
-      tags: ['alley', 'dark'],
-    };
-
-    const ctx: EncounterContext = {
-      phase: 'onTrip',
-      minute: 23 * 60 + 30, // 23:30 late night
-      day: 3,
-      weather: 'clear',
-      chapter: 1,
-      flags: {},
-      relationships: {},
-      cash: 800,
-      speedKmh: 10,
-      bikeCondition: 70,
-      segment: dangerousSegment,
-    };
-
-    // 2. Check dynamic segment crime evaluation via EventDirector
-    const deterministicRng = {
-      chance: () => true,
-      next: () => 0.95, // dangerous outcome (> 0.9)
-      int: () => 1234,
-      range: () => 0.5,
-      pick: <T>(arr: T[]) => arr[0]!,
-    } as unknown as Rng;
-
-    const res = director.evaluateSegmentCrime(
-      dangerousSegment,
-      ctx,
-      undefined,
-      deterministicRng
-    );
-
-    expect(res.triggered).toBe(true);
-    expect(res.outcome).toBe('dangerous');
-    expect(res.instance).not.toBeNull();
-
-    const choiceIds = res.instance!.choices.map((c) => c.id);
-    expect(choiceIds).toContain('turn_around');
-    expect(choiceIds).not.toContain('fight');
+    // 2. Live card: even boxed in with no trust, no witnesses and no escape path, turning back is offered
+    const live = liveAlley({ risk: 0.9, minute: 23 * 60 + 30, runSec: 25, trust: 0, deadEnd: true });
+    expect(live.choices).toContain('turn_around');
+    expect(live.choices.some((id) => id.toLowerCase().includes('fight'))).toBe(false);
   });
 
   it('robbery never touches savings', () => {
@@ -390,17 +336,19 @@ describe('Crime and Suspicious-Pickup System (T4.6)', () => {
   });
 
   it('fires only from mission, location, time and risk flags', () => {
-    const ch1Alleys = (mirparaData as DistrictData).segments.filter(
-      (s) => s.roadType === 'alley'
-    );
+    // Mirpara's real alleys plus synthetic Ch1 alleys at risk 0.15-0.49, which
+    // pass the night/risk triggers and are blocked only by the Ch1 safety rule.
+    const base = (mirparaData as DistrictData).segments.filter((s) => s.roadType === 'alley');
+    const ch1Alleys = [
+      ...base,
+      ...[0.15, 0.3, 0.49].map((riskLevel, i) => ({ ...base[0]!, segmentId: `ch1_risky_${i}`, riskLevel })),
+    ];
     expect(ch1Alleys.length).toBeGreaterThan(0);
 
     const director = new EventDirector({
       definitions: crimeEncounters as unknown as EncounterDef[],
       seed: 2026,
     });
-    const rng = new Rng(99);
-
     let robberyCount = 0;
     for (let i = 0; i < 5000; i++) {
       const seg = ch1Alleys[i % ch1Alleys.length]!;
@@ -432,14 +380,6 @@ describe('Crime and Suspicious-Pickup System (T4.6)', () => {
         robberyCount++;
       }
 
-      const segCrime = director.evaluateSegmentCrime(seg, ctx, undefined, rng);
-      if (
-        segCrime.instance &&
-        (segCrime.instance.encounterId === 'enc_dark_alley_blockage' ||
-          segCrime.instance.encounterId === 'enc_robbery_attempt')
-      ) {
-        robberyCount++;
-      }
       director.activeEncounter = null;
       director.activeEncounterDef = null;
     }
@@ -449,6 +389,10 @@ describe('Crime and Suspicious-Pickup System (T4.6)', () => {
     // The same live session path does stage the cue when every flag lines up,
     // so the zero above is gating and not a dead harness.
     expect(liveAlley({ risk: 0.8, minute: 21 * 60 }).cueFor).toBe('enc_dark_alley_blockage');
+    // Ch1 safety holds in a live session at risk 0.15-0.49 but not at >= 0.5.
+    expect(liveAlley({ risk: 0.3, minute: 21 * 60, runSec: 25 }).cueFor).toBeNull();
+    expect(liveAlley({ risk: 0.49, minute: 21 * 60, runSec: 25 }).startedAtSec).toBeNull();
+    expect(liveAlley({ risk: 0.5, minute: 21 * 60 }).cueFor).toBe('enc_dark_alley_blockage');
     // ...and nothing on a quiet alley, by day, or on a main road.
     expect(liveAlley({ risk: 0.1, minute: 21 * 60 }).cueFor).toBeNull();
     expect(liveAlley({ risk: 0.8, minute: 12 * 60 }).cueFor).toBeNull();
@@ -672,6 +616,32 @@ describe('Crime and Suspicious-Pickup System (T4.6)', () => {
     expect(gm.reputationSystem.getMeters().riderIntegrity).toBeGreaterThan(int0);
     expect(gm.reputationSystem.getPassengerTrust(live.passengerId)).toBeGreaterThan(trust0);
   });
+
+  it('shown flee odds match the real resolution: a worn bike escapes less often', () => {
+    const rate = (condition: number) => {
+      let ok = 0;
+      let n = 0;
+      for (let seed = 1; seed <= 150; seed++) {
+        const live = liveAlley({ risk: 0.8, minute: 21 * 60, runSec: 25, seed, condition });
+        const inst = live.gm.eventDirector.activeEncounter;
+        if (!inst) continue; // card not up yet for this seed; only started cards are sampled
+        n++;
+        live.gm.dispatch({ type: 'chooseEncounterOption', instanceId: inst.id, choiceId: 'try_flee' });
+        if (live.gm.story.branchFlags['escapedRobbery']) ok++;
+      }
+      expect(n).toBeGreaterThan(100);
+      return ok / n;
+    };
+    const good = rate(80);
+    const worn = rate(30);
+    expect(good).toBeGreaterThan(0.68); // text says about 80%
+    expect(good).toBeLessThan(0.92);
+    expect(worn).toBeGreaterThan(0.28); // text says about 40%
+    expect(worn).toBeLessThan(0.52);
+    const en = JSON.parse(readFileSync('data/dialogue/en/encounters.json', 'utf8'));
+    expect(en['encounter.crime.risk.flee']).toContain('80%');
+    expect(en['encounter.crime.risk.flee']).toContain('40%');
+  }, 60000);
 
   it('witnesses or a report can open a later investigation flag', () => {
     const gm = new GameManager({ seed: 33, mode: 'career', data: { encounters: crimeEncounters } as never });

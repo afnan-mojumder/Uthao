@@ -1,5 +1,6 @@
 import type { WeatherKind, RoadSegment, RideRequest, MeterId } from '../../core/types';
 import type { Condition } from '../schemas';
+import { isSafeCh1Alley } from './flee';
 
 export type EncounterPhase =
   | 'requestOffered'
@@ -228,6 +229,18 @@ export function evaluateCondition(
   }
 
   if (cond.bikeConditionMax !== undefined && ctx.bikeCondition > cond.bikeConditionMax) {
+    return false;
+  }
+
+  if (cond.bikeConditionMin !== undefined && ctx.bikeCondition < cond.bikeConditionMin) {
+    return false;
+  }
+
+  if (
+    cond.notSafeCh1Alley &&
+    ctx.segment &&
+    isSafeCh1Alley(ctx.segment, ctx.chapter, ctx.flags)
+  ) {
     return false;
   }
 

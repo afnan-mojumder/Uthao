@@ -304,66 +304,6 @@ describe('Medium Batch 1 Audit Fixes (M1 - M11)', () => {
     expect(inst?.anchorPlaceKey).toBeUndefined();
   });
 
-  it('M7: evaluateSegmentCrime does not overwrite activeEncounter and synthetic turn_around resolves cleanly', () => {
-    const road = RoadNetwork.fromDistricts([testloopJson as unknown as DistrictData]);
-    const seg = road.getSegments()[0]!;
-    const highRiskSeg = { ...seg, riskLevel: 1.0, roadType: 'alley' as const };
-
-    const crimeDefNoTurnAround: EncounterDef = {
-      id: 'enc_crime_no_ta',
-      category: 'crime',
-      trigger: { roadType: ['alley'] },
-      weight: 10,
-      cooldownMin: 0,
-      oncePerDay: false,
-      lineKey: 'enc.crime',
-      choices: [{ id: 'brave', labelKey: 'enc.crime.brave', effects: [] }],
-    };
-
-    const ed = new EventDirector({
-      definitions: [crimeDefNoTurnAround],
-    });
-    const gm = new GameManager({ seed: 7, mode: 'endless', data: {} });
-    const ctx = {
-      phase: 'onTrip' as const,
-      minute: 1400,
-      day: 1,
-      weather: 'clear' as const,
-      chapter: 2,
-      flags: { isReckless: true },
-      relationships: {},
-      cash: 500,
-      speedKmh: 20,
-      bikeCondition: 90,
-      passenger: null,
-    };
-
-    let triggeredInstanceId: string | null = null;
-    for (let i = 0; i < 400; i++) {
-      const res = ed.evaluateSegmentCrime(highRiskSeg, ctx, gm.bus, new Rng(100 + i));
-      if (res.instance) {
-        triggeredInstanceId = res.instance.id;
-        expect(res.instance.choices.some((c) => c.id === 'turn_around')).toBe(true);
-        break;
-      }
-    }
-    expect(triggeredInstanceId).not.toBeNull();
-
-    // Calling again while active must not overwrite activeEncounter
-    const second = ed.evaluateSegmentCrime(highRiskSeg, ctx, gm.bus, new Rng(999));
-    expect(second.triggered).toBe(false);
-    expect(ed.activeEncounter?.id).toBe(triggeredInstanceId);
-
-    // Resolving the synthetic turn_around choice must succeed
-    const resolved = ed.chooseOption(triggeredInstanceId!, 'turn_around', {
-      gameManager: gm,
-      economyManager: gm.economyManager,
-      eventBus: gm.bus,
-    });
-    expect(resolved).toBe(true);
-    expect(ed.activeEncounter).toBeNull();
-  });
-
   it('M8: pauseOnDecisions pauses GameManager on direct forceStart modal encounters but not inline', () => {
     const modalDef: EncounterDef = {
       id: 'enc_modal_pause_test',

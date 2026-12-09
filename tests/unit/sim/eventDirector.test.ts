@@ -819,7 +819,7 @@ describe('EventDirector and Encounter Framework (T3.6)', () => {
     expect(director.activeEncounterDef).toBeNull();
   });
 
-  it('emits encounter/cueCleared when counterplay cancels a pendingCue and preserves metadata in evaluateSegmentCrime', () => {
+  it('emits encounter/cueCleared when counterplay cancels a pendingCue and preserves choice metadata when the card starts', () => {
     const bus = new EventBus<GameEvents>();
     const cleared: Array<{ encounterId: string }> = [];
     (bus as unknown as { on: (k: string, fn: (p: { encounterId: string }) => void) => void }).on(
@@ -894,9 +894,8 @@ describe('EventDirector and Encounter Framework (T3.6)', () => {
     );
     expect(cleared).toEqual([{ encounterId: 'enc_crime_meta' }]);
 
-    // evaluateSegmentCrime preserves cueKey and choice metadata
-    const fakeRng = { next: () => 0.75, chance: () => true, int: () => 1234 };
-    const crimeRes = director.evaluateSegmentCrime(alleySeg, alleyCtx, bus, fakeRng as never);
+    // starting the card preserves cueKey and choice metadata
+    const crimeRes = { instance: director.forceStart('enc_crime_meta', bus, alleyCtx) };
     expect(crimeRes.instance?.cueKey).toBe('encounter.crime.cue');
     const fleeChoice = crimeRes.instance?.choices.find((c) => c.id === 'try_flee');
     expect(fleeChoice?.kind).toBe('illicit');

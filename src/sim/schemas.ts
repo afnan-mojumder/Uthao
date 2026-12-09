@@ -233,6 +233,9 @@ export const ConditionSchema = z.object({
   passengerLocalKnowledgeMin: z.number().optional(),
   passengerPaymentReliabilityMax: z.number().optional(),
   bikeConditionMax: z.number().optional(),
+  bikeConditionMin: z.number().optional(),
+  /** MASTER s11: true blocks the encounter on ordinary Chapter 1 alleys (see isSafeCh1Alley). */
+  notSafeCh1Alley: z.boolean().optional(),
   roadType: z.array(z.string()).optional(),
   district: z.array(z.string()).optional(),
   hasEscapePath: z.boolean().optional(),
