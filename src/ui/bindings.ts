@@ -7,6 +7,7 @@ import type { SaveSlot } from '../sim/save/migrations';
 import { BALANCE } from '../config/balance';
 import { requestFreshCareer, resolveCareerSeed } from './freshCareer';
 import { saveSlotsRefreshSignal } from './menus/SaveSlots';
+import { getDefaultWorldData } from './map/worldAccessor';
 import {
   setChoiceDispatcher,
   setRequestDispatchers,
@@ -46,6 +47,8 @@ import {
   journalDataSignal,
   karmaDataSignal,
   mapNetworkSignal,
+  mapWorldSignal,
+  mapPlayerPosSignal,
   mapLiveSignal,
 } from './store';
 
@@ -72,17 +75,51 @@ export function syncMapLiveFromSession(session: GameSession): void {
   ) {
     return;
   }
+
+  if (session.bike) {
+    const prevPos = mapPlayerPosSignal.value;
+    if (
+      Math.abs(prevPos.x - session.bike.x) > 0.25 ||
+      Math.abs(prevPos.z - session.bike.z) > 0.25
+    ) {
+      mapPlayerPosSignal.value = { x: session.bike.x, z: session.bike.z };
+    }
+  }
+
   const view = deriveRideView(rideManager);
   const req = rideManager.getActiveRequest();
   const followUp = session.getActiveFollowUp?.() ?? null;
-  const routeNodes =
+  const deliveryTarget = !req ? (session.getActiveDeliveryTarget?.() ?? null) : null;
+  let routeNodes =
     rideManager.currentRoute?.nodeIds ??
     session.getFollowUpRoute?.()?.nodeIds ??
     session.getActiveDeliveryRoute?.()?.nodeIds ??
     session.getActiveMissionRoute?.()?.nodeIds ??
     [];
-  const pickupNodeId = req && view.pickupVisible ? req.pickupNodeId : null;
-  const dropoffNodeId = req && view.dropoffVisible ? req.destinationNodeId : null;
+  if (routeNodes.length === 0 && gm.waypointNodeId && session.bike) {
+    const fromNodeId = session.road.nearestNode(session.bike.x, session.bike.z)?.nodeId;
+    if (fromNodeId && fromNodeId !== gm.waypointNodeId) {
+      routeNodes =
+        session.road.route(fromNodeId, gm.waypointNodeId, {
+          mode: 'motorcycle',
+          roadEvents: gm.roadEvents,
+          weather: gm.weather,
+          minute: gm.clock.minutes,
+        })?.nodeIds ?? [];
+    }
+  }
+  const pickupNodeId =
+    req && view.pickupVisible
+      ? req.pickupNodeId
+      : deliveryTarget && deliveryTarget.status === 'accepted'
+        ? deliveryTarget.nodeId
+        : null;
+  const dropoffNodeId =
+    req && view.dropoffVisible
+      ? req.destinationNodeId
+      : deliveryTarget && deliveryTarget.status === 'in_transit'
+        ? deliveryTarget.nodeId
+        : null;
   const waypointNodeId =
     gm.waypointNodeId ??
     (view.stopVisible ? view.stopNodeId : null) ??
@@ -252,6 +289,9 @@ export function bindUi(
   };
 
   mapNetworkSignal.value = session.road ?? null;
+  if (!mapWorldSignal.value) {
+    mapWorldSignal.value = getDefaultWorldData();
+  }
   if (gm?.economyManager) {
     syncGarage();
     syncPhoneSummary();

@@ -18,7 +18,10 @@ import {
   hitTestMapCanvas,
   worldToMap,
   MAP_LEGEND_ITEMS,
+  type MapCalibration,
 } from '../../../src/ui/map/MapScreen';
+import { syncMapLiveFromSession } from '../../../src/ui/bindings';
+import { mapLiveSignal, mapPlayerPosSignal } from '../../../src/ui/store';
 import {
   getDefaultWorldData,
   getDefaultDistrictsSync,
@@ -158,7 +161,7 @@ class FakeElement {
     }
   }
 
-  getContext() {
+  getContext(): Record<string, (...args: never[]) => unknown> {
     const noop = () => {};
     return {
       clearRect: noop,
@@ -175,6 +178,7 @@ class FakeElement {
       restore: noop,
       setLineDash: noop,
       fillText: noop,
+      measureText: (text: string) => ({ width: text.length * 7 }),
     };
   }
 
@@ -554,5 +558,255 @@ describe('P6.3 MapScreen 7-District World Model & Hit Testing', () => {
       (globalThis as Record<string, unknown>).document = prevDoc;
       (globalThis as Record<string, unknown>).window = prevWin;
     }
+  });
+});
+
+describe('T12.3 World Map Calibration, Live Markers, Shops, Asset & Waypoint Dispatch', () => {
+  beforeEach(() => {
+    setLanguage('en');
+  });
+
+  it('worldToMap(x, z, calibration) applies affine calibration stored in data/world.json and returns {u, v}', () => {
+    const cal = (WORLD as WorldData & { calibration?: MapCalibration }).calibration;
+    expect(cal).toBeDefined();
+
+    const origin = worldToMap(0, 0, cal!);
+    expect(origin.u).toBeCloseTo(0, 5);
+    expect(origin.v).toBeCloseTo(0, 5);
+
+    const center = worldToMap(900, 900, cal!);
+    expect(center.u).toBeCloseTo(0.5, 5);
+    expect(center.v).toBeCloseTo(0.5, 5);
+
+    const farCorner = worldToMap(1800, 1800, cal!);
+    expect(farCorner.u).toBeCloseTo(1, 5);
+    expect(farCorner.v).toBeCloseTo(1, 5);
+
+    const customCal: MapCalibration = {
+      a: 0.001,
+      b: 0.0002,
+      tx: 0.1,
+      c: -0.0001,
+      d: 0.0008,
+      ty: 0.05,
+    };
+    const customPt = worldToMap(200, 500, customCal);
+    expect(customPt).toEqual({
+      u: 0.001 * 200 + 0.0002 * 500 + 0.1,
+      v: -0.0001 * 200 + 0.0008 * 500 + 0.05,
+    });
+  });
+
+  it('supports shops legend/filter and dispatches onSetWaypoint when selecting a POI/node', async () => {
+    expect(MAP_LEGEND_ITEMS.map((i) => i.id)).toContain('shops');
+
+    const net = RoadNetwork.fromWorld(WORLD, ALL_DISTRICTS);
+    const onSetWaypoint = vi.fn();
+    const marketPoi = net.getPois().find((p) => p.kind === 'market')!;
+    expect(marketPoi).toBeDefined();
+
+    await withFakeDom(async (root) => {
+      await act(() => {
+        render(
+          h(MapScreen, {
+            isOpen: true,
+            roadNetwork: net,
+            worldData: WORLD,
+            waypointNodeId: null,
+            onSetWaypoint,
+            onClose: vi.fn(),
+          }),
+          root as unknown as Element
+        );
+      });
+
+      const shopsFilter = root.querySelector('[data-testid="map-filter-shops"]');
+      expect(shopsFilter).not.toBeNull();
+      await act(() => {
+        shopsFilter?.click();
+      });
+      expect(root.querySelector('[data-testid="map-filter-shops"]')?.getAttribute('aria-pressed')).toBe('true');
+
+      const marketChip = root.querySelector(`[data-testid="map-poi-${marketPoi.id}"]`);
+      expect(marketChip).not.toBeNull();
+      await act(() => {
+        marketChip?.click();
+      });
+
+      const wpBtn = root.querySelector('[data-testid="map-set-waypoint-btn"]');
+      expect(wpBtn).not.toBeNull();
+      await act(() => {
+        wpBtn?.click();
+      });
+      expect(onSetWaypoint).toHaveBeenCalledWith(marketPoi.nodeId);
+    });
+  });
+
+  it('shows localized "prototype map" label with no asset, and renders supplied asset + unobstructed district labels & docked legend when asset is present', async () => {
+    const net = RoadNetwork.fromWorld(WORLD, ALL_DISTRICTS);
+    const drawnTexts: string[] = [];
+    const drawOrder: string[] = [];
+
+    const prevDoc = (globalThis as Record<string, unknown>).document;
+    const prevWin = (globalThis as Record<string, unknown>).window;
+    const getCtxSpy = vi.spyOn(FakeElement.prototype, 'getContext').mockImplementation(() => {
+      const noop = () => {};
+      return {
+        clearRect: noop,
+        fillRect: noop,
+        strokeRect: noop,
+        beginPath: noop,
+        moveTo: noop,
+        lineTo: noop,
+        closePath: noop,
+        arc: (...args: unknown[]) => {
+          const r = Number(args[2] ?? 0);
+          if (r >= 6) drawOrder.push('marker');
+        },
+        fill: noop,
+        stroke: noop,
+        save: noop,
+        restore: noop,
+        setLineDash: noop,
+        fillText: (...args: unknown[]) => {
+          const text = String(args[0] ?? '');
+          drawnTexts.push(text);
+          drawOrder.push(`label:${text}`);
+        },
+        measureText: (...args: unknown[]) => ({ width: String(args[0] ?? '').length * 7 }),
+      };
+    });
+    (globalThis as Record<string, unknown>).document = {
+      createElement: (tag: string) => new FakeElement(tag),
+      createElementNS: (_ns: string, tag: string) => new FakeElement(tag),
+      createTextNode: (txt: string) => new FakeText(txt),
+    };
+    (globalThis as Record<string, unknown>).window = { devicePixelRatio: 1 };
+    const root = new FakeElement('div');
+    try {
+      // Branch 1: No asset supplied -> prototype map label visible, no asset <img>
+      setLanguage('en');
+      await act(() => {
+        render(
+          h(MapScreen, {
+            isOpen: true,
+            roadNetwork: net,
+            worldData: WORLD,
+            hasMapAsset: false,
+            onClose: vi.fn(),
+          }),
+          root as unknown as Element
+        );
+      });
+      const protoBadge = root.querySelector('[data-testid="map-prototype-badge"]');
+      expect(protoBadge).not.toBeNull();
+      expect(protoBadge!.textContent.toLowerCase()).toContain('prototype map');
+      expect(root.querySelector('[data-testid="map-asset-image"]')).toBeNull();
+
+      // Branch 2: Asset supplied -> prototype badge hidden, <img> rendered, legend docked outside stage, all 7 district labels drawn after markers
+      drawnTexts.length = 0;
+      drawOrder.length = 0;
+      await act(() => {
+        render(
+          h(MapScreen, {
+            isOpen: true,
+            roadNetwork: net,
+            worldData: WORLD,
+            hasMapAsset: true,
+            mapAssetUrl: '/assets/map/dhaka.webp',
+            playerPos: { x: 250, z: 250 },
+            onClose: vi.fn(),
+          }),
+          root as unknown as Element
+        );
+      });
+
+      expect(root.querySelector('[data-testid="map-prototype-badge"]')).toBeNull();
+      const assetImg = root.querySelector('[data-testid="map-asset-image"]');
+      expect(assetImg).not.toBeNull();
+      expect(assetImg!.getAttribute('src')).toBe('/assets/map/dhaka.webp');
+
+      // Legend is in the sidebar, outside the map stage (never covers map labels/asset)
+      const sidebar = root.querySelector('[data-testid="map-sidebar"]');
+      const stage = root.querySelector('[data-testid="map-stage"]');
+      expect(sidebar).not.toBeNull();
+      expect(stage).not.toBeNull();
+      expect(sidebar!.querySelector('[data-testid="map-legend-panel"]')).not.toBeNull();
+      expect(stage!.querySelector('[data-testid="map-legend-panel"]')).toBeNull();
+      expect(stage!.querySelector('[data-testid="map-selection-card"]')).toBeNull();
+
+      // All 7 district labels drawn, and drawn AFTER markers so markers never cover district labels
+      for (const dist of WORLD.districts) {
+        expect(drawnTexts).toContain(t(`district.${dist.districtId}`));
+      }
+      const lastMarkerIdx = drawOrder.lastIndexOf('marker');
+      const firstLabelIdx = drawOrder.findIndex((item) => item.startsWith('label:'));
+      expect(lastMarkerIdx).toBeGreaterThan(-1);
+      expect(firstLabelIdx).toBeGreaterThan(lastMarkerIdx);
+    } finally {
+      await act(() => {
+        render(null, root as unknown as Element);
+      });
+      getCtxSpy.mockRestore();
+      (globalThis as Record<string, unknown>).document = prevDoc;
+      (globalThis as Record<string, unknown>).window = prevWin;
+    }
+  });
+
+  it('syncMapLiveFromSession syncs player position, route, pickup, drop-off, events, and story markers from live GameSession', () => {
+    const net = RoadNetwork.fromWorld(WORLD, ALL_DISTRICTS);
+    const allNodes = net.getAllNodes();
+    const mirNodes = allNodes.filter((n) => net.getNodeDistrict(n.nodeId) === 'mirpara');
+    const fulNodes = allNodes.filter((n) => net.getNodeDistrict(n.nodeId) === 'fulgate');
+    const pickupNode = mirNodes[0]!;
+    const dropoffNode = fulNodes[0]!;
+    const seg = net.getAllSegments()[0]!;
+
+    const fakeSession = {
+      bike: { x: 412, z: 735 },
+      road: net,
+      ride: {
+        roadNetwork: net,
+        getTripState: () => 'EnRouteToPickup',
+        getOutcome: () => null,
+        getInterruptedFrom: () => null,
+        getNoticeKey: () => null,
+        getAppStatus: () => 'ok',
+        getActiveWait: () => null,
+        getPose: () => ({ x: 412, z: 735, heading: 0 }),
+        getActiveRequest: () => ({
+          requestId: 'req_live_1',
+          pickupNodeId: pickupNode.nodeId,
+          destinationNodeId: dropoffNode.nodeId,
+        }),
+        currentRoute: { nodeIds: [pickupNode.nodeId, dropoffNode.nodeId] },
+      },
+      gm: {
+        waypointNodeId: 'poi_mirpara_garage',
+        roadEvents: {
+          getActiveEvents: () => [
+            { id: 'ev_live_1', segmentId: seg.segmentId, kind: 'waterlogging', closesSegment: false },
+          ],
+        },
+        missionManager: {
+          getActiveReachTarget: () => null,
+        },
+      },
+      getActiveFollowUp: () => null,
+      getActiveMissionBeaconState: () => ({
+        visible: true,
+        nodeId: 'poi_mirpara_tea_stall',
+      }),
+    };
+
+    syncMapLiveFromSession(fakeSession as never);
+
+    expect(mapPlayerPosSignal.value).toEqual({ x: 412, z: 735 });
+    expect(mapLiveSignal.value.routeNodes).toEqual([pickupNode.nodeId, dropoffNode.nodeId]);
+    expect(mapLiveSignal.value.pickupNodeId).toBe(pickupNode.nodeId);
+    expect(mapLiveSignal.value.dropoffNodeId).toBeNull();
+    expect(mapLiveSignal.value.waypointNodeId).toBe('poi_mirpara_garage');
+    expect(mapLiveSignal.value.activeEvents.length).toBe(1);
+    expect(mapLiveSignal.value.storyNodeIds).toEqual(['poi_mirpara_tea_stall']);
   });
 });

@@ -11,7 +11,9 @@ import {
 import { Z_LAYER } from '../store';
 import { RoadNetwork } from '../../sim/road/RoadNetwork';
 import type { DistrictId, RoadNode, RoadSegment } from '../../core/types';
-import type { DistrictData, Poi, WorldData } from '../../sim/schemas';
+import type { DistrictData, MapCalibration, Poi, WorldData } from '../../sim/schemas';
+
+export type { MapCalibration };
 import {
   IconClose,
   IconFuel,
@@ -79,6 +81,8 @@ export interface MapDistrictSummary {
   maxZ: number;
   centerX: number;
   centerZ: number;
+  labelX: number;
+  labelZ: number;
 }
 
 export interface MapModel {
@@ -123,9 +127,44 @@ export const MAP_LEGEND_ITEMS: MapLegendItem[] = [
   { id: 'story', labelKey: 'map.legend_story', color: '#A855F7', shape: 'star' },
   { id: 'fuel', labelKey: 'map.poi_fuel', color: '#F59E0B', shape: 'diamond' },
   { id: 'garage', labelKey: 'map.poi_garage', color: '#10B981', shape: 'diamond' },
+  { id: 'shops', labelKey: 'map.poi_shops', color: '#EC4899', shape: 'diamond' },
   { id: 'tea', labelKey: 'map.poi_tea', color: '#FB7185', shape: 'dot' },
   { id: 'waypoint', labelKey: 'map.legend_waypoint', color: '#FBBF24', shape: 'star' },
 ];
+
+const DEFAULT_MAP_CALIBRATION: MapCalibration = {
+  a: 1 / 1800,
+  b: 0,
+  tx: 0,
+  c: 0,
+  d: 1 / 1800,
+  ty: 0,
+};
+
+function isShopKind(kind: Poi['kind']): boolean {
+  return kind === 'market' || kind === 'pharmacy' || kind === 'teaStall';
+}
+
+function drawStar(
+  ctx: CanvasRenderingContext2D,
+  cx: number,
+  cy: number,
+  outerR: number,
+  innerR: number,
+  spikes = 5
+): void {
+  let rot = (Math.PI / 2) * 3;
+  const step = Math.PI / spikes;
+  ctx.beginPath();
+  ctx.moveTo(cx, cy - outerR);
+  for (let i = 0; i < spikes; i++) {
+    ctx.lineTo(cx + Math.cos(rot) * outerR, cy + Math.sin(rot) * outerR);
+    rot += step;
+    ctx.lineTo(cx + Math.cos(rot) * innerR, cy + Math.sin(rot) * innerR);
+    rot += step;
+  }
+  ctx.closePath();
+}
 
 const PROTOTYPE_GREENERY_ZONES: Array<{ points: Array<[number, number]> }> = [
   { points: [[20, 40], [180, 40], [195, 135], [20, 145]] },
@@ -159,22 +198,49 @@ export interface BuildMapModelOptions {
   storyNodeIds?: string[];
 }
 
-/** Projects a world `(x, z)` coordinate into CSS canvas pixels `(x, y)`. */
+/**
+ * Affine world-to-normalized-map transform (`worldToMap(x, z, calibration): {u, v}`),
+ * or legacy canvas-pixel projection when passed `(bounds, width, height, opts)`.
+ */
+export function worldToMap(
+  x: number,
+  z: number,
+  calibration: MapCalibration
+): { u: number; v: number };
 export function worldToMap(
   x: number,
   z: number,
   bounds: MapBounds3D,
   width: number,
   height: number,
+  opts?: MapTransformOptions
+): { x: number; y: number };
+export function worldToMap(
+  x: number,
+  z: number,
+  boundsOrCalibration: MapBounds3D | MapCalibration,
+  width?: number,
+  height?: number,
   opts: MapTransformOptions = {}
-): { x: number; y: number } {
+): { u: number; v: number } | { x: number; y: number } {
+  if ('a' in boundsOrCalibration && width === undefined) {
+    const cal = boundsOrCalibration;
+    return {
+      u: cal.a * x + cal.b * z + cal.tx,
+      v: cal.c * x + cal.d * z + cal.ty,
+    };
+  }
+
+  const bounds = boundsOrCalibration as MapBounds3D;
+  const targetW = width ?? 800;
+  const targetH = height ?? 500;
   const zoom = opts.zoom ?? 1;
   if (opts.padX !== undefined || opts.padTop !== undefined || opts.padBottom !== undefined) {
     const padX = opts.padX ?? 24;
     const padTop = opts.padTop ?? 72;
     const padBottom = opts.padBottom ?? 36;
-    const availW = Math.max(40, width - padX * 2);
-    const availH = Math.max(40, height - padTop - padBottom);
+    const availW = Math.max(40, targetW - padX * 2);
+    const availH = Math.max(40, targetH - padTop - padBottom);
     const baseScale = Math.min(availW / bounds.spanX, availH / bounds.spanZ) * zoom;
     const drawnW = bounds.spanX * baseScale;
     const drawnH = bounds.spanZ * baseScale;
@@ -187,11 +253,48 @@ export function worldToMap(
   }
 
   const dpr = opts.dpr ?? 1;
-  const { scale, offsetX, offsetZ } = mapLayout(width * dpr, height * dpr, dpr, bounds, zoom);
+  const { scale, offsetX, offsetZ } = mapLayout(targetW * dpr, targetH * dpr, dpr, bounds, zoom);
   return {
     x: (x * scale + offsetX) / dpr,
     y: (z * scale + offsetZ) / dpr,
   };
+}
+
+/** Computes the square calibrated asset display rectangle within the map stage. */
+export function computeAssetRect(
+  width: number,
+  height: number,
+  zoom = 1
+): { left: number; top: number; size: number } {
+  const pad = Math.min(48, Math.max(12, Math.min(width, height) * 0.08));
+  const availW = Math.max(40, width - pad * 2);
+  const availH = Math.max(40, height - pad * 2);
+  const size = Math.min(availW, availH) * zoom;
+  return {
+    left: (width - size) / 2,
+    top: (height - size) / 2,
+    size,
+  };
+}
+
+function projectToCanvasCss(
+  x: number,
+  z: number,
+  bounds: MapBounds3D,
+  width: number,
+  height: number,
+  opts: MapTransformOptions = {},
+  calibration?: MapCalibration
+): { x: number; y: number } {
+  if (calibration) {
+    const { u, v } = worldToMap(x, z, calibration);
+    const rect = computeAssetRect(width, height, opts.zoom ?? 1);
+    return {
+      x: rect.left + u * rect.size,
+      y: rect.top + v * rect.size,
+    };
+  }
+  return worldToMap(x, z, bounds, width, height, opts);
 }
 
 /** Builds a normalized map view-model from `RoadNetwork` and live HUD/trip signals. */
@@ -292,6 +395,8 @@ export function buildMapModel(options: BuildMapModelOptions): MapModel {
         maxZ: bMaxZ,
         centerX: (bMinX + bMaxX) / 2,
         centerZ: (bMinZ + bMaxZ) / 2,
+        labelX: (d.bounds.minX + d.bounds.maxX) / 2,
+        labelZ: d.bounds.minZ + 24,
       });
     }
   } else {
@@ -304,6 +409,8 @@ export function buildMapModel(options: BuildMapModelOptions): MapModel {
         maxZ: db.maxZ,
         centerX: (db.minX + db.maxX) / 2,
         centerZ: (db.minZ + db.maxZ) / 2,
+        labelX: (db.minX + db.maxX) / 2,
+        labelZ: Math.max(0, db.minZ - 24),
       });
     }
   }
@@ -381,13 +488,14 @@ export function hitTestMapCanvas(
   displayedPois: MapPoiPoint[],
   width: number,
   height: number,
-  opts: MapTransformOptions = {}
+  opts: MapTransformOptions = {},
+  calibration?: MapCalibration
 ): MapHitResult {
   let closestPoi: MapPoiPoint | null = null;
   let closestPoiDistSq = 22 * 22;
 
   for (const poi of displayedPois) {
-    const pt = worldToMap(poi.x, poi.z, model.bounds, width, height, opts);
+    const pt = projectToCanvasCss(poi.x, poi.z, model.bounds, width, height, opts, calibration);
     const dx = pt.x - clickX;
     const dy = pt.y - clickY;
     const distSq = dx * dx + dy * dy;
@@ -405,7 +513,7 @@ export function hitTestMapCanvas(
   let closestNodeDistSq = Infinity;
 
   for (const node of model.nodes) {
-    const pt = worldToMap(node.x, node.z, model.bounds, width, height, opts);
+    const pt = projectToCanvasCss(node.x, node.z, model.bounds, width, height, opts, calibration);
     const dx = pt.x - clickX;
     const dy = pt.y - clickY;
     const distSq = dx * dx + dy * dy;
@@ -436,6 +544,7 @@ export interface MapScreenProps {
   districts?: DistrictData[];
   loadAllDistricts?: () => Promise<DistrictData[]>;
   hasMapAsset?: boolean;
+  mapAssetUrl?: string;
   colorblindRoute?: boolean;
 }
 
@@ -457,6 +566,7 @@ export function MapScreen({
   districts: districtsProp,
   loadAllDistricts: loadAllDistrictsProp,
   hasMapAsset = HAS_DHAKA_MAP_ASSET,
+  mapAssetUrl,
   colorblindRoute = false,
 }: MapScreenProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -464,10 +574,14 @@ export function MapScreen({
   useModalFocusTrap(overlayRef, isOpen);
   const [selectedPoi, setSelectedPoi] = useState<MapPoiPoint | null>(null);
   const [selectedNodeId, setSelectedNodeId] = useState<string | null>(waypointNodeId);
-  const [filter, setFilter] = useState<'all' | 'fuel' | 'garage' | 'tea'>('all');
+  const [filter, setFilter] = useState<'all' | 'fuel' | 'garage' | 'shops' | 'tea'>('all');
   const [districtFilter, setDistrictFilter] = useState<string | null>(null);
   const [zoom, setZoom] = useState<number>(1.0);
   const [viewportTick, setViewportTick] = useState<number>(0);
+  const [stageSize, setStageSize] = useState<{ width: number; height: number }>({
+    width: 800,
+    height: 500,
+  });
   const [loadedDistricts, setLoadedDistricts] = useState<DistrictData[] | null>(
     districtsProp ?? null
   );
@@ -510,6 +624,11 @@ export function MapScreen({
   }, [isOpen, roadNetworkProp, districtData, districtsProp, loadAllDistrictsProp]);
 
   const effectiveWorldData = worldDataProp ?? getDefaultWorldData();
+  const effectiveHasAsset = Boolean(hasMapAsset || mapAssetUrl);
+  const effectiveAssetUrl = mapAssetUrl ?? (hasMapAsset ? '/assets/map/dhaka.webp' : undefined);
+  const effectiveCalibration = effectiveHasAsset
+    ? (effectiveWorldData.calibration ?? DEFAULT_MAP_CALIBRATION)
+    : undefined;
   const effectiveNetwork = roadNetworkProp
     ? roadNetworkProp
     : districtData
@@ -539,6 +658,7 @@ export function MapScreen({
     }
     if (filter === 'fuel') return poi.kind === 'fuel';
     if (filter === 'garage') return poi.kind === 'garage';
+    if (filter === 'shops') return isShopKind(poi.kind);
     if (filter === 'tea') return poi.kind === 'teaStall';
     return true;
   });
@@ -556,139 +676,152 @@ export function MapScreen({
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const width = canvas.clientWidth || 800;
     const height = canvas.clientHeight || 500;
+    if (stageSize.width !== width || stageSize.height !== height) {
+      setStageSize({ width, height });
+    }
     canvas.width = width * dpr;
     canvas.height = height * dpr;
 
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    ctx.fillStyle = '#0F172A';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    const layout = mapLayout(canvas.width, canvas.height, dpr, model.bounds, zoom);
+    const toScreen = (x: number, z: number) => {
+      if (effectiveCalibration) {
+        const cssPt = projectToCanvasCss(
+          x,
+          z,
+          model.bounds,
+          width,
+          height,
+          { zoom, dpr },
+          effectiveCalibration
+        );
+        return { x: cssPt.x * dpr, y: cssPt.y * dpr };
+      }
+      return {
+        x: x * layout.scale + layout.offsetX,
+        y: z * layout.scale + layout.offsetZ,
+      };
+    };
 
-    const { scale, offsetX, offsetZ } = mapLayout(
-      canvas.width,
-      canvas.height,
-      dpr,
-      model.bounds,
-      zoom
-    );
-    const toScreen = (x: number, z: number) => ({
-      x: x * scale + offsetX,
-      y: z * scale + offsetZ,
-    });
+    if (!effectiveHasAsset) {
+      ctx.fillStyle = '#0F172A';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.035)';
-    ctx.lineWidth = 1 * dpr;
-    const gridStep = model.isWorldScale ? 200 : 100;
-    for (let x = -200; x <= 2000; x += gridStep) {
-      const p1 = toScreen(x, -200);
-      const p2 = toScreen(x, 2000);
-      ctx.beginPath();
-      ctx.moveTo(p1.x, p1.y);
-      ctx.lineTo(p2.x, p2.y);
-      ctx.stroke();
-    }
-    for (let z = -200; z <= 2000; z += gridStep) {
-      const p1 = toScreen(-200, z);
-      const p2 = toScreen(2000, z);
-      ctx.beginPath();
-      ctx.moveTo(p1.x, p1.y);
-      ctx.lineTo(p2.x, p2.y);
-      ctx.stroke();
-    }
-
-    if (model.isWorldScale) {
-      for (const park of PROTOTYPE_GREENERY_ZONES) {
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.035)';
+      ctx.lineWidth = 1 * dpr;
+      const gridStep = model.isWorldScale ? 200 : 100;
+      for (let x = -200; x <= 2000; x += gridStep) {
+        const p1 = toScreen(x, -200);
+        const p2 = toScreen(x, 2000);
         ctx.beginPath();
-        park.points.forEach(([px, pz], idx) => {
-          const s = toScreen(px, pz);
-          if (idx === 0) ctx.moveTo(s.x, s.y);
-          else ctx.lineTo(s.x, s.y);
-        });
-        ctx.closePath();
-        ctx.fillStyle = 'rgba(34, 197, 94, 0.16)';
-        ctx.fill();
-        ctx.strokeStyle = 'rgba(34, 197, 94, 0.45)';
-        ctx.lineWidth = 1.5 * dpr;
+        ctx.moveTo(p1.x, p1.y);
+        ctx.lineTo(p2.x, p2.y);
+        ctx.stroke();
+      }
+      for (let z = -200; z <= 2000; z += gridStep) {
+        const p1 = toScreen(-200, z);
+        const p2 = toScreen(2000, z);
+        ctx.beginPath();
+        ctx.moveTo(p1.x, p1.y);
+        ctx.lineTo(p2.x, p2.y);
         ctx.stroke();
       }
 
-      for (const lake of PROTOTYPE_WATER_POLYGONS) {
+      if (model.isWorldScale) {
+        for (const park of PROTOTYPE_GREENERY_ZONES) {
+          ctx.beginPath();
+          park.points.forEach(([px, pz], idx) => {
+            const s = toScreen(px, pz);
+            if (idx === 0) ctx.moveTo(s.x, s.y);
+            else ctx.lineTo(s.x, s.y);
+          });
+          ctx.closePath();
+          ctx.fillStyle = 'rgba(34, 197, 94, 0.16)';
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(34, 197, 94, 0.45)';
+          ctx.lineWidth = 1.5 * dpr;
+          ctx.stroke();
+        }
+
+        for (const lake of PROTOTYPE_WATER_POLYGONS) {
+          ctx.beginPath();
+          lake.points.forEach(([px, pz], idx) => {
+            const s = toScreen(px, pz);
+            if (idx === 0) ctx.moveTo(s.x, s.y);
+            else ctx.lineTo(s.x, s.y);
+          });
+          ctx.closePath();
+          ctx.fillStyle = 'rgba(56, 189, 248, 0.24)';
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(56, 189, 248, 0.6)';
+          ctx.lineWidth = 1.5 * dpr;
+          ctx.stroke();
+        }
+
         ctx.beginPath();
-        lake.points.forEach(([px, pz], idx) => {
-          const s = toScreen(px, pz);
+        PROTOTYPE_RIVER_CHANNEL.forEach(([rx, rz], idx) => {
+          const s = toScreen(rx, rz);
           if (idx === 0) ctx.moveTo(s.x, s.y);
           else ctx.lineTo(s.x, s.y);
         });
-        ctx.closePath();
-        ctx.fillStyle = 'rgba(56, 189, 248, 0.24)';
-        ctx.fill();
-        ctx.strokeStyle = 'rgba(56, 189, 248, 0.6)';
-        ctx.lineWidth = 1.5 * dpr;
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.48)';
+        ctx.lineWidth = 14 * dpr;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.stroke();
+
+        for (const dist of model.districts) {
+          const tl = toScreen(dist.minX, dist.minZ);
+          const br = toScreen(dist.maxX, dist.maxZ);
+          ctx.fillStyle = 'rgba(148, 163, 184, 0.04)';
+          ctx.strokeStyle = 'rgba(148, 163, 184, 0.14)';
+          ctx.lineWidth = 1 * dpr;
+          ctx.strokeRect(tl.x, tl.y, Math.max(8, br.x - tl.x), Math.max(8, br.y - tl.y));
+        }
+      }
+
+      for (const conn of model.connectors) {
+        const p1 = toScreen(conn.fromX, conn.fromZ);
+        const p2 = toScreen(conn.toX, conn.toZ);
+        ctx.save();
+        ctx.setLineDash([5 * dpr, 4 * dpr]);
+        ctx.strokeStyle = '#F59E0B';
+        ctx.lineWidth = 3 * dpr;
+        ctx.beginPath();
+        ctx.moveTo(p1.x, p1.y);
+        ctx.lineTo(p2.x, p2.y);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      for (const seg of model.segments) {
+        const nA = model.nodeMap.get(seg.startNodeId);
+        const nB = model.nodeMap.get(seg.endNodeId);
+        if (!nA || !nB) continue;
+
+        const p1 = toScreen(nA.x, nA.z);
+        const p2 = toScreen(nB.x, nB.z);
+
+        ctx.beginPath();
+        ctx.moveTo(p1.x, p1.y);
+        ctx.lineTo(p2.x, p2.y);
+
+        if (seg.divided) {
+          ctx.strokeStyle = '#94A3B8';
+          ctx.lineWidth = 5 * dpr;
+        } else if (seg.roadType === 'main' || seg.roadType === 'flyover') {
+          ctx.strokeStyle = '#64748B';
+          ctx.lineWidth = 4 * dpr;
+        } else if (seg.roadType === 'market') {
+          ctx.strokeStyle = '#D97706';
+          ctx.lineWidth = 2.5 * dpr;
+        } else {
+          ctx.strokeStyle = '#475569';
+          ctx.lineWidth = 2 * dpr;
+        }
         ctx.stroke();
       }
-
-      ctx.beginPath();
-      PROTOTYPE_RIVER_CHANNEL.forEach(([rx, rz], idx) => {
-        const s = toScreen(rx, rz);
-        if (idx === 0) ctx.moveTo(s.x, s.y);
-        else ctx.lineTo(s.x, s.y);
-      });
-      ctx.strokeStyle = 'rgba(56, 189, 248, 0.48)';
-      ctx.lineWidth = 14 * dpr;
-      ctx.lineCap = 'round';
-      ctx.lineJoin = 'round';
-      ctx.stroke();
-
-      for (const dist of model.districts) {
-        const tl = toScreen(dist.minX, dist.minZ);
-        const br = toScreen(dist.maxX, dist.maxZ);
-        ctx.fillStyle = 'rgba(148, 163, 184, 0.04)';
-        ctx.strokeStyle = 'rgba(148, 163, 184, 0.14)';
-        ctx.lineWidth = 1 * dpr;
-        ctx.strokeRect(tl.x, tl.y, Math.max(8, br.x - tl.x), Math.max(8, br.y - tl.y));
-      }
-    }
-
-    for (const conn of model.connectors) {
-      const p1 = toScreen(conn.fromX, conn.fromZ);
-      const p2 = toScreen(conn.toX, conn.toZ);
-      ctx.save();
-      ctx.setLineDash([5 * dpr, 4 * dpr]);
-      ctx.strokeStyle = '#F59E0B';
-      ctx.lineWidth = 3 * dpr;
-      ctx.beginPath();
-      ctx.moveTo(p1.x, p1.y);
-      ctx.lineTo(p2.x, p2.y);
-      ctx.stroke();
-      ctx.restore();
-    }
-
-    for (const seg of model.segments) {
-      const nA = model.nodeMap.get(seg.startNodeId);
-      const nB = model.nodeMap.get(seg.endNodeId);
-      if (!nA || !nB) continue;
-
-      const p1 = toScreen(nA.x, nA.z);
-      const p2 = toScreen(nB.x, nB.z);
-
-      ctx.beginPath();
-      ctx.moveTo(p1.x, p1.y);
-      ctx.lineTo(p2.x, p2.y);
-
-      if (seg.divided) {
-        ctx.strokeStyle = '#94A3B8';
-        ctx.lineWidth = 5 * dpr;
-      } else if (seg.roadType === 'main' || seg.roadType === 'flyover') {
-        ctx.strokeStyle = '#64748B';
-        ctx.lineWidth = 4 * dpr;
-      } else if (seg.roadType === 'market') {
-        ctx.strokeStyle = '#D97706';
-        ctx.lineWidth = 2.5 * dpr;
-      } else {
-        ctx.strokeStyle = '#475569';
-        ctx.lineWidth = 2 * dpr;
-      }
-      ctx.stroke();
     }
 
     if (model.routePoints.length >= 2) {
@@ -709,6 +842,9 @@ export function MapScreen({
       const pt = toScreen(n.x, n.z);
       const isSelected = selectedNodeId === n.nodeId;
       const isWaypoint = waypointNodeId === n.nodeId;
+      if (effectiveHasAsset && !isSelected && !isWaypoint && !n.isConnector) {
+        continue;
+      }
 
       ctx.beginPath();
       ctx.arc(pt.x, pt.y, (isSelected || isWaypoint ? 5.5 : 3) * dpr, 0, Math.PI * 2);
@@ -747,8 +883,7 @@ export function MapScreen({
 
     for (const sp of model.storyPoints) {
       const pt = toScreen(sp.x, sp.z);
-      ctx.beginPath();
-      ctx.arc(pt.x, pt.y, 8 * dpr, 0, Math.PI * 2);
+      drawStar(ctx, pt.x, pt.y, 9 * dpr, 4.5 * dpr);
       ctx.fillStyle = '#A855F7';
       ctx.fill();
       ctx.strokeStyle = '#FFFFFF';
@@ -785,7 +920,11 @@ export function MapScreen({
           ? '#F59E0B'
           : poi.kind === 'garage'
             ? '#10B981'
-            : '#FB7185';
+            : poi.kind === 'market' || poi.kind === 'pharmacy'
+              ? '#EC4899'
+              : poi.kind === 'teaStall'
+                ? '#FB7185'
+                : '#94A3B8';
 
       ctx.beginPath();
       ctx.arc(pt.x, pt.y, (isSelected ? 9.5 : 6.5) * dpr, 0, Math.PI * 2);
@@ -804,28 +943,6 @@ export function MapScreen({
       }
     }
 
-    if (model.isWorldScale) {
-      ctx.font = `700 ${11 * dpr}px sans-serif`;
-      ctx.textAlign = 'center';
-      for (const dist of model.districts) {
-        const label = t(`district.${dist.id}`);
-        const center = toScreen(dist.centerX, dist.minZ + 18);
-        const textW =
-          typeof ctx.measureText === 'function'
-            ? ctx.measureText(label).width
-            : label.length * 7 * dpr;
-        const boxW = textW + 14 * dpr;
-        const boxH = 18 * dpr;
-        ctx.fillStyle = 'rgba(15, 23, 42, 0.84)';
-        ctx.fillRect(center.x - boxW / 2, center.y - 13 * dpr, boxW, boxH);
-        ctx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
-        ctx.lineWidth = 1 * dpr;
-        ctx.strokeRect(center.x - boxW / 2, center.y - 13 * dpr, boxW, boxH);
-        ctx.fillStyle = '#E2E8F0';
-        ctx.fillText(label, center.x, center.y);
-      }
-    }
-
     const playerPt = toScreen(playerPos.x, playerPos.z);
     ctx.beginPath();
     ctx.arc(playerPt.x, playerPt.y, 12 * dpr, 0, Math.PI * 2);
@@ -839,6 +956,28 @@ export function MapScreen({
     ctx.strokeStyle = '#FFFFFF';
     ctx.lineWidth = 2 * dpr;
     ctx.stroke();
+
+    if (model.isWorldScale) {
+      ctx.font = `700 ${11 * dpr}px sans-serif`;
+      ctx.textAlign = 'center';
+      for (const dist of model.districts) {
+        const label = t(`district.${dist.id}`);
+        const center = toScreen(dist.labelX, dist.labelZ);
+        const textW =
+          typeof ctx.measureText === 'function'
+            ? ctx.measureText(label).width
+            : label.length * 7 * dpr;
+        const boxW = textW + 14 * dpr;
+        const boxH = 18 * dpr;
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.88)';
+        ctx.fillRect(center.x - boxW / 2, center.y - 13 * dpr, boxW, boxH);
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.45)';
+        ctx.lineWidth = 1 * dpr;
+        ctx.strokeRect(center.x - boxW / 2, center.y - 13 * dpr, boxW, boxH);
+        ctx.fillStyle = '#F8FAFC';
+        ctx.fillText(label, center.x, center.y);
+      }
+    }
   }, [
     isOpen,
     playerPos.x,
@@ -856,17 +995,22 @@ export function MapScreen({
     model,
     currentLang,
     currentLocaleVersion,
+    effectiveHasAsset,
+    effectiveCalibration,
+    stageSize.width,
+    stageSize.height,
   ]);
 
   if (!isOpen) return null;
 
-  const applyFilter = (next: 'all' | 'fuel' | 'garage' | 'tea') => {
+  const applyFilter = (next: 'all' | 'fuel' | 'garage' | 'shops' | 'tea') => {
     setFilter(next);
     if (selectedPoi) {
       const stillVisible =
         next === 'all' ||
         (next === 'fuel' && selectedPoi.kind === 'fuel') ||
         (next === 'garage' && selectedPoi.kind === 'garage') ||
+        (next === 'shops' && isShopKind(selectedPoi.kind)) ||
         (next === 'tea' && selectedPoi.kind === 'teaStall');
       if (!stillVisible) {
         setSelectedPoi(null);
@@ -887,10 +1031,19 @@ export function MapScreen({
     const width = canvas.clientWidth || rect.width || 800;
     const height = canvas.clientHeight || rect.height || 500;
 
-    const hit = hitTestMapCanvas(clickX, clickY, model, displayedPois, width, height, {
-      zoom,
-      dpr: Math.min(window.devicePixelRatio || 1, 2),
-    });
+    const hit = hitTestMapCanvas(
+      clickX,
+      clickY,
+      model,
+      displayedPois,
+      width,
+      height,
+      {
+        zoom,
+        dpr: Math.min(window.devicePixelRatio || 1, 2),
+      },
+      effectiveCalibration
+    );
 
     if (hit.kind === 'poi') {
       setSelectedPoi(hit.poi);
@@ -911,44 +1064,30 @@ export function MapScreen({
       ? t('map.selected_junction', { id: localDigits(selectedNodeId) })
       : null;
 
+  const assetRect = effectiveHasAsset
+    ? computeAssetRect(stageSize.width, stageSize.height, zoom)
+    : null;
+
   return (
     <div
       ref={overlayRef}
       data-testid="map-screen"
+      className="uthao-map-screen"
       role="dialog"
       aria-modal="true"
       aria-label={t('map.title')}
       tabIndex={-1}
       style={{
-        position: 'fixed',
-        inset: 0,
         zIndex: Z_LAYER.PANEL,
-        backgroundColor: '#0F172A',
-        color: '#F8FAFC',
-        display: 'flex',
-        flexDirection: 'column',
-        fontFamily: 'var(--uthao-font-sans, "Hind Siliguri", sans-serif)',
         pointerEvents: 'auto',
       }}
     >
       {/* Top Header Bar */}
-      <div
-        style={{
-          padding: '10px 16px',
-          backgroundColor: 'rgba(15, 23, 42, 0.96)',
-          borderBottom: '1px solid rgba(148, 163, 184, 0.2)',
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          flexWrap: 'wrap',
-          gap: '10px',
-          zIndex: 10,
-        }}
-      >
+      <div className="uthao-map-header">
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
-          <IconMap size={22} color="var(--uthao-amber, #F59E0B)" />
+          <IconMap size={22} color="var(--dhaka-amber, #F59E0B)" />
           <h2 style={{ margin: 0, fontSize: '18px', fontWeight: 700 }}>{t('map.title')}</h2>
-          {!hasMapAsset && (
+          {!effectiveHasAsset && (
             <span
               data-testid="map-prototype-badge"
               style={{
@@ -977,17 +1116,12 @@ export function MapScreen({
           <button
             type="button"
             data-testid="map-filter-all"
+            className="uthao-map-filter-btn"
             aria-pressed={filter === 'all'}
             onClick={() => applyFilter('all')}
             style={{
-              padding: '5px 10px',
-              borderRadius: '16px',
-              border: '1px solid rgba(148, 163, 184, 0.28)',
               backgroundColor: filter === 'all' ? '#38BDF8' : 'transparent',
               color: filter === 'all' ? '#0F172A' : '#E2E8F0',
-              fontWeight: 600,
-              fontSize: '12px',
-              cursor: 'pointer',
             }}
           >
             {t('map.filter_all')}
@@ -995,20 +1129,12 @@ export function MapScreen({
           <button
             type="button"
             data-testid="map-filter-fuel"
+            className="uthao-map-filter-btn"
             aria-pressed={filter === 'fuel'}
             onClick={() => applyFilter('fuel')}
             style={{
-              padding: '5px 10px',
-              borderRadius: '16px',
-              border: '1px solid rgba(148, 163, 184, 0.28)',
-              backgroundColor: filter === 'fuel' ? '#F59E0B' : 'transparent',
-              color: filter === 'fuel' ? '#0F172A' : '#F59E0B',
-              fontWeight: 600,
-              fontSize: '12px',
-              cursor: 'pointer',
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '4px',
+              backgroundColor: filter === 'fuel' ? 'var(--dhaka-amber, #F59E0B)' : 'transparent',
+              color: filter === 'fuel' ? '#0F172A' : 'var(--dhaka-amber, #F59E0B)',
             }}
           >
             <IconFuel size={13} />
@@ -1017,20 +1143,12 @@ export function MapScreen({
           <button
             type="button"
             data-testid="map-filter-garage"
+            className="uthao-map-filter-btn"
             aria-pressed={filter === 'garage'}
             onClick={() => applyFilter('garage')}
             style={{
-              padding: '5px 10px',
-              borderRadius: '16px',
-              border: '1px solid rgba(148, 163, 184, 0.28)',
               backgroundColor: filter === 'garage' ? '#10B981' : 'transparent',
               color: filter === 'garage' ? '#0F172A' : '#10B981',
-              fontWeight: 600,
-              fontSize: '12px',
-              cursor: 'pointer',
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '4px',
             }}
           >
             <IconWrench size={13} />
@@ -1038,21 +1156,27 @@ export function MapScreen({
           </button>
           <button
             type="button"
+            data-testid="map-filter-shops"
+            className="uthao-map-filter-btn"
+            aria-pressed={filter === 'shops'}
+            onClick={() => applyFilter('shops')}
+            style={{
+              backgroundColor: filter === 'shops' ? '#EC4899' : 'transparent',
+              color: filter === 'shops' ? '#0F172A' : '#F472B6',
+            }}
+          >
+            <IconStar size={13} />
+            {t('map.poi_shops')}
+          </button>
+          <button
+            type="button"
             data-testid="map-filter-tea"
+            className="uthao-map-filter-btn"
             aria-pressed={filter === 'tea'}
             onClick={() => applyFilter('tea')}
             style={{
-              padding: '5px 10px',
-              borderRadius: '16px',
-              border: '1px solid rgba(148, 163, 184, 0.28)',
               backgroundColor: filter === 'tea' ? '#FB7185' : 'transparent',
               color: filter === 'tea' ? '#0F172A' : '#FB7185',
-              fontWeight: 600,
-              fontSize: '12px',
-              cursor: 'pointer',
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '4px',
             }}
           >
             <IconStar size={13} />
@@ -1062,36 +1186,18 @@ export function MapScreen({
           <button
             type="button"
             data-testid="map-zoom-in-btn"
+            className="uthao-map-zoom-btn"
             aria-label={t('map.zoom_in')}
             onClick={() => setZoom((z) => Math.min(2.5, z + 0.25))}
-            style={{
-              width: '30px',
-              height: '30px',
-              borderRadius: '8px',
-              border: '1px solid rgba(148, 163, 184, 0.3)',
-              backgroundColor: 'rgba(30, 41, 59, 0.85)',
-              color: '#F8FAFC',
-              cursor: 'pointer',
-              fontWeight: 700,
-            }}
           >
             +
           </button>
           <button
             type="button"
             data-testid="map-zoom-out-btn"
+            className="uthao-map-zoom-btn"
             aria-label={t('map.zoom_out')}
             onClick={() => setZoom((z) => Math.max(0.75, z - 0.25))}
-            style={{
-              width: '30px',
-              height: '30px',
-              borderRadius: '8px',
-              border: '1px solid rgba(148, 163, 184, 0.3)',
-              backgroundColor: 'rgba(30, 41, 59, 0.85)',
-              color: '#F8FAFC',
-              cursor: 'pointer',
-              fontWeight: 700,
-            }}
           >
             -
           </button>
@@ -1122,17 +1228,7 @@ export function MapScreen({
       {/* Districts Strip */}
       <div
         data-testid="map-districts-bar"
-        className="uthao-dark-scroll"
-        style={{
-          padding: '6px 16px',
-          backgroundColor: 'rgba(15, 23, 42, 0.85)',
-          borderBottom: '1px solid rgba(148, 163, 184, 0.14)',
-          display: 'flex',
-          alignItems: 'center',
-          gap: '6px',
-          overflowX: 'auto',
-          flexShrink: 0,
-        }}
+        className="uthao-map-strip uthao-dark-scroll"
       >
         <span style={{ fontSize: '11px', fontWeight: 700, color: '#94A3B8', whiteSpace: 'nowrap' }}>
           {t('map.districts_label')}:
@@ -1172,22 +1268,20 @@ export function MapScreen({
       {displayedPois.length > 0 && (
         <div
           data-testid="map-poi-bar"
-          className="uthao-dark-scroll"
-          style={{
-            padding: '6px 16px',
-            backgroundColor: 'rgba(15, 23, 42, 0.9)',
-            borderBottom: '1px solid rgba(148, 163, 184, 0.14)',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '6px',
-            overflowX: 'auto',
-            flexShrink: 0,
-          }}
+          className="uthao-map-strip uthao-dark-scroll"
         >
           {displayedPois.map((poi) => {
             const active = selectedPoi?.id === poi.id;
             const dotColor =
-              poi.kind === 'fuel' ? '#F59E0B' : poi.kind === 'garage' ? '#10B981' : '#FB7185';
+              poi.kind === 'fuel'
+                ? '#F59E0B'
+                : poi.kind === 'garage'
+                  ? '#10B981'
+                  : poi.kind === 'market' || poi.kind === 'pharmacy'
+                    ? '#EC4899'
+                    : poi.kind === 'teaStall'
+                      ? '#FB7185'
+                      : '#94A3B8';
             return (
               <button
                 key={poi.id}
@@ -1231,183 +1325,176 @@ export function MapScreen({
         </div>
       )}
 
-      {/* Interactive Map Canvas */}
-      <div style={{ position: 'relative', flex: 1, minHeight: 0, overflow: 'hidden' }}>
-        <canvas
-          id="map-canvas"
-          data-testid="map-canvas"
-          ref={canvasRef}
-          onClick={handleCanvasClick}
-          style={{
-            width: '100%',
-            height: '100%',
-            cursor: 'crosshair',
-            display: 'block',
-          }}
-        />
-
-        {/* Map Legend Panel */}
-        <div
-          data-testid="map-legend-panel"
-          className="uthao-dark-scroll"
-          style={{
-            position: 'absolute',
-            top: '10px',
-            left: '10px',
-            maxWidth: 'min(260px, 42vw)',
-            maxHeight: 'calc(100% - 20px)',
-            overflowY: 'auto',
-            backgroundColor: 'rgba(15, 23, 42, 0.88)',
-            backdropFilter: 'blur(8px)',
-            border: '1px solid rgba(148, 163, 184, 0.24)',
-            borderRadius: '12px',
-            padding: '8px 10px',
-            fontSize: '11px',
-          }}
-        >
-          <div style={{ fontWeight: 700, color: '#E2E8F0', marginBottom: '6px' }}>
-            {t('map.legend')}
-          </div>
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
-              gap: '4px 8px',
-            }}
-          >
-            {MAP_LEGEND_ITEMS.map((item) => (
+      {/* Main Body: Docked Sidebar (Selection + Legend) + Non-overlapping Map Stage */}
+      <div className="uthao-map-body">
+        <aside data-testid="map-sidebar" className="uthao-map-sidebar uthao-dark-scroll">
+          {/* Selected Node / POI / Waypoint Card */}
+          {selectedNodeId && (
+            <div data-testid="map-selection-card" className="uthao-map-selection-card">
               <div
-                key={item.id}
-                data-testid={`map-legend-item-${item.id}`}
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '5px',
-                  color: '#CBD5E1',
-                  whiteSpace: 'nowrap',
-                  overflow: 'hidden',
-                  textOverflow: 'ellipsis',
-                }}
+                data-testid={selectedPoi ? 'map-poi-card' : undefined}
+                style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}
               >
-                <span
-                  aria-hidden="true"
+                <IconMapPin size={16} color="#FBBF24" />
+                <div style={{ fontWeight: 700, fontSize: '14px', color: '#F8FAFC' }}>
+                  {selectedLabel}
+                </div>
+              </div>
+              {selectedDistrict && (
+                <div style={{ fontSize: '12px', color: '#94A3B8', marginBottom: '8px' }}>
+                  {t('map.district_tag', { name: t(`district.${selectedDistrict}`) })}
+                </div>
+              )}
+              {roadEvents.some((ev) => ev.nodeId === selectedNodeId) && (
+                <div
                   style={{
-                    width: item.shape === 'line' || item.shape === 'dashed' ? '12px' : '8px',
-                    height: item.shape === 'line' || item.shape === 'dashed' ? '3px' : '8px',
-                    borderRadius: item.shape === 'fill' ? '2px' : '999px',
-                    backgroundColor:
-                      item.shape === 'ring' || item.shape === 'dashed'
-                        ? 'transparent'
-                        : item.color,
-                    border:
-                      item.shape === 'ring'
-                        ? `2px solid ${item.color}`
-                        : item.shape === 'dashed'
-                          ? `1px dashed ${item.color}`
-                          : 'none',
-                    flexShrink: 0,
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '6px',
+                    fontSize: '12px',
+                    color: '#FCA5A5',
+                    marginBottom: '8px',
                   }}
-                />
-                <span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                  {t(item.labelKey)}
-                </span>
+                >
+                  <IconWarning size={14} />
+                  <span>{t('map.active_hazard')}</span>
+                </div>
+              )}
+              {storyNodeIds.includes(selectedNodeId) && (
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '6px',
+                    fontSize: '12px',
+                    color: '#D8B4FE',
+                    marginBottom: '8px',
+                  }}
+                >
+                  <IconStar size={14} />
+                  <span>{t('map.active_story')}</span>
+                </div>
+              )}
+              <div style={{ display: 'flex', gap: '8px' }}>
+                <button
+                  type="button"
+                  data-testid="map-set-waypoint-btn"
+                  onClick={() => {
+                    if (waypointNodeId === selectedNodeId) {
+                      onSetWaypoint?.(null);
+                    } else {
+                      onSetWaypoint?.(selectedNodeId);
+                    }
+                  }}
+                  style={{
+                    flex: 1,
+                    padding: '8px 12px',
+                    borderRadius: '10px',
+                    backgroundColor:
+                      waypointNodeId === selectedNodeId
+                        ? 'var(--danger-red, #EF4444)'
+                        : 'var(--uthao-green, #22C55E)',
+                    color: waypointNodeId === selectedNodeId ? '#FFFFFF' : '#052E16',
+                    border: 'none',
+                    fontWeight: 700,
+                    fontSize: '12px',
+                    cursor: 'pointer',
+                  }}
+                >
+                  {waypointNodeId === selectedNodeId
+                    ? t('map.clear_waypoint')
+                    : t('map.set_waypoint')}
+                </button>
               </div>
-            ))}
-          </div>
-        </div>
+            </div>
+          )}
 
-        {/* Selected Node / POI / Waypoint Card */}
-        {selectedNodeId && (
-          <div
-            data-testid="map-selection-card"
-            style={{
-              position: 'absolute',
-              bottom: '16px',
-              right: '16px',
-              backgroundColor: 'rgba(15, 23, 42, 0.94)',
-              backdropFilter: 'blur(10px)',
-              border: '1px solid rgba(148, 163, 184, 0.32)',
-              borderRadius: '14px',
-              padding: '12px 14px',
-              minWidth: '230px',
-              maxWidth: 'min(320px, 85vw)',
-              boxShadow: '0 10px 28px rgba(0, 0, 0, 0.5)',
-            }}
-          >
-            <div
-              data-testid={selectedPoi ? 'map-poi-card' : undefined}
-              style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}
-            >
-              <IconMapPin size={16} color="#FBBF24" />
-              <div style={{ fontWeight: 700, fontSize: '14px', color: '#F8FAFC' }}>
-                {selectedLabel}
-              </div>
+          {/* Map Legend Panel (docked beside canvas so it never covers map labels or markers) */}
+          <div data-testid="map-legend-panel" className="uthao-map-legend-panel">
+            <div style={{ fontWeight: 700, color: '#E2E8F0', marginBottom: '6px' }}>
+              {t('map.legend')}
             </div>
-            {selectedDistrict && (
-              <div style={{ fontSize: '12px', color: '#94A3B8', marginBottom: '8px' }}>
-                {t('map.district_tag', { name: t(`district.${selectedDistrict}`) })}
-              </div>
-            )}
-            {roadEvents.some((ev) => ev.nodeId === selectedNodeId) && (
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '6px',
-                  fontSize: '12px',
-                  color: '#FCA5A5',
-                  marginBottom: '8px',
-                }}
-              >
-                <IconWarning size={14} />
-                <span>{t('map.active_hazard')}</span>
-              </div>
-            )}
-            {storyNodeIds.includes(selectedNodeId) && (
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '6px',
-                  fontSize: '12px',
-                  color: '#D8B4FE',
-                  marginBottom: '8px',
-                }}
-              >
-                <IconStar size={14} />
-                <span>{t('map.active_story')}</span>
-              </div>
-            )}
-            <div style={{ display: 'flex', gap: '8px' }}>
-              <button
-                type="button"
-                data-testid="map-set-waypoint-btn"
-                onClick={() => {
-                  if (waypointNodeId === selectedNodeId) {
-                    onSetWaypoint?.(null);
-                  } else {
-                    onSetWaypoint?.(selectedNodeId);
-                  }
-                }}
-                style={{
-                  flex: 1,
-                  padding: '8px 12px',
-                  borderRadius: '10px',
-                  backgroundColor: waypointNodeId === selectedNodeId ? '#EF4444' : '#38BDF8',
-                  color: waypointNodeId === selectedNodeId ? '#FFFFFF' : '#0F172A',
-                  border: 'none',
-                  fontWeight: 700,
-                  fontSize: '12px',
-                  cursor: 'pointer',
-                }}
-              >
-                {waypointNodeId === selectedNodeId
-                  ? t('map.clear_waypoint')
-                  : t('map.set_waypoint')}
-              </button>
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(1, minmax(0, 1fr))',
+                gap: '4px 8px',
+              }}
+            >
+              {MAP_LEGEND_ITEMS.map((item) => (
+                <div
+                  key={item.id}
+                  data-testid={`map-legend-item-${item.id}`}
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '6px',
+                    color: '#CBD5E1',
+                    whiteSpace: 'nowrap',
+                    overflow: 'hidden',
+                    textOverflow: 'ellipsis',
+                  }}
+                >
+                  <span
+                    aria-hidden="true"
+                    style={{
+                      width: item.shape === 'line' || item.shape === 'dashed' ? '12px' : '8px',
+                      height: item.shape === 'line' || item.shape === 'dashed' ? '3px' : '8px',
+                      borderRadius: item.shape === 'fill' ? '2px' : '999px',
+                      backgroundColor:
+                        item.shape === 'ring' || item.shape === 'dashed'
+                          ? 'transparent'
+                          : item.color,
+                      border:
+                        item.shape === 'ring'
+                          ? `2px solid ${item.color}`
+                          : item.shape === 'dashed'
+                            ? `1px dashed ${item.color}`
+                            : 'none',
+                      flexShrink: 0,
+                    }}
+                  />
+                  <span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                    {t(item.labelKey)}
+                  </span>
+                </div>
+              ))}
             </div>
           </div>
-        )}
+        </aside>
+
+        {/* Interactive Map Stage */}
+        <div data-testid="map-stage" className="uthao-map-stage">
+          {effectiveHasAsset && effectiveAssetUrl && assetRect && (
+            <img
+              data-testid="map-asset-image"
+              src={effectiveAssetUrl}
+              alt={t('map.title')}
+              style={{
+                position: 'absolute',
+                left: `${assetRect.left}px`,
+                top: `${assetRect.top}px`,
+                width: `${assetRect.size}px`,
+                height: `${assetRect.size}px`,
+                objectFit: 'fill',
+                pointerEvents: 'none',
+              }}
+            />
+          )}
+          <canvas
+            id="map-canvas"
+            data-testid="map-canvas"
+            ref={canvasRef}
+            onClick={handleCanvasClick}
+            style={{
+              position: 'relative',
+              width: '100%',
+              height: '100%',
+              cursor: 'crosshair',
+              display: 'block',
+            }}
+          />
+        </div>
       </div>
     </div>
   );

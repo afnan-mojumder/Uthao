@@ -98,13 +98,43 @@ test.describe('T3.10 Menus, Settings, Pause and Dhaka Map E2E', () => {
     const mapScreen = page.locator('[data-testid="map-screen"]');
     await expect(mapScreen).toBeVisible({ timeout: 5000 });
 
-    // Verify map canvas and controls
-    await expect(page.locator('[data-testid="map-canvas"]')).toBeVisible();
-    await expect(page.locator('[data-testid="map-legend-panel"]')).toBeVisible();
+    // Verify map canvas, 7 districts, prototype badge, and non-overlapping legend
+    const mapCanvas = page.locator('[data-testid="map-canvas"]');
+    const legendPanel = page.locator('[data-testid="map-legend-panel"]');
+    await expect(mapCanvas).toBeVisible();
+    await expect(legendPanel).toBeVisible();
+    await expect(page.locator('[data-testid^="map-district-badge-"]')).toHaveCount(7);
+    await expect(page.getByTestId('map-prototype-badge')).toContainText(/Prototype Map|প্রোটোটাইপ মানচিত্র/);
 
-    // Filter fuel stations
+    const canvasBox = await mapCanvas.boundingBox();
+    const legendBox = await legendPanel.boundingBox();
+    expect(canvasBox).not.toBeNull();
+    expect(legendBox).not.toBeNull();
+    const overlapsHoriz =
+      legendBox!.x < canvasBox!.x + canvasBox!.width &&
+      legendBox!.x + legendBox!.width > canvasBox!.x;
+    const overlapsVert =
+      legendBox!.y < canvasBox!.y + canvasBox!.height &&
+      legendBox!.y + legendBox!.height > canvasBox!.y;
+    expect(overlapsHoriz && overlapsVert).toBe(false);
+
+    // Filter shops and fuel stations, inspect a POI, and set a waypoint
+    const shopsFilter = page.locator('[data-testid="map-filter-shops"]');
+    await expect(shopsFilter).toBeVisible();
+    await shopsFilter.click();
+
     const fuelFilter = page.locator('[data-testid="map-filter-fuel"]');
     await fuelFilter.click();
+
+    const firstFuelPoi = page.locator('[data-testid^="map-poi-poi_"]').first();
+    await expect(firstFuelPoi).toBeVisible();
+    await firstFuelPoi.click();
+    await expect(page.getByTestId('map-poi-card')).toBeVisible();
+
+    const setWaypointBtn = page.getByTestId('map-set-waypoint-btn');
+    await expect(setWaypointBtn).toBeVisible();
+    await setWaypointBtn.click();
+    await expect(setWaypointBtn).toContainText(/Clear Waypoint|গন্তব্য মুছুন/);
 
     // Zoom controls
     const zoomInBtn = page.locator('[data-testid="map-zoom-in-btn"]');

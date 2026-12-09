@@ -412,6 +412,17 @@ if (fs.existsSync(worldPath)) {
     }
 
     const world = result.data;
+    if (!world.calibration) {
+      console.error(`World ${worldPath}: missing affine map calibration`);
+      process.exit(1);
+    }
+    const calDet =
+      world.calibration.a * world.calibration.d -
+      world.calibration.b * world.calibration.c;
+    if (!Number.isFinite(calDet) || Math.abs(calDet) <= 1e-12) {
+      console.error(`World ${worldPath}: degenerate affine map calibration (det=${calDet})`);
+      process.exit(1);
+    }
     const worldNodes = new Map();
     const worldLots = [];
     let totalSignals = 0;

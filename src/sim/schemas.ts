@@ -132,10 +132,22 @@ export const FlyoverDefSchema = z.object({
   segmentIds: z.array(z.string()),
 });
 
+export const MapCalibrationSchema = z.object({
+  a: z.number(),
+  b: z.number(),
+  tx: z.number(),
+  c: z.number(),
+  d: z.number(),
+  ty: z.number(),
+});
+
+export type MapCalibration = z.infer<typeof MapCalibrationSchema>;
+
 export const WorldDataSchema = z.object({
   districts: z.array(WorldDistrictRefSchema),
   connectors: z.array(RoadSegmentSchema).optional().default([]),
   flyovers: z.array(FlyoverDefSchema).optional().default([]),
+  calibration: MapCalibrationSchema.optional(),
 });
 
 export type WorldData = z.infer<typeof WorldDataSchema>;
