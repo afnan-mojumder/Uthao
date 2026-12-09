@@ -8,12 +8,11 @@ import {
   type SaveV1,
   type SaveV2,
   CURRENT_SAVE_VERSION,
+  SAVE_LEDGER_CAP,
   migrateSave,
 } from './migrations';
 
 export type { SaveSlot, SaveV1, SaveV2 };
-
-const SAVE_LEDGER_CAP = 2000;
 
 export interface VisibilityTarget {
   addEventListener(event: string, handler: () => void): void;
@@ -113,6 +112,14 @@ export function serialize(gm: GameManager, slot: SaveSlot = 'auto'): SaveV2 {
   const weatherState = snap.weatherState ?? gm.weatherSystem.exportState();
   const bikePose = snap.bikePose ?? { x: 0, y: 0, z: 0, heading: 0 };
   const ledger = snap.ledger ? snap.ledger.slice(-SAVE_LEDGER_CAP) : [];
+  const settledRequestIds = snap.settledRequests ? [...snap.settledRequests] : [];
+  const requestSeq = snap.requestSeq ?? 0;
+  const unlockedDistricts = [...gm.missionManager.getUnlockedDistricts()];
+  const trip = snap.trip
+    ? { ...snap.trip }
+    : rideMeta.hadUnsettledTrip
+      ? { requestId: 'unsettled', resumeAs: 'cancelNoPenalty' as const }
+      : null;
 
   return {
     version: CURRENT_SAVE_VERSION,
@@ -184,23 +191,29 @@ export function serialize(gm: GameManager, slot: SaveSlot = 'auto'): SaveV2 {
       kmSinceOilChange: snap.economy.kmSinceOilChange,
       ownedUpgrades: snap.economy.ownedUpgrades ? [...snap.economy.ownedUpgrades] : [],
       installedCosmetics: snap.economy.installedCosmetics ? { ...snap.economy.installedCosmetics } : {},
+      pose: { ...bikePose },
     },
     weather: snap.weather,
     waypointNodeId: snap.waypointNodeId,
     karmaMeters,
+    meters: { ...karmaMeters },
     karmaLog,
     passengerTrust,
     visitedDistricts,
+    unlockedDistricts,
     missions,
     rideMeta,
     economyMeta,
     eventDirectorState,
     weatherState,
-    bikePose,
+    bikePose: { ...bikePose },
+    trip,
     roadEvents: snap.roadEvents ? [...snap.roadEvents] : [],
     ledger,
-    settledRequests: snap.settledRequests ? [...snap.settledRequests] : [],
-    requestSeq: snap.requestSeq ?? 0,
+    settledRequests: [...settledRequestIds],
+    settledRequestIds,
+    requestSeq,
+    nextRequestSeq: requestSeq + 1,
     negotiationHistory: snap.negotiationHistory ?? 0,
     shiftEnded: snap.shiftEnded ?? false,
     todayRentPosted: snap.todayRentPosted ?? 0,
@@ -226,7 +239,7 @@ export function deserialize(save: AnySave, gameData?: GameData): GameManager {
 
   const meters: Record<MeterId, number> = {
     ...BALANCE.KARMA.starts,
-    ...validated.karmaMeters,
+    ...(validated.meters ?? validated.karmaMeters),
   };
   const karmaLog = validated.karmaLog.map((e) => ({ ...e }));
   const passengerTrust = { ...validated.passengerTrust };
@@ -234,6 +247,14 @@ export function deserialize(save: AnySave, gameData?: GameData): GameManager {
     validated.missions.visitedDistricts.length > 0
       ? [...validated.missions.visitedDistricts]
       : [...validated.visitedDistricts];
+  const settledRequests = validated.settledRequestIds ?? validated.settledRequests ?? [];
+  const requestSeq =
+    validated.requestSeq !== undefined
+      ? validated.requestSeq
+      : validated.nextRequestSeq !== undefined
+        ? Math.max(0, validated.nextRequestSeq - 1)
+        : 0;
+  const bikePose = validated.bikePose ?? validated.bike.pose ?? { x: 0, y: 0, z: 0, heading: 0 };
 
   const snapshot: SimSnapshot = {
     seed: validated.seed,
@@ -287,8 +308,8 @@ export function deserialize(save: AnySave, gameData?: GameData): GameManager {
     },
     roadEvents: validated.roadEvents ? [...validated.roadEvents] : [],
     ledger: validated.ledger ?? [],
-    settledRequests: validated.settledRequests ?? [],
-    requestSeq: validated.requestSeq ?? 0,
+    settledRequests,
+    requestSeq,
     negotiationHistory: validated.negotiationHistory ?? 0,
     shiftEnded: validated.shiftEnded ?? false,
     todayRentPosted: validated.todayRentPosted ?? 0,
@@ -319,7 +340,8 @@ export function deserialize(save: AnySave, gameData?: GameData): GameManager {
       ...validated.weatherState,
       segmentFloodLevels: { ...validated.weatherState.segmentFloodLevels },
     },
-    bikePose: { ...validated.bikePose },
+    bikePose: { ...bikePose },
+    trip: validated.trip ? { ...validated.trip } : null,
     activeFollowUp: validated.activeFollowUp ? { ...validated.activeFollowUp } : null,
   };
 
@@ -557,19 +579,20 @@ export class SaveSystem {
     visibilityTarget?: VisibilityTarget,
     canAutosave: () => boolean = () => true
   ): () => void {
-    const unsubRides = gm.bus.on('ride/completed', () => {
-      if (gm.isRestoringSnapshot) return;
+    // Runs after settlement + settleToIdle(), never inside ride/completed listener order by chance.
+    const unsubSettled = gm.bus.on('ride/settled', () => {
+      if (gm.isRestoringSnapshot || gm.inFastForward || !canAutosave()) return;
       this.save(gm, 'auto');
     });
 
     const unsubDays = gm.bus.on('day/ended', () => {
-      if (gm.isRestoringSnapshot) return;
+      if (gm.isRestoringSnapshot || !canAutosave()) return;
       this.save(gm, 'auto');
     });
 
     // Sleeping starts the next morning: save it, so a reload does not land on last night.
     const unsubMorning = gm.bus.on('day/started', () => {
-      if (gm.isRestoringSnapshot) return;
+      if (gm.isRestoringSnapshot || !canAutosave()) return;
       this.save(gm, 'auto');
     });
 
@@ -595,7 +618,7 @@ export class SaveSystem {
     }
 
     return () => {
-      unsubRides();
+      unsubSettled();
       unsubDays();
       unsubMorning();
       unsubHour();

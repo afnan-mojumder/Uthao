@@ -204,31 +204,40 @@ describe('SaveSystem (T4.9)', () => {
     expect(throwingSaveSystem.hasSave('slot1')).toBe(true);
   });
 
-  it('autosaves on ride completed and day end', () => {
+  it('autosaves after ride settlement (not prematurely on ride/completed) and day end', () => {
     saveSystem.bindAutosave(gm);
 
     expect(saveSystem.hasSave('auto')).toBe(false);
 
-    // Trigger ride/completed event
+    const receipt = {
+      requestId: 'req_123',
+      fare: 150,
+      tip: 20,
+      rating: 5,
+      commission: 22,
+      fuelCost: 15,
+      otherCosts: 0,
+      bonus: 0,
+      penalties: 0,
+      compensation: 0,
+      fuelLiters: 0,
+      net: 140,
+      durationMin: 10,
+      distanceKm: 2.5,
+      consequences: [],
+    };
+
+    // ride/completed alone must not autosave prematurely before post-ride listeners settle
     gm.bus.emit('ride/completed', {
       requestId: 'req_123',
-      receipt: {
-        requestId: 'req_123',
-        fare: 150,
-        tip: 20,
-        rating: 5,
-        commission: 22,
-        fuelCost: 15,
-        otherCosts: 0,
-        bonus: 0,
-        penalties: 0,
-        compensation: 0,
-        fuelLiters: 0,
-        net: 140,
-        durationMin: 10,
-        distanceKm: 2.5,
-        consequences: [],
-      },
+      receipt,
+    });
+    expect(saveSystem.hasSave('auto')).toBe(false);
+
+    // ride/settled fires after settlement & settleToIdle()
+    gm.bus.emit('ride/settled', {
+      requestId: 'req_123',
+      receipt,
     });
 
     expect(saveSystem.hasSave('auto')).toBe(true);
@@ -917,6 +926,563 @@ describe('SaveSystem (T4.9)', () => {
       expect(saveStatusSignal.value).toBeNull();
     } finally {
       unbind();
+    }
+  });
+
+  it('v1 save migrates: char_kamal and kamal_bhai merge, meters seeded from old values', () => {
+    const legacyV1: Record<string, unknown> = {
+      version: 1,
+      timestamp: 1700000100000,
+      slot: 'slot1',
+      seed: 321,
+      mode: 'career',
+      ticks: 120,
+      rngState: 654,
+      clock: { day: 2, minutes: 540 },
+      economy: {
+        cash: 900,
+        dailyRevenue: 300,
+        dailyExpenses: 50,
+        fuelLevel: 3.0,
+        motorcycleCondition: 82,
+        appBalance: 0,
+        debt: 100,
+        reputation: 4.7,
+        savings: 500,
+        phoneBattery: 92,
+      },
+      story: {
+        currentChapter: 2,
+        completedMissions: ['m1_first_ride'],
+        activeMissions: ['m1_household'],
+        characterRelationships: {
+          char_kamal: 20,
+          kamal_bhai: 15,
+        },
+        promises: [],
+        branchFlags: {},
+        endingEligibility: {
+          independent_rider: false,
+          workshop_owner: false,
+          trusted_local: false,
+          fast_money: false,
+          fresh_start: false,
+        },
+      },
+      reputation: {
+        rating: 4.7,
+        localTrust: 58,
+        safetyRecord: { nearMisses: 0, bumps: 0, crashes: 0, infractions: 0 },
+        riskScore: 1,
+        promises: { kept: 1, broken: 0 },
+      },
+      bike: { condition: 82, fuelLevel: 3.0 },
+      weather: 'clear',
+      waypointNodeId: null,
+      settledRequests: ['req_old_1'],
+      requestSeq: 4,
+    };
+
+    const migrated = migrateSave(legacyV1);
+    expect(migrated.version).toBe(2);
+    expect(migrated.story.characterRelationships.char_kamal).toBe(35);
+    expect(migrated.story.characterRelationships.kamal_bhai).toBeUndefined();
+    expect(migrated.meters.publicReputation).toBe(58);
+    expect(migrated.meters.riderIntegrity).toBe(50);
+    expect(migrated.meters.platformStanding).toBe(80);
+    expect(migrated.meters.safetyRecord).toBe(70);
+    expect(migrated.settledRequestIds).toEqual(['req_old_1']);
+    expect(migrated.nextRequestSeq).toBe(5);
+    expect(migrated.unlockedDistricts).toContain('mirpara');
+    expect(migrated.unlockedDistricts).toContain('fulgate');
+    expect(migrated.bike.pose).toEqual({ x: 0, y: 0, z: 0, heading: 0 });
+    expect(migrated.trip).toBeNull();
+  });
+
+  it('reload during Completing pays exactly once', async () => {
+    const { RoadNetwork } = await import('../../../src/sim/road/RoadNetwork');
+    const { GameSession } = await import('../../../src/sim/GameSession');
+    const { default: mirparaData } = await import('../../../data/districts/mirpara.json');
+
+    const road = RoadNetwork.fromDistricts([mirparaData as never]);
+    const session = new GameSession({ gm, road, autoRequests: false, negotiation: false });
+    const nodes = road.getAllNodes();
+    const pickup = nodes[0]!;
+    const dest = nodes[1]!;
+
+    const req = {
+      requestId: 'req_completing_once_1',
+      passengerId: 'p_comp_1',
+      pickupNodeId: pickup.nodeId,
+      destinationNodeId: dest.nodeId,
+      initialFare: 160,
+      estimatedDistance: 1.2,
+      estimatedDuration: 5,
+      requestedArrivalTime: null,
+      bookingType: 'app' as const,
+      status: 'WaitingForPickup' as const,
+      surge: 1.0,
+    };
+
+    session.ride.offer(req);
+    expect(session.ride.accept(req.requestId)).toBe(true);
+    // Board at pickup
+    session.ride.update({ x: pickup.x, z: pickup.z, speed: 0, heading: 0 }, 0.016);
+    expect(session.ride.getTripState()).toBe('EnRouteToDestination');
+
+    // Capture a snapshot inside `ride/completed` (while TripFsm is still in Completing, right after settleTrip paid)
+    let midSettlementSave: ReturnType<typeof serialize> | null = null;
+    let cashAtSettlement = 0;
+    gm.bus.on('ride/completed', () => {
+      expect(session.ride.getTripState()).toBe('Completing');
+      cashAtSettlement = gm.economyManager.cash;
+      midSettlementSave = serialize(gm, 'auto');
+    });
+
+    // Arrive at destination to trigger Completing -> settleTrip -> ride/completed -> Completed -> Idle
+    session.ride.update({ x: dest.x, z: dest.z, speed: 0, heading: 0 }, 0.016);
+
+    expect(midSettlementSave).not.toBeNull();
+    expect(midSettlementSave!.trip).toBeNull();
+    expect(midSettlementSave!.settledRequestIds).toContain(req.requestId);
+    expect(gm.economyManager.ledgerFor(req.requestId).filter((t) => t.kind === 'fare')).toHaveLength(1);
+
+    // Load the mid-Completing save into a fresh live session
+    const freshGm = new GameManager({ seed: 1, mode: 'career', data: {} });
+    const freshSession = new GameSession({ gm: freshGm, road, autoRequests: false, negotiation: false });
+    const loaded = deserialize(JSON.parse(JSON.stringify(midSettlementSave!)));
+    freshGm.applySnapshot(loaded.snapshot(), midSettlementSave!.rngState);
+
+    expect(freshSession.ride.getTripState()).toBe('Idle');
+    expect(freshGm.economyManager.cash).toBe(cashAtSettlement);
+    expect(freshGm.economyManager.ledgerFor(req.requestId).filter((t) => t.kind === 'fare')).toHaveLength(1);
+
+    // Attempting to settle the same requestId again pays nothing
+    const secondPay = freshGm.economyManager.settleTrip({
+      requestId: req.requestId,
+      fare: 160,
+      tip: 0,
+      bonus: 0,
+      bookingType: 'app',
+      fuelLiters: 0.1,
+      otherCosts: 0,
+      penalties: 0,
+      compensation: 0,
+      durationMin: 5,
+      distanceKm: 1.2,
+      rating: 5,
+      day: freshGm.clock.day,
+      minute: freshGm.clock.minutes,
+      consequences: [],
+    });
+    expect(secondPay).toBeNull();
+    expect(freshGm.economyManager.cash).toBe(cashAtSettlement);
+    expect(freshGm.economyManager.ledgerFor(req.requestId).filter((t) => t.kind === 'fare')).toHaveLength(1);
+  });
+
+  it('a mid-trip save loads to Idle with the trip cancelled and no pay', async () => {
+    const { RoadNetwork } = await import('../../../src/sim/road/RoadNetwork');
+    const { GameSession } = await import('../../../src/sim/GameSession');
+    const { bindEventBusToStore, deliveryNoticeSignal } = await import('../../../src/ui/store');
+    const { default: mirparaData } = await import('../../../data/districts/mirpara.json');
+
+    const road = RoadNetwork.fromDistricts([mirparaData as never]);
+    const session = new GameSession({ gm, road, autoRequests: false, negotiation: false });
+    const nodes = road.getAllNodes();
+    const req = {
+      requestId: 'req_mid_trip_toast_1',
+      passengerId: 'p_mid_toast',
+      pickupNodeId: nodes[0]!.nodeId,
+      destinationNodeId: nodes[1]!.nodeId,
+      initialFare: 200,
+      estimatedDistance: 1.5,
+      estimatedDuration: 6,
+      requestedArrivalTime: null,
+      bookingType: 'app' as const,
+      status: 'WaitingForPickup' as const,
+      surge: 1.0,
+    };
+
+    session.ride.offer(req);
+    expect(session.ride.accept(req.requestId)).toBe(true);
+    session.ride.update({ x: nodes[0]!.x, z: nodes[0]!.z, speed: 0, heading: 0 }, 0.016);
+    expect(session.ride.getTripState()).toBe('EnRouteToDestination');
+
+    const cashBefore = gm.economyManager.cash;
+    const ratingBefore = gm.reputationSystem.getAppRating();
+    const metersBefore = gm.reputationSystem.getMeters();
+    const save = serialize(gm, 'slot1');
+
+    expect(save.trip).toEqual({ requestId: req.requestId, resumeAs: 'cancelNoPenalty' });
+
+    const freshGm = new GameManager({ seed: 1, mode: 'career', data: {} });
+    const freshSession = new GameSession({ gm: freshGm, road, autoRequests: false, negotiation: false });
+    const unbind = bindEventBusToStore(freshGm.bus);
+    try {
+      const loaded = deserialize(JSON.parse(JSON.stringify(save)));
+      freshGm.applySnapshot(loaded.snapshot(), save.rngState);
+
+      expect(freshSession.ride.getTripState()).toBe('Idle');
+      expect(freshSession.ride.getActiveRequest()).toBeNull();
+      expect(freshGm.economyManager.cash).toBe(cashBefore);
+      expect(freshGm.economyManager.ledgerFor(req.requestId)).toHaveLength(0);
+      expect(freshGm.reputationSystem.getAppRating()).toBe(ratingBefore);
+      expect(freshGm.reputationSystem.getMeters()).toEqual(metersBefore);
+      expect(deliveryNoticeSignal.value.messageKey).toBe('save.unsettled_trip_cancelled');
+    } finally {
+      unbind();
+    }
+  });
+
+  it('mission objective progress survives a reload', async () => {
+    const { default: ch1Missions } = await import('../../../data/missions/ch1.json');
+
+    const liveGm = new GameManager({
+      seed: 444,
+      mode: 'career',
+      data: { missions: ch1Missions as never },
+    });
+    liveGm.missionManager.activateMission('m1_household');
+    liveGm.economyManager.post({
+      id: 'tx_obj_partial_1',
+      day: 1,
+      minute: 480,
+      kind: 'fare',
+      amount: 250,
+    });
+
+    const beforeSaveObj = liveGm.missionManager
+      .getObjectiveStates('m1_household')
+      .find((o) => o.id === 'obj_m1_earn');
+    expect(beforeSaveObj?.rawProgress).toBe(250);
+    expect(beforeSaveObj?.completed).toBe(false);
+
+    saveSystem.save(liveGm, 'slot1');
+    const loadedRes = saveSystem.loadGame('slot1', { missions: ch1Missions as never });
+    expect(loadedRes.success).toBe(true);
+    if (!loadedRes.success) return;
+
+    const restoredObj = loadedRes.gm.missionManager
+      .getObjectiveStates('m1_household')
+      .find((o) => o.id === 'obj_m1_earn');
+    expect(restoredObj?.rawProgress).toBe(250);
+    expect(restoredObj?.completed).toBe(false);
+
+    // Additional progress after reload continues from 250 rather than resetting to 0
+    loadedRes.gm.economyManager.post({
+      id: 'tx_obj_partial_2',
+      day: 1,
+      minute: 500,
+      kind: 'fare',
+      amount: 1250,
+    });
+    const afterResumedObj = loadedRes.gm.missionManager
+      .getObjectiveStates('m1_household')
+      .find((o) => o.id === 'obj_m1_earn');
+    expect(afterResumedObj?.rawProgress).toBe(1500);
+    expect(afterResumedObj?.completed).toBe(true);
+  });
+
+  it('truncated JSON goes to .corrupt; the menu still works; other slots are intact', () => {
+    const now = vi.spyOn(Date, 'now').mockReturnValue(1000);
+    try {
+      saveSystem.save(gm, 'slot1');
+      now.mockReturnValue(2000);
+      gm.clock.day = 3;
+      saveSystem.save(gm, 'slot3');
+    } finally {
+      now.mockRestore();
+    }
+
+    const truncated = '{"version":2,"timestamp":1700000,"clock":{"day":2';
+    memoryStorage.setItem(saveSystem.getSlotKey('slot2'), truncated);
+
+    // Menu checks and slot listing never throw, quarantine truncated slot2, and keep slot1/slot3 intact
+    expect(saveSystem.hasAnySave()).toBe(true);
+    const slots = saveSystem.listSlots();
+    expect(slots.slot1).not.toBeNull();
+    expect(slots.slot2).toBeNull();
+    expect(slots.slot3).not.toBeNull();
+    expect(saveSystem.hasCorruptBackup('slot2')).toBe(true);
+    expect(memoryStorage.getItem(saveSystem.getCorruptKey('slot2'))).toBe(truncated);
+    expect(memoryStorage.getItem(saveSystem.getSlotKey('slot2'))).toBeNull();
+    expect(saveSystem.latestSlot()).toBe('slot3');
+  });
+
+  it('load restores position and RNG; request IDs do not collide', async () => {
+    const { RoadNetwork } = await import('../../../src/sim/road/RoadNetwork');
+    const { GameSession } = await import('../../../src/sim/GameSession');
+    const { default: mirparaData } = await import('../../../data/districts/mirpara.json');
+
+    const road = RoadNetwork.fromDistricts([mirparaData as never]);
+    const session = new GameSession({ gm, road, autoRequests: false, negotiation: false });
+    const node = road.getAllNodes()[2]!;
+
+    session.bike.x = node.x;
+    session.bike.y = node.y ?? 0;
+    session.bike.z = node.z;
+    session.bike.heading = 2.1;
+
+    // Advance RNG and requestSeq
+    gm.rng.next();
+    gm.rng.next();
+    const firstReq = session.requests.sampleRequest(gm.clock.minutes, gm.weather, 'app');
+    expect(firstReq).not.toBeNull();
+    const firstId = firstReq!.request.requestId;
+
+    const saved = serialize(gm, 'slot1');
+    expect(saved.bike.pose).toEqual({
+      x: node.x,
+      y: node.y ?? 0,
+      z: node.z,
+      heading: 2.1,
+    });
+    expect(saved.nextRequestSeq).toBe(gm.requestSeq + 1);
+
+    const expectedNextRng = gm.rng.next();
+
+    // Load into a fresh live session with a different seed & pose
+    const freshGm = new GameManager({ seed: 99999, mode: 'career', data: {} });
+    const freshSession = new GameSession({ gm: freshGm, road, autoRequests: false, negotiation: false });
+    const parsed = JSON.parse(JSON.stringify(saved));
+    const loaded = deserialize(parsed);
+    freshGm.applySnapshot(loaded.snapshot(), parsed.rngState);
+
+    expect(freshSession.bike.x).toBe(node.x);
+    expect(freshSession.bike.z).toBe(node.z);
+    expect(freshSession.bike.heading).toBe(2.1);
+    expect(freshGm.rng.next()).toBe(expectedNextRng);
+
+    const nextReq = freshSession.requests.sampleRequest(freshGm.clock.minutes, freshGm.weather, 'app');
+    expect(nextReq).not.toBeNull();
+    expect(nextReq!.request.requestId).not.toBe(firstId);
+  });
+
+  it('applySnapshot rewires listeners, with no duplicated handler', async () => {
+    const { RoadNetwork } = await import('../../../src/sim/road/RoadNetwork');
+    const { GameSession } = await import('../../../src/sim/GameSession');
+    const { default: mirparaData } = await import('../../../data/districts/mirpara.json');
+    const { default: ch1Missions } = await import('../../../data/missions/ch1.json');
+
+    const road = RoadNetwork.fromDistricts([mirparaData as never]);
+    const liveGm = new GameManager({
+      seed: 777,
+      mode: 'career',
+      data: { missions: ch1Missions as never },
+    });
+    const liveSession = new GameSession({ gm: liveGm, road, autoRequests: false, negotiation: false });
+    saveSystem.bindAutosave(liveGm);
+
+    const save = serialize(liveGm, 'slot1');
+    // Apply snapshot repeatedly on the same live GameManager/GameSession
+    for (let i = 0; i < 3; i++) {
+      const loaded = deserialize(JSON.parse(JSON.stringify(save)), { missions: ch1Missions as never });
+      liveGm.applySnapshot(loaded.snapshot(), save.rngState);
+    }
+
+    let settledCount = 0;
+    liveGm.bus.on('ride/settled', () => {
+      settledCount++;
+    });
+
+    const nodes = road.getAllNodes();
+    const req = {
+      requestId: 'req_rewire_check',
+      passengerId: 'p_rewire',
+      pickupNodeId: nodes[0]!.nodeId,
+      destinationNodeId: nodes[1]!.nodeId,
+      initialFare: 150,
+      estimatedDistance: 1.0,
+      estimatedDuration: 4,
+      requestedArrivalTime: null,
+      bookingType: 'app' as const,
+      status: 'WaitingForPickup' as const,
+      surge: 1.0,
+    };
+    const ridesBefore = liveGm.todayCompletedRides;
+    liveSession.ride.offer(req);
+    liveSession.ride.accept(req.requestId);
+    liveSession.ride.update({ x: nodes[0]!.x, z: nodes[0]!.z, speed: 0, heading: 0 }, 0.016);
+    liveSession.ride.update({ x: nodes[1]!.x, z: nodes[1]!.z, speed: 0, heading: 0 }, 0.016);
+
+    expect(settledCount).toBe(1);
+    expect(liveGm.todayCompletedRides).toBe(ridesBefore + 1);
+    expect(liveGm.economyManager.ledgerFor(req.requestId).filter((t) => t.kind === 'fare')).toHaveLength(1);
+  });
+
+  it('autosave runs after settlement and not by ride/completed listener order, trimming ledger to 2000 while keeping settledRequestIds whole', async () => {
+    const { RoadNetwork } = await import('../../../src/sim/road/RoadNetwork');
+    const { GameSession } = await import('../../../src/sim/GameSession');
+    const { default: mirparaData } = await import('../../../data/districts/mirpara.json');
+    const { default: ch1Missions } = await import('../../../data/missions/ch1.json');
+
+    const road = RoadNetwork.fromDistricts([mirparaData as never]);
+    const liveGm = new GameManager({
+      seed: 888,
+      mode: 'career',
+      data: { missions: ch1Missions as never },
+    });
+    // Bind autosave BEFORE a ride/completed listener that mutates story/mission state
+    saveSystem.bindAutosave(liveGm);
+    liveGm.bus.on('ride/completed', () => {
+      liveGm.story.branchFlags['post_ride_completed_listener_ran'] = true;
+    });
+
+    const liveSession = new GameSession({ gm: liveGm, road, autoRequests: false, negotiation: false });
+    const nodes = road.getAllNodes();
+    const req = {
+      requestId: 'req_autosave_order_1',
+      passengerId: 'p_auto_order',
+      pickupNodeId: nodes[0]!.nodeId,
+      destinationNodeId: nodes[1]!.nodeId,
+      initialFare: 140,
+      estimatedDistance: 1.0,
+      estimatedDuration: 4,
+      requestedArrivalTime: null,
+      bookingType: 'app' as const,
+      status: 'WaitingForPickup' as const,
+      surge: 1.0,
+    };
+
+    liveSession.ride.offer(req);
+    liveSession.ride.accept(req.requestId);
+    liveSession.ride.update({ x: nodes[0]!.x, z: nodes[0]!.z, speed: 0, heading: 0 }, 0.016);
+    liveSession.ride.update({ x: nodes[1]!.x, z: nodes[1]!.z, speed: 0, heading: 0 }, 0.016);
+
+    const autoLoaded = saveSystem.load('auto');
+    expect(autoLoaded.success).toBe(true);
+    if (autoLoaded.success) {
+      expect(autoLoaded.save.story.branchFlags['post_ride_completed_listener_ran']).toBe(true);
+      expect(autoLoaded.save.trip).toBeNull();
+      expect(autoLoaded.save.settledRequestIds).toContain(req.requestId);
+    }
+
+    // Ledger > 2000 trims to 2000 rows while settledRequestIds keeps every ID
+    for (let i = 0; i < 2100; i++) {
+      liveGm.economyManager.settleTrip({
+        requestId: `req_bulk_${i}`,
+        fare: 100,
+        tip: 0,
+        bonus: 0,
+        bookingType: 'app',
+        fuelLiters: 0.1,
+        otherCosts: 0,
+        penalties: 0,
+        compensation: 0,
+        durationMin: 3,
+        distanceKm: 1,
+        rating: 5,
+        day: 1,
+        minute: 500,
+        consequences: [],
+      });
+    }
+    const bigSave = serialize(liveGm, 'slot2');
+    expect(bigSave.ledger.length).toBe(2000);
+    expect(bigSave.settledRequestIds.length).toBeGreaterThanOrEqual(2101);
+    expect(bigSave.settledRequestIds).toContain('req_bulk_0');
+
+    const reloadedBig = deserialize(bigSave);
+    expect(
+      reloadedBig.economyManager.settleTrip({
+        requestId: 'req_bulk_0',
+        fare: 100,
+        tip: 0,
+        bonus: 0,
+        bookingType: 'app',
+        fuelLiters: 0.1,
+        otherCosts: 0,
+        penalties: 0,
+        compensation: 0,
+        durationMin: 3,
+        distanceKm: 1,
+        rating: 5,
+        day: 1,
+        minute: 500,
+        consequences: [],
+      })
+    ).toBeNull();
+  });
+
+  it('Continue and Load share the live-session resume path and cancel unsettled Completing holds with toast', async () => {
+    const { RoadNetwork } = await import('../../../src/sim/road/RoadNetwork');
+    const { GameSession } = await import('../../../src/sim/GameSession');
+    const { bindUi } = await import('../../../src/ui/bindings');
+    const store = await import('../../../src/ui/store');
+    const { default: mirparaData } = await import('../../../data/districts/mirpara.json');
+
+    const road = RoadNetwork.fromDistricts([mirparaData as never]);
+    const liveGm = new GameManager({ seed: 101, mode: 'career', data: {} });
+    const liveSession = new GameSession({ gm: liveGm, road, autoRequests: false, negotiation: false });
+    const unbindStore = store.bindEventBusToStore(liveGm.bus);
+    const unbindUi = bindUi(liveSession, saveSystem);
+
+    try {
+      const nodes = road.getAllNodes();
+      const pickup = nodes[0]!;
+      const dest = nodes[1]!;
+
+      const req = {
+        requestId: 'req_completing_hold_3',
+        passengerId: 'p_hold_1',
+        pickupNodeId: pickup.nodeId,
+        destinationNodeId: dest.nodeId,
+        initialFare: 175,
+        estimatedDistance: 1.0,
+        estimatedDuration: 4,
+        requestedArrivalTime: null,
+        bookingType: 'app' as const,
+        status: 'WaitingForPickup' as const,
+        surge: 1.0,
+      };
+      const holdGm2 = new GameManager({ seed: 203, mode: 'career', data: {} });
+      const { RideManager } = await import('../../../src/sim/ride/RideManager');
+      const holdRideMgr = new RideManager({
+        roadNetwork: road,
+        bus: holdGm2.bus,
+        economy: holdGm2.economyManager,
+        reputation: holdGm2.reputationSystem,
+        onDropoffArrival: () => 'hold',
+      });
+      holdGm2.rideManager = holdRideMgr;
+      holdRideMgr.offer(req);
+      holdRideMgr.accept(req.requestId);
+      holdRideMgr.update({ x: pickup.x, z: pickup.z, speed: 0, heading: 0 }, 0.016);
+      holdRideMgr.update({ x: dest.x, z: dest.z, speed: 0, heading: 0 }, 0.016);
+      expect(holdRideMgr.getTripState()).toBe('Completing');
+
+      const cashBefore = holdGm2.economyManager.cash;
+      holdGm2.paused = true;
+      saveSystem.save(holdGm2, 'slot1');
+
+      // 1. Resume via Load
+      liveGm.paused = true;
+      store.pausedSignal.value = true;
+      store.screenSignal.value = 'pause';
+      expect(store.onLoadGameCallback?.('slot1')).toBe(true);
+      expect(liveSession.ride.getTripState()).toBe('Idle');
+      expect(liveGm.economyManager.cash).toBe(cashBefore);
+      expect(liveGm.economyManager.ledgerFor(req.requestId)).toHaveLength(0);
+      expect(liveGm.paused).toBe(false);
+      expect(store.pausedSignal.value).toBe(false);
+      expect(store.screenSignal.value).toBe('game');
+      expect(store.deliveryNoticeSignal.value.messageKey).toBe('save.unsettled_trip_cancelled');
+
+      // 2. Resume via Continue on the same live session
+      store.deliveryNoticeSignal.value = { messageKey: null, vars: undefined, seq: 0 };
+      liveGm.paused = true;
+      store.pausedSignal.value = true;
+      store.screenSignal.value = 'title';
+      expect(store.onContinueCareerCallback?.()).toBe(true);
+      expect(liveSession.ride.getTripState()).toBe('Idle');
+      expect(liveGm.economyManager.cash).toBe(cashBefore);
+      expect(liveGm.paused).toBe(false);
+      expect(store.pausedSignal.value).toBe(false);
+      expect(store.screenSignal.value).toBe('game');
+      expect(store.deliveryNoticeSignal.value.messageKey).toBe('save.unsettled_trip_cancelled');
+    } finally {
+      unbindUi();
+      unbindStore();
     }
   });
 });

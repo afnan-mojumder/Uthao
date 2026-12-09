@@ -163,6 +163,7 @@ export interface SimSnapshot {
   eventDirectorState?: EventDirectorState;
   weatherState?: WeatherSystemState;
   bikePose?: BikePoseSnapshot;
+  trip?: { requestId: string; resumeAs: 'cancelNoPenalty' } | null;
   activeFollowUp?: ActiveFollowUpState | null;
 }
 
@@ -220,6 +221,7 @@ export class GameManager {
   }) => void;
   private savedBikePose?: BikePoseSnapshot;
   private savedRideMeta?: RideMetaSave;
+  private savedTrip?: { requestId: string; resumeAs: 'cancelNoPenalty' } | null;
   private savedActiveFollowUp?: ActiveFollowUpState | null;
   private inDayTransition = false;
   private restoringSnapshot: boolean = false;
@@ -1299,6 +1301,7 @@ export class GameManager {
       eventDirectorState,
       weatherState: this.weatherSystem.exportState(),
       bikePose,
+      trip: this.rideManager ? this.rideManager.getUnsettledTrip() : (this.savedTrip ?? null),
       ...(activeFollowUp ? { activeFollowUp: { ...activeFollowUp } } : {}),
     };
   }
@@ -1345,6 +1348,7 @@ export class GameManager {
     this.pendingM4PoliceDecision = false;
     this.savedBikePose = undefined;
     this.savedRideMeta = undefined;
+    this.savedTrip = null;
     this.savedActiveFollowUp = null;
     this.isNavigating = false;
     this.deliveryManager.reset();
@@ -1508,16 +1512,23 @@ export class GameManager {
         ? { ...snap.rideMeta, directContacts: [...snap.rideMeta.directContacts] }
         : undefined;
       this.savedBikePose = snap.bikePose ? { ...snap.bikePose } : undefined;
+      this.savedTrip = snap.trip ? { ...snap.trip } : null;
       this.savedActiveFollowUp = snap.activeFollowUp ? { ...snap.activeFollowUp } : null;
 
+      const unsettledFromSave = Boolean(snap.trip || snap.rideMeta?.hadUnsettledTrip);
+      let cancelledLive = false;
       if (this.rideManager) {
         this.rideManager.importMeta(snap.rideMeta);
-        this.rideManager.resetUnsettledToIdle();
+        cancelledLive = this.rideManager.resetUnsettledToIdle();
       }
       this.isNavigating = false;
       this.restoreBikePose?.(snap.bikePose);
 
-      this.bus.emit('state/restored', {});
+      const unsettledTripCancelled = unsettledFromSave || cancelledLive;
+      this.bus.emit('state/restored', {
+        ...(unsettledTripCancelled ? { unsettledTripCancelled: true } : {}),
+        ...(snap.trip?.requestId ? { cancelledRequestId: snap.trip.requestId } : {}),
+      });
       this.restoreActiveFollowUp?.(this.savedActiveFollowUp);
 
       if (this.shiftEnded) {

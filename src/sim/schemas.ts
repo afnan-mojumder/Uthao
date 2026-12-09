@@ -862,6 +862,14 @@ export const SaveBikeSchema = z.object({
       seatCover: z.string().optional(),
     })
     .optional(),
+  pose: z
+    .object({
+      x: z.number().finite(),
+      y: z.number().finite().optional(),
+      z: z.number().finite(),
+      heading: z.number().finite(),
+    })
+    .optional(),
 });
 
 export const ObjectiveStateSchema = z.object({
@@ -962,6 +970,11 @@ export const SaveActiveFollowUpSchema = z.object({
   trustBonus: z.number().finite(),
 });
 
+export const SaveTripResumeSchema = z.object({
+  requestId: z.string(),
+  resumeAs: z.literal('cancelNoPenalty'),
+});
+
 export const SaveV2Schema = z.object({
   version: z.literal(2),
   timestamp: z.number().finite(),
@@ -983,9 +996,11 @@ export const SaveV2Schema = z.object({
   weather: WeatherKindSchema,
   waypointNodeId: z.string().nullable(),
   karmaMeters: z.record(MeterIdSchema, z.number().finite()),
+  meters: z.record(MeterIdSchema, z.number().finite()).optional(),
   karmaLog: z.array(KarmaEventSchema),
   passengerTrust: z.record(z.string(), z.number().finite()),
   visitedDistricts: z.array(z.string()),
+  unlockedDistricts: z.array(DistrictIdSchema).optional(),
   missions: MissionSaveStateSchema.extend({
     objectiveStates: z.record(z.string(), z.array(ObjectiveStateSchema)),
   }),
@@ -994,10 +1009,13 @@ export const SaveV2Schema = z.object({
   eventDirectorState: SaveEventDirectorStateSchema,
   weatherState: SaveWeatherStateSchema,
   bikePose: SaveBikePoseSchema,
+  trip: SaveTripResumeSchema.nullable().optional(),
   roadEvents: z.array(SaveRoadEventSchema).optional(),
   ledger: z.array(SaveTransactionSchema).optional(),
   settledRequests: z.array(z.string()).optional(),
+  settledRequestIds: z.array(z.string()).optional(),
   requestSeq: z.number().finite().optional(),
+  nextRequestSeq: z.number().int().nonnegative().optional(),
   negotiationHistory: z.number().finite().optional(),
   shiftEnded: z.boolean().optional(),
   todayRentPosted: z.number().finite().optional(),

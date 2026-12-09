@@ -1097,6 +1097,14 @@ export class RideManager {
     return !(this.economy?.getSettledIds().includes(this.activeRequest.requestId) ?? false);
   }
 
+  getUnsettledTrip(): { requestId: string; resumeAs: 'cancelNoPenalty' } | null {
+    if (!this.activeRequest || !this.hasUnsettledTrip()) return null;
+    return {
+      requestId: this.activeRequest.requestId,
+      resumeAs: 'cancelNoPenalty',
+    };
+  }
+
   exportMeta(): RideMetaSave {
     return {
       offAppStrikes: this.offAppStrikes,
@@ -1140,8 +1148,11 @@ export class RideManager {
 
     if (active) {
       const reqId = active.requestId;
+      const wasUnsettled = this.hasUnsettledTrip();
       const state = this.trip.state;
-      if (state === 'Negotiating') {
+      if (!wasUnsettled && this.trip.can('settle')) {
+        this.go('settle');
+      } else if (state === 'Negotiating') {
         this.go('decline');
       } else if (this.trip.can('cancel')) {
         this.go('cancel');
@@ -1153,8 +1164,11 @@ export class RideManager {
       this.outcome = null;
       this.clearActive();
       this.settleToIdle();
-      this.bus.emit('ride/cancelled', { requestId: reqId, by: 'system', reason });
-      return true;
+      if (wasUnsettled) {
+        this.bus.emit('ride/cancelled', { requestId: reqId, by: 'system', reason });
+        return true;
+      }
+      return false;
     }
 
     if (this.trip.state === 'RequestAvailable') {
@@ -1337,6 +1351,12 @@ export class RideManager {
     this.go('settle'); // enters 'Completed'
     this.clearActive();
     this.settleToIdle();
+    if (tripReceipt) {
+      this.bus.emit('ride/settled', {
+        requestId: params.req.requestId,
+        receipt: tripReceipt,
+      });
+    }
     return tripReceipt;
   }
 

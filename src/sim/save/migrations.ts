@@ -1,5 +1,6 @@
 import type {
   ActiveFollowUpState,
+  DistrictId,
   Transaction,
   WeatherKind,
   SafetyRecord,
@@ -13,7 +14,7 @@ import { clamp } from '../../core/math';
 import { BALANCE } from '../../config/balance';
 import type { DeliverySnapshot } from '../delivery/DeliveryManager';
 import type { ActiveRoadEvent } from '../world/RoadEvents';
-import type { MissionSaveState } from '../mission/MissionManager';
+import { MissionManager, type MissionSaveState } from '../mission/MissionManager';
 import type { RideMetaSave } from '../ride/RideManager';
 import type { EventDirectorState } from '../events/EventDirector';
 import type { WeatherSystemState } from '../world/WeatherSystem';
@@ -24,6 +25,12 @@ import { SaveV1Schema, SaveV2Schema } from '../schemas';
 export type SaveSlot = 'auto' | 'slot1' | 'slot2' | 'slot3';
 
 export const CURRENT_SAVE_VERSION = 2;
+export const SAVE_LEDGER_CAP = 2000;
+
+export type SaveTripResume = null | {
+  requestId: string;
+  resumeAs: 'cancelNoPenalty';
+};
 
 export interface SaveV1 {
   version: 1;
@@ -122,23 +129,29 @@ export interface SaveV2 {
     kmSinceOilChange?: number;
     ownedUpgrades?: string[];
     installedCosmetics?: { paint?: string; seatCover?: string };
+    pose: BikePoseSnapshot;
   };
   weather: WeatherKind;
   waypointNodeId: string | null;
   karmaMeters: Record<MeterId, number>;
+  meters: Record<MeterId, number>;
   karmaLog: KarmaEvent[];
   passengerTrust: Record<string, number>;
   visitedDistricts: string[];
+  unlockedDistricts: DistrictId[];
   missions: MissionSaveState;
   rideMeta: RideMetaSave;
   economyMeta: EconomyMetaSnapshot;
   eventDirectorState: EventDirectorState;
   weatherState: WeatherSystemState;
   bikePose: BikePoseSnapshot;
+  trip: SaveTripResume;
   roadEvents?: ActiveRoadEvent[];
-  ledger?: Transaction[];
+  ledger: Transaction[];
   settledRequests?: string[];
+  settledRequestIds: string[];
   requestSeq?: number;
+  nextRequestSeq: number;
   negotiationHistory?: number;
   shiftEnded?: boolean;
   todayRentPosted?: number;
@@ -382,7 +395,11 @@ export const migrations: Record<number, (legacy: Record<string, unknown>) => Any
       ...(e.subjectId ? { subjectId: canonicalCharacterId(e.subjectId) } : {}),
     }));
     const visitedDistricts = [...(v1.missions?.visitedDistricts ?? [])];
+    const unlockedDistricts = MissionManager.getUnlockedDistrictsForChapter(v1.story.currentChapter);
     const activeBikeId: BikeId = v1.economy.currentBikeId ?? 'old100';
+    const defaultPose: BikePoseSnapshot = { x: 0, y: 0, z: 0, heading: 0 };
+    const settledRequestIds = v1.settledRequests ? [...v1.settledRequests] : [];
+    const requestSeq = v1.requestSeq ?? 0;
 
     return {
       version: 2,
@@ -434,13 +451,15 @@ export const migrations: Record<number, (legacy: Record<string, unknown>) => Any
         ratingSuspensionCleared: v1.reputation.ratingSuspensionCleared ?? false,
         karmaSeq: v1.reputation.karmaSeq ?? karmaLog.length,
       },
-      bike: { ...v1.bike },
+      bike: { ...v1.bike, pose: { ...defaultPose } },
       weather: v1.weather,
       waypointNodeId: v1.waypointNodeId,
       karmaMeters,
+      meters: { ...karmaMeters },
       karmaLog,
       passengerTrust,
       visitedDistricts,
+      unlockedDistricts,
       missions: {
         visitedDistricts: [...visitedDistricts],
         objectiveStates: v1.missions?.objectiveStates ? { ...v1.missions.objectiveStates } : {},
@@ -477,11 +496,14 @@ export const migrations: Record<number, (legacy: Record<string, unknown>) => Any
         segmentFloodLevels: {},
         manualOverride: false,
       },
-      bikePose: { x: 0, y: 0, z: 0, heading: 0 },
+      bikePose: { ...defaultPose },
+      trip: null,
       roadEvents: v1.roadEvents ? [...v1.roadEvents] : [],
-      ledger: v1.ledger ? [...v1.ledger] : [],
-      settledRequests: v1.settledRequests ? [...v1.settledRequests] : [],
-      requestSeq: v1.requestSeq ?? 0,
+      ledger: v1.ledger ? v1.ledger.slice(-SAVE_LEDGER_CAP) : [],
+      settledRequests: [...settledRequestIds],
+      settledRequestIds,
+      requestSeq,
+      nextRequestSeq: requestSeq + 1,
       negotiationHistory: v1.negotiationHistory ?? 0,
       shiftEnded: v1.shiftEnded ?? false,
       todayRentPosted: v1.todayRentPosted ?? 0,
@@ -532,5 +554,45 @@ export function migrateSave(raw: Record<string, unknown>): SaveV2 {
     ver = (migrated as { version: number }).version;
   }
 
-  return SaveV2Schema.parse(current);
+  const parsed = SaveV2Schema.parse(current);
+  const meters: Record<MeterId, number> = {
+    ...BALANCE.KARMA.starts,
+    ...(parsed.meters ?? parsed.karmaMeters),
+  };
+  const settledRequestIds = parsed.settledRequestIds ?? parsed.settledRequests ?? [];
+  const requestSeq =
+    parsed.requestSeq !== undefined
+      ? parsed.requestSeq
+      : parsed.nextRequestSeq !== undefined
+        ? Math.max(0, parsed.nextRequestSeq - 1)
+        : 0;
+  const nextRequestSeq = parsed.nextRequestSeq ?? requestSeq + 1;
+  const unlockedDistricts: DistrictId[] =
+    parsed.unlockedDistricts ??
+    MissionManager.getUnlockedDistrictsForChapter(parsed.story.currentChapter);
+  const bikePose: BikePoseSnapshot = parsed.bikePose ?? parsed.bike.pose;
+  const poseForBike: BikePoseSnapshot = parsed.bike.pose ?? parsed.bikePose;
+  const trip: SaveTripResume =
+    parsed.trip !== undefined
+      ? parsed.trip
+      : parsed.rideMeta.hadUnsettledTrip
+        ? { requestId: 'unsettled', resumeAs: 'cancelNoPenalty' }
+        : null;
+
+  return {
+    ...parsed,
+    meters,
+    unlockedDistricts,
+    bikePose,
+    bike: {
+      ...parsed.bike,
+      pose: poseForBike,
+    },
+    trip,
+    ledger: (parsed.ledger ?? []).slice(-SAVE_LEDGER_CAP),
+    settledRequestIds,
+    settledRequests: parsed.settledRequests ?? settledRequestIds,
+    requestSeq,
+    nextRequestSeq,
+  };
 }

@@ -168,6 +168,7 @@ test.describe('P5.2 Save v2 & Bulletproof Resume @dev-only', () => {
     await page.getByTestId('pause-btn-load').click();
     await page.getByTestId('btn-action-load-slot1').click();
     await expect(page.getByTestId('save-slots-modal')).not.toBeVisible({ timeout: 5000 });
+    await expect(page.getByTestId('delivery-notice-banner')).toBeVisible({ timeout: 5000 });
 
     const postLoad = await page.evaluate(() => {
       const api = window.__uthao!;

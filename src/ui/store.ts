@@ -828,7 +828,7 @@ export let onAcceptDeliveryCallback: ((jobId: string) => void) | null = null;
 export let onRepairCallback: ((item: string) => void) | null = null;
 export let onBuyUpgradeCallback: ((upgradeId: string) => void) | null = null;
 export let onStartNewCareerCallback: (() => void) | null = null;
-export let onContinueCareerCallback: (() => void) | null = null;
+export let onContinueCareerCallback: (() => boolean | void) | null = null;
 /** Reports whether any save slot holds a career, so the title can offer Continue. */
 export let hasSaveCallback: (() => boolean) | null = null;
 export let onStartEndlessCallback: (() => void) | null = null;
@@ -850,7 +850,7 @@ export function setEndingDispatchers(
 
 export function setMenuDispatchers(
   newCareerFn?: () => void,
-  continueFn?: () => void,
+  continueFn?: () => boolean | void,
   endlessFn?: () => void,
   resumeFn?: () => void,
   setWaypointFn?: (nodeId: string | null) => void
@@ -1120,11 +1120,11 @@ export function saveToSlotFromPanel(slot: SaveSlot): boolean {
 }
 
 export let onSaveGameCallback: ((slot: SaveSlot) => void) | null = null;
-export let onLoadGameCallback: ((slot: SaveSlot) => void) | null = null;
+export let onLoadGameCallback: ((slot: SaveSlot) => boolean | void) | null = null;
 
 export function setSaveDispatchers(
   saveFn?: (slot: SaveSlot) => void,
-  loadFn?: (slot: SaveSlot) => void
+  loadFn?: (slot: SaveSlot) => boolean | void
 ): void {
   if (saveFn) onSaveGameCallback = saveFn;
   if (loadFn) onLoadGameCallback = loadFn;
@@ -1749,7 +1749,7 @@ export function bindEventBusToStore(bus: EventBus<GameEvents>): () => void {
   });
   unsubscribers.push(unsubDayStarted);
 
-  const unsubStateRestored = bus.on('state/restored', () => {
+  const unsubStateRestored = bus.on('state/restored', (ev) => {
     activeOfferQueue = [];
     heldRequest = null;
     inActiveTrip = false;
@@ -1771,6 +1771,9 @@ export function bindEventBusToStore(bus: EventBus<GameEvents>): () => void {
     karmaPanelSignal.value = false;
     uiSheetSignal.value = false;
     resetHudState();
+    if (ev?.unsettledTripCancelled) {
+      showDeliveryNotice('save.unsettled_trip_cancelled');
+    }
   });
   unsubscribers.push(unsubStateRestored);
 

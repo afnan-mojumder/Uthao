@@ -3506,6 +3506,10 @@ export class GameSession {
       weather: gm.weather,
       minute: gm.clock.minutes,
     });
+    gm.bus.emit('ride/settled', {
+      requestId: settled.requestId,
+      receipt: settled,
+    });
     return settled;
   }
 

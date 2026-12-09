@@ -689,8 +689,9 @@ export function App(): JSX.Element {
             onStartNewCareerCallback?.();
           }}
           onContinue={() => {
+            const loaded = onContinueCareerCallback?.();
+            if (loaded === false) return;
             screenSignal.value = 'game';
-            onContinueCareerCallback?.();
           }}
           onEndless={() => {
             screenSignal.value = 'game';
@@ -785,7 +786,8 @@ export function App(): JSX.Element {
               // A failed save keeps the panel open so the failure message shows.
               if (!saveToSlotFromPanel(slot)) return;
             } else {
-              onLoadGameCallback?.(slot);
+              const loaded = onLoadGameCallback?.(slot);
+              if (loaded === false) return;
               screenSignal.value = 'game';
               pausedSignal.value = false;
             }

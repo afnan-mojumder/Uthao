@@ -41,6 +41,10 @@ export interface GameEvents extends Record<string, unknown> {
     weather?: WeatherKind;
     minute?: number;
   };
+  'ride/settled': {
+    requestId: string;
+    receipt: TripReceipt;
+  };
   'ride/disputed': {
     requestId: string;
     fare: number;
@@ -169,7 +173,10 @@ export interface GameEvents extends Record<string, unknown> {
   'bike/wearChanged': Record<string, never>;
   'player/kamalProximity': { atKamalBhai: boolean };
   'upgrade/purchased': { upgradeId: string; category: 'mechanical' | 'cosmetic' };
-  'state/restored': Record<string, never>;
+  'state/restored': {
+    unsettledTripCancelled?: boolean;
+    cancelledRequestId?: string;
+  };
   'delivery/offered': { delivery: DeliveryJob };
   'delivery/accepted': { deliveryId: string };
   'delivery/pickedUp': { deliveryId: string };

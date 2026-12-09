@@ -613,7 +613,13 @@ export function bindUi(session: GameSession, saveSystem?: SaveSystem): () => voi
       return false;
     }
     gm.applySnapshot(res.gm.snapshot(), res.save.rngState);
-    if (res.save.rideMeta?.hadUnsettledTrip) {
+    gm.paused = false;
+    pausedSignal.value = false;
+    screenSignal.value = 'game';
+    syncKarma();
+    syncJournal();
+    syncMapLive();
+    if (res.save.trip || res.save.rideMeta?.hadUnsettledTrip) {
       showDeliveryNotice('save.unsettled_trip_cancelled');
     }
     return true;
@@ -623,12 +629,8 @@ export function bindUi(session: GameSession, saveSystem?: SaveSystem): () => voi
     startNewCareer,
     () => {
       const slot = saveSystem?.latestSlot();
-      if (slot) applyLoadedSave(slot);
-      gm.paused = false;
-      pausedSignal.value = false;
-      syncKarma();
-      syncJournal();
-      syncMapLive();
+      if (!slot) return false;
+      return applyLoadedSave(slot);
     },
     () => {
       session.enterEndless();
@@ -661,9 +663,7 @@ export function bindUi(session: GameSession, saveSystem?: SaveSystem): () => voi
         saveSlotsRefreshSignal.value++;
       }
     },
-    (slot) => {
-      applyLoadedSave(slot);
-    }
+    (slot) => applyLoadedSave(slot)
   );
 
   setTutorialDispatchers({
