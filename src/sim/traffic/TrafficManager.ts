@@ -179,7 +179,11 @@ interface LaneMeta {
   endY: number;
   laneWidth: number;
   roadType: RoadType;
+  trafficDensity: number;
 }
+
+/** Segment trafficDensity that counts as an average street (scale 1.0). */
+const AVERAGE_STREET_DENSITY = 0.4;
 
 export class TrafficManager {
   readonly network: RoadNetwork;
@@ -209,6 +213,10 @@ export class TrafficManager {
   private readonly posScratch = { x: 0, y: 0, z: 0 };
   private lastRingScanX = NaN;
   private lastRingScanZ = NaN;
+  /** Busier or quieter streets around the camera, from segment trafficDensity (0.7..1.4). */
+  private localDensityScale = 1;
+  /** Set by the session: more traffic while the rider is carrying a passenger. */
+  missionDensityMult = 1;
   private hornCooldownS = 0;
   /** The rider this tick, so vehicles can see the bike ahead of them. */
   private bikeView: { x: number; y?: number; z: number; speed: number; heading?: number } | undefined;
@@ -248,6 +256,7 @@ export class TrafficManager {
         endY: eNode?.y ?? 0,
         laneWidth,
         roadType: seg?.roadType ?? 'main',
+        trafficDensity: seg?.trafficDensity ?? AVERAGE_STREET_DENSITY,
       });
     }
 
@@ -353,6 +362,7 @@ export class TrafficManager {
   private refreshRingLanes(camera: CameraViewInfo): void {
     this.localLanesScratch.length = 0;
     this.innerLanesScratch.length = 0;
+    let densitySum = 0;
 
     for (let i = 0; i < this.allLanes.length; i++) {
       const lane = this.allLanes[i]!;
@@ -377,8 +387,13 @@ export class TrafficManager {
       this.localLanesScratch.push(lane);
       if (minDist <= 200) {
         this.innerLanesScratch.push(lane);
+        densitySum += this.laneMeta.get(lane.laneId)?.trafficDensity ?? AVERAGE_STREET_DENSITY;
       }
     }
+    this.localDensityScale =
+      this.innerLanesScratch.length > 0
+        ? clamp(densitySum / this.innerLanesScratch.length / AVERAGE_STREET_DENSITY, 0.7, 1.4)
+        : 1;
 
     this.lastRingScanX = camera.x;
     this.lastRingScanZ = camera.z;
@@ -412,6 +427,22 @@ export class TrafficManager {
     return false;
   }
 
+  /** Vehicles wanted around the camera: base x time of day x local streets x mission. */
+  getTargetDensity(camera: CameraViewInfo, currentMinute: number, baseTargetDensity = 24): number {
+    if (
+      Number.isNaN(this.lastRingScanX) ||
+      Math.hypot(camera.x - this.lastRingScanX, camera.z - this.lastRingScanZ) > 15
+    ) {
+      this.refreshRingLanes(camera);
+    }
+    return Math.round(
+      baseTargetDensity *
+        getTimeOfDayTrafficMultiplier(currentMinute) *
+        this.localDensityScale *
+        this.missionDensityMult
+    );
+  }
+
   /**
    * Spawns traffic agents to match target density inside the active 60m–350m ring
    * around the rider/camera (despawning > 450m) with zero per-tick Array.from() allocations.
@@ -421,8 +452,7 @@ export class TrafficManager {
     currentMinute: number,
     baseTargetDensity = 24
   ): void {
-    const timeMult = getTimeOfDayTrafficMultiplier(currentMinute);
-    const targetCount = Math.round(baseTargetDensity * timeMult);
+    const targetCount = this.getTargetDensity(camera, currentMinute, baseTargetDensity);
 
     // Maintain pedestrians density too
     this.pedestrians.maintainDensity(camera, currentMinute);

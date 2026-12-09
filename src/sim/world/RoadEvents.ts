@@ -60,11 +60,17 @@ export class RoadEventManager {
   private activeEvents: Map<string, ActiveRoadEvent> = new Map();
   private scheduledEvents: ScheduledRoadEvent[] = [];
   private readonly expiredIdsScratch: string[] = [];
+  private activeRouteProvider?: () => readonly string[] | null;
 
   constructor(opts: RoadEventManagerOptions = {}) {
     this.bus = opts.bus;
     this.network = opts.network;
     this.rng = new Rng(opts.seed ?? 54321);
+  }
+
+  /** Lets the manager see the route being ridden, so it can keep that route passable. */
+  setActiveRouteProvider(fn: (() => readonly string[] | null) | undefined): void {
+    this.activeRouteProvider = fn;
   }
 
   setNetwork(network: RoadNetwork): void {
@@ -320,7 +326,7 @@ export class RoadEventManager {
         if (isTime) {
           // A scheduled closure obeys the same rule as a random one: it never cuts the only route.
           const seg = sched.closesSegment ? this.network?.getSegment(sched.segmentId) : undefined;
-          const cuts = seg ? this.closureWouldCutRoute(seg) : false;
+          const cuts = seg ? this.blockWouldBeUnfair(seg) : false;
           this.addEvent({
             id: sched.id!,
             kind: sched.kind,
@@ -355,6 +361,27 @@ export class RoadEventManager {
     for (let i = 0; i < this.expiredIdsScratch.length; i++) {
       this.removeEvent(this.expiredIdsScratch[i]!);
     }
+  }
+
+  /** A full block is unfair when it cuts the only route, or stacks a second hard block on the active route. */
+  private blockWouldBeUnfair(seg: RoadSegment): boolean {
+    return this.closureWouldCutRoute(seg) || this.blockWouldStackOnActiveRoute(seg);
+  }
+
+  private blockWouldStackOnActiveRoute(seg: RoadSegment): boolean {
+    const route = this.activeRouteProvider?.();
+    if (!route || !route.includes(seg.segmentId)) return false;
+    for (const event of this.activeEvents.values()) {
+      if (
+        event.active &&
+        event.closesSegment &&
+        event.segmentId !== seg.segmentId &&
+        route.includes(event.segmentId)
+      ) {
+        return true;
+      }
+    }
+    return false;
   }
 
   /** True when closing `seg` would leave its two ends without another motorcycle route. */
@@ -526,7 +553,7 @@ export class RoadEventManager {
     }
 
     // Never isolate nodes or block the only motorcycle route with a full closure
-    if (closesSegment && this.closureWouldCutRoute(seg)) {
+    if (closesSegment && this.blockWouldBeUnfair(seg)) {
       closesSegment = false;
       speedCapKmh = speedCapKmh ?? 12;
       congestionMultiplier = congestionMultiplier ?? 2.0;

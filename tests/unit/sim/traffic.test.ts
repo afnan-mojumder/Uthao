@@ -602,4 +602,36 @@ describe('Traffic System (T2.7)', () => {
     expect(appBus.isDwelling).toBe(true);
     expect(maxSingleStepDrop).toBeLessThan(3.0);
   });
+  it('density varies by district, time and mission', () => {
+    const world = JSON.parse(fs.readFileSync(path.resolve('data/world.json'), 'utf-8')) as WorldData;
+    const ids = ['mirpara', 'fulgate', 'dhanbagh', 'mohakhal', 'gulbari', 'puranpara', 'motinagar'];
+    const districts = ids.map(
+      (id) => JSON.parse(fs.readFileSync(path.resolve(`data/districts/${id}.json`), 'utf-8')) as DistrictData
+    );
+    const network = RoadNetwork.fromWorld(world, districts);
+    const cam = (nodeId: string): CameraViewInfo => {
+      const n = network.getNode(nodeId)!;
+      return { x: n.x, z: n.z, heading: 0, fovRad: 1.2 };
+    };
+    const tm = new TrafficManager(network, 5);
+    const busy = cam('fulgate_art_n_0'); // avg segment density 0.44
+    const quiet = cam('gulbari_art_n_0'); // avg segment density 0.32
+
+    // District: same hour, busier streets get more traffic.
+    expect(tm.getTargetDensity(busy, 720)).toBeGreaterThan(tm.getTargetDensity(quiet, 720));
+    // Time: rush hour beats midday beats late night in one place.
+    const rush = tm.getTargetDensity(busy, 540);
+    const midday = tm.getTargetDensity(busy, 720);
+    const night = tm.getTargetDensity(busy, 120);
+    expect(rush).toBeGreaterThan(midday);
+    expect(midday).toBeGreaterThan(night);
+    // Mission: a rider carrying a passenger meets more traffic than one cruising empty.
+    tm.missionDensityMult = 1.15;
+    expect(tm.getTargetDensity(busy, 720)).toBeGreaterThan(midday);
+    tm.missionDensityMult = 1;
+
+    // The spawner really aims at the target.
+    for (let i = 0; i < 12; i++) tm.maintainDensity(busy, 720);
+    expect(tm.agents.size).toBeGreaterThanOrEqual(Math.floor(tm.getTargetDensity(busy, 720) * 0.8));
+  });
 });

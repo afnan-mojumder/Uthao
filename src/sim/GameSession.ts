@@ -568,6 +568,7 @@ export class GameSession {
         1
       );
     });
+    this.gm.roadEvents.setActiveRouteProvider(() => this.ride.currentRoute?.segmentIds ?? null);
     this.traffic = new TrafficManager(this.road, this.gm.seed, this.gm.roadEvents);
     this.requests = new RequestGenerator(this.road, this.gm.rng.fork('requestGenerator'), {
       reputationSystem: this.gm.reputationSystem,
@@ -3125,6 +3126,8 @@ export class GameSession {
     this.pose.speed = this.bike.speed;
     this.pose.heading = this.bike.heading;
 
+    // ponytail: flat +15% while a passenger is on board; tune in T11.3 with the bot harness.
+    this.traffic.missionDensityMult = this.env.hasPassenger ? 1.15 : 1;
     this.traffic.maintainDensity(this.camView, this.gm.clock.minutes);
     this.traffic.update(dt, this.camView, this.pose, this.env.wet);
     if (!this.controller) {

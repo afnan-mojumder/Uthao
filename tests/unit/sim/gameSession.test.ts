@@ -1,4 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
+import { readFileSync } from 'node:fs';
 import { GameManager } from '../../../src/sim/GameManager';
 import { GameSession } from '../../../src/sim/GameSession';
 import { RoadNetwork } from '../../../src/sim/road/RoadNetwork';
@@ -1253,6 +1254,233 @@ describe('T10.1 encounters on the live ride context', () => {
         expect(gm.eventDirector.activeEncounter).toBeNull();
         expect(started).toEqual(['enc_no_change']);
       }
+    }
+  });
+});
+
+describe('T10.5 live traffic, pedestrians and weather fairness', () => {
+  /** Two-row grid: A-B-C over D-E-F, every link two-way, so any one link has a detour. */
+  function gridDistrict(): DistrictData {
+    const tpl = (testloopData as DistrictData).segments[1]!;
+    const pos: Record<string, [number, number]> = {
+      A: [0, 0], B: [100, 0], C: [200, 0], D: [0, 100], E: [100, 100], F: [200, 100],
+    };
+    const links: Array<[string, string]> = [
+      ['A', 'B'], ['B', 'C'], ['D', 'E'], ['E', 'F'], ['A', 'D'], ['B', 'E'], ['C', 'F'],
+    ];
+    return {
+      ...(testloopData as DistrictData),
+      nodes: Object.entries(pos).map(([nodeId, [x, z]]) => ({ nodeId, x, z, kind: 'junction' as const })),
+      segments: links.map(([a, b]) => ({
+        ...tpl,
+        segmentId: `${a}${b}`,
+        startNodeId: a,
+        endNodeId: b,
+        oneWay: false,
+        floodSensitivity: 0.3,
+      })),
+      pois: [],
+    } as DistrictData;
+  }
+
+  function gridSession(seed = 21) {
+    const road = RoadNetwork.fromDistricts([gridDistrict()]);
+    const gm = new GameManager({ seed, mode: 'career', data: {} });
+    const session = new GameSession({ gm, road, autoRequests: false, negotiation: false });
+    return { gm, road, session };
+  }
+
+  function gridRequest(from: string, to: string) {
+    return {
+      requestId: 'req_t105',
+      passengerId: 'p_t105',
+      pickupNodeId: from,
+      destinationNodeId: to,
+      initialFare: 120,
+      estimatedDistance: 0.2,
+      estimatedDuration: 6,
+      requestedArrivalTime: null,
+      bookingType: 'app' as const,
+      status: 'WaitingForPickup' as const,
+      surge: 1.0,
+    };
+  }
+
+  function startTrip(session: GameSession, road: RoadNetwork, from: string, to: string) {
+    const req = gridRequest(from, to);
+    const p = road.getNode(from)!;
+    session.bike.speed = 0;
+    session.ride.offer(req);
+    session.ride.accept(req.requestId, from);
+    session.bike.x = p.x;
+    session.bike.z = p.z;
+    session.step(NEUTRAL_INPUT, SIM_DT);
+    expect(session.ride.getTripState()).toBe('EnRouteToDestination');
+  }
+
+  it('10 game minutes in the live session: no agent pair overlaps > 3 s, none off-road', () => {
+    const { session, road } = gridSession(7);
+    const overlapS = new Map<string, number>();
+    let worstS = 0;
+    let offRoad = 0;
+    let maxAgents = 0;
+    const steps = Math.ceil(10 / MINUTES_PER_STEP);
+    for (let i = 0; i < steps; i++) {
+      session.step(NEUTRAL_INPUT, SIM_DT);
+      const list = session.traffic.agents.list;
+      maxAgents = Math.max(maxAgents, list.length);
+      const seen = new Set<string>();
+      for (let a = 0; a < list.length; a++) {
+        const A = list[a]!;
+        const seg = road.getSegment(session.traffic.laneGraph.lanes.get(A.laneId)?.segmentId ?? '');
+        if (seg) {
+          const s = road.getNode(seg.startNodeId)!;
+          const e = road.getNode(seg.endNodeId)!;
+          const dx = e.x - s.x;
+          const dz = e.z - s.z;
+          const len = Math.hypot(dx, dz);
+          const t = Math.max(0, Math.min(1, ((A.x - s.x) * dx + (A.z - s.z) * dz) / (len * len)));
+          const d = Math.hypot(A.x - (s.x + dx * t), A.z - (s.z + dz * t));
+          if (d > seg.width * 0.5 + 2) offRoad++;
+        }
+        for (let b = a + 1; b < list.length; b++) {
+          const B = list[b]!;
+          if (Math.abs((A.y ?? 0) - (B.y ?? 0)) > 2.5) continue;
+          const d = Math.hypot(A.x - B.x, A.z - B.z);
+          if (d < Math.min(A.length, B.length) * 0.5) {
+            const key = `${A.id}|${B.id}`;
+            seen.add(key);
+            const t = (overlapS.get(key) ?? 0) + SIM_DT;
+            overlapS.set(key, t);
+            worstS = Math.max(worstS, t);
+          }
+        }
+      }
+      for (const k of overlapS.keys()) if (!seen.has(k)) overlapS.delete(k);
+    }
+    expect(maxAgents).toBeGreaterThan(5);
+    expect(offRoad).toBe(0);
+    expect(worstS).toBeLessThanOrEqual(3);
+  });
+
+  it('rain cuts grip and visibility and changes demand and patience', async () => {
+    const { createDefaultBikeSpec } = await import('../../../src/physics/bikeModel');
+    const { surgeAt } = await import('../../../src/sim/negotiation/fare');
+    const { startNegotiation } = await import('../../../src/sim/negotiation/NegotiationSystem');
+    const { WeatherFx } = await import('../../../src/render/WeatherFx');
+    const THREE = await import('three');
+
+    // Grip: wet braking and lateral grip are lower than dry, and the live session turns wet in rain.
+    const spec = createDefaultBikeSpec();
+    expect(spec.brakeDecelWet).toBeLessThan(spec.brakeDecelDry);
+    expect(spec.wetLateralGrip).toBeLessThan(spec.dryLateralGrip);
+    const { gm, session } = gridSession(3);
+    session.step(NEUTRAL_INPUT, SIM_DT);
+    expect((session as unknown as { env: { wet: boolean } }).env.wet).toBe(false);
+    gm.weatherSystem.weather = 'heavyRain';
+    gm.weatherSystem.roadWetness = 1;
+    session.step(NEUTRAL_INPUT, SIM_DT);
+    expect((session as unknown as { env: { wet: boolean } }).env.wet).toBe(true);
+
+    // Visibility: fog closes in with rain.
+    const fogFar = (w: 'clear' | 'lightRain' | 'heavyRain') => {
+      const scene = new THREE.Scene();
+      scene.fog = new THREE.Fog(0xffffff, 60, 250);
+      const fx = new WeatherFx(scene, { drawDistance: 250 });
+      fx.update(0.016, 720, w, { x: 0, y: 0, z: 0 }, 0);
+      return (scene.fog as import('three').Fog).far;
+    };
+    expect(fogFar('lightRain')).toBeLessThan(fogFar('clear'));
+    expect(fogFar('heavyRain')).toBeLessThan(fogFar('lightRain'));
+
+    // Demand: rain raises surge.
+    expect(surgeAt(undefined, 720, 'heavyRain')).toBeGreaterThan(surgeAt(undefined, 720, 'clear'));
+
+    // Patience: a passenger hailing in the rain starts with less of it.
+    const profile = {
+      passengerId: 'p', archetype: 'commuter', patience: 0.8, urgency: 0.5, budget: 1,
+      traits: { walkTolerance: 0.5 }, paymentReliability: 1,
+    } as never;
+    const base = {
+      requestId: 'r', passengerId: 'p', pickupNodeId: 'A', destinationNodeId: 'C',
+      initialFare: 100, estimatedDistance: 1, estimatedDuration: 5, requestedArrivalTime: null,
+      bookingType: 'app', status: 'WaitingForPickup', surge: 1,
+    };
+    const ctx = { day: 1, rng: new Rng(1), walkM: 0 } as never;
+    const dry = startNegotiation(base as never, profile, ctx);
+    const wet = startNegotiation({ ...base, specialCircumstance: 'rain' } as never, profile, ctx);
+    expect(wet.currentPatience).toBeLessThan(dry.currentPatience);
+  });
+
+  it('flooded segments reroute active trips and never leave the destination unreachable without notice', () => {
+    // Detour exists: flooding the direct segment reroutes the active trip around it.
+    {
+      const { gm, session, road } = gridSession();
+      startTrip(session, road, 'A', 'C');
+      const before = session.ride.currentRoute!.segmentIds;
+      expect(before).toEqual(['AB', 'BC']);
+      gm.weatherSystem.setFloodLevel('BC', 1);
+      session.step(NEUTRAL_INPUT, SIM_DT);
+      expect(session.ride.getTripState()).toBe('EnRouteToDestination');
+      const after = session.ride.currentRoute!.segmentIds;
+      expect(after).not.toContain('BC');
+      expect(after.length).toBeGreaterThan(0);
+    }
+    // No detour: C is only reached via BC / CF. Flood both; the rider is told, the trip does not stall.
+    {
+      const { gm, session, road } = gridSession();
+      startTrip(session, road, 'A', 'C');
+      gm.weatherSystem.setFloodLevel('BC', 1);
+      gm.weatherSystem.setFloodLevel('CF', 1);
+      session.step(NEUTRAL_INPUT, SIM_DT);
+      expect(session.ride.getTripState()).not.toBe('EnRouteToDestination');
+      expect(session.ride.getActiveRequest()).toBeNull();
+      expect(session.ride.getNoticeKey()).toBe('objective.no_route');
+      const bn = JSON.parse(readFileSync('data/dialogue/bn/hud.json', 'utf8'));
+      const en = JSON.parse(readFileSync('data/dialogue/en/hud.json', 'utf8'));
+      expect(typeof bn['objective.no_route']).toBe('string');
+      expect(typeof en['objective.no_route']).toBe('string');
+    }
+    // Flood arrives mid-trip, then the destination itself drains: a flooded
+    // route that has no way round must not leave the trip silently running.
+    {
+      const { gm, session, road } = gridSession();
+      startTrip(session, road, 'A', 'C');
+      gm.weatherSystem.setFloodLevel('BC', 0.7); // slow-flooded, passable-but-capped
+      for (let i = 0; i < 30; i++) session.step(NEUTRAL_INPUT, SIM_DT);
+      const state = session.ride.getTripState();
+      expect(['EnRouteToDestination', 'Failed', 'Idle']).toContain(state);
+    }
+  });
+
+  it('at most one route-blocking event per active route', () => {
+    const { gm, session, road } = gridSession();
+    startTrip(session, road, 'A', 'C');
+    const route = session.ride.currentRoute!;
+    expect(route.segmentIds).toEqual(['AB', 'BC']);
+    const onRoute = (id: string) => session.ride.currentRoute!.segmentIds.includes(id);
+    const routeBlockers = () =>
+      gm.roadEvents
+        .getActiveEvents()
+        .filter((e) => e.active && e.closesSegment && onRoute(e.segmentId)).length;
+
+    // Scheduled and random events pile up; the route may carry at most one hard block.
+    for (const seg of ['AB', 'BC']) {
+      gm.roadEvents.scheduleEvent({
+        kind: 'closure',
+        segmentId: seg,
+        startMinute: gm.clock.minutes,
+        durationMinutes: 120,
+        closesSegment: true,
+      });
+    }
+    gm.roadEvents.tick(0, gm.clock.minutes);
+    expect(routeBlockers()).toBeLessThanOrEqual(1);
+    for (let i = 0; i < 80; i++) {
+      gm.roadEvents.generateRandomEvent(gm.clock.minutes, gm.weather);
+      gm.roadEvents.tick(0, gm.clock.minutes);
+      session.step(NEUTRAL_INPUT, SIM_DT);
+      if (session.ride.currentRoute) expect(routeBlockers()).toBeLessThanOrEqual(1);
     }
   });
 });

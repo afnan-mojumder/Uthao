@@ -449,4 +449,41 @@ describe('Pedestrians, rickshaws, local traffic behaviour (T3.4)', () => {
       }
     });
   });
+  describe('T10.5 crossing points and accident reaction', () => {
+    it('pedestrians cross at selected points and react to a nearby accident', () => {
+      const pm = new PedestrianManager(network, 909);
+      const crossingNodes = network
+        .getAllNodes()
+        .filter((n) => n.kind === 'junction' && n.tags?.includes('crossing'));
+      expect(crossingNodes.length).toBeGreaterThan(0);
+      const cam = { x: crossingNodes[0]!.x, z: crossingNodes[0]!.z, heading: 0, fovRad: 1.2 };
+      const far = { x: cam.x + 900, z: cam.z + 900, speed: 0 };
+      pm.maintainDensity(cam, 720, 40);
+
+      // Crossing: every walker seen in the 'crossing' state is at a tagged crossing point.
+      let crossings = 0;
+      for (let t = 0; t < 600; t++) {
+        pm.update(0.1, far, cam, [], false);
+        if (t % 50 === 0) pm.maintainDensity(cam, 720, 40);
+        for (const p of pm.getPedestrians()) {
+          if (p.state !== 'crossing') continue;
+          crossings++;
+          const d = Math.min(...crossingNodes.map((n) => Math.hypot(n.x - p.x, n.z - p.z)));
+          expect(d).toBeLessThanOrEqual(25);
+        }
+      }
+      expect(crossings).toBeGreaterThan(0);
+
+      // Accident: walkers inside the core scatter away from it; none walks into it.
+      const near = pm.getPedestrians().filter((p) => p.state === 'sidewalk' && !p.isRoadWorker)[0]!;
+      expect(near).toBeDefined();
+      const ax = near.x;
+      const az = near.z;
+      pm.reportAccident(ax, az, 5);
+      const d0 = Math.hypot(near.x - ax, near.z - az);
+      for (let t = 0; t < 30; t++) pm.update(0.1, far, cam, [], false);
+      const d1 = Math.hypot(near.x - ax, near.z - az);
+      expect(d1).toBeGreaterThan(d0 + 1);
+    });
+  });
 });

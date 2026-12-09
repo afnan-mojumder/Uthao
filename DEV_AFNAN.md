@@ -83,7 +83,7 @@ Spec: `docs/MASTER.md`. Plan with full task details: `docs/superpowers/plans/202
 - [x] **T10.2** Police, violations, fines, bribery (5), deps: T10.1
 - [x] **T10.3** Accident system (5), deps: T10.1
 - [x] **T10.4** Robbery and dark-alley resolution (5), deps: T10.1
-- [ ] **T10.5** Live traffic, pedestrian and weather fairness (5), deps: T10.1
+- [x] **T10.5** Live traffic, pedestrian and weather fairness (5), deps: T10.1
 - [ ] **T11.1** Missions and real finale in live play (5), deps: T10.1, T13.1
 - [ ] **T11.2** Campaign content pass against the spec (8), deps: T11.1
 - [ ] **T11.3** Bots on real code, rebalance (5), deps: T11.1, T13.3, T10.2, T10.3, T10.4

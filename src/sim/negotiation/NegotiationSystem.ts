@@ -230,6 +230,8 @@ export function evaluateFactors(
   };
 }
 
+const RAIN_PATIENCE_MULT = 0.8;
+
 export function startNegotiation(
   req: RideRequest,
   profile: PassengerProfile,
@@ -250,7 +252,8 @@ export function startNegotiation(
     currentRiderOffer: null,
     round: 1,
     maxRounds,
-    currentPatience: profile.patience,
+    // Passengers hailing in the rain want to be out of it: less patience to haggle.
+    currentPatience: profile.patience * (req.specialCircumstance === 'rain' ? RAIN_PATIENCE_MULT : 1),
     status: 'active',
     walkM: ctx.walkM,
     detourExtraMin: 0,
