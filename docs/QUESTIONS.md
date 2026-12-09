@@ -36,7 +36,7 @@ Please have a native speaker review the following files for natural colloquial D
 - [x] `data/dialogue/bn/negotiation.json`: new panel strings (`negotiation.mood`, `route`, `relocate`, `your_quote`, `custom_counter`, and the reworded `negotiation.decline`) are first-draft Bangla. (resolved in P7.2)
 
 ## Gate M1 sign-off (blocks M2)
-- [ ] GATE-M1 signed off by Afnan: play the build on PC and on an Android phone. Can a new player accept, negotiate, ride, handle an encounter, drop off and see the summary unaided, and is it enjoyable? Protocol in `docs/PLAYTEST.md`. Do not start T13.x until this is ticked.
+- [x] GATE-M1 signed off by Afnan: play the build on PC and on an Android phone. Can a new player accept, negotiate, ride, handle an encounter, drop off and see the summary unaided, and is it enjoyable? Protocol in `docs/PLAYTEST.md`. Do not start T13.x until this is ticked.
 
 ## T8.6 open items (from review)
 - [ ] A disputed ride is recorded in the receipt (`trip.consequence.disputed`), but the ride outcome is cleared on settle, so the passenger status view never shows `Disputed`. Fix before M2, or after GATE-M1.
