@@ -479,6 +479,16 @@ export class GameManager {
     this.bus.on('bike/infraction', ({ kind }) => {
       const flags = this.story.branchFlags;
       flags['lastInfractionKind'] = kind;
+      // Repeat offences raise severity (higher fines, no warnings) without making stops certain.
+      const nowMin = this.clock.day * 1440 + this.clock.minutes;
+      const lastAt = flags['policeOffenceAtMin'];
+      const prior =
+        typeof lastAt === 'number' && nowMin - lastAt < BALANCE.POLICE.repeatWindowMin
+          ? Number(flags['policeOffenceCount'] ?? 0)
+          : 0;
+      flags['policeOffenceCount'] = prior + 1;
+      flags['policeOffenceAtMin'] = nowMin;
+      flags['policeRepeat'] = prior + 1 >= BALANCE.POLICE.repeatThreshold;
       if (this.isPoliceViolationArmed()) return; // already armed: keep earlier timestamp
       const chance = BALANCE.POLICE.stopChance[kind] ?? 0;
       const roll = this.rng.fork('policeStop', this.policeRolls++, this.clock.day, this.clock.minutes);

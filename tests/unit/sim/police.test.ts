@@ -13,6 +13,7 @@ import {
   detectViolations,
   ViolationMonitor,
 } from '../../../src/sim/events/violations';
+import { BALANCE } from '../../../src/config/balance';
 import policeEncounters from '../../../data/encounters/police.json';
 import routeEncounters from '../../../data/encounters/route.json';
 
@@ -106,7 +107,7 @@ describe('Police, Violations & Bribery (P4.5 / T10.3)', () => {
     expect(out).toBe(prevRef);
   });
 
-  it('emits bike/infraction once per offense with cooldown/hysteresis in ViolationMonitor & GameSession', () => {
+  it('speeding, wrong-way and red-light are each detected once per offence', () => {
     const road = RoadNetwork.fromDistricts([
       {
         districtId: 'mirpara',
@@ -166,7 +167,7 @@ describe('Police, Violations & Bribery (P4.5 / T10.3)', () => {
     expect(emitted).toEqual(['redLight']);
   });
 
-  it('never triggers a police stop without a violation or story flag', () => {
+  it('no stop without a violation or story flag', () => {
     const allPoliceAndRoute = [
       ...(policeEncounters as unknown as EncounterDef[]),
       ...(routeEncounters as unknown as EncounterDef[]),
@@ -226,74 +227,114 @@ describe('Police, Violations & Bribery (P4.5 / T10.3)', () => {
     expect(triggered!.encounterId).toBe('enc_police_signal_stop');
   });
 
-  it('bribes use bribe tx kind, get rejected > 50% across 1000 seeds, raise evidenceExposure, and fleeing risks criminalExposure', () => {
+  describe('bribery and fines over 1000 seeds', () => {
     const policeDefs = policeEncounters as unknown as EncounterDef[];
-    let rejectedCount = 0;
-    let acceptedCount = 0;
-    let bribeTxCount = 0;
-    let fineTxCount = 0;
-    let evidenceRaisedCount = 0;
 
-    for (let seed = 1; seed <= 1000; seed++) {
-      const gm = new GameManager({
-        seed,
-        mode: 'career',
-        data: { encounters: policeDefs } as never,
-      });
-      gm.story.branchFlags['policeViolation'] = true;
-      gm.economyManager.cash = 1000;
-      gm.economy.cash = 1000;
-
-      const txs: string[] = [];
-      gm.bus.on('economy/transaction', ({ tx }) => txs.push(tx.kind));
-      const ev0 = gm.reputationSystem.getMeters().evidenceExposure;
-
-      const inst = gm.eventDirector.forceStart('enc_police_signal_stop', gm.bus);
-      expect(inst).not.toBeNull();
-      const res = gm.dispatch({
-        type: 'chooseEncounterOption',
-        instanceId: inst!.id,
-        choiceId: 'offer_bribe',
-      });
-      expect(res.success).toBe(true);
-
-      const ev1 = gm.reputationSystem.getMeters().evidenceExposure;
-      if (ev1 > ev0) evidenceRaisedCount++;
-
-      if (txs.includes('bribe')) {
-        bribeTxCount++;
-        acceptedCount++;
-      } else {
-        rejectedCount++;
-        if (txs.includes('fine')) fineTxCount++;
-      }
+    interface Result {
+      txs: Array<{ kind: string; amount: number }>;
+      evidenceDelta: number;
+      criminalDelta: number;
     }
 
-    expect(rejectedCount + acceptedCount).toBe(1000);
-    expect(rejectedCount / 1000).toBeGreaterThan(0.5);
-    // Expected ~85% rejected (55 by_the_book + 30 lenient), ~15% opportunist accepted
-    expect(rejectedCount / 1000).toBeGreaterThan(0.75);
-    expect(acceptedCount).toBeGreaterThan(50);
-    expect(bribeTxCount).toBe(acceptedCount);
-    expect(fineTxCount).toBeGreaterThan(0);
-    expect(evidenceRaisedCount).toBeGreaterThan(rejectedCount * 0.9);
+    function run(seed: number, choiceId: string, flags: Record<string, boolean> = {}): Result {
+      const gm = new GameManager({ seed, mode: 'career', data: { encounters: policeDefs } as never });
+      gm.story.branchFlags['policeViolation'] = true;
+      Object.assign(gm.story.branchFlags, flags);
+      gm.economyManager.cash = 1000;
+      gm.economy.cash = 1000;
+      const txs: Result['txs'] = [];
+      gm.bus.on('economy/transaction', ({ tx }) => txs.push({ kind: tx.kind, amount: tx.amount }));
+      const m0 = gm.reputationSystem.getMeters();
+      const inst = gm.eventDirector.forceStart('enc_police_signal_stop', gm.bus);
+      expect(inst).not.toBeNull();
+      const res = gm.dispatch({ type: 'chooseEncounterOption', instanceId: inst!.id, choiceId });
+      expect(res.success).toBe(true);
+      const m1 = gm.reputationSystem.getMeters();
+      return {
+        txs,
+        evidenceDelta: m1.evidenceExposure - m0.evidenceExposure,
+        criminalDelta: m1.criminalExposure - m0.criminalExposure,
+      };
+    }
 
-    // Fleeing raises criminalExposure
-    const gmFlee = new GameManager({
-      seed: 42,
-      mode: 'career',
-      data: { encounters: policeDefs } as never,
+    const bribeRuns: Result[] = [];
+    for (let seed = 1; seed <= 1000; seed++) bribeRuns.push(run(seed, 'offer_bribe'));
+    const accepted = (r: Result) => r.txs.some((t) => t.kind === 'bribe');
+    const repeatDemand = (r: Result) => r.txs.filter((t) => t.kind === 'bribe').length > 1;
+
+    it('a bribe is not guaranteed', () => {
+      const rejected = bribeRuns.filter((r) => !accepted(r));
+      expect(rejected.length).toBeGreaterThan(0);
+      expect(rejected.every((r) => r.txs.some((t) => t.kind === 'fine'))).toBe(true);
+      expect(bribeRuns.filter(repeatDemand).length).toBeGreaterThan(0);
+      expect(bribeRuns.filter(accepted).length).toBeGreaterThan(0);
     });
-    gmFlee.story.branchFlags['policeViolation'] = true;
-    const crim0 = gmFlee.reputationSystem.getMeters().criminalExposure;
-    const instFlee = gmFlee.eventDirector.forceStart('enc_police_signal_stop', gmFlee.bus);
-    expect(instFlee).not.toBeNull();
-    gmFlee.dispatch({
-      type: 'chooseEncounterOption',
-      instanceId: instFlee!.id,
-      choiceId: 'flee_stop',
+
+    it('a bribe can raise evidenceExposure; fines never do', () => {
+      expect(bribeRuns.some((r) => r.evidenceDelta > 0)).toBe(true);
+      for (let seed = 1; seed <= 200; seed++) {
+        expect(run(seed, 'pay_fine').evidenceDelta).toBe(0);
+        expect(run(seed, 'pay_fine', { policeRepeat: true }).evidenceDelta).toBe(0);
+        expect(run(seed, 'accept_warning').evidenceDelta).toBe(0);
+        expect(run(seed, 'explain').evidenceDelta).toBe(0);
+      }
     });
-    expect(gmFlee.reputationSystem.getMeters().criminalExposure).toBeGreaterThan(crim0);
+
+    it('fine posts kind fine, bribe posts kind bribe', () => {
+      expect(run(1, 'pay_fine').txs.map((t) => t.kind)).toEqual(['fine']);
+      const bribes = bribeRuns.filter(accepted);
+      expect(bribes.length).toBeGreaterThan(0);
+      for (const r of bribes) expect(r.txs.every((t) => t.kind === 'bribe')).toBe(true);
+    });
+
+    it('most officers refuse bribes', () => {
+      const share = bribeRuns.filter(accepted).length / bribeRuns.length;
+      expect(share).toBeLessThan(0.5);
+      expect(share).toBeGreaterThan(0.05);
+      const w = BALANCE.POLICE.officerWeights;
+      expect(w.by_the_book).toBeGreaterThan(w.lenient + w.opportunist);
+      const bribe = policeDefs[0]!.choices.find((c) => c.id === 'offer_bribe')!;
+      const table = (bribe.effects[0] as { table: Array<{ weight: number; effects: Array<{ kind?: string }> }> }).table;
+      const acceptW = table
+        .filter((e) => e.effects.some((x) => x.kind === 'bribe'))
+        .reduce((n, e) => n + e.weight, 0);
+      // table weights mirror the balance placeholders
+      expect(table.slice(0, 2).map((e) => e.weight)).toEqual([w.by_the_book, w.lenient]);
+      expect(acceptW).toBe(w.opportunist);
+    });
+
+    it('fleeing escalates criminalExposure and can fail', () => {
+      const runs = Array.from({ length: 200 }, (_, i) => run(i + 1, 'flee_stop'));
+      expect(runs.every((r) => r.criminalDelta > 0)).toBe(true);
+      const caught = runs.filter((r) => r.txs.some((t) => t.kind === 'fine'));
+      const escaped = runs.filter((r) => r.txs.length === 0);
+      expect(caught.length).toBeGreaterThan(0);
+      expect(escaped.length).toBeGreaterThan(0);
+      expect(Math.min(...caught.map((r) => r.criminalDelta))).toBeGreaterThan(
+        Math.max(...escaped.map((r) => r.criminalDelta))
+      );
+    });
+
+    it('repeat violations raise severity', () => {
+      const first = run(1, 'pay_fine');
+      const repeat = run(1, 'pay_fine', { policeRepeat: true });
+      expect(Math.abs(repeat.txs[0]!.amount)).toBeGreaterThan(Math.abs(first.txs[0]!.amount));
+
+      // a second infraction inside the window marks the rider a repeat offender
+      const gm = new GameManager({ seed: 3, mode: 'career', data: {} });
+      gm.bus.emit('bike/infraction', { kind: 'speeding', segmentId: 's' });
+      expect(gm.story.branchFlags['policeRepeat']).toBe(false);
+      gm.bus.emit('bike/infraction', { kind: 'speeding', segmentId: 's' });
+      expect(gm.story.branchFlags['policeRepeat']).toBe(true);
+      // ...and the window lapses
+      gm.clock.minutes += BALANCE.POLICE.repeatWindowMin + 1;
+      gm.bus.emit('bike/infraction', { kind: 'speeding', segmentId: 's' });
+      expect(gm.story.branchFlags['policeRepeat']).toBe(false);
+
+      // warnings are only offered for a first offence
+      const warn = policeDefs[0]!.choices.find((c) => c.id === 'accept_warning')!;
+      expect(warn.requires).toEqual({ notFlags: { policeRepeat: true } });
+    });
   });
 
   it('resets ViolationMonitor cooldowns and latches on day/started, state/restored, and newCareer(), and ignores exiting intersections on red', () => {

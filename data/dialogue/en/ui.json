@@ -443,6 +443,7 @@
   "karma.phone_kept": "Kept lost passenger phone",
   "karma.phone_returned": "Returned lost phone to owner",
   "karma.police_fine_paid": "Paid official traffic fine",
+  "karma.police_fine_repeat": "Paid a higher fine for repeat offences",
   "karma.police_investigation_cooperated": "Cooperated with investigation",
   "karma.police_investigation_declined": "Declined to cooperate",
   "karma.pressure_passenger": "Pressured passenger during trip",

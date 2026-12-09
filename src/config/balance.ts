@@ -267,6 +267,12 @@ export const BALANCE = {
     stopChance: { speeding: 0.25, wrongWay: 0.5, redLight: 0.6 },
     /** Game minutes an armed violation stays live without a stop. */
     violationExpiryMin: 45,
+    /** Placeholder officer behaviour weights; data/encounters/police.json outcome tables mirror these. */
+    officerWeights: { by_the_book: 55, lenient: 30, opportunist: 15 },
+    /** Infractions within this many game minutes count as one run of offences. */
+    repeatWindowMin: 180,
+    /** Offences inside the window at which fines and warnings get stricter. */
+    repeatThreshold: 2,
   },
   BOT: {
     shiftMinutes: 900,

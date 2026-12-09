@@ -443,6 +443,7 @@
   "karma.phone_kept": "যাত্রীর হারানো ফোন রেখে দিয়েছেন",
   "karma.phone_returned": "হারানো ফোন মালিককে ফিরিয়ে দিয়েছেন",
   "karma.police_fine_paid": "সরকারি জরিমানা পরিশোধ করেছেন",
+  "karma.police_fine_repeat": "বারবার নিয়ম ভাঙার কারণে বেশি জরিমানা দিয়েছেন",
   "karma.police_investigation_cooperated": "তদন্তে সহযোগিতা করেছেন",
   "karma.police_investigation_declined": "তদন্তে সহযোগিতা করতে চাননি",
   "karma.pressure_passenger": "যাত্রাপথে যাত্রীকে চাপ দিয়েছেন",
