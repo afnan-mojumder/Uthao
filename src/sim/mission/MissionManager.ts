@@ -259,9 +259,10 @@ export class MissionManager {
         }
 
         this.checkMissionCompletion(missionId);
-        if (this.activeMissionIds.has(missionId) && this.isImpossibleAfter(def, objMap, encounterId ?? instanceId)) {
-          this.failMission(missionId, def.onFail);
-        }
+        const dead = this.activeMissionIds.has(missionId)
+          ? this.impossibleObjectiveAfter(def, objMap, encounterId ?? instanceId)
+          : undefined;
+        if (dead) this.failMission(missionId, def.onFail, 'impossible', dead.descKey);
       }
     });
 
@@ -618,7 +619,7 @@ export class MissionManager {
             return Boolean(st?.completed);
           });
           if (!allRequiredDone) {
-            this.failMission(missionId, def.onFail);
+            this.failMission(missionId, def.onFail, 'deadline', fc.descKey);
             break;
           }
         }
@@ -627,13 +628,13 @@ export class MissionManager {
   }
 
   /** A one-shot encounter was resolved with a choice its objective does not accept: it can never complete. */
-  private isImpossibleAfter(
+  private impossibleObjectiveAfter(
     def: MissionDef,
     objMap: Map<string, ObjectiveState>,
     encounterId: string
-  ): boolean {
-    if (def.recovery !== 'fail_forward') return false;
-    return def.objectives.some(
+  ): MissionDef['objectives'][number] | undefined {
+    if (def.recovery !== 'fail_forward') return undefined;
+    return def.objectives.find(
       (o) =>
         !o.optional &&
         (o.type === 'survive' || o.type === 'choose') &&
@@ -643,7 +644,12 @@ export class MissionManager {
     );
   }
 
-  private failMission(missionId: string, onFail?: Effect[]): void {
+  private failMission(
+    missionId: string,
+    onFail: Effect[] | undefined,
+    reason: 'impossible' | 'deadline',
+    objectiveDescKey: string
+  ): void {
     this.activeMissionIds.delete(missionId);
     this.storyState.activeMissions = this.storyState.activeMissions.filter((id) => id !== missionId);
 
@@ -657,7 +663,13 @@ export class MissionManager {
       this.applyEffects(onFail);
     }
 
-    this.bus.emit('mission/failed', { missionId });
+    const failedDef = this.missions.get(missionId);
+    this.bus.emit('mission/failed', {
+      missionId,
+      titleKey: failedDef?.titleKey ?? missionId,
+      reason,
+      objectiveDescKey,
+    });
     this.advanceChapterForMission(missionId);
     const def = this.missions.get(missionId);
     if (def) {

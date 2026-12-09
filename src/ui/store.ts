@@ -1181,6 +1181,18 @@ export function showDeliveryNotice(
   }, DELIVERY_NOTICE_MS);
 }
 
+/** Tells the player a mission was resolved as failed, which objective was missed, and that the story continues. */
+export function showMissionFailedNotice(ev: {
+  titleKey: string;
+  reason: 'impossible' | 'deadline';
+  objectiveDescKey: string;
+}): void {
+  showDeliveryNotice(`mission.failed_${ev.reason}`, {
+    mission: t(ev.titleKey),
+    objective: t(ev.objectiveDescKey),
+  });
+}
+
 /** Panels (UI Sheet, Story, Karma) only open while the bike is stopped. */
 const PANEL_MAX_OPEN_KMH = 1;
 

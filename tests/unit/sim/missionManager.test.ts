@@ -485,4 +485,23 @@ describe('MissionManager (T4.7)', () => {
     const bad = { ...(allMissions.find((m) => m.id === 'm4_wrong_pickup') as MissionDef), recovery: 'retry' };
     expect(MissionDefSchema.safeParse(bad).success).toBe(false);
   });
+
+  it('every failure path tells the player which mission failed and which objective was missed', () => {
+    const events: Array<{ missionId: string; reason: string; objectiveDescKey: string; titleKey: string }> = [];
+    bus.on('mission/failed', (ev) => events.push(ev));
+    // Fail-forward from an impossible objective.
+    manager.activateMission('m4_wrong_pickup');
+    bus.emit('encounter/resolved', {
+      instanceId: 'x#1',
+      encounterId: 'enc_wrong_pickup_pin',
+      choiceId: 'cancel',
+    } as never);
+    // Deadline failure: m1_household needs net earnings by Day 3.
+    manager.activateMission('m1_household');
+    bus.emit('day/started', { day: 4 });
+    expect(events).toEqual([
+      expect.objectContaining({ missionId: 'm4_wrong_pickup', reason: 'impossible', objectiveDescKey: 'obj_m4_survive_desc', titleKey: 'mission_m4_wrong_pickup_title' }),
+      expect.objectContaining({ missionId: 'm1_household', reason: 'deadline', objectiveDescKey: 'obj_m1_earn_desc' }),
+    ]);
+  });
 });

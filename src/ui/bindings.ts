@@ -29,6 +29,7 @@ import {
   setEndingDispatchers,
   syncGarageState,
   showDeliveryNotice,
+  showMissionFailedNotice,
   negotiationSignal,
   choiceSignal,
   tutorialSignal,
@@ -364,7 +365,8 @@ export function bindUi(session: GameSession, saveSystem?: SaveSystem): () => voi
       })
     );
     unsubscribers.push(
-      gm.bus.on('mission/failed', () => {
+      gm.bus.on('mission/failed', (ev) => {
+        showMissionFailedNotice(ev);
         syncJournal();
         syncMapLive();
       })

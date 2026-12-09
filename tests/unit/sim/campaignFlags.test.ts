@@ -217,6 +217,8 @@ describe('the ending is judged on the real game state', () => {
       if (ev.choices) offers.push(ev);
     });
 
+    gm.clock.day = 20;
+
     // Act
     gm.missionManager.activateMission('m6_decision');
 

@@ -604,5 +604,7 @@
   "ui.sw_reload_btn": "Reload Now",
   "ui.ios_install_tip": "On iPhone/iPad Safari: tap Share and choose 'Add to Home Screen' for full-screen Dhaka riding.",
   "hud.status.available": "Available",
-  "save.auto_protected": "Auto Only"
+  "save.auto_protected": "Auto Only",
+  "mission.failed_impossible": "Mission missed: {mission}. \"{objective}\" can no longer be completed. The story goes on without it.",
+  "mission.failed_deadline": "Mission missed: {mission}. \"{objective}\" was not done in time. The story goes on without it."
 }

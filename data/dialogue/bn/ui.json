@@ -604,5 +604,7 @@
   "ui.sw_reload_btn": "এখনই রিলোড করুন",
   "ui.ios_install_tip": "আইফোন/আইপ্যাড সাফারিতে ফুল-স্ক্রিনে খেলতে Share বাটনে চাপ দিয়ে 'Add to Home Screen' বেছে নিন।",
   "hud.status.available": "প্রস্তুত",
-  "save.auto_protected": "স্বয়ংক্রিয়"
+  "save.auto_protected": "স্বয়ংক্রিয়",
+  "mission.failed_impossible": "মিশন ব্যর্থ: {mission}। \"{objective}\" আর সম্পন্ন করা যাবে না। গল্প এটি ছাড়াই এগিয়ে চলবে।",
+  "mission.failed_deadline": "মিশন ব্যর্থ: {mission}। \"{objective}\" সময়মতো করা হয়নি। গল্প এটি ছাড়াই এগিয়ে চলবে।"
 }

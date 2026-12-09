@@ -137,7 +137,13 @@ export interface GameEvents extends Record<string, unknown> {
   };
   'mission/completed': { missionId: string };
   /** A mission that can no longer be completed was resolved as failed (its onFail applied, the chain continues). */
-  'mission/failed': { missionId: string };
+  'mission/failed': {
+    missionId: string;
+    titleKey: string;
+    /** impossible: a one-shot choice closed the objective. deadline: its time limit passed. */
+    reason: 'impossible' | 'deadline';
+    objectiveDescKey: string;
+  };
   'world/weatherChanged': { from: WeatherKind; to: WeatherKind };
   'world/roadEvent': { event: RoadEvent };
   'bike/collision': {

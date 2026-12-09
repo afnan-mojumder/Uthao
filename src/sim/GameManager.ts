@@ -428,8 +428,7 @@ export class GameManager {
     // The career decision is offered as its mission starts, with the real standing.
     this.bus.on('mission/activated', ({ missionId }) => {
       if (missionId === CAREER_DECISION_MISSION) {
-        // m6_decision is a Day 20 mission (data), so this is the live finale entry.
-        this.offerCareerDecision();
+        this.beginFinale();
       } else if (
         missionId === 'm4_home_safe' &&
         !this.story.branchFlags['m4_police_decision_made']
@@ -1518,7 +1517,7 @@ export class GameManager {
         this.missionManager.isMissionActive(CAREER_DECISION_MISSION) &&
         !this.story.branchFlags['ch6_decision_made']
       ) {
-        this.offerCareerDecision();
+        this.beginFinale();
       }
     } finally {
       this.restoringSnapshot = false;

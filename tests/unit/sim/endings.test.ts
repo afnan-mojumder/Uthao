@@ -289,18 +289,20 @@ describe('All Five Endings Evaluation (T5.5)', () => {
     });
 
     it('no ending fires before Day 20; Day 6 no longer ends the game', () => {
-      const gm = new GameManager({ seed: 7, mode: 'career', data: {} });
-      const endings: string[] = [];
-      gm.bus.on('ending/reached', (ev) => endings.push(ev.endingId));
-      for (const day of [2, 6, 7, 19]) {
+      const endingsOn = (day: number): string[] => {
+        const gm = new GameManager({ seed: 7, mode: 'career', data: {} });
+        const endings: string[] = [];
+        gm.bus.on('ending/reached', (ev) => endings.push(ev.endingId));
         gm.clock.day = day;
         gm.bus.emit('day/started', { day });
-        gm.beginFinale();
-      }
-      expect(endings).toEqual([]);
-      gm.clock.day = 20;
-      gm.beginFinale();
-      expect(endings.length).toBe(1);
+        // The live path: the mission activating is what opens the finale.
+        gm.missionManager.activateMission('m6_decision');
+        return endings;
+      };
+      expect(endingsOn(6)).toEqual([]);
+      expect(endingsOn(7)).toEqual([]);
+      expect(endingsOn(19)).toEqual([]);
+      expect(endingsOn(20)).toHaveLength(1);
     });
 
     it('a low-cash, high-trust, safe rider reaches Trusted Local', () => {
