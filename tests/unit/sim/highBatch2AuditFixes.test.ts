@@ -138,7 +138,6 @@ describe('High Batch 2 Audit Fixes (#14 - #19)', () => {
         estimatedDuration: 5,
         requestedArrivalTime: null,
         bookingType: 'app',
-        status: 'Negotiating',
         surge: 1,
       },
       profile: {

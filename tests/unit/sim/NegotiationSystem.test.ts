@@ -53,7 +53,6 @@ function mockRequest(overrides: Partial<RideRequest> = {}): RideRequest {
     estimatedDuration: 10,
     requestedArrivalTime: null,
     bookingType: 'app',
-    status: 'WaitingForPickup',
     surge: 1.0,
     ...overrides,
   };

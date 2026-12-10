@@ -264,11 +264,14 @@ async function bootGame(): Promise<void> {
 
   // T7.2: single-district debug/test URLs (in DEV) get one deterministic ride
   // instead of the real RequestGenerator, so e2e specs stay stable.
+  // `?requests=0` (DEV only) also disables RequestGenerator on full-world test boots.
+  const disableAutoRequests =
+    import.meta.env.DEV && urlParams?.get('requests') === '0';
   const session = new GameSession({
     gm,
     road: roadNetwork,
     physics,
-    autoRequests: !isSingleDistrict,
+    autoRequests: !isSingleDistrict && !disableAutoRequests,
   });
   const rideManager = session.ride;
 

@@ -966,7 +966,6 @@ describe('T10.1 encounters on the live ride context', () => {
         estimatedDuration: 6,
         requestedArrivalTime: null,
         bookingType: 'app' as const,
-        status: 'WaitingForPickup' as const,
         surge: 1.0,
       },
     };
@@ -1301,7 +1300,6 @@ describe('T10.5 live traffic, pedestrians and weather fairness', () => {
       estimatedDuration: 6,
       requestedArrivalTime: null,
       bookingType: 'app' as const,
-      status: 'WaitingForPickup' as const,
       surge: 1.0,
     };
   }
@@ -1404,7 +1402,7 @@ describe('T10.5 live traffic, pedestrians and weather fairness', () => {
     const base = {
       requestId: 'r', passengerId: 'p', pickupNodeId: 'A', destinationNodeId: 'C',
       initialFare: 100, estimatedDistance: 1, estimatedDuration: 5, requestedArrivalTime: null,
-      bookingType: 'app', status: 'WaitingForPickup', surge: 1,
+      bookingType: 'app', surge: 1,
     };
     const ctx = { day: 1, rng: new Rng(1), walkM: 0 } as never;
     const dry = startNegotiation(base as never, profile, ctx);

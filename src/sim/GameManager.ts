@@ -742,6 +742,7 @@ export class GameManager {
     ctx.activeRequest = this.rideManager
       ? (this.rideManager.getActiveRequest?.() ?? null)
       : undefined;
+    ctx.tripState = this.rideManager?.getTripState?.();
     ctx.meters = this.reputationSystem.getMetersView();
     ctx.passenger = null;
     return ctx;

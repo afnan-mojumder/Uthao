@@ -40,7 +40,6 @@ describe('T2.4 Phone Store & Logic', () => {
     estimatedDuration: 14,
     requestedArrivalTime: null,
     bookingType: 'app',
-    status: 'WaitingForPickup',
     surge: 1.2,
   };
 

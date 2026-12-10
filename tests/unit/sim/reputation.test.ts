@@ -425,7 +425,6 @@ describe('T7.5: effect bug fixes', () => {
       estimatedDuration: 2,
       requestedArrivalTime: null,
       bookingType: 'app',
-      status: 'WaitingForPickup',
       surge: 1.0,
     };
     rideManager.offer(request);
@@ -947,7 +946,7 @@ describe('T13.1: bounded attributed meters', () => {
     const req: RideRequest = {
       requestId: 'req_c', passengerId: 'p_c', pickupNodeId: 'a', destinationNodeId: 'b',
       initialFare: 80, estimatedDistance: 3, estimatedDuration: 10,
-      requestedArrivalTime: null, bookingType: 'app', status: 'WaitingForPickup', surge: 1,
+      requestedArrivalTime: null, bookingType: 'app', surge: 1,
     };
     let complaints = 0;
     for (let seed = 1; seed < 400 && !gm.reputationSystem.isAppSuspended(1); seed++) {

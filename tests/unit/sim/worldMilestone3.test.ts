@@ -457,7 +457,6 @@ describe('Milestone 3: live 3D tutorial, campaign beacons & deterministic world 
       estimatedDuration: 6,
       requestedArrivalTime: null,
       bookingType: 'app',
-      status: 'WaitingForPickup',
       surge: 1,
     });
     expect(session.ride.accept('req_m4_test', 'res_n2_1', true)).toBe(true);

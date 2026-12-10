@@ -34,7 +34,6 @@ function makeOffer(requestId: string, pickupNodeId = 'N1', destinationNodeId = '
     estimatedDistance: 0.3,
     estimatedDuration: 2,
     requestedArrivalTime: null,
-    status: 'WaitingForPickup',
     surge: 1,
   };
 }

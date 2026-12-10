@@ -1,6 +1,7 @@
-import type { WeatherKind, RoadSegment, RideRequest, MeterId } from '../../core/types';
+import type { WeatherKind, RoadSegment, RideRequest, MeterId, TripState } from '../../core/types';
 import type { Condition } from '../schemas';
 import { isSafeCh1Alley } from './flee';
+import { hasPassengerOnboard } from '../ride/tripFsm';
 
 export type EncounterPhase =
   | 'requestOffered'
@@ -24,6 +25,7 @@ export interface EncounterContext {
   bikeCondition: number;
   segment?: RoadSegment | null;
   activeRequest?: RideRequest | null;
+  tripState?: TripState;
   hasEscapePath?: boolean;
   witnesses?: number;
   meters?: Partial<Record<MeterId, number>>;
@@ -158,8 +160,8 @@ export function evaluateCondition(
 
   if (cond.hasPassenger !== undefined) {
     const actuallyHasPassenger =
-      ctx.activeRequest !== undefined
-        ? Boolean(ctx.activeRequest && ctx.activeRequest.status === 'OnTrip')
+      ctx.tripState !== undefined
+        ? hasPassengerOnboard(ctx.tripState)
         : ctx.phase === 'onTrip' || ctx.phase === 'dropOff';
     if (actuallyHasPassenger !== cond.hasPassenger) return false;
   }

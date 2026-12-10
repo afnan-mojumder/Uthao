@@ -1,7 +1,6 @@
 import {
   createTripFsm,
   isTerminalTripState,
-  legacyStatusOf,
   type TripEvent,
 } from './tripFsm';
 import { nearestPlaceKey } from './rideView';
@@ -274,7 +273,7 @@ export class RideManager {
   }
 
   /** The authoritative ride state. Everything that shows or reacts to ride
-   * progress (HUD, minimap, markers) reads this, never `RideRequest.status`. */
+   * progress (HUD, minimap, markers) reads this directly. */
   getTripState(): TripState {
     return this.trip.state;
   }
@@ -396,7 +395,6 @@ export class RideManager {
   private go(event: TripEvent): void {
     const from = this.trip.state;
     const to = this.trip.send(event);
-    if (this.activeRequest) this.activeRequest.status = legacyStatusOf(to);
     this.bus.emit('trip/state', {
       requestId: this.activeRequest?.requestId ?? null,
       from,

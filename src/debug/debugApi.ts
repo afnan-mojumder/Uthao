@@ -71,7 +71,6 @@ export function spawnTestRequest(rideManager: RideManager, fare = 120): RideRequ
     estimatedDuration: 2,
     requestedArrivalTime: null,
     bookingType: 'app',
-    status: 'WaitingForPickup',
     surge: 1.0,
   };
   rideManager.offer(req);
@@ -173,7 +172,6 @@ export function initDebugApi(
         estimatedDuration: 10,
         requestedArrivalTime: null,
         bookingType: 'app',
-        status: 'WaitingForPickup',
         surge: 1.0,
       };
       if (options.rideManager) {

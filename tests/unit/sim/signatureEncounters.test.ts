@@ -137,9 +137,9 @@ describe('T4.5 Remaining Signature Situations', () => {
         estimatedDuration: 10,
         requestedArrivalTime: null,
         bookingType: 'app',
-        status: phase === 'onTrip' ? 'OnTrip' : 'WaitingForPickup',
         surge: 1.0,
       },
+      tripState: phase === 'onTrip' || phase === 'dropOff' ? 'EnRouteToDestination' : 'EnRouteToPickup',
       passenger: {
         id: 'p_test',
         trust: trig.minTrust ?? 50,
@@ -370,7 +370,7 @@ describe('T4.5 Remaining Signature Situations', () => {
     const request = (id: string): RideRequest => ({
       requestId: id, passengerId: 'p1', pickupNodeId: 'n1', destinationNodeId: 'n2',
       initialFare: 80, estimatedDistance: 3, estimatedDuration: 10, requestedArrivalTime: null,
-      bookingType: 'app', status: 'WaitingForPickup', surge: 1,
+      bookingType: 'app', surge: 1,
     });
 
     it('misleading can raise a single fare but drops integrity and may trigger complaint or refusal', () => {

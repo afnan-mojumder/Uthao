@@ -145,7 +145,8 @@ describe('T11.2 chapter 2 (days 4-6)', () => {
       ({
         phase: 'onTrip', minute: 8 * 60, day: 4, weather: 'clear', chapter: 2, flags: {}, relationships: {},
         cash: 500, speedKmh: 0, bikeCondition: 100, tripDistanceM: 100,
-        activeRequest: { initialFare: fare, status: 'OnTrip' },
+        activeRequest: { initialFare: fare },
+        tripState: 'EnRouteToDestination',
         passenger: { id: 'p', trust: 50, mood: 0.5 },
       }) as unknown as EncounterContext;
     expect(evaluateCondition(trig, ctx(120))).toBe(false);

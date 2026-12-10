@@ -21,7 +21,6 @@ const request: RideRequest = {
   estimatedDuration: 10,
   requestedArrivalTime: null,
   bookingType: 'app',
-  status: 'Negotiating',
   surge: 1,
 };
 

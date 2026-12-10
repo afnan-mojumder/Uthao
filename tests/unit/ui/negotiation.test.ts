@@ -31,7 +31,6 @@ describe('T2.4 Negotiation Store & Logic', () => {
       estimatedDuration: 12,
       requestedArrivalTime: null,
       bookingType: 'app',
-      status: 'Negotiating',
       surge: 1.0,
     },
     profile: {
@@ -218,7 +217,6 @@ describe('T2.4 Negotiation Store & Logic', () => {
       estimatedDuration: 2,
       requestedArrivalTime: null,
       bookingType: 'app',
-      status: 'WaitingForPickup',
       surge: 1,
     });
     session.ride.accept('req_over_disc');
@@ -262,7 +260,6 @@ describe('T2.4 Negotiation Store & Logic', () => {
       estimatedDuration: 6,
       requestedArrivalTime: null,
       bookingType: 'app',
-      status: 'WaitingForPickup',
       surge: 1,
     });
     session.ride.accept('req_p62_dest');

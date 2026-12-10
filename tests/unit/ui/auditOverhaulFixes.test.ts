@@ -70,7 +70,6 @@ const MOCK_REQUEST: RideRequest = {
   estimatedDuration: 6,
   requestedArrivalTime: null,
   bookingType: 'app',
-  status: 'Negotiating',
   surge: 1.0,
 };
 

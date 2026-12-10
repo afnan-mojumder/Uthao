@@ -2,7 +2,6 @@ import { describe, it, expect } from 'vitest';
 import {
   createTripFsm,
   passengerStatusOf,
-  legacyStatusOf,
   type TripEvent,
 } from '../../../src/sim/ride/tripFsm';
 import { deriveRideView } from '../../../src/sim/ride/rideView';
@@ -86,7 +85,6 @@ function makeSession(rng?: Rng, reliability?: number) {
     estimatedDuration: 3,
     requestedArrivalTime: null,
     bookingType: 'app',
-    status: 'WaitingForPickup',
     surge: 1,
   };
   return { session, req, pickup, dest, gm };
@@ -139,15 +137,12 @@ describe('TripFsm table', () => {
     }
   );
 
-  it('maps trip state to passenger status and legacy status', () => {
+  it('maps trip state to passenger status', () => {
     expect(passengerStatusOf('EnRouteToPickup')).toBe('RiderEnRoute');
     expect(passengerStatusOf('EnRouteToDestination')).toBe('OnTrip');
     expect(passengerStatusOf('Cancelled', 'abandonedForSafety')).toBe('AbandonedForSafety');
     expect(passengerStatusOf('Completed', 'disputed')).toBe('Disputed');
     expect(passengerStatusOf('NoShow')).toBe('NoShow');
-    expect(legacyStatusOf('Accepted')).toBe('WaitingForPickup');
-    expect(legacyStatusOf('EnRouteToDestination')).toBe('OnTrip');
-    expect(legacyStatusOf('NoShow')).toBe('Cancelled');
   });
 });
 
@@ -165,7 +160,7 @@ describe('RideManager driven by TripFsm', () => {
     session.ride.enableNegotiation = true;
     session.ride.offer(req);
     session.ride.accept(req.requestId);
-    expect(session.ride.getActiveRequest()?.status).toBe('Negotiating');
+    expect(session.ride.getTripState()).toBe('Negotiating');
 
     stepAt(session, pickup); // sitting at the pickup must not start the trip
     expect(session.ride.getTripState()).toBe('Negotiating');
@@ -175,7 +170,7 @@ describe('RideManager driven by TripFsm', () => {
     expect(session.ride.getActiveRequest()?.initialFare).toBe(150);
     stepAt(session, pickup);
     expect(session.ride.getTripState()).toBe('EnRouteToDestination');
-    expect(session.ride.getActiveRequest()?.status).toBe('OnTrip');
+    expect(passengerStatusOf(session.ride.getTripState())).toBe('OnTrip');
   });
 
   it('a passenger walking away during negotiation ends Declined with nothing active', () => {

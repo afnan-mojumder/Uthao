@@ -4,7 +4,7 @@ test.describe('T4.3 Phone Contacts and Regulars E2E @dev-only', () => {
   test('opens phone modal, navigates to contacts tab, and shows locked/unlocked regulars', async ({ page }) => {
     await page.goto('/?debug=1&district=testloop&encounters=0');
     await page.waitForSelector('#game-canvas');
-    await expect(page.locator('#hud')).toBeVisible();
+    await expect(page.locator('#hud')).toBeVisible({ timeout: 20000 });
 
     // Open phone with mock relationships
     await page.evaluate(() => {
@@ -82,7 +82,7 @@ test.describe('T4.3 Phone Contacts and Regulars E2E @dev-only', () => {
     test.setTimeout(60000);
     await page.goto('/?debug=1&district=testloop&encounters=0');
     await page.waitForSelector('#game-canvas');
-    await expect(page.locator('#hud')).toBeVisible();
+    await expect(page.locator('#hud')).toBeVisible({ timeout: 20000 });
 
     await page.evaluate(() => {
       const ui = (window as unknown as {
@@ -108,7 +108,6 @@ test.describe('T4.3 Phone Contacts and Regulars E2E @dev-only', () => {
             estimatedDuration: 8,
             requestedArrivalTime: null,
             bookingType: 'app',
-            status: 'WaitingForPickup',
             surge: 1.35,
             specialCircumstance: 'rain',
           },

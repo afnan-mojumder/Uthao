@@ -1,6 +1,5 @@
 import { isProduction, type Fsm } from '../../core/fsm';
 import type {
-  PassengerState,
   PassengerStatus,
   TripOutcome,
   TripState,
@@ -133,25 +132,6 @@ export function passengerStatusOf(s: TripState, outcome?: TripOutcome): Passenge
   }
 }
 
-/** Maps `TripState` onto the pre-T8.1 `RideRequest.status` values for older readers. */
-export function legacyStatusOf(s: TripState): PassengerState {
-  switch (s) {
-    case 'Idle':
-    case 'RequestAvailable':
-    case 'Accepted':
-    case 'EnRouteToPickup':
-      return 'WaitingForPickup';
-    case 'Negotiating':
-      return 'Negotiating';
-    case 'PassengerOnboard':
-    case 'EnRouteToDestination':
-      return 'OnTrip';
-    case 'EmergencyInterrupted':
-      return 'HandlingIncident';
-    case 'Completing':
-    case 'Completed':
-      return 'Completed';
-    default:
-      return 'Cancelled';
-  }
+export function hasPassengerOnboard(s: TripState): boolean {
+  return s === 'PassengerOnboard' || s === 'EnRouteToDestination';
 }

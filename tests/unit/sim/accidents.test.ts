@@ -34,7 +34,6 @@ function makeActiveRideSession(opts: { physics?: PhysicsWorld; seed?: number } =
     estimatedDuration: 8,
     requestedArrivalTime: null,
     bookingType: 'app' as const,
-    status: 'WaitingForPickup' as const,
     surge: 1.0,
   };
   session.ride.offer(req);

@@ -121,7 +121,6 @@ test.describe('World-grounded rides, tutorial & mobile HUD E2E', () => {
         estimatedDuration: 3,
         requestedArrivalTime: null,
         bookingType: 'app',
-        status: 'WaitingForPickup',
         surge: 1,
       });
       if (!rm.accept('req_e2e_wait', undefined, true)) return false;

@@ -1,4 +1,4 @@
-# Dhaka Bike Rider: Meter Chole Na
+# Uthao (উঠাও) — Meter Chole Na
 
 A browser-based 3D motorcycle ride-hailing life-sim set in a fictional Dhaka-inspired city. It runs on PC browsers and Android Chrome. Built with Three.js, Rapier and TypeScript.
 
@@ -32,36 +32,27 @@ Requirements: git, bash (Linux/macOS/WSL/Git Bash), Node.js LTS ≥ 20, and push
 
 - `npm run dev`: Start local development server.
 - `npm run build`: Build production assets into `dist/`.
+- `npm run verify-bundle`: Verify `dist/` bundle budgets, metadata, and zero debug leaks.
 - `npm run preview`: Preview production build locally.
-- `npm run check`: Run full verification (`tsc --noEmit && eslint . && vitest run && node scripts/validate-data.mjs`).
+- `npm run check`: Run full verification (`tsc --noEmit && tsc --noEmit -p tsconfig.node.json && eslint . && vitest run && node scripts/validate-data.mjs`).
 - `npm run test`: Run unit tests with Vitest.
 - `npm run e2e`: Run Playwright end-to-end test suite.
 - `npm run balance`: Run headless simulation balance tests.
 - `npm run assets`: Fetch and optimize CC0 game assets.
 
-## Deployment & Release (v2.0.0 Static Single-Page App / PWA)
+## Deployment & Release (v2.1.0 Static Single-Page App / PWA)
 
 The game compiles to a zero-backend static single-page application and progressive web app (PWA) under `dist/`.
 
 ### Production Build
 ```bash
-npm run build
+npm run build && npm run verify-bundle
 ```
 Generates optimized, bundled, and tree-shaken static assets with full ServiceWorker offline caching in `dist/`.
 
 Supported static hosting platforms:
 - **Cloudflare Pages (Recommended):** Connect repository or deploy static directory `dist/` directly with build command `npm run build`. Free global edge distribution and fast asset delivery.
 - **GitHub Pages:** Deploy `dist/` using standard GitHub Pages static deployment workflow or an automated GitHub Actions step.
-- **Netlify:** Set publish directory to `dist/` and build command to `npm run build`.
-
-> **Note on Public Deployment:** Always consult and ask the human user / project lead for confirmation before executing the first public production release.
-
-
-The game compiles to a zero-backend static single-page application and progressive web app (PWA) under `dist/`.
-
-Supported static hosting platforms:
-- **Cloudflare Pages (Recommended):** Connect repository or deploy static directory `dist/` directly with build command `npm run build`. Free global edge distribution and fast asset delivery.
-- **GitHub Pages:** Deploy `dist/` using the standard GitHub Pages static deployment workflow or an automated GitHub Actions step.
 - **Netlify:** Set publish directory to `dist/` and build command to `npm run build`.
 
 > **Note on Public Deployment:** Always consult and ask the human user / project lead for confirmation before executing the first public production release.

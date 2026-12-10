@@ -68,7 +68,7 @@ function req(id: string, pickup: string, dest: string, extra: Partial<RideReques
   return {
     requestId: id, passengerId: 'p1', pickupNodeId: pickup, destinationNodeId: dest,
     initialFare: 120, estimatedDistance: 1, estimatedDuration: 3, requestedArrivalTime: null,
-    bookingType: 'app', status: 'WaitingForPickup', surge: 1, ...extra,
+    bookingType: 'app', surge: 1, ...extra,
   };
 }
 

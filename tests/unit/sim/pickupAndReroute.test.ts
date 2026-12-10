@@ -412,7 +412,6 @@ describe('Detours, Crossings, and Off-App (T2.5)', () => {
       estimatedDuration: 3,
       requestedArrivalTime: null,
       bookingType: 'app',
-      status: 'WaitingForPickup',
       surge: 1.0,
     };
 
@@ -531,7 +530,6 @@ describe('P4.1 street commission, off-app RNG independence & alley relocation', 
       estimatedDuration: 3,
       requestedArrivalTime: null,
       bookingType: 'street',
-      status: 'WaitingForPickup',
       surge: 1,
     };
 
@@ -588,7 +586,6 @@ describe('P4.1 street commission, off-app RNG independence & alley relocation', 
         estimatedDuration: 3,
         requestedArrivalTime: null,
         bookingType: 'app',
-        status: 'WaitingForPickup',
         surge: 1,
       };
       session.ride.offer(req);
@@ -663,7 +660,6 @@ describe('P4.1 street commission, off-app RNG independence & alley relocation', 
       estimatedDuration: 2,
       requestedArrivalTime: null,
       bookingType: 'app',
-      status: 'WaitingForPickup',
       surge: 1,
     };
 

@@ -28,17 +28,6 @@ export type ArchetypeId =
   | 'unreliable'
   | 'family';
 
-/** @deprecated T8.1: ride state is `TripState` (see sim/ride/tripFsm.ts). Kept so
- * `RideRequest.status` readers keep working through `legacyStatusOf`; removed in T12.5. */
-export type PassengerState =
-  | 'WaitingForPickup'
-  | 'Negotiating'
-  | 'OnTrip'
-  | 'HandlingIncident'
-  | 'Completed'
-  | 'Reviewed'
-  | 'Cancelled';
-
 /** T8.1: the authoritative ride state, owned by `TripFsm`. */
 export type TripState =
   | 'Idle'
@@ -155,8 +144,6 @@ export interface RideRequest {
   estimatedDuration: number; // game min
   requestedArrivalTime: number | null; // game min | null
   bookingType: BookingType;
-  /** @deprecated T8.1: derived from `TripState` (`legacyStatusOf`); read `RideManager.getTripState()`. */
-  status: PassengerState;
   surge: number;
   specialCircumstance?: SpecialCircumstance;
   isAlley?: boolean;

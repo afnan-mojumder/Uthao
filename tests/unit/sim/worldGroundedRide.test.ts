@@ -309,7 +309,7 @@ describe('World-Grounded Ride & Encounter Pipeline (Milestone 1)', () => {
         cash: 500,
         speedKmh: 25,
         bikeCondition: 90,
-        activeRequest: { status: 'OnTrip' } as never,
+        tripState: 'EnRouteToDestination',
         tripDistanceM: 12,
         nearbyAnchorKinds: ['market'],
       })
@@ -326,7 +326,7 @@ describe('World-Grounded Ride & Encounter Pipeline (Milestone 1)', () => {
         cash: 500,
         speedKmh: 25,
         bikeCondition: 90,
-        activeRequest: { status: 'OnTrip' } as never,
+        tripState: 'EnRouteToDestination',
         tripDistanceM: 45,
         nearbyAnchorKinds: ['fuel'],
       })

@@ -99,7 +99,6 @@ describe('RoadEventManager city-wide Dhaka events', () => {
       estimatedDuration: initialRoute!.etaMin,
       requestedArrivalTime: null,
       bookingType: 'app' as const,
-      status: 'WaitingForPickup' as const,
       surge: 1.0,
     };
     session.ride.offer(req);

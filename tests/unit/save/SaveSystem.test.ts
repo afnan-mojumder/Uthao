@@ -619,7 +619,6 @@ describe('SaveSystem (T4.9)', () => {
       estimatedDuration: 6,
       requestedArrivalTime: null,
       bookingType: 'app' as const,
-      status: 'WaitingForPickup' as const,
       surge: 1.0,
     };
 
@@ -896,7 +895,6 @@ describe('SaveSystem (T4.9)', () => {
         estimatedDuration: 4,
         requestedArrivalTime: null,
         bookingType: 'app' as const,
-        status: 'WaitingForPickup' as const,
         surge: 1,
       };
       gm.bus.emit('ride/requested', { request: heldReq });
@@ -1021,7 +1019,6 @@ describe('SaveSystem (T4.9)', () => {
       estimatedDuration: 5,
       requestedArrivalTime: null,
       bookingType: 'app' as const,
-      status: 'WaitingForPickup' as const,
       surge: 1.0,
     };
 
@@ -1100,7 +1097,6 @@ describe('SaveSystem (T4.9)', () => {
       estimatedDuration: 6,
       requestedArrivalTime: null,
       bookingType: 'app' as const,
-      status: 'WaitingForPickup' as const,
       surge: 1.0,
     };
 
@@ -1297,7 +1293,6 @@ describe('SaveSystem (T4.9)', () => {
       estimatedDuration: 4,
       requestedArrivalTime: null,
       bookingType: 'app' as const,
-      status: 'WaitingForPickup' as const,
       surge: 1.0,
     };
     const ridesBefore = liveGm.todayCompletedRides;
@@ -1341,7 +1336,6 @@ describe('SaveSystem (T4.9)', () => {
       estimatedDuration: 4,
       requestedArrivalTime: null,
       bookingType: 'app' as const,
-      status: 'WaitingForPickup' as const,
       surge: 1.0,
     };
 
@@ -1433,7 +1427,6 @@ describe('SaveSystem (T4.9)', () => {
         estimatedDuration: 4,
         requestedArrivalTime: null,
         bookingType: 'app' as const,
-        status: 'WaitingForPickup' as const,
         surge: 1.0,
       };
       const holdGm2 = new GameManager({ seed: 203, mode: 'career', data: {} });
@@ -1528,7 +1521,6 @@ describe('SaveSystem (T4.9)', () => {
         estimatedDuration: 4,
         requestedArrivalTime: null,
         bookingType: 'app' as const,
-        status: 'WaitingForPickup' as const,
         surge: 1.0,
       };
       liveSession.ride.offer(req);

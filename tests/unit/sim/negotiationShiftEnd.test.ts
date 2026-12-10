@@ -17,7 +17,6 @@ function requestFor(id: string, pickupNodeId: string, destinationNodeId: string)
     estimatedDuration: 4,
     requestedArrivalTime: null,
     bookingType: 'app',
-    status: 'WaitingForPickup',
     surge: 1,
   };
 }

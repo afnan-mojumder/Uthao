@@ -152,7 +152,6 @@ describe('Balance Tests v1 (T2.9)', () => {
     const t0 = Date.now();
     const honest = nets(smartProStrategy);
     const exploit = nets(exploiterStrategy);
-    // eslint-disable-next-line no-console
     console.log(
       `T13.3 honest mean=${mean(honest).toFixed(1)} var=${variance(honest).toFixed(0)} | exploit mean=${mean(exploit).toFixed(1)} var=${variance(exploit).toFixed(0)} | ${Date.now() - t0}ms`
     );

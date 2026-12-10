@@ -80,7 +80,6 @@ describe('RideManager', () => {
     estimatedDuration: 4,
     requestedArrivalTime: null,
     bookingType: 'app',
-    status: 'WaitingForPickup',
     surge: 1.0,
   };
 
@@ -91,14 +90,12 @@ describe('RideManager', () => {
 
     // Bike is close (3m <= 8m), but speed is 10 m/s (>= 2 m/s)
     manager.update({ x: 3, z: 0, speed: 10 }, 1 / 60);
-    expect(manager.getActiveRequest()?.status).toBe('WaitingForPickup');
     expect(manager.getTripState()).toBe('EnRouteToPickup');
 
     // Once speed is low (1.5 m/s < 2 m/s)
     manager.update({ x: 3, z: 0, speed: 1.5 }, 1 / 60);
     // Negotiation already happened (auto-accepted before pickup), so arrival starts the trip
     expect(manager.getTripState()).toBe('EnRouteToDestination');
-    expect(manager.getActiveRequest()?.status).toBe('OnTrip'); // legacy mapping
   });
 
   it('full lifecycle emits events in order', () => {
@@ -150,7 +147,6 @@ describe('RideManager settlement (T8.2)', () => {
       estimatedDuration: 3,
       requestedArrivalTime: null,
       bookingType: 'app',
-      status: 'WaitingForPickup',
       surge: 1,
     };
     const at = (n: { x: number; z: number }) => {
@@ -251,7 +247,6 @@ describe('P4.1 RideManager lifecycle, reputation, offer queue & dialogue wiring'
       estimatedDuration: 3,
       requestedArrivalTime: null,
       bookingType: 'app',
-      status: 'WaitingForPickup',
       surge: 1,
     };
 
@@ -287,7 +282,6 @@ describe('P4.1 RideManager lifecycle, reputation, offer queue & dialogue wiring'
       estimatedDuration: 3,
       requestedArrivalTime: null,
       bookingType: 'app',
-      status: 'WaitingForPickup',
       surge: 1,
     });
 
@@ -332,7 +326,6 @@ describe('P4.1 RideManager lifecycle, reputation, offer queue & dialogue wiring'
       estimatedDuration: 3,
       requestedArrivalTime: null,
       bookingType: 'app',
-      status: 'WaitingForPickup',
       surge: 1,
     };
 
@@ -363,7 +356,6 @@ describe('P4.1 RideManager lifecycle, reputation, offer queue & dialogue wiring'
       estimatedDuration: 3,
       requestedArrivalTime: 605, // due at 605
       bookingType: 'app',
-      status: 'WaitingForPickup',
       surge: 1,
       specialCircumstance: 'urgent',
     };
@@ -395,7 +387,6 @@ describe('P4.1 RideManager lifecycle, reputation, offer queue & dialogue wiring'
       estimatedDuration: 3,
       requestedArrivalTime: null,
       bookingType: 'app',
-      status: 'WaitingForPickup',
       surge: 1,
     });
 
@@ -435,7 +426,6 @@ describe('P4.1 RideManager lifecycle, reputation, offer queue & dialogue wiring'
       estimatedDuration: 3,
       requestedArrivalTime: null,
       bookingType: 'app',
-      status: 'WaitingForPickup',
       surge: 1,
     };
 
@@ -470,7 +460,6 @@ describe('P4.1 RideManager lifecycle, reputation, offer queue & dialogue wiring'
       estimatedDuration: 3,
       requestedArrivalTime: null,
       bookingType: 'app',
-      status: 'WaitingForPickup',
       surge: 1,
     });
 

@@ -78,7 +78,6 @@ test.describe('P6.3 UiSheet, KarmaPanel, Journal & Hotkeys E2E', () => {
               estimatedDuration: 10,
               requestedArrivalTime: null,
               bookingType: 'app',
-              status: 'Negotiating',
               surge: 1.0,
             },
             profile: {

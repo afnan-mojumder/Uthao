@@ -55,7 +55,6 @@ function makeTestRequest(overrides: Partial<RideRequest> = {}): RideRequest {
     estimatedDistance: 2.0,
     estimatedDuration: 8,
     requestedArrivalTime: null,
-    status: 'WaitingForPickup',
     surge: 1,
     ...overrides,
   };

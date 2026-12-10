@@ -5,6 +5,7 @@ import { TrafficManager, VEHICLE_CONFIGS } from './traffic/TrafficManager';
 import type { RoadNetwork } from './road/RoadNetwork';
 import type { SegmentElevationHit } from './road/spatial';
 import { encounterPhaseFor, type RidePhaseInput } from './events/phase';
+import { hasPassengerOnboard } from './ride/tripFsm';
 import type { EncounterContext, EncounterPhase } from './events/conditions';
 import { ViolationMonitor } from './events/violations';
 import { ACCIDENT_FAULT_THRESHOLD, assessAccident } from './events/accidents';
@@ -2916,6 +2917,7 @@ export class GameSession {
     ctx.bikeCondition = this.gm.economyManager.motorcycleCondition;
     ctx.segment = segment;
     ctx.activeRequest = activeReq;
+    ctx.tripState = this.ride.getTripState();
     ctx.tripDistanceM = this.tripLegDistanceM;
     ctx.pickupDistanceM = this.pickupLegDistanceM;
     ctx.roamDistanceM = this.roamDistanceSinceLastEncM;
@@ -3003,7 +3005,7 @@ export class GameSession {
       segment && this.gm.weatherSystem.isSegmentFloodCapped(segment)
         ? this.gm.weatherSystem.getSpeedCap(segment) / 3.6
         : undefined;
-    this.env.hasPassenger = activeReq?.status === 'OnTrip';
+    this.env.hasPassenger = hasPassengerOnboard(this.ride.getTripState());
     this.env.conditionPct = this.gm.economyManager.motorcycleCondition;
     this.env.fuelEmpty = this.gm.economyManager.fuelLevel <= 0;
 
@@ -3455,7 +3457,6 @@ export class GameSession {
       estimatedDuration: route.etaMin,
       requestedArrivalTime: null,
       bookingType: 'app',
-      status: 'WaitingForPickup',
       surge: 1,
     };
 

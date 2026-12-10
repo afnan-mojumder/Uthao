@@ -250,7 +250,6 @@ describe('Campaign Chapters 2–6, Side Missions, and Endless Mode (T5.4)', () =
         estimatedDuration: 8,
         requestedArrivalTime: null,
         bookingType: opts.bookingType ?? 'app',
-        status: 'WaitingForPickup',
         surge: 1.0,
       };
       session.ride.offer(req);

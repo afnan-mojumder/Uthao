@@ -122,7 +122,6 @@ describe('T8.6 unreliable passengers dispute', () => {
       estimatedDuration: 3,
       requestedArrivalTime: null,
       bookingType: 'app',
-      status: 'WaitingForPickup',
       surge: 1,
     };
 
@@ -181,7 +180,6 @@ describe('T8.6 unreliable passengers dispute', () => {
       estimatedDuration: 3,
       requestedArrivalTime: null,
       bookingType: 'offApp',
-      status: 'WaitingForPickup',
       surge: 1,
     });
     session.ride.accept(targetId);

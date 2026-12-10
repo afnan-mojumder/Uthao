@@ -290,7 +290,6 @@ describe('T5.8 Delivery jobs and logistics', () => {
       estimatedDuration: 8,
       requestedArrivalTime: null,
       bookingType: 'app',
-      status: 'Negotiating',
       surge: 1,
     });
     session.ride.openNegotiation('req_active_ride');
