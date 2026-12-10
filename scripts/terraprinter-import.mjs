@@ -1,17 +1,20 @@
 #!/usr/bin/env node
 /**
- * terraprinter-import.mjs: Convert TerraPrinter's Dhaka 3D-print GLB into a lightweight
- * distant skyline backdrop (`public/models/dhaka_backdrop.glb`) aligned to the OSM district.
+ * terraprinter-import.mjs: Convert TerraPrinter's Dhaka GLB into a lightweight
+ * distant skyline backdrop (`public/models/dhaka_backdrop.glb`) positioned from
+ * embedded coordinates and verified against OSM road geometry.
  *
  * Usage:
  *   node scripts/terraprinter-import.mjs
  *   node scripts/terraprinter-import.mjs --scale 0.75 --osm data/osm/mirpur10.json
  *
- * Input:
- *   assets-src/terraprinter/dhaka.glb (or dhaka-terraprinter.com.glb)
+ * Input (checked in order):
+ *   assets-src/terraprinter/dhaka-full.glb
+ *   assets-src/terraprinter/dhaka-terraprinter.com (2).glb
+ *   assets-src/terraprinter/dhaka.glb
  *
  * Output:
- *   public/models/dhaka_backdrop.glb
+ *   public/models/dhaka_backdrop.glb (<= 1.5 MB)
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -27,14 +30,20 @@ import {
 } from '@gltf-transform/functions';
 import { MeshoptDecoder, MeshoptEncoder, MeshoptSimplifier } from 'meshoptimizer';
 
+const M_PER_DEG_LAT = 111_320;
+const MIRPUR10_LAT = 23.8069;
+const MIRPUR10_LON = 90.3687;
+const MAX_BACKDROP_BYTES = 1.5 * 1024 * 1024; // 1.5 MB
+
 function parseArgs(argv) {
   const opts = {
     input: null,
     osm: 'data/osm/mirpur10.json',
     out: 'public/models/dhaka_backdrop.glb',
     scale: 0.75,
-    realSizeM: 4000,
-    simplifyRatio: 0.05,
+    widthKm: null,
+    maxRmsM: 15,
+    maxOffsetDiffM: 50,
   };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
@@ -55,11 +64,8 @@ function parseArgs(argv) {
       case '--scale':
         opts.scale = Number(next());
         break;
-      case '--real-size':
-        opts.realSizeM = Number(next());
-        break;
-      case '--ratio':
-        opts.simplifyRatio = Number(next());
+      case '--width-km':
+        opts.widthKm = Number(next());
         break;
       default:
         throw new Error(`Unknown argument: ${a}`);
@@ -74,8 +80,9 @@ function resolveInputPath(explicitInput) {
     return explicitInput;
   }
   const candidates = [
+    'assets-src/terraprinter/dhaka-full.glb',
+    'assets-src/terraprinter/dhaka-terraprinter.com (2).glb',
     'assets-src/terraprinter/dhaka.glb',
-    'assets-src/terraprinter/dhaka-terraprinter.com.glb',
   ];
   for (const c of candidates) {
     if (fs.existsSync(c)) return c;
@@ -105,96 +112,111 @@ function computeHorizontalSpan(doc) {
   return Math.max(maxX - minX, maxZ - minZ);
 }
 
-function findBestAlignment(roadsNode, osmNodes, mPerUnit) {
-  const pos = roadsNode.getMesh().listPrimitives()[0].getAttribute('POSITION');
-  const arr = pos.getArray();
-
-  // Sample road mesh vertices in scaled metres
-  const pts = [];
-  const stride = Math.max(1, Math.floor(arr.length / 3 / 25000)) * 3;
-  for (let i = 0; i < arr.length; i += stride) {
-    pts.push([arr[i] * mPerUnit, arr[i + 2] * mPerUnit]);
+function parseModelCenterFromExtras(rootNode) {
+  const ex = rootNode?.getExtras?.() ?? {};
+  if (ex.centre && Number.isFinite(ex.centre.lat) && Number.isFinite(ex.centre.lon)) {
+    return { lat: ex.centre.lat, lon: ex.centre.lon, source: 'extras.centre' };
   }
-
-  const cell = 20;
-  const grid = new Map();
-  for (const [x, z] of pts) {
-    const key = `${Math.floor(x / cell)},${Math.floor(z / cell)}`;
-    let list = grid.get(key);
-    if (!list) {
-      list = [];
-      grid.set(key, list);
+  const urlStr = typeof ex.url === 'string' ? ex.url : '';
+  const hash = urlStr.split('#')[1] ?? '';
+  const params = new URLSearchParams(hash);
+  const sel = params.get('sel');
+  if (sel && sel.startsWith('square:')) {
+    const nums = sel.slice('square:'.length).split(',').map(Number);
+    if (nums.length === 4 && nums.every(Number.isFinite)) {
+      return { lat: (nums[1] + nums[3]) / 2, lon: (nums[0] + nums[2]) / 2, source: 'extras.url(sel)' };
     }
-    list.push([x, z]);
+  }
+  const lat = Number(params.get('lat'));
+  const lon = Number(params.get('lon'));
+  if (Number.isFinite(lat) && Number.isFinite(lon)) {
+    return { lat, lon, source: 'extras.url(lat/lon)' };
+  }
+  throw new Error('Could not find model centre coordinates in GLB root node extras');
+}
+
+function ptSegDist2(px, pz, ax, az, bx, bz) {
+  const dx = bx - ax;
+  const dz = bz - az;
+  const l2 = dx * dx + dz * dz;
+  const t = l2 === 0 ? 0 : Math.max(0, Math.min(1, ((px - ax) * dx + (pz - az) * dz) / l2));
+  const rx = px - (ax + t * dx);
+  const rz = pz - (az + t * dz);
+  return rx * rx + rz * rz;
+}
+
+function runRoadFitCheck(roadsNode, osmData, xzScale, computedOx, computedOz) {
+  const mainNodeIds = new Set();
+  for (const s of osmData.segments) {
+    if (s.roadType === 'main') {
+      mainNodeIds.add(s.startNodeId);
+      mainNodeIds.add(s.endNodeId);
+    }
+  }
+  const checkNodes = osmData.nodes.filter((n) => mainNodeIds.has(n.nodeId));
+  const targetNodes = checkNodes.length >= 10 ? checkNodes : osmData.nodes;
+
+  const prim = roadsNode.getMesh().listPrimitives()[0];
+  const arr = prim.getAttribute('POSITION').getArray();
+  const idx = prim.getIndices();
+  const triCount = idx ? idx.getCount() / 3 : arr.length / 9;
+
+  const tris = [];
+  for (let t = 0; t < triCount; t++) {
+    const i0 = idx ? idx.getScalar(t * 3) : t * 3;
+    const i1 = idx ? idx.getScalar(t * 3 + 1) : t * 3 + 1;
+    const i2 = idx ? idx.getScalar(t * 3 + 2) : t * 3 + 2;
+    const x0 = arr[i0 * 3] * xzScale;
+    const z0 = arr[i0 * 3 + 2] * xzScale;
+    const x1 = arr[i1 * 3] * xzScale;
+    const z1 = arr[i1 * 3 + 2] * xzScale;
+    const x2 = arr[i2 * 3] * xzScale;
+    const z2 = arr[i2 * 3 + 2] * xzScale;
+    const wx = (x0 + x1 + x2) / 3 + computedOx;
+    const wz = (z0 + z1 + z2) / 3 + computedOz;
+    if (wx >= -200 && wx <= 650 && wz >= -200 && wz <= 650) {
+      tris.push([x0, z0, x1, z1, x2, z2]);
+    }
   }
 
-  const evaluate = (rotDeg, ox, oz) => {
-    const rad = (rotDeg * Math.PI) / 180;
-    const c = Math.cos(rad);
-    const s = Math.sin(rad);
-    let sumSq = 0;
-    let sumAbs = 0;
-    let maxErr = 0;
-    for (const n of osmNodes) {
-      const dx = n.x - ox;
-      const dz = n.z - oz;
-      const mx = dx * c + dz * s;
-      const mz = -dx * s + dz * c;
-      const gx = Math.floor(mx / cell);
-      const gz = Math.floor(mz / cell);
-      let bestSq = 1e9;
-      for (let ix = gx - 2; ix <= gx + 2; ix++) {
-        for (let iz = gz - 2; iz <= gz + 2; iz++) {
-          const list = grid.get(`${ix},${iz}`);
-          if (!list) continue;
-          for (const [px, pz] of list) {
-            const d2 = (px - mx) * (px - mx) + (pz - mz) * (pz - mz);
-            if (d2 < bestSq) bestSq = d2;
-          }
-        }
+  const evalRms = (ox, oz) => {
+    let sum2 = 0;
+    for (const n of targetNodes) {
+      const mx = n.x - ox;
+      const mz = n.z - oz;
+      let best2 = 1e9;
+      for (let i = 0; i < tris.length; i++) {
+        const [x0, z0, x1, z1, x2, z2] = tris[i];
+        const d2 = Math.min(
+          ptSegDist2(mx, mz, x0, z0, x1, z1),
+          ptSegDist2(mx, mz, x1, z1, x2, z2),
+          ptSegDist2(mx, mz, x2, z2, x0, z0)
+        );
+        if (d2 < best2) best2 = d2;
       }
-      const d = Math.sqrt(Math.min(bestSq, 2500));
-      sumSq += d * d;
-      sumAbs += d;
-      if (d > maxErr) maxErr = d;
+      sum2 += Math.min(best2, 2500);
     }
-    return {
-      rms: Math.sqrt(sumSq / osmNodes.length),
-      mean: sumAbs / osmNodes.length,
-      max: maxErr,
-      rot: rotDeg,
-      ox,
-      oz,
-    };
+    return Math.sqrt(sum2 / targetNodes.length);
   };
 
-  let best = { rms: Infinity, mean: Infinity, max: Infinity, rot: 0, ox: 0, oz: 0 };
-  const halfSpan = (4000 * 0.75) / 2;
-  for (const rot of [0, 90, 180, 270]) {
-    for (let ox = -halfSpan; ox <= halfSpan; ox += 150) {
-      for (let oz = -halfSpan; oz <= halfSpan; oz += 150) {
-        const res = evaluate(rot, ox, oz);
-        if (res.rms < best.rms) best = res;
-      }
+  const computedRms = evalRms(computedOx, computedOz);
+  let best = { rms: computedRms, ox: computedOx, oz: computedOz };
+  for (let dx = -100; dx <= 100; dx += 10) {
+    for (let dz = -100; dz <= 100; dz += 10) {
+      const r = evalRms(computedOx + dx, computedOz + dz);
+      if (r < best.rms) best = { rms: r, ox: computedOx + dx, oz: computedOz + dz };
     }
   }
-
-  // Fine search: ±150m in 10m steps, then ±15m in 1m steps
-  let fine = best;
-  for (let ox = best.ox - 150; ox <= best.ox + 150; ox += 10) {
-    for (let oz = best.oz - 150; oz <= best.oz + 150; oz += 10) {
-      const res = evaluate(best.rot, ox, oz);
-      if (res.rms < fine.rms) fine = res;
-    }
-  }
-  let finest = fine;
-  for (let ox = fine.ox - 15; ox <= fine.ox + 15; ox += 1) {
-    for (let oz = fine.oz - 15; oz <= fine.oz + 15; oz += 1) {
-      const res = evaluate(fine.rot, ox, oz);
-      if (res.rms < finest.rms) finest = res;
-    }
-  }
-  return finest;
+  const diffM = Math.hypot(best.ox - computedOx, best.oz - computedOz);
+  return {
+    nodeCount: targetNodes.length,
+    triCount: tris.length,
+    computedRms,
+    fittedOx: best.ox,
+    fittedOz: best.oz,
+    fittedRms: best.rms,
+    diffM,
+  };
 }
 
 async function main() {
@@ -213,38 +235,63 @@ async function main() {
   const doc = await io.read(inputPath);
   const root = doc.getRoot();
 
+  const dhakaNode = root.listNodes().find((n) => n.getName() === 'Dhaka') ?? root.listNodes()[0];
+  const extras = dhakaNode?.getExtras?.() ?? {};
   const longestSideUnits = computeHorizontalSpan(doc);
-  const realMPerUnit = opts.realSizeM / longestSideUnits;
-  const gameMPerUnit = realMPerUnit * opts.scale;
-  console.log(
-    `Model span: ${longestSideUnits.toFixed(4)} units -> real=${realMPerUnit.toFixed(1)} m/unit, scaled(${opts.scale})=${gameMPerUnit.toFixed(1)} m/unit`
-  );
 
-  // Check if Terrain is flat
-  const terrainNode = root.listNodes().find((n) => n.getName() === 'Terrain');
-  let baseY = 0;
-  if (terrainNode?.getMesh()) {
-    const tPos = terrainNode.getMesh().listPrimitives()[0].getAttribute('POSITION');
-    const mn = tPos.getMin([]);
-    const mx = tPos.getMax([]);
-    const reliefM = (mx[1] - mn[1]) * gameMPerUnit;
-    console.log(`Terrain vertical span: ${reliefM.toFixed(1)} m (dropping flat base plate / terrain)`);
+  let realMPerUnit;
+  if (opts.widthKm !== null && Number.isFinite(opts.widthKm)) {
+    realMPerUnit = (opts.widthKm * 1000) / longestSideUnits;
+  } else if (Number.isFinite(extras.groundMetresPerUnit)) {
+    realMPerUnit = extras.groundMetresPerUnit;
+  } else {
+    throw new Error('Specify --width-km or provide groundMetresPerUnit in GLB extras');
   }
 
-  // Align against Roads mesh
+  const vertExag = Number.isFinite(extras.verticalExaggeration) ? extras.verticalExaggeration : 1;
+  const xzScale = realMPerUnit * opts.scale;
+  const yScale = (realMPerUnit / vertExag) * opts.scale;
+
+  const modelCenter = parseModelCenterFromExtras(dhakaNode);
+  const mPerDegLon = M_PER_DEG_LAT * Math.cos((MIRPUR10_LAT * Math.PI) / 180);
+
+  // World north is -z, x is east. Mirpur-10 tile centre at scale=0.75 is (225, 225).
+  const tileCenterX = 300 * opts.scale;
+  const tileCenterZ = 300 * opts.scale;
+  const mirpurInModelX = (MIRPUR10_LON - modelCenter.lon) * mPerDegLon * opts.scale;
+  const mirpurInModelZ = (modelCenter.lat - MIRPUR10_LAT) * M_PER_DEG_LAT * opts.scale;
+  const computedOx = tileCenterX - mirpurInModelX;
+  const computedOz = tileCenterZ - mirpurInModelZ;
+
+  console.log(`Input: ${inputPath}`);
+  console.log(`Model centre (${modelCenter.source}): lat=${modelCenter.lat}, lon=${modelCenter.lon}`);
+  console.log(`Scale: xz=${xzScale.toFixed(1)} m/unit, y=${yScale.toFixed(1)} m/unit (scale=${opts.scale})`);
+  console.log(`Computed offset: (${computedOx.toFixed(1)}, ${computedOz.toFixed(1)}) m`);
+
+  // Step 2: Road-fit verification check (+-100m around computed position)
   const roadsNode = root.listNodes().find((n) => n.getName() === 'Roads');
   if (!roadsNode?.getMesh()) {
-    throw new Error('Roads node not found in TerraPrinter GLB for alignment');
+    throw new Error('Roads node not found in TerraPrinter GLB for verification check');
   }
-  const align = findBestAlignment(roadsNode, osmData.nodes, gameMPerUnit);
+  const fit = runRoadFitCheck(roadsNode, osmData, xzScale, computedOx, computedOz);
   console.log(
-    `Alignment: rot=${align.rot} deg, offset=(${align.ox}, ${align.oz}) m, RMS error=${align.rms.toFixed(2)} m, mean=${align.mean.toFixed(2)} m, max=${align.max.toFixed(2)} m`
+    `Road-fit check (${fit.nodeCount} main OSM nodes vs ${fit.triCount} road tris): ` +
+      `computed RMS=${fit.computedRms.toFixed(2)} m, ` +
+      `fitted offset=(${fit.fittedOx.toFixed(1)}, ${fit.fittedOz.toFixed(1)}) m, ` +
+      `fitted RMS=${fit.fittedRms.toFixed(2)} m, offset diff=${fit.diffM.toFixed(1)} m`
   );
 
-  // Keep only Buildings and Water
+  if (fit.fittedRms > opts.maxRmsM || fit.diffM > opts.maxOffsetDiffM) {
+    throw new Error(
+      `Road-fit check FAILED (fitted RMS=${fit.fittedRms.toFixed(2)}m > ${opts.maxRmsM}m or diff=${fit.diffM.toFixed(1)}m > ${opts.maxOffsetDiffM}m). Stopping without shipping.`
+    );
+  }
+
+  // Step 3: Keep only Buildings and Water, drop flat Terrain / base plate & other layers
   const keepNames = new Set(['Buildings', 'Water']);
   const waterNode = root.listNodes().find((n) => n.getName() === 'Water');
   const buildingsNode = root.listNodes().find((n) => n.getName() === 'Buildings');
+  let baseY = 0;
   if (waterNode?.getMesh()) {
     baseY = waterNode.getMesh().listPrimitives()[0].getAttribute('POSITION').getMin([])[1];
   } else if (buildingsNode?.getMesh()) {
@@ -257,50 +304,40 @@ async function main() {
     }
   }
 
-  // Bake scale, rotation, baseY shift, and alignment offset into vertex positions
-  const rad = (align.rot * Math.PI) / 180;
-  const c = Math.cos(rad);
-  const s = Math.sin(rad);
-
   for (const node of root.listNodes()) {
     const mesh = node.getMesh();
     if (!mesh) continue;
     node.setTranslation([0, 0, 0]);
     node.setRotation([0, 0, 0, 1]);
     node.setScale([1, 1, 1]);
+
     for (const prim of mesh.listPrimitives()) {
       const pos = prim.getAttribute('POSITION');
       if (!pos) continue;
       const arr = pos.getArray();
       for (let i = 0; i < arr.length; i += 3) {
-        const mx = arr[i] * gameMPerUnit;
-        const my = (arr[i + 1] - baseY) * gameMPerUnit;
-        const mz = arr[i + 2] * gameMPerUnit;
-        arr[i] = mx * c - mz * s + align.ox;
-        arr[i + 1] = my;
-        arr[i + 2] = mx * s + mz * c + align.oz;
+        arr[i] = arr[i] * xzScale + computedOx;
+        arr[i + 1] = Math.max(0, (arr[i + 1] - baseY) * yScale);
+        arr[i + 2] = arr[i + 2] * xzScale + computedOz;
       }
       pos.setArray(arr);
 
-      // Remove UV/extra attributes not needed for flat-shaded skyline backdrop
       for (const sem of prim.listSemantics()) {
         if (sem !== 'POSITION' && sem !== 'NORMAL') {
           prim.setAttribute(sem, null);
         }
       }
 
-      // For Buildings: decimate to a crisp distant skyline (drop underside faces, <12m clutter,
-      // and keep only the tallest/prominent silhouette triangles per 25m cell).
-      if (node.getName() === 'Buildings') {
-        const idxAttr = prim.getIndices();
-        const normAttr = prim.getAttribute('NORMAL');
-        const normArr = normAttr ? normAttr.getArray() : null;
-        const triCount = idxAttr ? idxAttr.getCount() / 3 : arr.length / 9;
+      // Drop small buildings/underside clutter while preserving tall landmarks & skyline
+      const idxAttr = prim.getIndices();
+      const normAttr = prim.getAttribute('NORMAL');
+      const normArr = normAttr ? normAttr.getArray() : null;
+      const triCount = idxAttr ? idxAttr.getCount() / 3 : arr.length / 9;
 
-        const cellSize = 40;
+      if (node.getName() === 'Buildings') {
+        const cellSize = 140;
         const cellMaxH = new Map();
         const triData = [];
-
         const getVert = (vi) => [arr[vi * 3], arr[vi * 3 + 1], arr[vi * 3 + 2]];
 
         for (let t = 0; t < triCount; t++) {
@@ -311,34 +348,70 @@ async function main() {
           const v1 = getVert(i1);
           const v2 = getVert(i2);
 
-          // Drop downward-facing triangles (hidden undersides)
           if (normArr) {
             const ny = (normArr[i0 * 3 + 1] + normArr[i1 * 3 + 1] + normArr[i2 * 3 + 1]) / 3;
             if (ny < -0.5) continue;
           }
 
           const maxY = Math.max(v0[1], v1[1], v2[1]);
-          if (maxY < 16) continue;
+          if (maxY < 20) continue;
 
           const cx = (v0[0] + v1[0] + v2[0]) / 3;
           const cz = (v0[2] + v1[2] + v2[2]) / 3;
+          // Keep tall landmarks city-wide; keep regional skyline within ~3km beyond playable world
+          const inSkylineRing = cx >= -3000 && cx <= 4800 && cz >= -3000 && cz <= 4800;
+          if (!inSkylineRing && maxY < 55) continue;
+
           const key = `${Math.floor(cx / cellSize)},${Math.floor(cz / cellSize)}`;
           const prev = cellMaxH.get(key) ?? 0;
           if (maxY > prev) cellMaxH.set(key, maxY);
 
-          triData.push({ v0, v1, v2, n0: normArr ? [normArr[i0*3], normArr[i0*3+1], normArr[i0*3+2]] : [0,1,0], n1: normArr ? [normArr[i1*3], normArr[i1*3+1], normArr[i1*3+2]] : [0,1,0], n2: normArr ? [normArr[i2*3], normArr[i2*3+1], normArr[i2*3+2]] : [0,1,0], maxY, key });
+          triData.push({
+            v0, v1, v2,
+            n0: normArr ? [normArr[i0 * 3], normArr[i0 * 3 + 1], normArr[i0 * 3 + 2]] : [0, 1, 0],
+            n1: normArr ? [normArr[i1 * 3], normArr[i1 * 3 + 1], normArr[i1 * 3 + 2]] : [0, 1, 0],
+            n2: normArr ? [normArr[i2 * 3], normArr[i2 * 3 + 1], normArr[i2 * 3 + 2]] : [0, 1, 0],
+            maxY,
+            key,
+          });
         }
 
         const keptPos = [];
         const keptNorm = [];
+        const cellTriCount = new Map();
         for (const td of triData) {
           const cellPeak = cellMaxH.get(td.key) ?? 0;
-          if (td.maxY >= 30 || td.maxY >= cellPeak - 2.0) {
+          const cnt = cellTriCount.get(td.key) ?? 0;
+          if ((td.maxY >= 55 || td.maxY >= cellPeak - 0.5) && cnt < 24) {
             keptPos.push(...td.v0, ...td.v1, ...td.v2);
             keptNorm.push(...td.n0, ...td.n1, ...td.n2);
+            cellTriCount.set(td.key, cnt + 1);
           }
         }
-
+        pos.setArray(new Float32Array(keptPos));
+        if (normAttr) normAttr.setArray(new Float32Array(keptNorm));
+        if (idxAttr) prim.setIndices(null);
+      } else if (node.getName() === 'Water') {
+        // Drop sub-100m^2 micro-puddles for distant backdrop; simplify() will decimate the river/lake mesh
+        const keptPos = [];
+        const keptNorm = [];
+        const getVert = (vi) => [arr[vi * 3], arr[vi * 3 + 1], arr[vi * 3 + 2]];
+        for (let t = 0; t < triCount; t++) {
+          const i0 = idxAttr ? idxAttr.getScalar(t * 3) : t * 3;
+          const i1 = idxAttr ? idxAttr.getScalar(t * 3 + 1) : t * 3 + 1;
+          const i2 = idxAttr ? idxAttr.getScalar(t * 3 + 2) : t * 3 + 2;
+          const v0 = getVert(i0), v1 = getVert(i1), v2 = getVert(i2);
+          const area2 = Math.abs((v1[0] - v0[0]) * (v2[2] - v0[2]) - (v2[0] - v0[0]) * (v1[2] - v0[2]));
+          if (area2 < 200) continue;
+          keptPos.push(...v0, ...v1, ...v2);
+          if (normArr) {
+            keptNorm.push(
+              normArr[i0 * 3], normArr[i0 * 3 + 1], normArr[i0 * 3 + 2],
+              normArr[i1 * 3], normArr[i1 * 3 + 1], normArr[i1 * 3 + 2],
+              normArr[i2 * 3], normArr[i2 * 3 + 1], normArr[i2 * 3 + 2]
+            );
+          }
+        }
         pos.setArray(new Float32Array(keptPos));
         if (normAttr) normAttr.setArray(new Float32Array(keptNorm));
         if (idxAttr) prim.setIndices(null);
@@ -346,14 +419,13 @@ async function main() {
     }
   }
 
-  // Weld, simplify, quantize, and meshopt-compress for distant mobile-friendly skyline
   await doc.transform(
     dedup(),
-    weld({ tolerance: 1.0 }),
+    weld({ tolerance: 2.0 }),
     simplify({
       simplifier: MeshoptSimplifier,
-      ratio: opts.simplifyRatio,
-      error: 0.25,
+      ratio: 0.1,
+      error: 0.08,
       lockBorder: false,
     }),
     prune(),
@@ -364,7 +436,6 @@ async function main() {
     meshopt({ encoder: MeshoptEncoder, level: 'high' })
   );
 
-  // Report output stats
   let totalTris = 0;
   for (const mesh of root.listMeshes()) {
     for (const prim of mesh.listPrimitives()) {
@@ -376,8 +447,13 @@ async function main() {
 
   fs.mkdirSync(path.dirname(opts.out), { recursive: true });
   await io.write(opts.out, doc);
-  const sizeKb = (fs.statSync(opts.out).size / 1024).toFixed(1);
+  const bytes = fs.statSync(opts.out).size;
+  const sizeKb = (bytes / 1024).toFixed(1);
   console.log(`Wrote ${opts.out} (${sizeKb} KB, ${Math.round(totalTris)} triangles)`);
+
+  if (bytes > MAX_BACKDROP_BYTES) {
+    throw new Error(`Backdrop size ${sizeKb} KB exceeds 1.5 MB budget (${MAX_BACKDROP_BYTES} bytes)`);
+  }
 }
 
 main().catch((err) => {
