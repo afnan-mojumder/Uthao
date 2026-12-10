@@ -36,6 +36,58 @@ export interface CityBuilderOptions {
   chunkSize?: number;
 }
 
+const _backdropVert = new THREE.Vector3();
+const _backdropNorm = new THREE.Vector3();
+const _backdropNormalMatrix = new THREE.Matrix3();
+const _backdropBaseBuildingColor = new THREE.Color(0x526071);
+const _backdropBaseWaterColor = new THREE.Color(0x1e40af);
+
+/**
+ * Extracts a BufferGeometry's positions into a Float32BufferAttribute by reading via
+ * `getX/getY/getZ` (which de-normalizes Int16 quantized glTF attributes) and applying
+ * `matrixWorld`. Never mutates an Int16 attribute directly with `applyMatrix4`.
+ */
+export function extractWorldPositionsGeometry(
+  srcGeo: THREE.BufferGeometry,
+  matrixWorld: THREE.Matrix4
+): THREE.BufferGeometry {
+  const out = new THREE.BufferGeometry();
+  const posAttr = srcGeo.getAttribute('position');
+  if (!posAttr) return out;
+
+  const count = posAttr.count;
+  const worldPos = new Float32Array(count * 3);
+  for (let i = 0; i < count; i++) {
+    _backdropVert.set(posAttr.getX(i), posAttr.getY(i), posAttr.getZ(i)).applyMatrix4(matrixWorld);
+    worldPos[i * 3] = _backdropVert.x;
+    worldPos[i * 3 + 1] = _backdropVert.y;
+    worldPos[i * 3 + 2] = _backdropVert.z;
+  }
+  out.setAttribute('position', new THREE.Float32BufferAttribute(worldPos, 3));
+
+  const normAttr = srcGeo.getAttribute('normal');
+  if (normAttr) {
+    _backdropNormalMatrix.getNormalMatrix(matrixWorld);
+    const worldNorm = new Float32Array(count * 3);
+    for (let i = 0; i < count; i++) {
+      _backdropNorm
+        .set(normAttr.getX(i), normAttr.getY(i), normAttr.getZ(i))
+        .applyMatrix3(_backdropNormalMatrix)
+        .normalize();
+      worldNorm[i * 3] = _backdropNorm.x;
+      worldNorm[i * 3 + 1] = _backdropNorm.y;
+      worldNorm[i * 3 + 2] = _backdropNorm.z;
+    }
+    out.setAttribute('normal', new THREE.Float32BufferAttribute(worldNorm, 3));
+  }
+
+  const index = srcGeo.getIndex();
+  if (index) {
+    out.setIndex(index.clone());
+  }
+  return out;
+}
+
 /**
  * Cuts out any triangles from a skyline backdrop geometry whose XZ centroid
  * falls inside any playable district's bounds (plus `margin` metres), so the
@@ -181,6 +233,8 @@ export class CityBuilder {
   private horizonSkyline?: THREE.Object3D;
   private skylineBackdrop?: THREE.Object3D;
   private skylineBackdropVisible = true;
+  private backdropBuildingMat?: THREE.MeshLambertMaterial;
+  private backdropWaterMat?: THREE.MeshLambertMaterial;
 
   constructor(opts: CityBuilderOptions = {}) {
     this.signageAtlas = opts.signageAtlas ?? new SignageAtlas();
@@ -265,9 +319,62 @@ export class CityBuilder {
   }
 
   /**
+   * Updates the skyline backdrop's hazy tint to blend with the current sky horizon colour
+   * and time of day (darker at night).
+   */
+  updateSkylineAtmosphere(horizonColor: THREE.Color, night01: number): void {
+    if (this.backdropBuildingMat) {
+      this.backdropBuildingMat.color
+        .copy(_backdropBaseBuildingColor)
+        .lerp(horizonColor, 0.55)
+        .multiplyScalar(1 - night01 * 0.45);
+    }
+    if (this.backdropWaterMat) {
+      this.backdropWaterMat.color
+        .copy(_backdropBaseWaterColor)
+        .lerp(horizonColor, 0.35)
+        .multiplyScalar(1 - night01 * 0.5);
+    }
+  }
+
+  /**
+   * Returns whether the skyline backdrop is loaded, visible, and its live mesh/triangle counts.
+   */
+  getSkylineBackdropStats(): {
+    loaded: boolean;
+    visible: boolean;
+    meshes: number;
+    triangles: number;
+  } {
+    if (!this.skylineBackdrop) {
+      return { loaded: false, visible: false, meshes: 0, triangles: 0 };
+    }
+    let meshes = 0;
+    let triangles = 0;
+    this.skylineBackdrop.traverse((obj) => {
+      if (obj instanceof THREE.Mesh) {
+        const geo = obj.geometry as THREE.BufferGeometry;
+        const pos = geo.getAttribute('position');
+        const idx = geo.getIndex();
+        const tris = idx ? Math.floor(idx.count / 3) : pos ? Math.floor(pos.count / 3) : 0;
+        if (tris > 0) {
+          meshes++;
+          triangles += tris;
+        }
+      }
+    });
+    return {
+      loaded: true,
+      visible: this.skylineBackdrop.visible,
+      meshes,
+      triangles,
+    };
+  }
+
+  /**
    * Loads `/models/dhaka_backdrop.glb` as a distant low-detail skyline beyond playable districts.
-   * No physics colliders, no shadows, and playable district bounds are cut out so it never
-   * overlaps real roads. Safe no-op in headless unit tests without DOM/fetch.
+   * De-normalizes quantized Int16 attributes into Float32 world space, cuts out playable district
+   * bounds so it never overlaps real roads, and places meshes on layer 1 for the distant pass.
    */
   async loadSkylineBackdrop(cutoutBounds: readonly DistrictBounds[]): Promise<void> {
     if (typeof window === 'undefined' || typeof fetch === 'undefined') return;
@@ -276,30 +383,42 @@ export class CityBuilder {
 
     try {
       const gltf = await loader.loadAsync('/models/dhaka_backdrop.glb');
+      gltf.scene.updateMatrixWorld(true);
+
       const group = new THREE.Group();
       group.name = 'dhaka_skyline_backdrop';
       group.visible = this.skylineBackdropVisible;
 
-      const buildingMat = new THREE.MeshLambertMaterial({
-        color: 0x64748b,
+      this.backdropBuildingMat = new THREE.MeshLambertMaterial({
+        color: _backdropBaseBuildingColor.clone(),
         flatShading: true,
+        fog: false,
       });
-      const waterMat = new THREE.MeshLambertMaterial({
-        color: 0x1e40af,
+      this.backdropWaterMat = new THREE.MeshLambertMaterial({
+        color: _backdropBaseWaterColor.clone(),
         flatShading: true,
+        fog: false,
       });
 
       gltf.scene.traverse((child) => {
         if (!(child instanceof THREE.Mesh)) return;
         const srcGeo = child.geometry as THREE.BufferGeometry;
-        const cutGeo = cutoutBackdropGeometry(srcGeo, cutoutBounds, 12);
+        const worldGeo = extractWorldPositionsGeometry(srcGeo, child.matrixWorld);
+        const cutGeo = cutoutBackdropGeometry(worldGeo, cutoutBounds, 12);
         srcGeo.dispose();
+        if (cutGeo !== worldGeo) {
+          worldGeo.dispose();
+        }
         const isWater = child.name.toLowerCase().includes('water');
-        const mesh = new THREE.Mesh(cutGeo, isWater ? waterMat : buildingMat);
+        const mesh = new THREE.Mesh(
+          cutGeo,
+          isWater ? this.backdropWaterMat : this.backdropBuildingMat
+        );
         mesh.name = child.name ? `backdrop_${child.name}` : 'backdrop_mesh';
         mesh.castShadow = false;
         mesh.receiveShadow = false;
         mesh.frustumCulled = true;
+        mesh.layers.set(1);
         group.add(mesh);
       });
 

@@ -99,6 +99,7 @@ export class Renderer {
   private readonly _camPos = { x: 0, z: 0 };
   private readonly _peopleCamPos = { x: 0, z: 0 };
   private readonly _invMatrixScratch = new THREE.Matrix4();
+  private readonly backdropCamera = new THREE.PerspectiveCamera(60, 1, 50, 15000);
   private readonly onResize = () => this.resize();
 
   private constructor(
@@ -168,6 +169,8 @@ export class Renderer {
     this.skyDome.name = 'sky_dome';
     this.skyDome.renderOrder = -1000;
     this.skyDome.frustumCulled = false;
+    this.skyDome.layers.enable(1);
+    this.backdropCamera.layers.set(1);
     this.scene.add(this.skyDome);
 
     const aspect = canvas.clientWidth / (canvas.clientHeight || 1);
@@ -672,12 +675,13 @@ export class Renderer {
     this.skyUniforms.uHorizonColor.value.copy(this.weatherFx.getSkyHorizonColor());
 
     // Update CityBuilder LOD chunks, streaming, monsoon road wetness & night windows
+    const nightGlow = TimeOfDay.getStreetlightIntensity(snapshot.clock.minutes);
     if (this.cityBuilder) {
       const wet01 =
         snapshot.weather === 'heavyRain' ? 1.0 : snapshot.weather === 'lightRain' ? 0.65 : 0.0;
       this.cityBuilder.roadBuilder.setWetness(wet01);
-      const nightGlow = TimeOfDay.getStreetlightIntensity(snapshot.clock.minutes);
       this.cityBuilder.buildingBuilder.setNightGlow(nightGlow);
+      this.cityBuilder.updateSkylineAtmosphere(this.weatherFx.getSkyHorizonColor(), nightGlow);
       this._camPos.x = x;
       this._camPos.z = z;
       this.cityBuilder.update(this._camPos, this.qualityManager.config.drawDistance, 4);
@@ -686,7 +690,29 @@ export class Renderer {
       }
     }
 
-    this.webglRenderer.render(this.scene, this.cameraRig.camera);
+    const backdropStats = this.cityBuilder?.getSkylineBackdropStats();
+    const renderBackdropPass =
+      Boolean(backdropStats?.loaded && backdropStats.visible && backdropStats.triangles > 0) &&
+      this.qualityManager.config.level !== 'low';
+
+    if (renderBackdropPass) {
+      const cityCam = this.cameraRig.camera;
+      this.backdropCamera.position.copy(cityCam.position);
+      this.backdropCamera.quaternion.copy(cityCam.quaternion);
+      this.backdropCamera.fov = cityCam.fov;
+      this.backdropCamera.aspect = cityCam.aspect;
+      this.backdropCamera.updateProjectionMatrix();
+
+      this.webglRenderer.autoClear = true;
+      this.webglRenderer.render(this.scene, this.backdropCamera);
+      this.webglRenderer.autoClear = false;
+      this.webglRenderer.clearDepth();
+      this.webglRenderer.render(this.scene, cityCam);
+      this.webglRenderer.autoClear = true;
+    } else {
+      this.webglRenderer.autoClear = true;
+      this.webglRenderer.render(this.scene, this.cameraRig.camera);
+    }
   }
 
   setPassengerVisible(visible: boolean): void {
@@ -739,6 +765,17 @@ export class Renderer {
 
   getTriangles(): number {
     return this.webglRenderer.info.render.triangles;
+  }
+
+  getBackdropStats(): { loaded: boolean; visible: boolean; meshes: number; triangles: number } {
+    return (
+      this.cityBuilder?.getSkylineBackdropStats() ?? {
+        loaded: false,
+        visible: false,
+        meshes: 0,
+        triangles: 0,
+      }
+    );
   }
 
   /** T7.3: debug/e2e check that CameraRig's anti-clip raycast pull-in is

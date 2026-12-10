@@ -26,6 +26,7 @@ export interface DebugApi {
   getFps: () => number;
   getDrawCalls: () => number;
   getTriangles: () => number;
+  getBackdropStats: () => { loaded: boolean; visible: boolean; meshes: number; triangles: number };
   toggleCamera: () => void;
   /** T7.3: true if the chase camera has ended up inside a collider despite
    * CameraRig's anti-clip raycast pull-in. Used by the e2e screenshot check. */
@@ -153,6 +154,13 @@ export function initDebugApi(
     getFps: () => api.renderer?.getFps() ?? 60,
     getDrawCalls: () => api.renderer?.getDrawCalls() ?? 0,
     getTriangles: () => api.renderer?.getTriangles() ?? 0,
+    getBackdropStats: () =>
+      api.renderer?.getBackdropStats() ?? {
+        loaded: false,
+        visible: false,
+        meshes: 0,
+        triangles: 0,
+      },
     toggleCamera: () => api.renderer?.cameraRig.toggleMode(),
     isCameraClipping: () => api.renderer?.isCameraClipping() ?? false,
     spawnBargainer: (fare = 100) => {
