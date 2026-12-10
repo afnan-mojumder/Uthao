@@ -18,6 +18,8 @@
  *   --out dir          output folder (default data/osm)
  *   --no-lots          skip building lots
  *   --offline          read assets-src/osm/<name>.overpass.json instead of downloading
+ *   --source s         auto (default: Overpass, then the main OSM API if Overpass refuses),
+ *                      overpass, or osmapi (api.openstreetmap.org only)
  *
  * Output:
  *   <out>/<name>.json       DistrictSchema-shaped data: nodes, segments, lots (pois left empty)
@@ -41,6 +43,9 @@ const OVERPASS_URLS = [
   'https://overpass-api.de/api/interpreter',
   'https://overpass.private.coffee/api/interpreter',
 ];
+// Fallback when Overpass refuses this network (it bans clients that retry too much).
+const OSM_API_URL = 'https://api.openstreetmap.org/api/0.6/map.json';
+const USER_AGENT = 'uthao-osm-import/1.1 (game map import script)';
 
 function parseArgs(argv) {
   const opts = {
@@ -54,6 +59,7 @@ function parseArgs(argv) {
     out: 'data/osm',
     lots: true,
     offline: false,
+    source: 'auto',
   };
   const pair = (v, flag) => {
     const p = String(v).split(',').map(Number);
@@ -81,6 +87,12 @@ function parseArgs(argv) {
       case '--out': opts.out = next(); break;
       case '--no-lots': opts.lots = false; break;
       case '--offline': opts.offline = true; break;
+      case '--source': {
+        const s = next();
+        if (!['auto', 'overpass', 'osmapi'].includes(s)) throw new Error('--source must be auto, overpass or osmapi');
+        opts.source = s;
+        break;
+      }
       case '-h':
       case '--help':
         console.log(fs.readFileSync(new URL(import.meta.url), 'utf8').split('*/')[0]);
@@ -195,6 +207,63 @@ out body;
 out skel qt;`;
 }
 
+/**
+ * Overpass, polite version: two tries at most, and none after a 4xx. Overpass bans clients that
+ * keep retrying, and a banned or blocked network gets null here so the caller can fall back.
+ */
+async function fetchOverpass(opts, bbox) {
+  console.log(`Downloading OSM data from Overpass for ${opts.size} m around ${opts.center.join(', ')} ...`);
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const url = OVERPASS_URLS[attempt % OVERPASS_URLS.length];
+    const host = new URL(url).host;
+    try {
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'User-Agent': USER_AGENT },
+        body: new URLSearchParams({ data: overpassQuery(bbox) }),
+      });
+      const text = await res.text();
+      if (res.ok && text.trimStart().startsWith('{')) return JSON.parse(text);
+      console.log(`${host} answered ${res.status}${/banned/i.test(text) ? ' (this network is banned there)' : ''}.`);
+      if (res.status >= 400 && res.status < 500) continue;
+    } catch (err) {
+      console.log(`${host}: ${err instanceof Error ? err.message : err}`);
+    }
+    if (attempt === 0) await new Promise((r) => setTimeout(r, 5000));
+  }
+  return null;
+}
+
+/**
+ * The main OpenStreetMap API "map" call: everything in a bbox, plus every node of each way that
+ * touches it, in the same JSON shape as Overpass. Limits: 50,000 nodes and 0.25 square degrees per
+ * call, so a bbox that is too big is split in four. One district is one or a few calls; this is
+ * light use, but keep it that way: the cache in assets-src/osm/ means reruns need no network.
+ */
+async function fetchOsmApi(bbox, depth = 0) {
+  const q = `${bbox.west.toFixed(6)},${bbox.south.toFixed(6)},${bbox.east.toFixed(6)},${bbox.north.toFixed(6)}`;
+  if (depth === 0) console.log(`Downloading OSM data from api.openstreetmap.org (bbox ${q}) ...`);
+  const res = await fetch(`${OSM_API_URL}?bbox=${q}`, { headers: { 'User-Agent': USER_AGENT } });
+  if (res.status === 400 && depth < 3) {
+    const midLat = (bbox.south + bbox.north) / 2;
+    const midLon = (bbox.west + bbox.east) / 2;
+    const parts = [
+      { south: bbox.south, north: midLat, west: bbox.west, east: midLon },
+      { south: bbox.south, north: midLat, west: midLon, east: bbox.east },
+      { south: midLat, north: bbox.north, west: bbox.west, east: midLon },
+      { south: midLat, north: bbox.north, west: midLon, east: bbox.east },
+    ];
+    const merged = new Map();
+    for (const p of parts) {
+      await new Promise((r) => setTimeout(r, 1500));
+      for (const el of (await fetchOsmApi(p, depth + 1)).elements) merged.set(`${el.type}/${el.id}`, el);
+    }
+    return { elements: [...merged.values()] };
+  }
+  if (!res.ok) throw new Error(`api.openstreetmap.org answered ${res.status}: ${(await res.text()).slice(0, 300)}`);
+  return res.json();
+}
+
 async function loadOsm(opts, bbox) {
   const cacheDir = path.resolve('assets-src/osm');
   const cacheFile = path.join(cacheDir, `${opts.name}.overpass.json`);
@@ -202,33 +271,12 @@ async function loadOsm(opts, bbox) {
     if (!fs.existsSync(cacheFile)) throw new Error(`--offline: no cache at ${cacheFile}`);
     return JSON.parse(fs.readFileSync(cacheFile, 'utf8'));
   }
-  console.log(`Downloading OSM data from Overpass for ${opts.size} m around ${opts.center.join(', ')} ...`);
   let json = null;
-  let lastError = '';
-  let wait = 5;
-  for (let attempt = 0; attempt < 6 && !json; attempt++) {
-    const url = OVERPASS_URLS[attempt % OVERPASS_URLS.length];
-    try {
-      const res = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'User-Agent': 'uthao-osm-import/1.0' },
-        body: new URLSearchParams({ data: overpassQuery(bbox) }),
-      });
-      if (res.ok) {
-        json = await res.json();
-        break;
-      }
-      lastError = `${new URL(url).host} answered ${res.status} ${res.statusText}`;
-      if (res.status !== 429 && res.status < 500) throw new Error(`${lastError}: ${(await res.text()).slice(0, 300)}`);
-    } catch (err) {
-      if (String(err).includes('answered 4')) throw err;
-      lastError = `${new URL(url).host}: ${err instanceof Error ? err.message : err}`;
-    }
-    console.log(`${lastError}. Retrying in ${wait} s ...`);
-    await new Promise((r) => setTimeout(r, wait * 1000));
-    wait *= 2;
+  if (opts.source === 'overpass' || opts.source === 'auto') {
+    json = await fetchOverpass(opts, bbox);
+    if (!json && opts.source === 'overpass') throw new Error('Overpass is unavailable. Try --source osmapi.');
   }
-  if (!json) throw new Error(`Overpass is unavailable (${lastError}). Try again later.`);
+  if (!json) json = await fetchOsmApi(bbox);
   fs.mkdirSync(cacheDir, { recursive: true });
   fs.writeFileSync(cacheFile, JSON.stringify(json));
   console.log(`Cached raw response at ${path.relative(process.cwd(), cacheFile)}`);
