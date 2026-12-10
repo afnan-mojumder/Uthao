@@ -105,7 +105,27 @@ describe("accident encounters", () => {
       true,
     );
     expect(lines).toContain("toast.accident.medicalAuto");
+    expect(lines).not.toContain("toast.accident.tripCosts");
+    expect(gm.story.branchFlags["accident"]).toBe(false);
     expect(session.ride.getActiveRequest()).toBeNull();
+  });
+
+  it("minor crash suppressed by 60-min cooldown clears branchFlags['accident'] to false", () => {
+    const { gm } = makeSession();
+    gm.bus.emit("bike/collision", crash(false, 32));
+    const first = gm.eventDirector.activeEncounter!;
+    gm.dispatch({
+      type: "chooseEncounterOption",
+      instanceId: first.id,
+      choiceId: "check_self_continue",
+    });
+    expect(gm.story.branchFlags["accident"]).toBe(false);
+
+    // Second minor crash within 60-min cooldown is suppressed
+    gm.clock.minutes += 5;
+    gm.bus.emit("bike/collision", crash(false, 32));
+    expect(gm.eventDirector.activeEncounter).toBeNull();
+    expect(gm.story.branchFlags["accident"]).toBe(false);
   });
 
   it("resolving enc_accident_solo resumes the trip (minor) or cancels it (serious)", () => {

@@ -62,3 +62,6 @@ Please have a native speaker review the following files for natural colloquial D
 
 ## T12.3 World map Bangla needs native review
 - [ ] @afnan: T12.3 new/updated Bangla strings in `data/dialogue/bn/ui.json` (`map.prototype_label` `"প্রোটোটাইপ মানচিত্র"`, `map.poi_shops` `"দোকান ও বাজার"`). Native review needed.
+
+## T9.38 Police repeat & flee risk Bangla needs native review
+- [ ] @afnan: T9.38 new/reworded Bangla strings in `data/dialogue/bn/encounters.json`: `encounter.police_stop.risk.flee` (added `৬০০ টাকা জরিমানা`), `encounter.police_stop.risk.explain` (added `বারবার অপরাধে ৬০০ টাকা`), `encounter.police_stop.outcome.bribe_rejected_repeat`, `encounter.police_stop.outcome.bribe_lenient_rejected_repeat`, `encounter.police_stop.outcome.explain_by_the_book_repeat`, `encounter.police_stop.outcome.explain_lenient_repeat`, `encounter.police_stop.outcome.explain_opportunist_repeat`. Native review needed.

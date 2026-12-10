@@ -242,6 +242,14 @@ export function evaluateCondition(
     return false;
   }
 
+  if (cond.bikeConditionGt !== undefined && ctx.bikeCondition <= cond.bikeConditionGt) {
+    return false;
+  }
+
+  if (cond.bikeConditionLt !== undefined && ctx.bikeCondition >= cond.bikeConditionLt) {
+    return false;
+  }
+
   if (
     cond.notSafeCh1Alley &&
     ctx.segment &&

@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import crimeEncounters from '../../../data/encounters/crime.json';
 import mirparaData from '../../../data/districts/mirpara.json';
@@ -11,6 +11,7 @@ import {
   getTimeMultiplier,
 } from '../../../src/sim/events/flee';
 import { evaluateCondition } from '../../../src/sim/events/conditions';
+import { applyEffects, type EffectContext } from '../../../src/sim/events/effects';
 import { EventDirector } from '../../../src/sim/events/EventDirector';
 import { GameManager } from '../../../src/sim/GameManager';
 import { EventBus, type GameEvents } from '../../../src/core/events';
@@ -663,5 +664,166 @@ describe('Crime and Suspicious-Pickup System (T4.6)', () => {
       hasEscapePath: true, witnesses: 0, passenger: { id: 'p', trust: 20, mood: 0.5 },
     } as never);
     expect(lonely!.choices.map((c) => c.id)).not.toContain('call_help');
+  });
+
+  it('try_flee on enc_dark_alley_blockage has no dead zone at bikeCondition = 50, 50.005, or 50.01', () => {
+    const runCond = (bikeCondition: number) => {
+      let escaped = 0;
+      const total = 200;
+      for (let seed = 1; seed <= total; seed++) {
+        const gm = new GameManager({
+          seed,
+          mode: 'career',
+          data: { encounters: crimeEncounters } as never,
+        });
+        gm.economyManager.cash = 500;
+        gm.economy.cash = 500;
+        gm.economyManager.motorcycleCondition = bikeCondition;
+        gm.economy.motorcycleCondition = bikeCondition;
+        const resolvedLines: Array<string | undefined> = [];
+        gm.bus.on('encounter/resolved', (ev) => resolvedLines.push(ev.outcomeLineKey));
+        const inst = gm.eventDirector.forceStart('enc_dark_alley_blockage', gm.bus, {
+          phase: 'onTrip',
+          minute: 22 * 60,
+          day: 5,
+          weather: 'clear',
+          chapter: 3,
+          flags: {},
+          relationships: {},
+          cash: 500,
+          speedKmh: 20,
+          bikeCondition,
+          hasEscapePath: true,
+          witnesses: 0,
+        } as never);
+        expect(inst).not.toBeNull();
+        gm.dispatch({
+          type: 'chooseEncounterOption',
+          instanceId: inst!.id,
+          choiceId: 'try_flee',
+        });
+        // Every roll must resolve to either escaped or robbed (never a silent no-op).
+        expect(resolvedLines[0]).toMatch(/^encounter\.crime\.outcome\.flee_(escaped|caught)$/);
+        expect(
+          Boolean(gm.story.branchFlags['escapedRobbery']) ||
+            Boolean(gm.story.branchFlags['robbed'])
+        ).toBe(true);
+        if (gm.story.branchFlags['escapedRobbery']) escaped++;
+      }
+      return escaped / total;
+    };
+
+    const at50 = runCond(50);
+    const at50_005 = runCond(50.005);
+    const at50_01 = runCond(50.01);
+
+    // 50 is worn (<= 50 -> ~40% escape); 50.005 and 50.01 are good (> 50 -> ~80% escape)
+    expect(at50).toBeGreaterThan(0.28);
+    expect(at50).toBeLessThan(0.52);
+    expect(at50_005).toBeGreaterThan(0.68);
+    expect(at50_005).toBeLessThan(0.92);
+    expect(at50_01).toBeGreaterThan(0.68);
+    expect(at50_01).toBeLessThan(0.92);
+  });
+
+  it('enc_robbery_attempt try_flee gates odds by bikeCondition (80% above 50, 40% at or below 50)', () => {
+    const rate = (bikeCondition: number) => {
+      let escaped = 0;
+      const total = 200;
+      for (let seed = 1; seed <= total; seed++) {
+        const gm = new GameManager({
+          seed,
+          mode: 'career',
+          data: { encounters: crimeEncounters } as never,
+        });
+        gm.economyManager.cash = 500;
+        gm.economy.cash = 500;
+        gm.economyManager.motorcycleCondition = bikeCondition;
+        gm.economy.motorcycleCondition = bikeCondition;
+        const inst = gm.eventDirector.forceStart('enc_robbery_attempt', gm.bus, {
+          phase: 'roaming',
+          minute: 23 * 60,
+          day: 5,
+          weather: 'clear',
+          chapter: 3,
+          flags: {},
+          relationships: {},
+          cash: 500,
+          speedKmh: 20,
+          bikeCondition,
+          hasEscapePath: true,
+          witnesses: 0,
+        } as never);
+        expect(inst).not.toBeNull();
+        gm.dispatch({
+          type: 'chooseEncounterOption',
+          instanceId: inst!.id,
+          choiceId: 'try_flee',
+        });
+        if (gm.story.branchFlags['escapedRobbery']) escaped++;
+      }
+      return escaped / total;
+    };
+
+    const good = rate(80);
+    const worn = rate(30);
+    expect(good).toBeGreaterThan(0.68);
+    expect(good).toBeLessThan(0.92);
+    expect(worn).toBeGreaterThan(0.28);
+    expect(worn).toBeLessThan(0.52);
+  });
+
+  it('applyEffects warns and falls back instead of silently no-oping when an outcome table has a predicate gap', () => {
+    const gm = new GameManager({ seed: 7, mode: 'career', data: {} });
+    const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    try {
+      const ctx: EffectContext = {
+        gameManager: gm,
+        economyManager: gm.economyManager,
+        eventBus: gm.bus,
+        encounterContext: {
+          phase: 'onTrip',
+          minute: 600,
+          day: 1,
+          weather: 'clear',
+          chapter: 1,
+          flags: {},
+          relationships: {},
+          cash: 500,
+          speedKmh: 0,
+          bikeCondition: 50.005,
+        },
+      };
+      applyEffects(
+        [
+          {
+            type: 'outcome',
+            table: [
+              {
+                weight: 100,
+                requires: { bikeConditionMin: 50.01 },
+                lineKey: 'encounter.crime.outcome.flee_escaped',
+                effects: [{ type: 'flag', key: 'escapedRobbery', value: true }],
+              },
+              {
+                weight: 100,
+                requires: { bikeConditionMax: 50 },
+                lineKey: 'encounter.crime.outcome.flee_caught',
+                effects: [{ type: 'flag', key: 'robbed', value: true }],
+              },
+            ],
+          },
+        ],
+        ctx
+      );
+      expect(warnSpy).toHaveBeenCalled();
+      expect(ctx.outcomeLineKey).toBeDefined();
+      expect(
+        Boolean(gm.story.branchFlags['escapedRobbery']) ||
+          Boolean(gm.story.branchFlags['robbed'])
+      ).toBe(true);
+    } finally {
+      warnSpy.mockRestore();
+    }
   });
 });

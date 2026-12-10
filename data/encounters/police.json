@@ -50,7 +50,6 @@
         "id": "accept_warning",
         "labelKey": "encounter.police_stop.choice.accept_warning",
         "kind": "official",
-        "costHint": 400,
         "riskKey": "encounter.police_stop.risk.warning",
         "requires": { "notFlags": { "policeRepeat": true } },
         "effects": [
@@ -101,6 +100,7 @@
             "table": [
               {
                 "weight": 55,
+                "requires": { "notFlags": { "policeRepeat": true } },
                 "lineKey": "encounter.police_stop.outcome.explain_by_the_book",
                 "effects": [
                   { "type": "money", "amount": -200, "kind": "fine" },
@@ -112,6 +112,7 @@
               },
               {
                 "weight": 30,
+                "requires": { "notFlags": { "policeRepeat": true } },
                 "lineKey": "encounter.police_stop.outcome.explain_lenient",
                 "effects": [
                   { "type": "time", "min": 5 },
@@ -123,10 +124,50 @@
               },
               {
                 "weight": 15,
+                "requires": { "notFlags": { "policeRepeat": true } },
                 "lineKey": "encounter.police_stop.outcome.explain_opportunist",
                 "effects": [
                   { "type": "money", "amount": -400, "kind": "fine" },
                   { "type": "time", "min": 10 },
+                  { "type": "flag", "key": "contestedPoliceStop", "value": true },
+                  { "type": "flag", "key": "policeViolation", "value": false },
+                  { "type": "startMission", "missionId": "side_police_clearance" }
+                ]
+              },
+              {
+                "weight": 55,
+                "requires": { "flags": { "policeRepeat": true } },
+                "lineKey": "encounter.police_stop.outcome.explain_by_the_book_repeat",
+                "effects": [
+                  { "type": "money", "amount": -600, "kind": "fine" },
+                  { "type": "time", "min": 10 },
+                  { "type": "meter", "meter": "safetyRecord", "delta": -4, "reasonKey": "karma.police_fine_repeat" },
+                  { "type": "flag", "key": "contestedPoliceStop", "value": true },
+                  { "type": "flag", "key": "policeViolation", "value": false },
+                  { "type": "startMission", "missionId": "side_police_clearance" }
+                ]
+              },
+              {
+                "weight": 30,
+                "requires": { "flags": { "policeRepeat": true } },
+                "lineKey": "encounter.police_stop.outcome.explain_lenient_repeat",
+                "effects": [
+                  { "type": "money", "amount": -400, "kind": "fine" },
+                  { "type": "time", "min": 8 },
+                  { "type": "meter", "meter": "safetyRecord", "delta": -2, "reasonKey": "karma.police_fine_repeat" },
+                  { "type": "flag", "key": "contestedPoliceStop", "value": true },
+                  { "type": "flag", "key": "policeViolation", "value": false },
+                  { "type": "startMission", "missionId": "side_police_clearance" }
+                ]
+              },
+              {
+                "weight": 15,
+                "requires": { "flags": { "policeRepeat": true } },
+                "lineKey": "encounter.police_stop.outcome.explain_opportunist_repeat",
+                "effects": [
+                  { "type": "money", "amount": -600, "kind": "fine" },
+                  { "type": "time", "min": 12 },
+                  { "type": "meter", "meter": "safetyRecord", "delta": -5, "reasonKey": "karma.police_fine_repeat" },
                   { "type": "flag", "key": "contestedPoliceStop", "value": true },
                   { "type": "flag", "key": "policeViolation", "value": false },
                   { "type": "startMission", "missionId": "side_police_clearance" }
@@ -151,6 +192,7 @@
             "table": [
               {
                 "weight": 55,
+                "requires": { "notFlags": { "policeRepeat": true } },
                 "lineKey": "encounter.police_stop.outcome.bribe_rejected",
                 "effects": [
                   { "type": "money", "amount": -400, "kind": "fine" },
@@ -164,6 +206,7 @@
               },
               {
                 "weight": 30,
+                "requires": { "notFlags": { "policeRepeat": true } },
                 "lineKey": "encounter.police_stop.outcome.bribe_lenient_rejected",
                 "effects": [
                   { "type": "money", "amount": -200, "kind": "fine" },
@@ -171,6 +214,36 @@
                   { "type": "meter", "meter": "publicReputation", "delta": -3, "reasonKey": "karma.bribe_rejected" },
                   { "type": "meter", "meter": "riderIntegrity", "delta": -4, "reasonKey": "karma.bribe_rejected" },
                   { "type": "meter", "meter": "evidenceExposure", "delta": 6, "reasonKey": "karma.bribe_rejected" },
+                  { "type": "flag", "key": "bribeRejected", "value": true },
+                  { "type": "flag", "key": "policeViolation", "value": false }
+                ]
+              },
+              {
+                "weight": 55,
+                "requires": { "flags": { "policeRepeat": true } },
+                "lineKey": "encounter.police_stop.outcome.bribe_rejected_repeat",
+                "effects": [
+                  { "type": "money", "amount": -600, "kind": "fine" },
+                  { "type": "time", "min": 10 },
+                  { "type": "meter", "meter": "publicReputation", "delta": -6, "reasonKey": "karma.bribe_rejected" },
+                  { "type": "meter", "meter": "riderIntegrity", "delta": -5, "reasonKey": "karma.bribe_rejected" },
+                  { "type": "meter", "meter": "evidenceExposure", "delta": 12, "reasonKey": "karma.bribe_rejected" },
+                  { "type": "meter", "meter": "safetyRecord", "delta": -6, "reasonKey": "karma.police_fine_repeat" },
+                  { "type": "flag", "key": "bribeRejected", "value": true },
+                  { "type": "flag", "key": "policeViolation", "value": false }
+                ]
+              },
+              {
+                "weight": 30,
+                "requires": { "flags": { "policeRepeat": true } },
+                "lineKey": "encounter.police_stop.outcome.bribe_lenient_rejected_repeat",
+                "effects": [
+                  { "type": "money", "amount": -600, "kind": "fine" },
+                  { "type": "time", "min": 8 },
+                  { "type": "meter", "meter": "publicReputation", "delta": -3, "reasonKey": "karma.bribe_rejected" },
+                  { "type": "meter", "meter": "riderIntegrity", "delta": -4, "reasonKey": "karma.bribe_rejected" },
+                  { "type": "meter", "meter": "evidenceExposure", "delta": 6, "reasonKey": "karma.bribe_rejected" },
+                  { "type": "meter", "meter": "safetyRecord", "delta": -6, "reasonKey": "karma.police_fine_repeat" },
                   { "type": "flag", "key": "bribeRejected", "value": true },
                   { "type": "flag", "key": "policeViolation", "value": false }
                 ]

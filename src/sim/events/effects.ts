@@ -348,7 +348,26 @@ export function applyEffect(effect: Effect, ctx: EffectContext): void {
           totalWeight += entry.weight;
         }
       }
-      if (eligible.length === 0 || totalWeight <= 0) break;
+      if (eligible.length === 0 || totalWeight <= 0) {
+        if (effect.table.length === 0) break;
+        // eslint-disable-next-line no-console
+        console.warn(
+          '[effects] outcome table had no eligible entries for current context; falling back to unfiltered table'
+        );
+        for (let i = 0; i < effect.table.length; i++) {
+          const entry = effect.table[i]!;
+          if (entry.weight > 0) {
+            eligible.push(entry);
+            totalWeight += entry.weight;
+          }
+        }
+        if (eligible.length === 0 || totalWeight <= 0) {
+          const fallback = effect.table[0]!;
+          ctx.outcomeLineKey = fallback.lineKey;
+          applyEffects(fallback.effects, ctx);
+          break;
+        }
+      }
 
       const rng = ctx.rng ?? ctx.gameManager.rng;
       const roll = rng.next() * totalWeight;

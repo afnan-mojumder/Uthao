@@ -26,6 +26,7 @@ import {
   onEndShiftEarlyCallback,
   onAcceptDeliveryCallback,
   deliveryNoticeSignal,
+  missionFailedNoticeSignal,
   endShiftBlockedKeySignal,
   garageSignal,
   screenSignal,
@@ -102,6 +103,15 @@ import {
   startGamepadNav,
   uiModalOpen,
 } from './gamepadNav';
+
+function formatNoticeVars(
+  vars?: Record<string, string | number>
+): Record<string, string> | undefined {
+  if (!vars) return undefined;
+  return Object.fromEntries(
+    Object.entries(vars).map(([k, v]) => [k, typeof v === 'number' ? localDigits(v) : v])
+  );
+}
 
 export function App(): JSX.Element {
   const [showSettings, setShowSettingsState] = useState(false);
@@ -366,14 +376,33 @@ export function App(): JSX.Element {
         >
           {t(
             deliveryNoticeSignal.value.messageKey,
-            deliveryNoticeSignal.value.vars
-              ? Object.fromEntries(
-                  Object.entries(deliveryNoticeSignal.value.vars).map(([k, v]) => [
-                    k,
-                    typeof v === 'number' ? localDigits(v) : v,
-                  ])
-                )
-              : undefined
+            formatNoticeVars(deliveryNoticeSignal.value.vars)
+          )}
+        </div>
+      )}
+
+      {missionFailedNoticeSignal.value.messageKey !== null && (
+        <div
+          data-testid="mission-failed-notice-banner"
+          role="status"
+          style={{
+            position: 'absolute',
+            top: '39%',
+            left: '50%',
+            transform: 'translateX(-50%)',
+            pointerEvents: 'none',
+            zIndex: Z_LAYER.TOAST,
+            padding: '8px 16px',
+            borderRadius: '10px',
+            background: 'rgba(15, 23, 42, 0.92)',
+            border: '1px solid rgba(248, 113, 113, 0.45)',
+            color: '#fecaca',
+            fontWeight: 700,
+          }}
+        >
+          {t(
+            missionFailedNoticeSignal.value.messageKey,
+            formatNoticeVars(missionFailedNoticeSignal.value.vars)
           )}
         </div>
       )}

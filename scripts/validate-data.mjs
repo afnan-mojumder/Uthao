@@ -701,6 +701,63 @@ if (fs.existsSync(encountersDir)) {
               process.exit(1);
             }
           }
+          const checkOutcomeCoverage = (table, encId, choiceId) => {
+            if (!Array.isArray(table) || table.length === 0) return;
+            const flagKeys = new Set();
+            const thresholds = new Set([0, 50, 100]);
+            for (const entry of table) {
+              const req = entry.requires;
+              if (!req) continue;
+              for (const k of Object.keys(req.flags ?? {})) flagKeys.add(k);
+              for (const k of Object.keys(req.notFlags ?? {})) flagKeys.add(k);
+              for (const field of ['bikeConditionMin', 'bikeConditionMax', 'bikeConditionGt', 'bikeConditionLt']) {
+                if (typeof req[field] === 'number') {
+                  const t = req[field];
+                  thresholds.add(Math.max(0, t - 0.005));
+                  thresholds.add(t);
+                  thresholds.add(Math.min(100, t + 0.005));
+                }
+              }
+            }
+            const sortedThresh = [...thresholds].sort((a, b) => a - b);
+            const condSamples = [...sortedThresh];
+            for (let i = 0; i + 1 < sortedThresh.length; i++) {
+              condSamples.push((sortedThresh[i] + sortedThresh[i + 1]) / 2);
+            }
+            const flagList = [...flagKeys];
+            const flagCombos = 1 << flagList.length;
+            const matchesReq = (req, bikeCondition, flagsObj) => {
+              if (!req) return true;
+              if (req.bikeConditionMax !== undefined && bikeCondition > req.bikeConditionMax) return false;
+              if (req.bikeConditionMin !== undefined && bikeCondition < req.bikeConditionMin) return false;
+              if (req.bikeConditionGt !== undefined && bikeCondition <= req.bikeConditionGt) return false;
+              if (req.bikeConditionLt !== undefined && bikeCondition >= req.bikeConditionLt) return false;
+              for (const [k, v] of Object.entries(req.flags ?? {})) {
+                if (flagsObj[k] !== v) return false;
+              }
+              for (const [k, expectedAbsent] of Object.entries(req.notFlags ?? {})) {
+                if (expectedAbsent ? Boolean(flagsObj[k]) : flagsObj[k] === false) return false;
+              }
+              return true;
+            };
+            for (let mask = 0; mask < flagCombos; mask++) {
+              const flagsObj = {};
+              for (let b = 0; b < flagList.length; b++) {
+                flagsObj[flagList[b]] = Boolean(mask & (1 << b));
+              }
+              for (const bc of condSamples) {
+                const eligibleWeight = table
+                  .filter((e) => e.weight > 0 && matchesReq(e.requires, bc, flagsObj))
+                  .reduce((s, e) => s + e.weight, 0);
+                if (eligibleWeight <= 0) {
+                  console.error(
+                    `Encounter ${encId} choice ${choiceId}: outcome table has predicate gap at bikeCondition=${bc}, flags=${JSON.stringify(flagsObj)}`
+                  );
+                  process.exit(1);
+                }
+              }
+            }
+          };
           const checkEffectKeys = (effects, choiceId) => {
             for (const eff of effects ?? []) {
               if (eff.type === 'flag') {
@@ -708,6 +765,7 @@ if (fs.existsSync(encountersDir)) {
               } else if (eff.type === 'startMission') {
                 startMissionTargets.push({ encounterId: enc.id, choiceId, missionId: eff.missionId });
               } else if (eff.type === 'outcome') {
+                checkOutcomeCoverage(eff.table, enc.id, choiceId);
                 for (const entry of eff.table ?? []) {
                   if (typeof dicts.en[entry.lineKey] === 'undefined') {
                     console.error(`Encounter ${enc.id} choice ${choiceId}: outcome lineKey '${entry.lineKey}' missing in en dialogue`);

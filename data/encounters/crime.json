@@ -115,7 +115,7 @@
                   }
                 ],
                 "requires": {
-                  "bikeConditionMin": 50.01
+                  "bikeConditionGt": 50
                 }
               },
               {
@@ -137,7 +137,7 @@
                   }
                 ],
                 "requires": {
-                  "bikeConditionMin": 50.01
+                  "bikeConditionGt": 50
                 }
               },
               {
@@ -350,7 +350,7 @@
             "type": "outcome",
             "table": [
               {
-                "weight": 70,
+                "weight": 80,
                 "lineKey": "encounter.crime.outcome.flee_escaped",
                 "effects": [
                   {
@@ -362,10 +362,13 @@
                     "key": "escapedRobbery",
                     "value": true
                   }
-                ]
+                ],
+                "requires": {
+                  "bikeConditionGt": 50
+                }
               },
               {
-                "weight": 30,
+                "weight": 20,
                 "lineKey": "encounter.crime.outcome.flee_caught",
                 "effects": [
                   {
@@ -381,7 +384,50 @@
                     "key": "robbed",
                     "value": true
                   }
-                ]
+                ],
+                "requires": {
+                  "bikeConditionGt": 50
+                }
+              },
+              {
+                "weight": 40,
+                "lineKey": "encounter.crime.outcome.flee_escaped",
+                "effects": [
+                  {
+                    "type": "time",
+                    "min": 2
+                  },
+                  {
+                    "type": "flag",
+                    "key": "escapedRobbery",
+                    "value": true
+                  }
+                ],
+                "requires": {
+                  "bikeConditionMax": 50
+                }
+              },
+              {
+                "weight": 60,
+                "lineKey": "encounter.crime.outcome.flee_caught",
+                "effects": [
+                  {
+                    "type": "robbery"
+                  },
+                  {
+                    "type": "injury",
+                    "target": "bike",
+                    "severity": 8
+                  },
+                  {
+                    "type": "flag",
+                    "key": "robbed",
+                    "value": true
+                  }
+                ],
+                "requires": {
+                  "bikeConditionMax": 50
+                }
               }
             ]
           }

@@ -884,6 +884,7 @@ export function exitToTitle(): void {
   pausedSignal.value = false;
   impactSignal.value = { kind: null, seq: impactSignal.value.seq };
   deliveryNoticeSignal.value = { messageKey: null, vars: undefined, seq: deliveryNoticeSignal.value.seq };
+  missionFailedNoticeSignal.value = { messageKey: null, vars: undefined, seq: missionFailedNoticeSignal.value.seq };
   endShiftBlockedKeySignal.value = null;
   phoneSignal.value = {
     ...phoneSignal.value,
@@ -1172,12 +1173,19 @@ export const deliveryNoticeSignal = signal<DeliveryNoticeState>({
   seq: 0,
 });
 
+export const missionFailedNoticeSignal = signal<DeliveryNoticeState>({
+  messageKey: null,
+  vars: undefined,
+  seq: 0,
+});
+
 /** How long an impact banner stays up before it clears itself. */
 const IMPACT_BANNER_MS = 1200;
 const DELIVERY_NOTICE_MS = 2800;
 const ENCOUNTER_CUE_MS = 10000;
 let impactClearTimer: ReturnType<typeof setTimeout> | undefined;
 let deliveryNoticeClearTimer: ReturnType<typeof setTimeout> | undefined;
+let missionFailedNoticeClearTimer: ReturnType<typeof setTimeout> | undefined;
 let encounterCueClearTimer: ReturnType<typeof setTimeout> | undefined;
 
 const MISSION_FAILED_NOTICE_MS = 6000;
@@ -1236,9 +1244,20 @@ export function showMissionFailedNotice(ev: {
   reason: 'impossible' | 'deadline';
   objectiveDescKey: string;
 }): void {
-  showDeliveryNotice(`mission.failed_${ev.reason}`, {
-    mission: t(ev.titleKey),
-    objective: t(ev.objectiveDescKey),
+  missionFailedNoticeSignal.value = {
+    messageKey: `mission.failed_${ev.reason}`,
+    vars: {
+      mission: t(ev.titleKey),
+      objective: t(ev.objectiveDescKey),
+    },
+    seq: missionFailedNoticeSignal.value.seq + 1,
+  };
+  if (missionFailedNoticeClearTimer !== undefined) {
+    clearTimeout(missionFailedNoticeClearTimer);
+  }
+  missionFailedNoticeClearTimer = setTimeout(() => {
+    missionFailedNoticeSignal.value = { ...missionFailedNoticeSignal.value, messageKey: null };
+    missionFailedNoticeClearTimer = undefined;
   }, MISSION_FAILED_NOTICE_MS);
 }
 
@@ -1316,6 +1335,10 @@ function resetTransientUiState(): void {
     clearTimeout(deliveryNoticeClearTimer);
     deliveryNoticeClearTimer = undefined;
   }
+  if (missionFailedNoticeClearTimer !== undefined) {
+    clearTimeout(missionFailedNoticeClearTimer);
+    missionFailedNoticeClearTimer = undefined;
+  }
   noticeHeldUntil = 0;
   if (encounterCueClearTimer !== undefined) {
     clearTimeout(encounterCueClearTimer);
@@ -1326,6 +1349,7 @@ function resetTransientUiState(): void {
     phoneNoticeClearTimer = undefined;
   }
   deliveryNoticeSignal.value = { messageKey: null, vars: undefined, seq: deliveryNoticeSignal.value.seq };
+  missionFailedNoticeSignal.value = { messageKey: null, vars: undefined, seq: missionFailedNoticeSignal.value.seq };
   phoneSignal.value = { ...phoneSignal.value, noticeKey: null, noticeVars: null };
   encounterCueSignal.value = { cueKey: null, encounterId: undefined, seq: encounterCueSignal.value.seq };
   rideWaitSignal.value = null;
@@ -1839,6 +1863,16 @@ export function bindEventBusToStore(bus: EventBus<GameEvents>): () => void {
     karmaPanelSignal.value = false;
     uiSheetSignal.value = false;
     resetHudState();
+    noticeHeldUntil = 0;
+    if (missionFailedNoticeClearTimer !== undefined) {
+      clearTimeout(missionFailedNoticeClearTimer);
+      missionFailedNoticeClearTimer = undefined;
+    }
+    missionFailedNoticeSignal.value = {
+      messageKey: null,
+      vars: undefined,
+      seq: missionFailedNoticeSignal.value.seq,
+    };
     if (ev?.unsettledTripCancelled) {
       showDeliveryNotice('save.unsettled_trip_cancelled');
     }

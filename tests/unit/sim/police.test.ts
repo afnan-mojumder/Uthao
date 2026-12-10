@@ -390,6 +390,41 @@ describe('Police, Violations & Bribery (P4.5 / T10.3)', () => {
       // warnings are only offered for a first offence
       const warn = policeDefs[0]!.choices.find((c) => c.id === 'accept_warning')!;
       expect(warn.requires).toEqual({ notFlags: { policeRepeat: true } });
+      expect(warn.costHint).toBeUndefined();
+    });
+
+    it('rejected bribes and explain outcomes respect policeRepeat instead of bypassing the ৳600 repeat fine', () => {
+      // First offence: rejected bribes charge 400 (by_the_book) or 200 (lenient)
+      const firstOffenceRejections: number[] = [];
+      for (let seed = 1; seed <= 100; seed++) {
+        const res = run(seed, 'offer_bribe', { policeRepeat: false });
+        if (res.txs.some((t) => t.kind === 'fine')) {
+          firstOffenceRejections.push(Math.abs(res.txs[0]!.amount));
+        }
+      }
+      expect(firstOffenceRejections.length).toBeGreaterThan(0);
+      expect(firstOffenceRejections.every((a) => a === 200 || a === 400)).toBe(true);
+
+      // Repeat offence: every rejected bribe charges 600 (matching pay_fine_repeat)
+      const repeatRejections: number[] = [];
+      for (let seed = 1; seed <= 100; seed++) {
+        const res = run(seed, 'offer_bribe', { policeRepeat: true });
+        if (res.txs.some((t) => t.kind === 'fine')) {
+          repeatRejections.push(Math.abs(res.txs[0]!.amount));
+        }
+      }
+      expect(repeatRejections.length).toBeGreaterThan(0);
+      expect(repeatRejections.every((a) => a === 600)).toBe(true);
+
+      // Explain under policeRepeat never allows a 0 or 200 bypass
+      const repeatExplains: number[] = [];
+      for (let seed = 1; seed <= 100; seed++) {
+        const res = run(seed, 'explain', { policeRepeat: true });
+        const fineAmt = res.txs.filter((t) => t.kind === 'fine').reduce((s, t) => s + Math.abs(t.amount), 0);
+        repeatExplains.push(fineAmt);
+      }
+      expect(repeatExplains.every((a) => a >= 400)).toBe(true);
+      expect(repeatExplains.some((a) => a === 600)).toBe(true);
     });
   });
 

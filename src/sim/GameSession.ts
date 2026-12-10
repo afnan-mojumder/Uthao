@@ -197,6 +197,7 @@ export class GameSession {
   private followUpRoute: Route | null = null;
   private postDropoffUntilMin: number | null = null;
   private postDropoffDropNodeId: string | null = null;
+  private suppressAccidentTripCostsToast = false;
   private readonly kerbsScratch = { x: 0, z: 0, facingRad: 0 };
   private readonly stagePoseScratch = { x: 0, y: 0, z: 0, facingRad: 0 };
   private stagedEncounterKey = '';
@@ -510,7 +511,7 @@ export class GameSession {
       const accidentEnded =
         ev.reason === 'accident' ||
         (ev.reason.startsWith('Encounter') && this.gm.story.branchFlags['accident'] === true);
-      if (accidentEnded && medical + compensation > 0) {
+      if (accidentEnded && medical + compensation > 0 && !this.suppressAccidentTripCostsToast) {
         this.gm.bus.emit('ui/dialogue', {
           speakerKey: 'hud.objective',
           lineKey: 'toast.accident.tripCosts',
@@ -636,33 +637,43 @@ export class GameSession {
       this.bike.speed = 0;
       if (started) {
         this.ride.interrupt();
-      } else if (isSerious) {
-        const cashBefore = Math.max(0, this.gm.economyManager.cash);
-        this.gm.economyManager.post({
-          id: `tx_med_${report.id}`,
-          day: this.gm.clock.day,
-          minute: this.gm.clock.minutes,
-          kind: 'medical',
-          amount: -250,
-          requestId: this.ride.getActiveRequest()?.requestId,
-        });
-        const req = this.ride.getActiveRequest();
-        if (req) {
-          this.ride.cancel(req.requestId, 'system', 'accident');
+      } else {
+        if (!isAccidentEncounterId(this.gm.eventDirector.activeEncounter?.encounterId)) {
+          this.gm.story.branchFlags['accident'] = false;
         }
-        // Medical care is not optional, so the charge stands; say plainly how much of it became debt.
-        const debt = Math.max(0, 250 - cashBefore);
-        this.gm.bus.emit('ui/dialogue', {
-          speakerKey: 'hud.objective',
-          lineKey: debt > 0 ? 'toast.accident.medicalDebt' : 'toast.accident.medicalAuto',
-          params: debt > 0 ? { cash: cashBefore, debt } : undefined,
-          durationMs: 6000,
-        });
-      } else if (
-        this.ride.getTripState() === 'EmergencyInterrupted' &&
-        !isAccidentEncounterId(this.gm.eventDirector.activeEncounter?.encounterId)
-      ) {
-        this.ride.resumeTrip();
+        if (isSerious) {
+          const cashBefore = Math.max(0, this.gm.economyManager.cash);
+          this.gm.economyManager.post({
+            id: `tx_med_${report.id}`,
+            day: this.gm.clock.day,
+            minute: this.gm.clock.minutes,
+            kind: 'medical',
+            amount: -250,
+            requestId: this.ride.getActiveRequest()?.requestId,
+          });
+          const req = this.ride.getActiveRequest();
+          if (req) {
+            this.suppressAccidentTripCostsToast = true;
+            try {
+              this.ride.cancel(req.requestId, 'system', 'accident');
+            } finally {
+              this.suppressAccidentTripCostsToast = false;
+            }
+          }
+          // Medical care is not optional, so the charge stands; say plainly how much of it became debt.
+          const debt = Math.max(0, 250 - cashBefore);
+          this.gm.bus.emit('ui/dialogue', {
+            speakerKey: 'hud.objective',
+            lineKey: debt > 0 ? 'toast.accident.medicalDebt' : 'toast.accident.medicalAuto',
+            params: debt > 0 ? { cash: cashBefore, debt } : undefined,
+            durationMs: 6000,
+          });
+        } else if (
+          this.ride.getTripState() === 'EmergencyInterrupted' &&
+          !isAccidentEncounterId(this.gm.eventDirector.activeEncounter?.encounterId)
+        ) {
+          this.ride.resumeTrip();
+        }
       }
     });
 
