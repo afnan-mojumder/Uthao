@@ -47,7 +47,7 @@
       ]
     },
     {
-      "nodeId": "motinagar_osm_n4",
+      "nodeId": "motinagar_art_s_4",
       "x": 1100.3,
       "z": 1515.2,
       "kind": "junction",
@@ -1974,7 +1974,7 @@
     {
       "segmentId": "S_motinagar_osm_4",
       "startNodeId": "motinagar_osm_n3",
-      "endNodeId": "motinagar_osm_n4",
+      "endNodeId": "motinagar_art_s_4",
       "width": 12,
       "surfaceCondition": 0.95,
       "trafficDensity": 0.75,
@@ -1998,7 +1998,7 @@
     },
     {
       "segmentId": "S_motinagar_osm_5",
-      "startNodeId": "motinagar_osm_n4",
+      "startNodeId": "motinagar_art_s_4",
       "endNodeId": "motinagar_osm_n5",
       "width": 12,
       "surfaceCondition": 0.95,
@@ -3223,7 +3223,7 @@
     },
     {
       "segmentId": "S_motinagar_osm_54",
-      "startNodeId": "motinagar_osm_n4",
+      "startNodeId": "motinagar_art_s_4",
       "endNodeId": "motinagar_osm_n56",
       "width": 11,
       "surfaceCondition": 0.9,
@@ -5973,7 +5973,7 @@
     },
     {
       "segmentId": "S_motinagar_osm_164",
-      "startNodeId": "motinagar_osm_n4",
+      "startNodeId": "motinagar_art_s_4",
       "endNodeId": "motinagar_osm_n137",
       "width": 12,
       "surfaceCondition": 0.95,

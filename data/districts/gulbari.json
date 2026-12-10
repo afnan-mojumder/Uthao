@@ -456,7 +456,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n44",
+      "nodeId": "gulbari_art_n_3",
       "x": 1523.4,
       "z": 873.9,
       "kind": "junction",
@@ -1998,7 +1998,7 @@
     {
       "segmentId": "S_gulbari_osm_35",
       "startNodeId": "gulbari_osm_n43",
-      "endNodeId": "gulbari_osm_n44",
+      "endNodeId": "gulbari_art_n_3",
       "width": 7,
       "surfaceCondition": 0.85,
       "trafficDensity": 0.3,
@@ -2022,7 +2022,7 @@
     },
     {
       "segmentId": "S_gulbari_osm_36",
-      "startNodeId": "gulbari_osm_n44",
+      "startNodeId": "gulbari_art_n_3",
       "endNodeId": "gulbari_osm_n45",
       "width": 7,
       "surfaceCondition": 0.85,

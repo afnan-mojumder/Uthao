@@ -5538,30 +5538,12 @@
       "zone": "residential"
     },
     {
-      "lotId": "lot_fulgate_osm_453",
-      "x": 941.9,
-      "z": 530.3,
-      "width": 10,
-      "depth": 10,
-      "facingHeading": -2.865,
-      "zone": "residential"
-    },
-    {
       "lotId": "lot_fulgate_osm_454",
       "x": 938.3,
       "z": 515.9,
       "width": 13.7,
       "depth": 10.2,
       "facingHeading": -2.98,
-      "zone": "residential"
-    },
-    {
-      "lotId": "lot_fulgate_osm_455",
-      "x": 968.8,
-      "z": 516.1,
-      "width": 10,
-      "depth": 10,
-      "facingHeading": 0,
       "zone": "residential"
     },
     {

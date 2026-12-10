@@ -8127,15 +8127,6 @@
       "zone": "residential"
     },
     {
-      "lotId": "lot_mohakhal_osm_12",
-      "x": 967.2,
-      "z": 1131.6,
-      "width": 10.4,
-      "depth": 10,
-      "facingHeading": 2.301,
-      "zone": "residential"
-    },
-    {
       "lotId": "lot_mohakhal_osm_13",
       "x": 983.4,
       "z": 1135.1,
@@ -9339,15 +9330,6 @@
       "width": 10.6,
       "depth": 10,
       "facingHeading": 1.727,
-      "zone": "residential"
-    },
-    {
-      "lotId": "lot_mohakhal_osm_150",
-      "x": 791.7,
-      "z": 1186.9,
-      "width": 16.3,
-      "depth": 10,
-      "facingHeading": 3.013,
       "zone": "residential"
     },
     {

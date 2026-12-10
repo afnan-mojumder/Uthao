@@ -198,7 +198,8 @@
       "kind": "junction",
       "tags": [
         "osm",
-        "osm:node/4206195377"
+        "osm:node/4206195377",
+        "crossing"
       ]
     },
     {
@@ -3293,7 +3294,8 @@
       "tags": [
         "osm",
         "highway:residential",
-        "osm:way/24403096"
+        "osm:way/24403096",
+        "uturn"
       ]
     },
     {
@@ -3318,7 +3320,8 @@
       "tags": [
         "osm",
         "highway:residential",
-        "osm:way/24403096"
+        "osm:way/24403096",
+        "uturn"
       ]
     },
     {
@@ -3343,7 +3346,8 @@
       "tags": [
         "osm",
         "highway:residential",
-        "osm:way/24403096"
+        "osm:way/24403096",
+        "uturn"
       ]
     },
     {
@@ -7227,7 +7231,8 @@
       "tags": [
         "osm",
         "highway:residential",
-        "osm:way/374515250"
+        "osm:way/374515250",
+        "uturn"
       ]
     },
     {
@@ -13833,15 +13838,6 @@
       "width": 10.7,
       "depth": 10,
       "facingHeading": 1.816,
-      "zone": "residential"
-    },
-    {
-      "lotId": "lot_mirpara_osm_331",
-      "x": 293.7,
-      "z": 550.2,
-      "width": 10,
-      "depth": 10,
-      "facingHeading": -1.264,
       "zone": "residential"
     },
     {

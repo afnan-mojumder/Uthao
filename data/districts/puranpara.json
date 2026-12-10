@@ -472,7 +472,7 @@
       ]
     },
     {
-      "nodeId": "puranpara_osm_n44",
+      "nodeId": "puranpara_art_0",
       "x": 112.2,
       "z": 1531.9,
       "kind": "junction",
@@ -4994,7 +4994,7 @@
     {
       "segmentId": "S_puranpara_osm_35",
       "startNodeId": "puranpara_osm_n43",
-      "endNodeId": "puranpara_osm_n44",
+      "endNodeId": "puranpara_art_0",
       "width": 3.5,
       "surfaceCondition": 0.7,
       "trafficDensity": 0.1,
@@ -5018,7 +5018,7 @@
     },
     {
       "segmentId": "S_puranpara_osm_36",
-      "startNodeId": "puranpara_osm_n44",
+      "startNodeId": "puranpara_art_0",
       "endNodeId": "puranpara_osm_n45",
       "width": 3.5,
       "surfaceCondition": 0.7,
@@ -14254,7 +14254,7 @@
     },
     {
       "segmentId": "S_puranpara_osm_405",
-      "startNodeId": "puranpara_osm_n44",
+      "startNodeId": "puranpara_art_0",
       "endNodeId": "puranpara_osm_n383",
       "width": 3.5,
       "surfaceCondition": 0.7,
@@ -16586,15 +16586,6 @@
       "width": 10,
       "depth": 10,
       "facingHeading": 1.457,
-      "zone": "residential"
-    },
-    {
-      "lotId": "lot_puranpara_osm_172",
-      "x": 592.2,
-      "z": 1381.6,
-      "width": 10,
-      "depth": 10,
-      "facingHeading": 0.856,
       "zone": "residential"
     },
     {
