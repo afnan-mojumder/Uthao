@@ -1,5 +1,4 @@
 import { test, expect } from '@playwright/test';
-import path from 'node:path';
 
 test.describe('TerraPrinter Backdrop FPS check @dev-only', () => {
   for (const quality of ['low', 'medium'] as const) {
@@ -22,18 +21,33 @@ test.describe('TerraPrinter Backdrop FPS check @dev-only', () => {
         expect(backdrop?.triangles).toBeGreaterThan(5000);
 
         if (testInfo.project.name === 'desktop-chrome') {
-          // Teleport to northernmost road node of Mirpara looking outward (-Z) to capture the skyline
+          // Teleport to northernmost road node of Mirpara and wait ~2s for city streaming
           await page.evaluate(() => {
             const api = window.__uthao;
             if (!api) return;
             api.autopilot(false);
             api.teleport('res_n1_2');
           });
-          await page.waitForTimeout(800);
-          const outShot = path.resolve(
-            'C:/Users/ASUS BANGLADESH/.gemini/antigravity/brain/b341159a-1e07-46b9-84e5-bf55ff46dd46/skyline_north_mirpara.png'
-          );
-          await page.screenshot({ path: outShot });
+          await page.waitForTimeout(2000);
+          await page.screenshot({ path: testInfo.outputPath('skyline_north_mirpara.png') });
+
+          // Also capture a skyline-only screenshot with the city layer hidden
+          await page.evaluate(() => {
+            const cb = window.__uthao?.renderer?.cityBuilder;
+            if (cb) {
+              cb.lodManager.root.visible = false;
+              cb.roadGroup.visible = false;
+            }
+          });
+          await page.waitForTimeout(250);
+          await page.screenshot({ path: testInfo.outputPath('skyline_north_mirpara_backdrop_only.png') });
+          await page.evaluate(() => {
+            const cb = window.__uthao?.renderer?.cityBuilder;
+            if (cb) {
+              cb.lodManager.root.visible = true;
+              cb.roadGroup.visible = true;
+            }
+          });
         }
       }
 

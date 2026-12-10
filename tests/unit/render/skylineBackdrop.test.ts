@@ -60,9 +60,13 @@ describe('TerraPrinter Skyline Backdrop (CityBuilder)', () => {
     const margin = 12;
 
     let remainingTris = 0;
+    const buildingYs: number[] = [];
+    const waterYs: number[] = [];
+
     for (const node of doc.getRoot().listNodes()) {
       const mesh = node.getMesh();
       if (!mesh) continue;
+      const isWater = node.getName().toLowerCase().includes('water');
       const t = node.getTranslation();
       const r = node.getRotation();
       const s = node.getScale();
@@ -93,6 +97,12 @@ describe('TerraPrinter Skyline Backdrop (CityBuilder)', () => {
         const tris = Math.floor(outPos.count / 3);
         remainingTris += tris;
 
+        for (let i = 0; i < outPos.count; i++) {
+          const y = outPos.getY(i);
+          if (isWater) waterYs.push(y);
+          else buildingYs.push(y);
+        }
+
         for (let i = 0; i < tris; i++) {
           const cx = (outPos.getX(i * 3) + outPos.getX(i * 3 + 1) + outPos.getX(i * 3 + 2)) / 3;
           const cz = (outPos.getZ(i * 3) + outPos.getZ(i * 3 + 1) + outPos.getZ(i * 3 + 2)) / 3;
@@ -109,6 +119,13 @@ describe('TerraPrinter Skyline Backdrop (CityBuilder)', () => {
     }
 
     expect(remainingTris).toBeGreaterThan(5000);
+
+    buildingYs.sort((a, b) => a - b);
+    const p5BuildingY = buildingYs[Math.floor(0.05 * (buildingYs.length - 1))] ?? 999;
+    expect(p5BuildingY).toBeLessThan(2);
+
+    const maxWaterY = waterYs.length > 0 ? Math.max(...waterYs) : 0;
+    expect(maxWaterY).toBeLessThan(1);
   });
 
   it('adds zero physics colliders and supports low-quality visibility toggling', () => {
