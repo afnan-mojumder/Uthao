@@ -304,16 +304,21 @@ async function main() {
     );
   }
 
-  // Step 3: Keep only Buildings and Water, drop flat Terrain / base plate & other layers
+  // Step 3: Keep only Buildings and Water, drop flat Terrain / base plate & other layers.
+  // Use Terrain's top surface (maxY) as groundY = 0 so building bases sit at y = 0 and water sits at y = 0.2.
   const keepNames = new Set(['Buildings', 'Water']);
+  const terrainNode = root.listNodes().find((n) => n.getName() === 'Terrain');
   const waterNode = root.listNodes().find((n) => n.getName() === 'Water');
   const buildingsNode = root.listNodes().find((n) => n.getName() === 'Buildings');
-  let baseY = 0;
-  if (waterNode?.getMesh()) {
-    baseY = waterNode.getMesh().listPrimitives()[0].getAttribute('POSITION').getMin([])[1];
+  let groundY = 0;
+  if (terrainNode?.getMesh()) {
+    groundY = terrainNode.getMesh().listPrimitives()[0].getAttribute('POSITION').getMax([])[1];
+  } else if (waterNode?.getMesh()) {
+    groundY = waterNode.getMesh().listPrimitives()[0].getAttribute('POSITION').getMax([])[1];
   } else if (buildingsNode?.getMesh()) {
-    baseY = buildingsNode.getMesh().listPrimitives()[0].getAttribute('POSITION').getMin([])[1];
+    groundY = buildingsNode.getMesh().listPrimitives()[0].getAttribute('POSITION').getMin([])[1];
   }
+  console.log(`Ground reference Y: ${groundY.toFixed(6)} model units (clamping building bases to y=0, water to y=0.2)`);
 
   for (const node of [...root.listNodes()]) {
     if (node.getMesh() && !keepNames.has(node.getName())) {
@@ -332,9 +337,10 @@ async function main() {
       const pos = prim.getAttribute('POSITION');
       if (!pos) continue;
       const arr = pos.getArray();
+      const isWater = node.getName() === 'Water';
       for (let i = 0; i < arr.length; i += 3) {
         arr[i] = arr[i] * xzScale + computedOx;
-        arr[i + 1] = Math.max(0, (arr[i + 1] - baseY) * yScale);
+        arr[i + 1] = isWater ? 0.2 : Math.max(0, (arr[i + 1] - groundY) * yScale);
         arr[i + 2] = arr[i + 2] * xzScale + computedOz;
       }
       pos.setArray(arr);
@@ -345,14 +351,14 @@ async function main() {
         }
       }
 
-      // Drop small buildings/underside clutter while preserving tall landmarks & skyline
+      // Drop small buildings/underside clutter while preserving tall landmarks & rich skyline
       const idxAttr = prim.getIndices();
       const normAttr = prim.getAttribute('NORMAL');
       const normArr = normAttr ? normAttr.getArray() : null;
       const triCount = idxAttr ? idxAttr.getCount() / 3 : arr.length / 9;
 
       if (node.getName() === 'Buildings') {
-        const cellSize = 140;
+        const cellSize = 28;
         const cellMaxH = new Map();
         const triData = [];
         const getVert = (vi) => [arr[vi * 3], arr[vi * 3 + 1], arr[vi * 3 + 2]];
@@ -371,13 +377,12 @@ async function main() {
           }
 
           const maxY = Math.max(v0[1], v1[1], v2[1]);
-          if (maxY < 20) continue;
+          if (maxY < 8) continue;
 
           const cx = (v0[0] + v1[0] + v2[0]) / 3;
           const cz = (v0[2] + v1[2] + v2[2]) / 3;
-          // Keep tall landmarks city-wide; keep regional skyline within ~3km beyond playable world
-          const inSkylineRing = cx >= -3000 && cx <= 4800 && cz >= -3000 && cz <= 4800;
-          if (!inSkylineRing && maxY < 55) continue;
+          const inSkylineRing = cx >= -3500 && cx <= 5300 && cz >= -3500 && cz <= 5300;
+          if (!inSkylineRing && maxY < 24) continue;
 
           const key = `${Math.floor(cx / cellSize)},${Math.floor(cz / cellSize)}`;
           const prev = cellMaxH.get(key) ?? 0;
@@ -399,7 +404,7 @@ async function main() {
         for (const td of triData) {
           const cellPeak = cellMaxH.get(td.key) ?? 0;
           const cnt = cellTriCount.get(td.key) ?? 0;
-          if ((td.maxY >= 55 || td.maxY >= cellPeak - 0.5) && cnt < 24) {
+          if ((td.maxY >= 16 || td.maxY >= cellPeak - 4.0) && cnt < 96) {
             keptPos.push(...td.v0, ...td.v1, ...td.v2);
             keptNorm.push(...td.n0, ...td.n1, ...td.n2);
             cellTriCount.set(td.key, cnt + 1);
@@ -409,7 +414,7 @@ async function main() {
         if (normAttr) normAttr.setArray(new Float32Array(keptNorm));
         if (idxAttr) prim.setIndices(null);
       } else if (node.getName() === 'Water') {
-        // Drop sub-100m^2 micro-puddles for distant backdrop; simplify() will decimate the river/lake mesh
+        // Keep top water faces at y=0.2, drop underside/skirt faces and tiny puddles
         const keptPos = [];
         const keptNorm = [];
         const getVert = (vi) => [arr[vi * 3], arr[vi * 3 + 1], arr[vi * 3 + 2]];
@@ -417,6 +422,10 @@ async function main() {
           const i0 = idxAttr ? idxAttr.getScalar(t * 3) : t * 3;
           const i1 = idxAttr ? idxAttr.getScalar(t * 3 + 1) : t * 3 + 1;
           const i2 = idxAttr ? idxAttr.getScalar(t * 3 + 2) : t * 3 + 2;
+          if (normArr) {
+            const ny = (normArr[i0 * 3 + 1] + normArr[i1 * 3 + 1] + normArr[i2 * 3 + 1]) / 3;
+            if (ny < 0.5) continue;
+          }
           const v0 = getVert(i0), v1 = getVert(i1), v2 = getVert(i2);
           const area2 = Math.abs((v1[0] - v0[0]) * (v2[2] - v0[2]) - (v2[0] - v0[0]) * (v1[2] - v0[2]));
           if (area2 < 200) continue;
@@ -438,11 +447,11 @@ async function main() {
 
   await doc.transform(
     dedup(),
-    weld({ tolerance: 2.0 }),
+    weld({ tolerance: 1.0 }),
     simplify({
       simplifier: MeshoptSimplifier,
-      ratio: 0.1,
-      error: 0.08,
+      ratio: 0.8,
+      error: 0.04,
       lockBorder: false,
     }),
     prune(),
