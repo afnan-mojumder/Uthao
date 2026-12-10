@@ -39,6 +39,17 @@ Requirements: git, bash (Linux/macOS/WSL/Git Bash), Node.js LTS ≥ 20, and push
 - `npm run e2e`: Run Playwright end-to-end test suite.
 - `npm run balance`: Run headless simulation balance tests.
 - `npm run assets`: Fetch and optimize CC0 game assets.
+- `npm run osm`: Import OpenStreetMap road/lot layout into Uthao district JSON.
+
+## Map & Skyline Import Tools
+
+- **`scripts/osm-import.mjs`** (`npm run osm`): Fetches Overpass road/building/POI data for a Dhaka neighbourhood and writes `<out>/<name>.json` + `<out>/<name>.meta.json` using district names and `--origin` bounds from `data/world.json`. Caches raw Overpass responses in `assets-src/osm/<name>.overpass.json` (`--offline` reuses the cache).
+- **`scripts/terraprinter-import.mjs`**: Converts a TerraPrinter Dhaka GLB placed in `assets-src/terraprinter/` (`dhaka-full.glb` or `dhaka-terraprinter.com (2).glb`, git-ignored) into a meshopt-compressed distant skyline backdrop at `public/models/dhaka_backdrop.glb` (`<= 1.5 MB`), reading scale from `--width-km` or `extras.bounds` and verifying alignment against OSM roads.
+
+### Required Map & Elevation Credits
+- Map data © OpenStreetMap contributors, available under the Open Database License (ODbL)
+- Copernicus DEM GLO-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA
+- Made with TerraPrinter (terraprinter.com) (no endorsement implied)
 
 ## Deployment & Release (v2.1.0 Static Single-Page App / PWA)
 

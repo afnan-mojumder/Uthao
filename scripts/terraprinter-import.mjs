@@ -239,21 +239,37 @@ async function main() {
   const extras = dhakaNode?.getExtras?.() ?? {};
   const longestSideUnits = computeHorizontalSpan(doc);
 
+  const modelCenter = parseModelCenterFromExtras(dhakaNode);
+  const mPerDegLon = M_PER_DEG_LAT * Math.cos((MIRPUR10_LAT * Math.PI) / 180);
+
   let realMPerUnit;
+  let scaleSource;
   if (opts.widthKm !== null && Number.isFinite(opts.widthKm)) {
     realMPerUnit = (opts.widthKm * 1000) / longestSideUnits;
+    scaleSource = `--width-km (${opts.widthKm} km)`;
+  } else if (
+    extras.bounds &&
+    Number.isFinite(extras.bounds.west) &&
+    Number.isFinite(extras.bounds.east) &&
+    Number.isFinite(extras.bounds.south) &&
+    Number.isFinite(extras.bounds.north)
+  ) {
+    const midLatRad = (((extras.bounds.south + extras.bounds.north) / 2) * Math.PI) / 180;
+    const widthM = (extras.bounds.east - extras.bounds.west) * M_PER_DEG_LAT * Math.cos(midLatRad);
+    const heightM = (extras.bounds.north - extras.bounds.south) * M_PER_DEG_LAT;
+    const spanM = Math.max(widthM, heightM);
+    realMPerUnit = spanM / longestSideUnits;
+    scaleSource = `extras.bounds (${(spanM / 1000).toFixed(2)} km)`;
   } else if (Number.isFinite(extras.groundMetresPerUnit)) {
     realMPerUnit = extras.groundMetresPerUnit;
+    scaleSource = 'extras.groundMetresPerUnit';
   } else {
-    throw new Error('Specify --width-km or provide groundMetresPerUnit in GLB extras');
+    throw new Error('Specify --width-km or provide extras.bounds / groundMetresPerUnit in GLB extras');
   }
 
   const vertExag = Number.isFinite(extras.verticalExaggeration) ? extras.verticalExaggeration : 1;
   const xzScale = realMPerUnit * opts.scale;
   const yScale = (realMPerUnit / vertExag) * opts.scale;
-
-  const modelCenter = parseModelCenterFromExtras(dhakaNode);
-  const mPerDegLon = M_PER_DEG_LAT * Math.cos((MIRPUR10_LAT * Math.PI) / 180);
 
   // World north is -z, x is east. Mirpur-10 tile centre at scale=0.75 is (225, 225).
   const tileCenterX = 300 * opts.scale;
@@ -264,6 +280,7 @@ async function main() {
   const computedOz = tileCenterZ - mirpurInModelZ;
 
   console.log(`Input: ${inputPath}`);
+  console.log(`Scale source: ${scaleSource}`);
   console.log(`Model centre (${modelCenter.source}): lat=${modelCenter.lat}, lon=${modelCenter.lon}`);
   console.log(`Scale: xz=${xzScale.toFixed(1)} m/unit, y=${yScale.toFixed(1)} m/unit (scale=${opts.scale})`);
   console.log(`Computed offset: (${computedOx.toFixed(1)}, ${computedOz.toFixed(1)}) m`);

@@ -48,6 +48,7 @@ function parseArgs(argv) {
     size: 600,
     scale: 1,
     origin: [0, 0],
+    originExplicit: false,
     district: 'mirpara',
     name: 'mirpur10',
     out: 'data/osm',
@@ -74,7 +75,7 @@ function parseArgs(argv) {
       case '--center': opts.center = pair(next(), a); break;
       case '--size': opts.size = num(next(), a); break;
       case '--scale': opts.scale = num(next(), a); break;
-      case '--origin': opts.origin = pair(next(), a); break;
+      case '--origin': opts.origin = pair(next(), a); opts.originExplicit = true; break;
       case '--district': opts.district = next(); break;
       case '--name': opts.name = next().replace(/[^a-z0-9_-]/gi, ''); break;
       case '--out': opts.out = next(); break;
@@ -364,6 +365,13 @@ function largestScc(nodeIds, adj) {
 
 async function main() {
   const opts = parseArgs(process.argv.slice(2));
+  const worldPath = path.resolve('data/world.json');
+  const worldRef = fs.existsSync(worldPath)
+    ? JSON.parse(fs.readFileSync(worldPath, 'utf8')).districts?.find((d) => d.districtId === opts.district)
+    : null;
+  if (worldRef?.bounds && !opts.originExplicit) {
+    opts.origin = [worldRef.bounds.minX, worldRef.bounds.minZ];
+  }
   const { bbox, local, toWorld } = makeProjection(opts);
   const osm = await loadOsm(opts, bbox);
 
@@ -608,8 +616,8 @@ async function main() {
   if (problems.length) throw new Error(`Generated data would fail validation:\n  ${problems.join('\n  ')}`);
 
   // 8. Write.
-  const district = { districtId: did, name: { bn: 'মিরপাড়া', en: 'Mirpara' }, nodes, segments, pois: [], lots };
-  if (did !== 'mirpara') district.name = { bn: did, en: did };
+  const districtName = worldRef?.name ?? (did === 'mirpara' ? { bn: 'মিরপাড়া', en: 'Mirpara' } : { bn: did, en: did });
+  const district = { districtId: did, name: districtName, nodes, segments, pois: [], lots };
   const count = (k) => segments.filter((s) => s.roadType === k).length;
   const lengthM = segments.reduce((sum, s) => {
     const a = nodeById.get(s.startNodeId), b = nodeById.get(s.endNodeId);
