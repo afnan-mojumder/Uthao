@@ -36,6 +36,76 @@ export interface CityBuilderOptions {
   chunkSize?: number;
 }
 
+/**
+ * Cuts out any triangles from a skyline backdrop geometry whose XZ centroid
+ * falls inside any playable district's bounds (plus `margin` metres), so the
+ * distant TerraPrinter skyline never overlaps real playable roads.
+ */
+export function cutoutBackdropGeometry(
+  geometry: THREE.BufferGeometry,
+  boundsList: readonly DistrictBounds[],
+  margin = 12
+): THREE.BufferGeometry {
+  if (boundsList.length === 0) return geometry;
+  const posAttr = geometry.getAttribute('position');
+  if (!posAttr) return geometry;
+
+  const normAttr = geometry.getAttribute('normal');
+  const index = geometry.getIndex();
+  const triCount = index ? Math.floor(index.count / 3) : Math.floor(posAttr.count / 3);
+
+  const isInsidePlayable = (x: number, z: number): boolean => {
+    for (let i = 0; i < boundsList.length; i++) {
+      const b = boundsList[i]!;
+      if (
+        x >= b.minX - margin &&
+        x <= b.maxX + margin &&
+        z >= b.minZ - margin &&
+        z <= b.maxZ + margin
+      ) {
+        return true;
+      }
+    }
+    return false;
+  };
+
+  const keptPos: number[] = [];
+  const keptNorm: number[] = [];
+
+  for (let t = 0; t < triCount; t++) {
+    const i0 = index ? index.getX(t * 3) : t * 3;
+    const i1 = index ? index.getX(t * 3 + 1) : t * 3 + 1;
+    const i2 = index ? index.getX(t * 3 + 2) : t * 3 + 2;
+
+    const x0 = posAttr.getX(i0), y0 = posAttr.getY(i0), z0 = posAttr.getZ(i0);
+    const x1 = posAttr.getX(i1), y1 = posAttr.getY(i1), z1 = posAttr.getZ(i1);
+    const x2 = posAttr.getX(i2), y2 = posAttr.getY(i2), z2 = posAttr.getZ(i2);
+
+    const cx = (x0 + x1 + x2) / 3;
+    const cz = (z0 + z1 + z2) / 3;
+    if (isInsidePlayable(cx, cz)) continue;
+
+    keptPos.push(x0, y0, z0, x1, y1, z1, x2, y2, z2);
+    if (normAttr) {
+      keptNorm.push(
+        normAttr.getX(i0), normAttr.getY(i0), normAttr.getZ(i0),
+        normAttr.getX(i1), normAttr.getY(i1), normAttr.getZ(i1),
+        normAttr.getX(i2), normAttr.getY(i2), normAttr.getZ(i2)
+      );
+    }
+  }
+
+  const out = new THREE.BufferGeometry();
+  out.setAttribute('position', new THREE.Float32BufferAttribute(keptPos, 3));
+  if (normAttr && keptNorm.length === keptPos.length) {
+    out.setAttribute('normal', new THREE.Float32BufferAttribute(keptNorm, 3));
+  } else {
+    out.computeVertexNormals();
+  }
+  out.computeBoundingSphere();
+  return out;
+}
+
 export interface StaticBoxDesc {
   x: number;
   y: number;
@@ -109,6 +179,8 @@ export class CityBuilder {
   private worldNodesMap: Map<string, RoadNode> = new Map();
   private allWorldSegments: RoadSegment[] = [];
   private horizonSkyline?: THREE.Object3D;
+  private skylineBackdrop?: THREE.Object3D;
+  private skylineBackdropVisible = true;
 
   constructor(opts: CityBuilderOptions = {}) {
     this.signageAtlas = opts.signageAtlas ?? new SignageAtlas();
@@ -176,8 +248,70 @@ export class CityBuilder {
     this.horizonSkyline = createWorldHorizonSkyline(world);
     this.root.add(this.horizonSkyline);
 
+    void this.loadSkylineBackdrop(world.districts.map((d) => d.bounds));
+
     // Trigger initial load around starting position with enough initial budget to prepare starting district
     this.update(initialPos, 250, 50);
+  }
+
+  /**
+   * Toggles visibility of the distant TerraPrinter skyline backdrop (hidden on 'low' quality).
+   */
+  setSkylineBackdropVisible(visible: boolean): void {
+    this.skylineBackdropVisible = visible;
+    if (this.skylineBackdrop) {
+      this.skylineBackdrop.visible = visible;
+    }
+  }
+
+  /**
+   * Loads `/models/dhaka_backdrop.glb` as a distant low-detail skyline beyond playable districts.
+   * No physics colliders, no shadows, and playable district bounds are cut out so it never
+   * overlaps real roads. Safe no-op in headless unit tests without DOM/fetch.
+   */
+  async loadSkylineBackdrop(cutoutBounds: readonly DistrictBounds[]): Promise<void> {
+    if (typeof window === 'undefined' || typeof fetch === 'undefined') return;
+    const loader = assetManager.getLoader();
+    if (!loader) return;
+
+    try {
+      const gltf = await loader.loadAsync('/models/dhaka_backdrop.glb');
+      const group = new THREE.Group();
+      group.name = 'dhaka_skyline_backdrop';
+      group.visible = this.skylineBackdropVisible;
+
+      const buildingMat = new THREE.MeshLambertMaterial({
+        color: 0x64748b,
+        flatShading: true,
+      });
+      const waterMat = new THREE.MeshLambertMaterial({
+        color: 0x1e40af,
+        flatShading: true,
+      });
+
+      gltf.scene.traverse((child) => {
+        if (!(child instanceof THREE.Mesh)) return;
+        const srcGeo = child.geometry as THREE.BufferGeometry;
+        const cutGeo = cutoutBackdropGeometry(srcGeo, cutoutBounds, 12);
+        srcGeo.dispose();
+        const isWater = child.name.toLowerCase().includes('water');
+        const mesh = new THREE.Mesh(cutGeo, isWater ? waterMat : buildingMat);
+        mesh.name = child.name ? `backdrop_${child.name}` : 'backdrop_mesh';
+        mesh.castShadow = false;
+        mesh.receiveShadow = false;
+        mesh.frustumCulled = true;
+        group.add(mesh);
+      });
+
+      if (this.skylineBackdrop) {
+        this.root.remove(this.skylineBackdrop);
+        disposeHierarchy(this.skylineBackdrop);
+      }
+      this.skylineBackdrop = group;
+      this.root.add(group);
+    } catch {
+      // Non-fatal fallback: procedural horizonSkyline remains active if GLB is unavailable
+    }
   }
 
   /**
@@ -1484,6 +1618,12 @@ export class CityBuilder {
       this.root.remove(this.horizonSkyline);
       disposeHierarchy(this.horizonSkyline);
       this.horizonSkyline = undefined;
+    }
+
+    if (this.skylineBackdrop) {
+      this.root.remove(this.skylineBackdrop);
+      disposeHierarchy(this.skylineBackdrop);
+      this.skylineBackdrop = undefined;
     }
 
     this.signageAtlas.dispose();

@@ -22,6 +22,7 @@ export const DistrictIdSchema = z.enum(
         'puranpara',
         'motinagar',
         'testloop',
+        'mirpur10',
       ]
     : [
         'mirpara',

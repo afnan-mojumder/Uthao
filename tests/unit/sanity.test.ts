@@ -67,7 +67,7 @@ describe('Sanity & P8.1/P8.3 Production Bundle Verification Gate', () => {
     );
     fs.writeFileSync(
       path.join(assetsDir, 'index-test.js'),
-      'console.log(window.__uthao, window.__uthaoUi, "spawnBargainer", "req_debug_spawn", "Uthao Map Viewer", "testloop");'
+      'console.log(window.__uthao, window.__uthaoUi, "spawnBargainer", "req_debug_spawn", "Uthao Map Viewer", "testloop", "mirpur10");'
     );
 
     const failRes = verifyProdBundle(tmpDir, { rootDir: tmpDir });

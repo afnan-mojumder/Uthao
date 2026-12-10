@@ -132,3 +132,11 @@ Software, subject to the conditions of the SIL Open Font License 1.1.
 ### First-Party Procedural Dhaka 3D Geometry & Synthesized Soundscape
 - **Dhaka Procedural 3D Models (`src/render/vehicles.ts`, `src/render/dhakaProps.ts`):** Custom procedural Three.js geometry for Dhaka motorcycles (`Runner Dayang 100cc`, `Bajaj Discover 125cc`, `Yamaha FZS 150cc`), green CNG auto-rickshaws, colorful cycle rickshaws, Dhaka city buses, tea stalls (`টং দোকান`), fuel canopies, garage shutters, footbridges, rooftop water tanks, overhead utility cables, and Bangla shop signboards. Licensed under the root `MIT License`.
 - **Dhaka Synthesized Soundscape (`scripts/fetch-assets.mjs`, `src/audio/AudioManager.ts`):** Deterministically synthesized CC0-1.0 / MIT audio loops and chimes (`engine`, `horn`, `rain_light`, `rain_heavy`, `dhaka_street`, `phone_ring`, `cash`, `thunder`) plus real-time Web Audio DSP synthesis.
+
+---
+
+## 4. Geographic & Skyline Backdrop Data
+
+- **OpenStreetMap:** Map data © OpenStreetMap contributors, available under the Open Database License (ODbL) (https://www.openstreetmap.org/copyright).
+- **Copernicus Elevation Data:** Copernicus DEM GLO-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA.
+- **Skyline 3D Model (`public/models/dhaka_backdrop.glb`):** 3D model made with TerraPrinter (terraprinter.com). TerraPrinter is not affiliated with and does not endorse this game.

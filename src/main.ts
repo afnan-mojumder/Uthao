@@ -150,15 +150,18 @@ if (import.meta.env.DEV && isMapTool) {
     for (const d of districts) {
       allDistrictsMap[d.districtId] = d;
     }
-    let testloopJson: DistrictData | undefined;
-    if (urlParams?.get('district') === 'testloop') {
-      const mod = await import('../data/districts/testloop.json');
-      testloopJson = (mod.default ?? mod) as DistrictData;
-    }
+    let devDistrictJson: DistrictData | undefined;
     const wantDistrict = urlParams?.get('district');
+    if (wantDistrict === 'testloop') {
+      const mod = await import('../data/districts/testloop.json');
+      devDistrictJson = (mod.default ?? mod) as DistrictData;
+    } else if (wantDistrict === 'mirpur10') {
+      const mod = await import('../data/osm/mirpur10.json');
+      devDistrictJson = (mod.default ?? mod) as DistrictData;
+    }
     const districtChoice =
-      wantDistrict === 'testloop' && testloopJson
-        ? testloopJson
+      (wantDistrict === 'testloop' || wantDistrict === 'mirpur10') && devDistrictJson
+        ? devDistrictJson
         : (wantDistrict && allDistrictsMap[wantDistrict]) || (mirparaData as DistrictData);
     initMapViewer({ district: districtChoice });
   })();
@@ -209,6 +212,9 @@ async function bootGame(): Promise<void> {
   if (import.meta.env.DEV && districtParam === 'testloop' && !allDistrictsMap.testloop) {
     const mod = await import('../data/districts/testloop.json');
     allDistrictsMap.testloop = (mod.default ?? mod) as DistrictData;
+  } else if (import.meta.env.DEV && districtParam === 'mirpur10' && !allDistrictsMap.mirpur10) {
+    const mod = await import('../data/osm/mirpur10.json');
+    allDistrictsMap.mirpur10 = (mod.default ?? mod) as DistrictData;
   }
 
   const isSingleDistrict = Boolean(
@@ -293,6 +299,16 @@ async function bootGame(): Promise<void> {
   function loadRendererScene(r: Renderer) {
     if (isSingleDistrict) {
       r.loadDistrict(activeDistrict, physics);
+      if (activeDistrict.nodes.length > 0) {
+        let minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity;
+        for (const n of activeDistrict.nodes) {
+          if (n.x < minX) minX = n.x;
+          if (n.x > maxX) maxX = n.x;
+          if (n.z < minZ) minZ = n.z;
+          if (n.z > maxZ) maxZ = n.z;
+        }
+        void r.cityBuilder?.loadSkylineBackdrop([{ minX, minZ, maxX, maxZ }]);
+      }
     } else {
       r.loadWorld(
         worldDataJson as WorldData,

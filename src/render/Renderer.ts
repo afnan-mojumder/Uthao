@@ -222,6 +222,7 @@ export class Renderer {
     this.scene.add(this.dirLight);
     this.scene.add(this.dirLight.target);
     this.configureShadows(this.qualityManager.config);
+    this.cityBuilder?.setSkylineBackdropVisible(this.qualityManager.config.level !== 'low');
 
     this.weatherFx = new WeatherFx(this.scene, {
       dirLight: this.dirLight,
@@ -332,6 +333,7 @@ export class Renderer {
     this.qualityManager.resetWindow();
     const cfg = this.qualityManager.config;
     this.applyQuality();
+    this.cityBuilder?.setSkylineBackdropVisible(cfg.level !== 'low');
     void assetManager.init(this.webglRenderer);
     this.configureShadows(cfg);
     this.weatherFx.setQuality({

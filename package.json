@@ -13,7 +13,8 @@
     "e2e": "playwright test",
     "balance": "vitest run tests/balance",
     "balance:report": "BALANCE_REPORT=1 vitest run tests/balance/report.test.ts",
-    "assets": "node scripts/fetch-assets.mjs && node scripts/optimize-assets.mjs"
+    "assets": "node scripts/fetch-assets.mjs && node scripts/optimize-assets.mjs",
+    "osm": "node scripts/osm-import.mjs"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

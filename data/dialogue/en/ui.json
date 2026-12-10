@@ -616,5 +616,14 @@
   "karma.promise_kept": "Kept a promise to a regular",
   "karma.promise_broken": "Broke a promise to a regular for quick money",
   "karma.regular_apologized": "Apologized to a regular",
-  "ui.prototype_badge": "Prototype"
+  "ui.prototype_badge": "Prototype",
+  "poi.osm_mirpara.bazaar": "Mirpara Corner Kacha Bazaar",
+  "poi.osm_mirpara.fuel": "Shapla Filling Station",
+  "poi.osm_mirpara.clinic": "Alo Community Clinic",
+  "poi.osm_mirpara.school": "Bikash Model School",
+  "poi.osm_mirpara.pharmacy": "Seba Medicine Corner",
+  "menu.credits_map_heading": "Map & Skyline Data:",
+  "menu.credits_map_osm": "Map data © OpenStreetMap contributors, available under the Open Database License (ODbL)",
+  "menu.credits_map_copernicus": "Copernicus DEM GLO-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA",
+  "menu.credits_map_terraprinter": "3D model made with TerraPrinter (terraprinter.com)"
 }

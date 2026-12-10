@@ -1,0 +1,704 @@
+{
+  "attribution": "Map data © OpenStreetMap contributors, available under the Open Database License (ODbL) 1.0: https://www.openstreetmap.org/copyright",
+  "generatedBy": "scripts/osm-import.mjs",
+  "generatedAt": "2026-12-10T18:43:06.649Z",
+  "source": {
+    "center": [
+      23.8069,
+      90.3687
+    ],
+    "sizeM": 600,
+    "bbox": {
+      "south": 23.804205066475024,
+      "north": 23.809594933524973,
+      "west": 90.36575443115355,
+      "east": 90.37164556884646
+    },
+    "osmTimestamp": "2026-12-10T18:41:51Z"
+  },
+  "transform": {
+    "origin": [
+      0,
+      0
+    ],
+    "scale": 0.75,
+    "axes": "x = east, z = south (world north is -z)"
+  },
+  "stats": {
+    "nodes": 149,
+    "segments": 173,
+    "roadLengthM": 6076,
+    "byRoadType": {
+      "main": 44,
+      "residential": 120,
+      "service": 2,
+      "alley": 7,
+      "market": 0
+    },
+    "oneWaySegments": 38,
+    "signals": 3,
+    "droppedDisconnectedEdges": 11,
+    "lots": 172,
+    "buildingFootprints": 923,
+    "poiCandidates": 73
+  },
+  "poiCandidates": [
+    {
+      "kind": "pharmacy",
+      "nodeId": "mirpara_osm_n54",
+      "distanceM": 35.5,
+      "x": 168.4,
+      "z": 236.2,
+      "osm": "node/1148733433",
+      "osmName": "Prince Pharma"
+    },
+    {
+      "kind": "market",
+      "nodeId": "mirpara_osm_n3",
+      "distanceM": 27.1,
+      "x": 282.5,
+      "z": 428,
+      "osm": "node/3731357565",
+      "osmName": "Meena Bazar"
+    },
+    {
+      "kind": "fuel",
+      "nodeId": "mirpara_osm_n93",
+      "distanceM": 11.5,
+      "x": 299.5,
+      "z": 383.4,
+      "osm": "node/3731467025",
+      "osmName": null
+    },
+    {
+      "kind": "hospital",
+      "nodeId": "mirpara_osm_n136",
+      "distanceM": 23.1,
+      "x": 300.8,
+      "z": 170,
+      "osm": "node/3734803537",
+      "osmName": "radda"
+    },
+    {
+      "kind": "school",
+      "nodeId": "mirpara_osm_n55",
+      "distanceM": 34,
+      "x": 213.8,
+      "z": 46.7,
+      "osm": "node/3781576312",
+      "osmName": "Amplifire Coaching Center"
+    },
+    {
+      "kind": "school",
+      "nodeId": "mirpara_osm_n43",
+      "distanceM": 24.7,
+      "x": 267.7,
+      "z": 48,
+      "osm": "node/3781578491",
+      "osmName": "Mariam Hannan Memorial Model School"
+    },
+    {
+      "kind": "hospital",
+      "nodeId": "mirpara_osm_n69",
+      "distanceM": 30.5,
+      "x": 180.7,
+      "z": 4.9,
+      "osm": "node/4579879715",
+      "osmName": "Popular Diagnostic Center Ltd Unit-2"
+    },
+    {
+      "kind": "school",
+      "nodeId": "mirpara_osm_n130",
+      "distanceM": 31.5,
+      "x": 387.7,
+      "z": 234.9,
+      "osm": "node/4580053002",
+      "osmName": "Adarsha High School"
+    },
+    {
+      "kind": "market",
+      "nodeId": "mirpara_osm_n56",
+      "distanceM": 22,
+      "x": 249.2,
+      "z": 265.8,
+      "osm": "node/6840384593",
+      "osmName": null
+    },
+    {
+      "kind": "school",
+      "nodeId": "mirpara_osm_n59",
+      "distanceM": 10.4,
+      "x": 99,
+      "z": 7.8,
+      "osm": "node/7711590605",
+      "osmName": "New Life Int School"
+    },
+    {
+      "kind": "pharmacy",
+      "nodeId": "mirpara_osm_n69",
+      "distanceM": 21.4,
+      "x": 184.4,
+      "z": 22.9,
+      "osm": "node/8089998427",
+      "osmName": "Terij Pharma"
+    },
+    {
+      "kind": "pharmacy",
+      "nodeId": "mirpara_osm_n69",
+      "distanceM": 23.2,
+      "x": 187.4,
+      "z": 34.5,
+      "osm": "node/8089998428",
+      "osmName": "Pharma place"
+    },
+    {
+      "kind": "pharmacy",
+      "nodeId": "mirpara_osm_n34",
+      "distanceM": 9.7,
+      "x": 419.2,
+      "z": 56,
+      "osm": "node/8234531914",
+      "osmName": "Munni Medical Hall"
+    },
+    {
+      "kind": "pharmacy",
+      "nodeId": "mirpara_osm_n42",
+      "distanceM": 11,
+      "x": 292.6,
+      "z": 47.5,
+      "osm": "node/8234534404",
+      "osmName": "Rx Medicine"
+    },
+    {
+      "kind": "pharmacy",
+      "nodeId": "mirpara_osm_n31",
+      "distanceM": 13.2,
+      "x": 426.6,
+      "z": 91,
+      "osm": "node/8234534992",
+      "osmName": "Chandpur Medical Hall"
+    },
+    {
+      "kind": "pharmacy",
+      "nodeId": "mirpara_osm_n34",
+      "distanceM": 6.4,
+      "x": 417.4,
+      "z": 44.1,
+      "osm": "node/8234541459",
+      "osmName": "Mainuddin Medical Hall"
+    },
+    {
+      "kind": "pharmacy",
+      "nodeId": "mirpara_osm_n42",
+      "distanceM": 17.3,
+      "x": 309.2,
+      "z": 50.1,
+      "osm": "node/8234549901",
+      "osmName": "Haque Homio Hall"
+    },
+    {
+      "kind": "hospital",
+      "nodeId": "mirpara_osm_n69",
+      "distanceM": 23.6,
+      "x": 186.6,
+      "z": 22.6,
+      "osm": "node/8356460312",
+      "osmName": "Mirpur Eye Hospital"
+    },
+    {
+      "kind": "hospital",
+      "nodeId": "mirpara_osm_n69",
+      "distanceM": 25.1,
+      "x": 188,
+      "z": 22,
+      "osm": "node/8363086015",
+      "osmName": "Al Hera Diagnostic Pvt. Ltd"
+    },
+    {
+      "kind": "pharmacy",
+      "nodeId": "mirpara_osm_n69",
+      "distanceM": 28.7,
+      "x": 179.7,
+      "z": 6.5,
+      "osm": "node/8363100577",
+      "osmName": "Popular Medicine Corner"
+    },
+    {
+      "kind": "school",
+      "nodeId": "mirpara_osm_n54",
+      "distanceM": 31,
+      "x": 176.6,
+      "z": 237.1,
+      "osm": "node/8392633671",
+      "osmName": "Mirpur Institute of Science and Technology"
+    },
+    {
+      "kind": "hospital",
+      "nodeId": "mirpara_osm_n130",
+      "distanceM": 16.1,
+      "x": 421.5,
+      "z": 236.8,
+      "osm": "node/8406878312",
+      "osmName": "Save on Healthcare"
+    },
+    {
+      "kind": "teaStall",
+      "nodeId": "mirpara_osm_n82",
+      "distanceM": 10.7,
+      "x": 239.2,
+      "z": 319.9,
+      "osm": "node/8812328813",
+      "osmName": "Tasty Treat"
+    },
+    {
+      "kind": "school",
+      "nodeId": "mirpara_osm_n58",
+      "distanceM": 18,
+      "x": 25.9,
+      "z": 279.2,
+      "osm": "node/9520198341",
+      "osmName": "DIFT University College"
+    },
+    {
+      "kind": "hospital",
+      "nodeId": "mirpara_osm_n131",
+      "distanceM": 14.7,
+      "x": 316.6,
+      "z": 209.1,
+      "osm": "node/9589904057",
+      "osmName": "Alif Homeo Hall"
+    },
+    {
+      "kind": "pharmacy",
+      "nodeId": "mirpara_osm_n90",
+      "distanceM": 9.3,
+      "x": 358.4,
+      "z": 14.1,
+      "osm": "node/9589945336",
+      "osmName": "Mahbub Pharmacy"
+    },
+    {
+      "kind": "pharmacy",
+      "nodeId": "mirpara_osm_n39",
+      "distanceM": 9.4,
+      "x": 330.8,
+      "z": 131.3,
+      "osm": "node/9589947380",
+      "osmName": "Medex Pharma"
+    },
+    {
+      "kind": "hospital",
+      "nodeId": "mirpara_osm_n89",
+      "distanceM": 11.5,
+      "x": 361.4,
+      "z": 19.6,
+      "osm": "node/9599455994",
+      "osmName": "Homeopathy Pharmacy"
+    },
+    {
+      "kind": "market",
+      "nodeId": "mirpara_osm_n52",
+      "distanceM": 18.1,
+      "x": 358.7,
+      "z": 220.1,
+      "osm": "node/9603323092",
+      "osmName": "Swapno"
+    },
+    {
+      "kind": "garage",
+      "nodeId": "mirpara_osm_n9",
+      "distanceM": 9.8,
+      "x": 86.7,
+      "z": 270.5,
+      "osm": "node/9811056262",
+      "osmName": "Suchona Motors"
+    },
+    {
+      "kind": "garage",
+      "nodeId": "mirpara_osm_n9",
+      "distanceM": 6.2,
+      "x": 89.6,
+      "z": 279.4,
+      "osm": "node/9811057360",
+      "osmName": "Sabbir Motors"
+    },
+    {
+      "kind": "market",
+      "nodeId": "mirpara_osm_n57",
+      "distanceM": 13.7,
+      "x": 208.3,
+      "z": 251.8,
+      "osm": "node/9811116032",
+      "osmName": "Ifti Super Shop"
+    },
+    {
+      "kind": "fuel",
+      "nodeId": "mirpara_osm_n92",
+      "distanceM": 4.4,
+      "x": 303.5,
+      "z": 400.8,
+      "osm": "node/11685386117",
+      "osmName": "মিনারভা সিএনজি ষ্টেশনস লিমিটেড"
+    },
+    {
+      "kind": "fuel",
+      "nodeId": "mirpara_osm_n130",
+      "distanceM": 12.2,
+      "x": 414.3,
+      "z": 233.6,
+      "osm": "node/11685386145",
+      "osmName": "আরিয়া সিএনজি ফিলিং স্টেশন"
+    },
+    {
+      "kind": "teaStall",
+      "nodeId": "mirpara_osm_n19",
+      "distanceM": 4.3,
+      "x": 3,
+      "z": 277.9,
+      "osm": "node/11887118930",
+      "osmName": "Kashful"
+    },
+    {
+      "kind": "teaStall",
+      "nodeId": "mirpara_osm_n69",
+      "distanceM": 28.2,
+      "x": 152.1,
+      "z": 5.5,
+      "osm": "node/11932385424",
+      "osmName": "Cake Stories"
+    },
+    {
+      "kind": "hospital",
+      "nodeId": "mirpara_osm_n69",
+      "distanceM": 21.5,
+      "x": 185.9,
+      "z": 33.1,
+      "osm": "node/11932388209",
+      "osmName": "Crescent Specialized Dental Service"
+    },
+    {
+      "kind": "hospital",
+      "nodeId": "mirpara_osm_n55",
+      "distanceM": 23.9,
+      "x": 188,
+      "z": 37.7,
+      "osm": "node/11932393023",
+      "osmName": "Hearing Care Centre"
+    },
+    {
+      "kind": "teaStall",
+      "nodeId": "mirpara_osm_n44",
+      "distanceM": 28.8,
+      "x": 267.4,
+      "z": 2.9,
+      "osm": "node/11932399579",
+      "osmName": "Talukdar Sweets"
+    },
+    {
+      "kind": "pharmacy",
+      "nodeId": "mirpara_osm_n69",
+      "distanceM": 22,
+      "x": 186,
+      "z": 35.6,
+      "osm": "node/11932403230",
+      "osmName": "Akash Pharmecy"
+    },
+    {
+      "kind": "teaStall",
+      "nodeId": "mirpara_osm_n44",
+      "distanceM": 29.8,
+      "x": 265.6,
+      "z": 3.1,
+      "osm": "node/11932410461",
+      "osmName": "CP Five Star"
+    },
+    {
+      "kind": "teaStall",
+      "nodeId": "mirpara_osm_n69",
+      "distanceM": 7.7,
+      "x": 158.1,
+      "z": 26.5,
+      "osm": "node/11932410462",
+      "osmName": "MR. Baker"
+    },
+    {
+      "kind": "teaStall",
+      "nodeId": "mirpara_osm_n69",
+      "distanceM": 16.7,
+      "x": 155.6,
+      "z": 16.7,
+      "osm": "node/11932418803",
+      "osmName": "Mithai"
+    },
+    {
+      "kind": "school",
+      "nodeId": "mirpara_osm_n44",
+      "distanceM": 27.2,
+      "x": 268.2,
+      "z": 4.3,
+      "osm": "node/11932421169",
+      "osmName": "Shahid Abu Taleb High School"
+    },
+    {
+      "kind": "teaStall",
+      "nodeId": "mirpara_osm_n91",
+      "distanceM": 19.9,
+      "x": 160.6,
+      "z": 69.3,
+      "osm": "node/11946930769",
+      "osmName": "BFC"
+    },
+    {
+      "kind": "pharmacy",
+      "nodeId": "mirpara_osm_n63",
+      "distanceM": 8,
+      "x": 90.5,
+      "z": 36.5,
+      "osm": "node/11947040320",
+      "osmName": "SHAFIA PHARMA"
+    },
+    {
+      "kind": "pharmacy",
+      "nodeId": "mirpara_osm_n67",
+      "distanceM": 10.6,
+      "x": 98.3,
+      "z": 64,
+      "osm": "node/11947041671",
+      "osmName": "MARYAM MEDICINE CORNER"
+    },
+    {
+      "kind": "market",
+      "nodeId": "mirpara_osm_n68",
+      "distanceM": 5.9,
+      "x": 92.9,
+      "z": 48,
+      "osm": "node/11947041672",
+      "osmName": "SHAHERA GENERAL STORE"
+    },
+    {
+      "kind": "hospital",
+      "nodeId": "mirpara_osm_n68",
+      "distanceM": 13.9,
+      "x": 112.4,
+      "z": 51.1,
+      "osm": "node/11947042146",
+      "osmName": "DR. AZMAL HOSPITAL LTD."
+    },
+    {
+      "kind": "hospital",
+      "nodeId": "mirpara_osm_n68",
+      "distanceM": 31.3,
+      "x": 130,
+      "z": 45.8,
+      "osm": "node/11947045499",
+      "osmName": "AALOK HEALTHCARE"
+    },
+    {
+      "kind": "teaStall",
+      "nodeId": "mirpara_osm_n59",
+      "distanceM": 8,
+      "x": 83,
+      "z": 15.5,
+      "osm": "node/11947068604",
+      "osmName": "selim tea store"
+    },
+    {
+      "kind": "market",
+      "nodeId": "mirpara_osm_n59",
+      "distanceM": 7,
+      "x": 84.6,
+      "z": 15.6,
+      "osm": "node/11947098665",
+      "osmName": "Murad General Store"
+    },
+    {
+      "kind": "teaStall",
+      "nodeId": "mirpara_osm_n56",
+      "distanceM": 8.5,
+      "x": 226.9,
+      "z": 276,
+      "osm": "node/11952287444",
+      "osmName": "Islam Foods"
+    },
+    {
+      "kind": "school",
+      "nodeId": "mirpara_osm_n56",
+      "distanceM": 10.3,
+      "x": 224.3,
+      "z": 277.4,
+      "osm": "node/11952348605",
+      "osmName": "Universe College"
+    },
+    {
+      "kind": "teaStall",
+      "nodeId": "mirpara_osm_n56",
+      "distanceM": 8,
+      "x": 223,
+      "z": 274.2,
+      "osm": "node/11952352599",
+      "osmName": "Tasty Treat"
+    },
+    {
+      "kind": "school",
+      "nodeId": "mirpara_osm_n131",
+      "distanceM": 19.3,
+      "x": 318.8,
+      "z": 219.1,
+      "osm": "node/11952388165",
+      "osmName": "Dhaka S.A.Bm College"
+    },
+    {
+      "kind": "pharmacy",
+      "nodeId": "mirpara_osm_n52",
+      "distanceM": 15.5,
+      "x": 350.8,
+      "z": 218.5,
+      "osm": "node/11952467237",
+      "osmName": "Sayma Pharmacy"
+    },
+    {
+      "kind": "teaStall",
+      "nodeId": "mirpara_osm_n130",
+      "distanceM": 25,
+      "x": 434.6,
+      "z": 238.7,
+      "osm": "node/11955004553",
+      "osmName": "Mad CHef"
+    },
+    {
+      "kind": "busStop",
+      "nodeId": "mirpara_osm_n134",
+      "distanceM": 8,
+      "x": 248.3,
+      "z": 214.2,
+      "osm": "node/13264843050",
+      "osmName": "Mirpur 10 Circle, Bus stop"
+    },
+    {
+      "kind": "fuel",
+      "nodeId": "mirpara_osm_n130",
+      "distanceM": 28.3,
+      "x": 433.9,
+      "z": 243.8,
+      "osm": "node/13264848838",
+      "osmName": "Ariya CNG Filling Station, Gas station"
+    },
+    {
+      "kind": "busStop",
+      "nodeId": "mirpara_osm_n19",
+      "distanceM": 8.3,
+      "x": 6.3,
+      "z": 280.5,
+      "osm": "node/13264872420",
+      "osmName": "Mirpur Stadium, Bus stop"
+    },
+    {
+      "kind": "hospital",
+      "nodeId": "mirpara_osm_n9",
+      "distanceM": 23.7,
+      "x": 112.9,
+      "z": 260.8,
+      "osm": "node/13264876696",
+      "osmName": "National Healthcare Network, Ibrahim General Hospital, Hospital"
+    },
+    {
+      "kind": "busStop",
+      "nodeId": "mirpara_osm_n56",
+      "distanceM": 6.1,
+      "x": 222.9,
+      "z": 271.7,
+      "osm": "node/13264877440",
+      "osmName": "Mirpur 10 Circle, Bus stop"
+    },
+    {
+      "kind": "school",
+      "nodeId": "mirpara_osm_n52",
+      "distanceM": 17,
+      "x": 362.6,
+      "z": 228.6,
+      "osm": "node/13264889801",
+      "osmName": "Adarsha High School, High school"
+    },
+    {
+      "kind": "hospital",
+      "nodeId": "mirpara_osm_n144",
+      "distanceM": 25.6,
+      "x": 161.2,
+      "z": 132.7,
+      "osm": "node/13266817855",
+      "osmName": "FSCD Burn Unite Hospital, Hospital"
+    },
+    {
+      "kind": "busStop",
+      "nodeId": "mirpara_osm_n54",
+      "distanceM": 14.3,
+      "x": 179.2,
+      "z": 212,
+      "osm": "node/13266854318",
+      "osmName": "Mirpur 10 Circle Bus stop"
+    },
+    {
+      "kind": "busStop",
+      "nodeId": "mirpara_osm_n17",
+      "distanceM": 28,
+      "x": 216.9,
+      "z": 168.8,
+      "osm": "node/13266860428",
+      "osmName": "Mirpur 10 Circle Bus stop"
+    },
+    {
+      "kind": "hospital",
+      "nodeId": "mirpara_osm_n137",
+      "distanceM": 12.6,
+      "x": 326.7,
+      "z": 187.8,
+      "osm": "node/13266865265",
+      "osmName": "Radda MCH-FP Centre (Mirpur-10), Hospital"
+    },
+    {
+      "kind": "hospital",
+      "nodeId": "mirpara_osm_n137",
+      "distanceM": 23.7,
+      "x": 325.4,
+      "z": 169.8,
+      "osm": "node/13266871699",
+      "osmName": "Government Outdoor Dispensary mirpur 10 (GPD), Hospital"
+    },
+    {
+      "kind": "teaStall",
+      "nodeId": "mirpara_osm_n91",
+      "distanceM": 15.7,
+      "x": 163.3,
+      "z": 73,
+      "osm": "node/13306198001",
+      "osmName": "Elegant Cafe"
+    },
+    {
+      "kind": "teaStall",
+      "nodeId": "mirpara_osm_n28",
+      "distanceM": 9.7,
+      "x": 159.4,
+      "z": 423.1,
+      "osm": "node/13336392723",
+      "osmName": "Tona Tuni"
+    },
+    {
+      "kind": "teaStall",
+      "nodeId": "mirpara_osm_n28",
+      "distanceM": 10.1,
+      "x": 159.1,
+      "z": 423.4,
+      "osm": "node/13336923301",
+      "osmName": "TunaTuni"
+    },
+    {
+      "kind": "school",
+      "nodeId": "mirpara_osm_n52",
+      "distanceM": 35.3,
+      "x": 380.9,
+      "z": 226.1,
+      "osm": "node/13527619402",
+      "osmName": "Adarsha high school gate"
+    }
+  ]
+}

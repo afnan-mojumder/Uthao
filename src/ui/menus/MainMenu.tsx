@@ -501,6 +501,15 @@ export function MainMenu({
                 <p style={{ margin: '4px 0 0 0' }}>{t('menu.credits_engine_items')}</p>
               </div>
 
+              <div data-testid="credits-map-section">
+                <strong style={{ color: '#f8fafc' }}>{t('menu.credits_map_heading')}</strong>
+                <ul style={{ margin: '4px 0 0 18px', padding: 0 }}>
+                  <li>{t('menu.credits_map_osm')}</li>
+                  <li>{t('menu.credits_map_copernicus')}</li>
+                  <li>{t('menu.credits_map_terraprinter')}</li>
+                </ul>
+              </div>
+
               <div data-testid="credits-privacy-section">
                 <strong style={{ color: '#f8fafc' }}>{t('menu.credits_privacy_heading')}</strong>
                 <p style={{ margin: '4px 0 0 0', fontSize: '0.84rem', color: '#cbd5e1' }}>

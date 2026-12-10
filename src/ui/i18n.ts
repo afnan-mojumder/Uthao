@@ -24,9 +24,19 @@ const dictionaries: Record<Language, Record<string, string>> = {
     ...bnEncounters,
     ...bnDialogue,
     ...bnPassengers,
-    ...(import.meta.env.DEV ? { 'district.testloop': 'টেস্টলুপ' } : {}),
+    ...(import.meta.env.DEV
+      ? {
+          'district.testloop': 'টেস্টলুপ',
+          'district.mirpur10': 'মিরপাড়া-১০ (ওএসএম)',
+        }
+      : {}),
   },
-  en: import.meta.env.DEV ? { 'district.testloop': 'Test Loop' } : {},
+  en: import.meta.env.DEV
+    ? {
+        'district.testloop': 'Test Loop',
+        'district.mirpur10': 'Mirpara-10 (OSM)',
+      }
+    : {},
 };
 
 const localeVersionSignal = signal<number>(0);

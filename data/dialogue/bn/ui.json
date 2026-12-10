@@ -616,5 +616,14 @@
   "karma.promise_kept": "নিয়মিত যাত্রীকে দেওয়া কথা রেখেছেন",
   "karma.promise_broken": "দ্রুত টাকার লোভে নিয়মিত যাত্রীকে দেওয়া কথা ভেঙেছেন",
   "karma.regular_apologized": "নিয়মিত যাত্রীর কাছে দুঃখ প্রকাশ করেছেন",
-  "ui.prototype_badge": "প্রোটোটাইপ"
+  "ui.prototype_badge": "প্রোটোটাইপ",
+  "poi.osm_mirpara.bazaar": "মিরপাড়া মোড় কাঁচাবাজার",
+  "poi.osm_mirpara.fuel": "শাপলা ফিলিং স্টেশন",
+  "poi.osm_mirpara.clinic": "আলো কমিউনিটি ক্লিনিক",
+  "poi.osm_mirpara.school": "বিকাশ মডেল স্কুল",
+  "poi.osm_mirpara.pharmacy": "সেবা মেডিসিন কর্নার",
+  "menu.credits_map_heading": "মানচিত্র ও স্কাইলাইন তথ্য:",
+  "menu.credits_map_osm": "Map data © OpenStreetMap contributors, available under the Open Database License (ODbL)",
+  "menu.credits_map_copernicus": "Copernicus DEM GLO-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA",
+  "menu.credits_map_terraprinter": "3D model made with TerraPrinter (terraprinter.com)"
 }
