@@ -196,7 +196,14 @@ export class TrafficManager {
   private nextAgentSeq = 0;
   private agentsByLane: Map<string, TrafficAgent[]> = new Map();
   private readonly laneAgentLists: TrafficAgent[][] = [];
+  private readonly activeLaneLists: TrafficAgent[][] = [];
+  private readonly listOrder: Map<TrafficAgent[], number> = new Map();
   private readonly allLanes: Lane[] = [];
+  private readonly laneOrder: Map<Lane, number> = new Map();
+  private readonly laneGrid: Map<number, Lane[]> = new Map();
+  private readonly laneGridSeen: Set<Lane> = new Set();
+  private readonly laneBusStops: Map<string, BusStopLocation[]> = new Map();
+  private busStopsDirty = true;
   private readonly laneMeta: Map<string, LaneMeta> = new Map();
   private readonly localLanesScratch: Lane[] = [];
   private readonly innerLanesScratch: Lane[] = [];
@@ -233,12 +240,31 @@ export class TrafficManager {
     this.rng = new Rng(seed);
 
     for (const lane of this.laneGraph.lanes.values()) {
+      this.laneOrder.set(lane, this.allLanes.length);
       this.allLanes.push(lane);
       const laneArr: TrafficAgent[] = [];
       this.agentsByLane.set(lane.laneId, laneArr);
+      this.listOrder.set(laneArr, this.laneAgentLists.length);
       this.laneAgentLists.push(laneArr);
       const p1 = lane.points[0];
       const p2 = lane.points[1];
+      if (lane.lengthM >= 12 && p1 && p2) {
+        const minCx = Math.floor(Math.min(p1.x, p2.x) / 150);
+        const maxCx = Math.floor(Math.max(p1.x, p2.x) / 150);
+        const minCz = Math.floor(Math.min(p1.z, p2.z) / 150);
+        const maxCz = Math.floor(Math.max(p1.z, p2.z) / 150);
+        for (let cx = minCx; cx <= maxCx; cx++) {
+          for (let cz = minCz; cz <= maxCz; cz++) {
+            const key = (cx + 512) * 1024 + (cz + 512);
+            let cell = this.laneGrid.get(key);
+            if (!cell) {
+              cell = [];
+              this.laneGrid.set(key, cell);
+            }
+            cell.push(lane);
+          }
+        }
+      }
       const dx = p1 && p2 ? p2.x - p1.x : 0;
       const dz = p1 && p2 ? p2.z - p1.z : 1;
       const len = Math.max(0.1, Math.hypot(dx, dz));
@@ -275,6 +301,36 @@ export class TrafficManager {
 
   addBusStop(stop: BusStopLocation): void {
     this.busStops.push(stop);
+    this.busStopsDirty = true;
+  }
+
+  private getLaneBusStops(lane: Lane): BusStopLocation[] {
+    if (this.busStopsDirty) {
+      this.laneBusStops.clear();
+      this.busStopsDirty = false;
+      const p1 = (l: Lane) => l.points[0];
+      const p2 = (l: Lane) => l.points[1];
+      for (let i = 0; i < this.allLanes.length; i++) {
+        const l = this.allLanes[i]!;
+        const a = p1(l);
+        const b = p2(l);
+        if (!a || !b) continue;
+        const minX = Math.min(a.x, b.x) - 25;
+        const maxX = Math.max(a.x, b.x) + 25;
+        const minZ = Math.min(a.z, b.z) - 25;
+        const maxZ = Math.max(a.z, b.z) + 25;
+        let list: BusStopLocation[] | undefined;
+        for (let j = 0; j < this.busStops.length; j++) {
+          const st = this.busStops[j]!;
+          if (st.x >= minX && st.x <= maxX && st.z >= minZ && st.z <= maxZ) {
+            if (!list) list = [];
+            list.push(st);
+          }
+        }
+        if (list) this.laneBusStops.set(l.laneId, list);
+      }
+    }
+    return this.laneBusStops.get(lane.laneId) ?? [];
   }
 
   getAgents(): TrafficAgent[] {
@@ -361,33 +417,51 @@ export class TrafficManager {
   private refreshRingLanes(camera: CameraViewInfo): void {
     this.localLanesScratch.length = 0;
     this.innerLanesScratch.length = 0;
+    this.laneGridSeen.clear();
     let densitySum = 0;
 
-    for (let i = 0; i < this.allLanes.length; i++) {
-      const lane = this.allLanes[i]!;
-      if (lane.lengthM < 12) continue;
-      const p1 = lane.points[0];
-      const p2 = lane.points[1];
-      if (!p1 || !p2) continue;
+    const minCx = Math.floor((camera.x - SPAWN_RING_MAX_M) / 150);
+    const maxCx = Math.floor((camera.x + SPAWN_RING_MAX_M) / 150);
+    const minCz = Math.floor((camera.z - SPAWN_RING_MAX_M) / 150);
+    const maxCz = Math.floor((camera.z + SPAWN_RING_MAX_M) / 150);
 
-      const dx = p2.x - p1.x;
-      const dz = p2.z - p1.z;
-      const lenSq = dx * dx + dz * dz;
-      const t =
-        lenSq > 0 ? clamp(((camera.x - p1.x) * dx + (camera.z - p1.z) * dz) / lenSq, 0, 1) : 0;
-      const minDist = distance2d(camera.x, camera.z, p1.x + dx * t, p1.z + dz * t);
-      if (minDist > SPAWN_RING_MAX_M) continue;
+    for (let cx = minCx; cx <= maxCx; cx++) {
+      for (let cz = minCz; cz <= maxCz; cz++) {
+        const cell = this.laneGrid.get((cx + 512) * 1024 + (cz + 512));
+        if (!cell) continue;
+        for (let i = 0; i < cell.length; i++) {
+          const lane = cell[i]!;
+          if (this.laneGridSeen.has(lane)) continue;
+          this.laneGridSeen.add(lane);
+          const p1 = lane.points[0]!;
+          const p2 = lane.points[1]!;
 
-      const d1 = distance2d(camera.x, camera.z, p1.x, p1.z);
-      const d2 = distance2d(camera.x, camera.z, p2.x, p2.z);
-      const maxDist = d1 > d2 ? d1 : d2;
-      if (maxDist < SPAWN_RING_MIN_M) continue;
+          const dx = p2.x - p1.x;
+          const dz = p2.z - p1.z;
+          const lenSq = dx * dx + dz * dz;
+          const t =
+            lenSq > 0 ? clamp(((camera.x - p1.x) * dx + (camera.z - p1.z) * dz) / lenSq, 0, 1) : 0;
+          const minDist = distance2d(camera.x, camera.z, p1.x + dx * t, p1.z + dz * t);
+          if (minDist > SPAWN_RING_MAX_M) continue;
 
-      this.localLanesScratch.push(lane);
-      if (minDist <= 200) {
-        this.innerLanesScratch.push(lane);
-        densitySum += this.laneMeta.get(lane.laneId)?.trafficDensity ?? AVERAGE_STREET_DENSITY;
+          const d1 = distance2d(camera.x, camera.z, p1.x, p1.z);
+          const d2 = distance2d(camera.x, camera.z, p2.x, p2.z);
+          const maxDist = d1 > d2 ? d1 : d2;
+          if (maxDist < SPAWN_RING_MIN_M) continue;
+
+          this.localLanesScratch.push(lane);
+          if (minDist <= 200) {
+            this.innerLanesScratch.push(lane);
+            densitySum += this.laneMeta.get(lane.laneId)?.trafficDensity ?? AVERAGE_STREET_DENSITY;
+          }
+        }
       }
+    }
+    if (this.localLanesScratch.length > 1) {
+      this.localLanesScratch.sort((a, b) => (this.laneOrder.get(a) ?? 0) - (this.laneOrder.get(b) ?? 0));
+    }
+    if (this.innerLanesScratch.length > 1) {
+      this.innerLanesScratch.sort((a, b) => (this.laneOrder.get(a) ?? 0) - (this.laneOrder.get(b) ?? 0));
     }
     this.localDensityScale =
       this.innerLanesScratch.length > 0
@@ -999,10 +1073,11 @@ export class TrafficManager {
     this.signals.update(dt);
     this.bikeView = player;
 
-    // Group agents by lane using pooled arrays (zero per-tick Map/array allocations)
-    for (let i = 0; i < this.laneAgentLists.length; i++) {
-      this.laneAgentLists[i]!.length = 0;
+    // Group agents by lane using pooled arrays (only clear/iterate active lanes)
+    for (let i = 0; i < this.activeLaneLists.length; i++) {
+      this.activeLaneLists[i]!.length = 0;
     }
+    this.activeLaneLists.length = 0;
     this.processScratch.length = 0;
     const agentList = this.agents.list;
     for (let i = 0; i < agentList.length; i++) {
@@ -1013,13 +1088,18 @@ export class TrafficManager {
         this.agentsByLane.set(agent.laneId, laneList);
         this.laneAgentLists.push(laneList);
       }
+      if (laneList.length === 0) {
+        this.activeLaneLists.push(laneList);
+      }
       laneList.push(agent);
     }
 
-    // Sort agents on each lane by distAlongLane descending (leader first) and queue for processing
-    for (let i = 0; i < this.laneAgentLists.length; i++) {
-      const laneAgents = this.laneAgentLists[i]!;
-      if (laneAgents.length === 0) continue;
+    // Sort active lanes back into deterministic laneAgentLists order, then sort agents within each lane
+    if (this.activeLaneLists.length > 1) {
+      this.activeLaneLists.sort((a, b) => (this.listOrder.get(a) ?? 0) - (this.listOrder.get(b) ?? 0));
+    }
+    for (let i = 0; i < this.activeLaneLists.length; i++) {
+      const laneAgents = this.activeLaneLists[i]!;
       if (laneAgents.length > 1) {
         sortAgentsByDistDesc(laneAgents);
       }
@@ -1167,10 +1247,11 @@ export class TrafficManager {
           let bestForwardDist = Infinity;
           let bestEuclidDist = Infinity;
 
+          const nearbyStops = this.getLaneBusStops(lane);
           const p1 = lane.points[0];
-          if (p1 && meta) {
-            for (let i = 0; i < this.busStops.length; i++) {
-              const stop = this.busStops[i]!;
+          if (p1 && meta && nearbyStops.length > 0) {
+            for (let i = 0; i < nearbyStops.length; i++) {
+              const stop = nearbyStops[i]!;
               if (agent.lastDwellPoiId === stop.id) continue;
               const rx = stop.x - p1.x;
               const rz = stop.z - p1.z;
@@ -1352,6 +1433,9 @@ export class TrafficManager {
             nextList = [];
             this.agentsByLane.set(nextLane.laneId, nextList);
             this.laneAgentLists.push(nextList);
+          }
+          if (nextList.length === 0) {
+            this.activeLaneLists.push(nextList);
           }
           nextList.push(agent);
 

@@ -146,6 +146,133 @@ export function segmentAtElevation(
   return out;
 }
 
+interface IndexedSegment {
+  seg: RoadSegment;
+  sx: number;
+  sy: number;
+  sz: number;
+  dySeg: number;
+  dx: number;
+  dz: number;
+  lenSq: number;
+}
+
+const SEG_CELL_SIZE_M = 100;
+
+export class SegmentSpatialIndex {
+  private readonly cells: Map<number, IndexedSegment[]> = new Map();
+  private readonly seen: Set<RoadSegment> = new Set();
+
+  constructor(segments: RoadSegment[], nodesMap: Map<string, RoadNode>) {
+    for (let i = 0; i < segments.length; i++) {
+      const seg = segments[i]!;
+      const s = nodesMap.get(seg.startNodeId);
+      const e = nodesMap.get(seg.endNodeId);
+      if (!s || !e) continue;
+      const dx = e.x - s.x;
+      const dz = e.z - s.z;
+      const sy = s.y ?? 0;
+      const ey = e.y ?? 0;
+      const entry: IndexedSegment = {
+        seg,
+        sx: s.x,
+        sy,
+        sz: s.z,
+        dySeg: ey - sy,
+        dx,
+        dz,
+        lenSq: dx * dx + dz * dz,
+      };
+      const pad = seg.width / 2 + 2;
+      const minCx = Math.floor((Math.min(s.x, e.x) - pad) / SEG_CELL_SIZE_M);
+      const maxCx = Math.floor((Math.max(s.x, e.x) + pad) / SEG_CELL_SIZE_M);
+      const minCz = Math.floor((Math.min(s.z, e.z) - pad) / SEG_CELL_SIZE_M);
+      const maxCz = Math.floor((Math.max(s.z, e.z) + pad) / SEG_CELL_SIZE_M);
+      for (let cx = minCx; cx <= maxCx; cx++) {
+        for (let cz = minCz; cz <= maxCz; cz++) {
+          const key = (cx + 512) * 1024 + (cz + 512);
+          let cell = this.cells.get(key);
+          if (!cell) {
+            cell = [];
+            this.cells.set(key, cell);
+          }
+          cell.push(entry);
+        }
+      }
+    }
+  }
+
+  segmentAtElevation(
+    x: number,
+    z: number,
+    refY: number,
+    tolerance: number = 10,
+    out: SegmentElevationHit = { segment: null, y: refY, t: 0, distXZ: Infinity }
+  ): SegmentElevationHit {
+    out.segment = null;
+    out.y = refY;
+    out.t = 0;
+    out.distXZ = Infinity;
+
+    let bestSameBand = false;
+    let bestDy = Infinity;
+    let bestDist = Infinity;
+    this.seen.clear();
+
+    const r = tolerance;
+    const minCx = Math.floor((x - r) / SEG_CELL_SIZE_M);
+    const maxCx = Math.floor((x + r) / SEG_CELL_SIZE_M);
+    const minCz = Math.floor((z - r) / SEG_CELL_SIZE_M);
+    const maxCz = Math.floor((z + r) / SEG_CELL_SIZE_M);
+
+    for (let cx = minCx; cx <= maxCx; cx++) {
+      for (let cz = minCz; cz <= maxCz; cz++) {
+        const cell = this.cells.get((cx + 512) * 1024 + (cz + 512));
+        if (!cell) continue;
+        for (let i = 0; i < cell.length; i++) {
+          const e = cell[i]!;
+          if (this.seen.has(e.seg)) continue;
+          this.seen.add(e.seg);
+
+          const t =
+            e.lenSq > 0 ? clamp(((x - e.sx) * e.dx + (z - e.sz) * e.dz) / e.lenSq, 0, 1) : 0;
+          const dist = distance2d(x, z, e.sx + t * e.dx, e.sz + t * e.dz);
+
+          const maxAllowedDist = Math.max(e.seg.width / 2 + 2, tolerance);
+          if (dist > maxAllowedDist) continue;
+
+          const segY = e.sy + t * e.dySeg;
+          const dy = Math.abs(segY - refY);
+          const sameBand = dy <= ELEVATION_BAND_TOLERANCE_M;
+
+          let better: boolean;
+          if (out.segment === null) {
+            better = true;
+          } else if (sameBand !== bestSameBand) {
+            better = sameBand;
+          } else if (sameBand) {
+            better = dist < bestDist - 0.05 || (Math.abs(dist - bestDist) <= 0.05 && dy < bestDy);
+          } else {
+            better = dy < bestDy - 0.05 || (Math.abs(dy - bestDy) <= 0.05 && dist < bestDist);
+          }
+
+          if (better) {
+            out.segment = e.seg;
+            out.y = segY;
+            out.t = t;
+            out.distXZ = dist;
+            bestSameBand = sameBand;
+            bestDy = dy;
+            bestDist = dist;
+          }
+        }
+      }
+    }
+
+    return out;
+  }
+}
+
 export function segmentAt(
   segments: RoadSegment[],
   nodesMap: Map<string, RoadNode>,

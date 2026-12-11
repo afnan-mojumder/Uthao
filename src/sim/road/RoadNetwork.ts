@@ -9,7 +9,13 @@ import {
   type PickupOptionsQuery,
   type PickupOptionsResult,
 } from './routing';
-import { nearestNode, segmentAt, segmentAtElevation, type SegmentElevationHit } from './spatial';
+import {
+  nearestNode,
+  segmentAt,
+  segmentAtElevation,
+  SegmentSpatialIndex,
+  type SegmentElevationHit,
+} from './spatial';
 
 export { isPickupSegment };
 
@@ -42,6 +48,7 @@ export class RoadNetwork {
   private nodeDistrict: Map<string, DistrictId> = new Map();
   private readonly motorcycleNodeIds: Set<string>;
   private graph: RoutingGraph;
+  private segIndex: SegmentSpatialIndex;
 
   private constructor(
     nodes: RoadNode[],
@@ -62,6 +69,7 @@ export class RoadNetwork {
       }
     }
     this.graph = new RoutingGraph(nodes, segments);
+    this.segIndex = new SegmentSpatialIndex(segments, this.graph.getNodesMap());
   }
 
   static fromDistricts(
@@ -143,6 +151,9 @@ export class RoadNetwork {
     tolerance: number = 10,
     out?: SegmentElevationHit
   ): SegmentElevationHit {
+    if (Number.isFinite(tolerance) && tolerance <= 200) {
+      return this.segIndex.segmentAtElevation(x, z, y, tolerance, out);
+    }
     return segmentAtElevation(this.segments, this.graph.getNodesMap(), x, z, y, tolerance, out);
   }
 
