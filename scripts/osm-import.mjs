@@ -363,11 +363,11 @@ function classify(tags) {
 
 // ---------------------------------------------------------------- graph
 
-function largestScc(nodeIds, adj) {
-  // Iterative Tarjan.
+function computeSccs(nodeIds, adj) {
+  // Iterative Tarjan returning array of SCC node lists.
   let index = 0;
   const idx = new Map(), low = new Map(), onStack = new Set(), stack = [];
-  let best = [];
+  const sccs = [];
   for (const root of nodeIds) {
     if (idx.has(root)) continue;
     const work = [[root, 0]];
@@ -401,10 +401,33 @@ function largestScc(nodeIds, adj) {
             onStack.delete(w);
             comp.push(w);
           } while (w !== v);
-          if (comp.length > best.length) best = comp;
+          sccs.push(comp);
         }
       }
     }
+  }
+  return sccs;
+}
+
+function largestWcc(nodeIds, adj) {
+  const seen = new Set();
+  let best = [];
+  for (const root of nodeIds) {
+    if (seen.has(root)) continue;
+    const comp = [];
+    const q = [root];
+    seen.add(root);
+    while (q.length) {
+      const v = q.pop();
+      comp.push(v);
+      for (const w of adj.get(v) ?? []) {
+        if (!seen.has(w)) {
+          seen.add(w);
+          q.push(w);
+        }
+      }
+    }
+    if (comp.length > best.length) best = comp;
   }
   return new Set(best);
 }
@@ -493,7 +516,8 @@ async function main() {
     });
   }
 
-  // 3. Remove duplicate edges, then keep the largest strongly connected motorcycle network.
+  // 3. Remove duplicate edges, keep the largest weakly connected motorcycle network,
+  //    then relax only cross-SCC one-way edges until strongly connected.
   const seen = new Set();
   const uniq = edges.filter((e) => {
     const k = e.cls.oneway ? `${e.a}>${e.b}` : [e.a, e.b].sort().join('-');
@@ -501,21 +525,56 @@ async function main() {
     seen.add(k);
     return true;
   });
-  const adj = new Map();
-  const addArc = (u, v) => {
-    if (!adj.has(u)) adj.set(u, []);
-    adj.get(u).push(v);
+  const wccAdj = new Map();
+  const addUndir = (u, v) => {
+    if (!wccAdj.has(u)) wccAdj.set(u, []);
+    wccAdj.get(u).push(v);
   };
   for (const e of uniq) {
     if (!e.cls.attrs.motorcycleAccessible) continue;
-    addArc(e.a, e.b);
-    if (!e.cls.oneway) addArc(e.b, e.a);
-    if (!adj.has(e.b)) adj.set(e.b, []);
+    addUndir(e.a, e.b);
+    addUndir(e.b, e.a);
   }
-  const core = largestScc([...adj.keys()], adj);
+  const core = largestWcc([...wccAdj.keys()], wccAdj);
   const keptEdges = uniq.filter((e) => core.has(e.a) && core.has(e.b));
   const droppedEdges = uniq.length - keptEdges.length;
   if (keptEdges.length === 0) throw new Error('No connected road network found in this area. Try a larger --size.');
+
+  let onewayRelaxed = 0;
+  for (;;) {
+    const adj = new Map();
+    const addArc = (u, v) => {
+      if (!adj.has(u)) adj.set(u, []);
+      adj.get(u).push(v);
+    };
+    for (const e of keptEdges) {
+      if (!e.cls.attrs.motorcycleAccessible) continue;
+      addArc(e.a, e.b);
+      if (!e.cls.oneway) addArc(e.b, e.a);
+      if (!adj.has(e.b)) adj.set(e.b, []);
+    }
+    const sccs = computeSccs([...adj.keys()], adj);
+    if (sccs.length <= 1) break;
+    const compOf = new Map();
+    sccs.forEach((comp, cid) => comp.forEach((n) => compOf.set(n, cid)));
+    let changed = false;
+    for (const e of keptEdges) {
+      if (!e.cls.attrs.motorcycleAccessible || !e.cls.oneway) continue;
+      if (compOf.get(e.a) !== compOf.get(e.b)) {
+        e.cls = {
+          ...e.cls,
+          oneway: false,
+          attrs: { ...e.cls.attrs, oneWay: false },
+          extraTags: e.cls.extraTags.includes('osm:oneway-relaxed')
+            ? e.cls.extraTags
+            : [...e.cls.extraTags, 'osm:oneway-relaxed'],
+        };
+        onewayRelaxed++;
+        changed = true;
+      }
+    }
+    if (!changed) break;
+  }
 
   // 4. Game nodes and segments.
   const did = opts.district;
@@ -683,6 +742,7 @@ async function main() {
       roadLengthM: Math.round(lengthM),
       byRoadType: Object.fromEntries(['main', 'residential', 'service', 'alley', 'market'].map((k) => [k, count(k)])),
       oneWaySegments: segments.filter((s) => s.oneWay).length,
+      onewayRelaxed,
       signals: nodes.filter((n) => n.signal).length,
       droppedDisconnectedEdges: droppedEdges,
       lots: lots.length,
