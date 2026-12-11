@@ -36,7 +36,6 @@ export interface CityBuilderOptions {
   chunkSize?: number;
 }
 
-const _backdropVert = new THREE.Vector3();
 const _backdropNorm = new THREE.Vector3();
 const _backdropNormalMatrix = new THREE.Matrix3();
 const _backdropBaseBuildingColor = new THREE.Color(0x526071);
