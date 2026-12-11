@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import type { RoadSegment } from '../../../src/core/types';
+import type { RoadNode, RoadSegment } from '../../../src/core/types';
 import {
   buildRoadChains,
   sampleChainStations,
