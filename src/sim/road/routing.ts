@@ -40,6 +40,8 @@ interface GraphEdge {
   segment: RoadSegment;
   fromNodeId: string;
   toNodeId: string;
+  fromNode: RoadNode;
+  toNode: RoadNode;
   length: number;
   reverseOneWay?: boolean;
 }
@@ -47,18 +49,26 @@ interface GraphEdge {
 export class RoutingGraph {
   private adjacency: Map<string, GraphEdge[]> = new Map();
   private nodesMap: Map<string, RoadNode> = new Map();
+  private nodeIndexMap: Map<string, number> = new Map();
   private segmentsMap: Map<string, RoadSegment> = new Map();
+  private segIndexMap: Map<string, number> = new Map();
+  private segStride: number = 1;
   private pickupNodes: Set<string> = new Set();
   private motorcycleNodes: Set<string> = new Set();
 
   constructor(nodes: RoadNode[], segments: RoadSegment[]) {
+    let nIdx = 0;
     for (const node of nodes) {
       this.nodesMap.set(node.nodeId, node);
+      this.nodeIndexMap.set(node.nodeId, nIdx++);
       this.adjacency.set(node.nodeId, []);
     }
 
+    let sIdx = 1; // 0 reserved for null prevSeg
+    this.segStride = segments.length + 1;
     for (const seg of segments) {
       this.segmentsMap.set(seg.segmentId, seg);
+      this.segIndexMap.set(seg.segmentId, sIdx++);
       if (seg.motorcycleAccessible) {
         this.motorcycleNodes.add(seg.startNodeId);
         this.motorcycleNodes.add(seg.endNodeId);
@@ -79,6 +89,8 @@ export class RoutingGraph {
         segment: seg,
         fromNodeId: seg.startNodeId,
         toNodeId: seg.endNodeId,
+        fromNode: start,
+        toNode: end,
         length: len,
       });
 
@@ -87,6 +99,8 @@ export class RoutingGraph {
         segment: seg,
         fromNodeId: seg.endNodeId,
         toNodeId: seg.startNodeId,
+        fromNode: end,
+        toNode: start,
         length: len,
         ...(seg.oneWay ? { reverseOneWay: true } : {}),
       });
@@ -137,9 +151,6 @@ export class RoutingGraph {
     const isWalk = opts.mode === 'walk';
 
     // Min-priority queue node for A*
-    const serializeState = (nodeId: string, prevSegId: string | null) =>
-      `${nodeId}|${prevSegId ?? ''}`;
-
     interface QueueItem {
       nodeId: string;
       prevSegId: string | null;
@@ -152,7 +163,17 @@ export class RoutingGraph {
     }
 
     const openSet: QueueItem[] = [];
-    const bestG = new Map<string, number>();
+    // Numeric state key avoids both string concat and per-node Map allocations
+    const stride = this.segStride;
+    const bestG = new Map<number, number>();
+    const stateKey = (nodeId: string, prevSegId: string | null): number =>
+      (this.nodeIndexMap.get(nodeId) ?? 0) * stride +
+      (prevSegId !== null ? this.segIndexMap.get(prevSegId) ?? 0 : 0);
+    const getBestG = (nodeId: string, prevSegId: string | null): number =>
+      bestG.get(stateKey(nodeId, prevSegId)) ?? Infinity;
+    const setBestG = (nodeId: string, prevSegId: string | null, g: number): void => {
+      bestG.set(stateKey(nodeId, prevSegId), g);
+    };
     const heuristicSpeedMs = isWalk ? 1.39 : 30;
 
     const heapPush = (item: QueueItem): void => {
@@ -212,7 +233,7 @@ export class RoutingGraph {
     };
 
     heapPush(startItem);
-    bestG.set(serializeState(fromNodeId, null), 0);
+    setBestG(fromNodeId, null, 0);
 
     let goalItem: QueueItem | null = null;
 
@@ -224,11 +245,12 @@ export class RoutingGraph {
         break;
       }
 
-      const currKey = serializeState(current.nodeId, current.prevSegId);
-      if (current.g > (bestG.get(currKey) ?? Infinity)) {
+      if (current.g > getBestG(current.nodeId, current.prevSegId)) {
         continue;
       }
 
+      const currNode = this.nodesMap.get(current.nodeId)!;
+      const prevSeg = current.viaEdge?.segment;
       const edges = this.adjacency.get(current.nodeId) ?? [];
 
       for (const edge of edges) {
@@ -261,22 +283,18 @@ export class RoutingGraph {
         }
 
         // Turn restrictions from previous segment (vehicular only)
-        if (!isWalk && current.prevSegId) {
-          const prevSeg = this.segmentsMap.get(current.prevSegId);
-          if (prevSeg && prevSeg.turnRestrictions.includes(seg.segmentId)) {
-            continue;
-          }
+        if (!isWalk && prevSeg && prevSeg.turnRestrictions.includes(seg.segmentId)) {
+          continue;
         }
 
         // Calculate turn angle and penalty
         let turnPenaltySec = 0;
         let isUTurn = false;
 
-        const currNode = this.nodesMap.get(current.nodeId)!;
-        const nextNode = this.nodesMap.get(edge.toNodeId)!;
+        const nextNode = edge.toNode;
 
         if (current.viaEdge) {
-          const prevFromNode = this.nodesMap.get(current.viaEdge.fromNodeId)!;
+          const prevFromNode = current.viaEdge.fromNode;
           const inHeading = Math.atan2(
             currNode.x - prevFromNode.x,
             currNode.z - prevFromNode.z
@@ -287,7 +305,7 @@ export class RoutingGraph {
           );
           const diff = Math.abs(angleDiff(inHeading, outHeading));
 
-          const isDivided = current.viaEdge.segment.divided || seg.divided;
+          const isDivided = prevSeg!.divided || seg.divided;
 
           if (diff > 2.35 || seg.tags.includes('uturn')) {
             isUTurn = true;
@@ -339,12 +357,11 @@ export class RoutingGraph {
         const edgeCostSec = traversalTimeSec + turnPenaltySec;
         const nextG = current.g + edgeCostSec;
 
-        const nextStateKey = serializeState(edge.toNodeId, seg.segmentId);
-        if (nextG >= (bestG.get(nextStateKey) ?? Infinity)) {
+        if (nextG >= getBestG(edge.toNodeId, seg.segmentId)) {
           continue;
         }
 
-        bestG.set(nextStateKey, nextG);
+        setBestG(edge.toNodeId, seg.segmentId, nextG);
 
         const h =
           distance2d(nextNode.x, nextNode.z, targetNode.x, targetNode.z) / heuristicSpeedMs;

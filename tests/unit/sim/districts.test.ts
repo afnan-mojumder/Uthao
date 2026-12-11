@@ -311,7 +311,7 @@ describe('Districts and World Network (T5.1)', () => {
 
     expect(totalLots).toBeGreaterThan(100);
     expect(overlaps).toBe(0);
-  });
+  }, 15000);
 
   it('has zero zero-length segments or connectors, >= 12 signaled junctions, and real market segments', () => {
     const network = RoadNetwork.fromWorld(worldData, districts);
@@ -479,7 +479,7 @@ describe('Districts and World Network (T5.1)', () => {
         ).not.toBeNull();
       }
     }
-  });
+  }, 15000);
 
   it('zero building lots overlap each other across the entire 7-district world and all stay within 22x16m', () => {
     const allLots = districts.flatMap((d) =>

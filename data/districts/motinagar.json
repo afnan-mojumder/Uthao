@@ -8687,7 +8687,7 @@
       "z": 1732.4,
       "width": 22,
       "depth": 16,
-      "facingHeading": 5.7405,
+      "facingHeading": -0.536,
       "zone": "residential"
     },
     {
@@ -8696,7 +8696,7 @@
       "z": 1776.2,
       "width": 22,
       "depth": 16,
-      "facingHeading": 1.0122,
+      "facingHeading": -3.067,
       "zone": "residential"
     },
     {
@@ -8705,7 +8705,7 @@
       "z": 1767.3,
       "width": 22,
       "depth": 16,
-      "facingHeading": 0.0258,
+      "facingHeading": 1.584,
       "zone": "commercial"
     },
     {
@@ -8714,7 +8714,7 @@
       "z": 1226.1,
       "width": 22,
       "depth": 12.8,
-      "facingHeading": 6.032,
+      "facingHeading": 2.935,
       "zone": "residential"
     },
     {
@@ -8723,7 +8723,7 @@
       "z": 1344.3,
       "width": 22,
       "depth": 16,
-      "facingHeading": 5.6004,
+      "facingHeading": 2.537,
       "zone": "residential"
     },
     {
@@ -8732,7 +8732,7 @@
       "z": 1252,
       "width": 22,
       "depth": 16,
-      "facingHeading": 5.4272,
+      "facingHeading": 0.104,
       "zone": "residential"
     },
     {
@@ -8741,7 +8741,7 @@
       "z": 1208.4,
       "width": 13.4,
       "depth": 10,
-      "facingHeading": 5.441,
+      "facingHeading": 0.037,
       "zone": "residential"
     },
     {
@@ -8750,7 +8750,7 @@
       "z": 1209.7,
       "width": 12.1,
       "depth": 10,
-      "facingHeading": 5.441,
+      "facingHeading": 0.033,
       "zone": "residential"
     },
     {
@@ -8759,7 +8759,7 @@
       "z": 1247.7,
       "width": 22,
       "depth": 10,
-      "facingHeading": 5.0341,
+      "facingHeading": -1.509,
       "zone": "residential"
     },
     {
@@ -8768,7 +8768,7 @@
       "z": 1297.5,
       "width": 21.2,
       "depth": 10,
-      "facingHeading": 4.2812,
+      "facingHeading": -0.929,
       "zone": "residential"
     },
     {
@@ -8777,7 +8777,7 @@
       "z": 1321.6,
       "width": 20.5,
       "depth": 10,
-      "facingHeading": 4.1442,
+      "facingHeading": 2.263,
       "zone": "residential"
     },
     {
@@ -8786,7 +8786,7 @@
       "z": 1368.6,
       "width": 22,
       "depth": 16,
-      "facingHeading": 5.4376,
+      "facingHeading": -0.888,
       "zone": "residential"
     },
     {
@@ -8795,7 +8795,7 @@
       "z": 1435.5,
       "width": 10,
       "depth": 10,
-      "facingHeading": 5.4574,
+      "facingHeading": 0.749,
       "zone": "residential"
     },
     {
@@ -8804,7 +8804,7 @@
       "z": 1386.9,
       "width": 22,
       "depth": 10,
-      "facingHeading": 5.4376,
+      "facingHeading": 0.926,
       "zone": "residential"
     },
     {
@@ -8813,7 +8813,7 @@
       "z": 1462.2,
       "width": 20.8,
       "depth": 10,
-      "facingHeading": 0.8759,
+      "facingHeading": -0.676,
       "zone": "civic"
     },
     {
@@ -8822,7 +8822,7 @@
       "z": 1434.9,
       "width": 22,
       "depth": 16,
-      "facingHeading": 2.296,
+      "facingHeading": 0.906,
       "zone": "civic"
     },
     {
@@ -8831,7 +8831,7 @@
       "z": 1273.6,
       "width": 19.2,
       "depth": 10,
-      "facingHeading": 1.3866,
+      "facingHeading": -1.356,
       "zone": "residential"
     },
     {
@@ -8840,7 +8840,7 @@
       "z": 1394.6,
       "width": 22,
       "depth": 10,
-      "facingHeading": 5.4574,
+      "facingHeading": -0.781,
       "zone": "residential"
     },
     {
@@ -8849,7 +8849,7 @@
       "z": 1342.6,
       "width": 22,
       "depth": 10,
-      "facingHeading": 5.4376,
+      "facingHeading": 2.284,
       "zone": "residential"
     },
     {
@@ -8858,7 +8858,7 @@
       "z": 1378.5,
       "width": 22,
       "depth": 10,
-      "facingHeading": 3.9363,
+      "facingHeading": 2.375,
       "zone": "residential"
     },
     {
@@ -8867,7 +8867,7 @@
       "z": 1333.2,
       "width": 22,
       "depth": 10,
-      "facingHeading": 0.7947,
+      "facingHeading": -0.76,
       "zone": "residential"
     },
     {
@@ -8876,7 +8876,7 @@
       "z": 1305.6,
       "width": 22,
       "depth": 10,
-      "facingHeading": 2.3802,
+      "facingHeading": 0.816,
       "zone": "residential"
     },
     {
@@ -8885,7 +8885,7 @@
       "z": 1305.5,
       "width": 13.2,
       "depth": 10,
-      "facingHeading": 3.9356,
+      "facingHeading": 0.764,
       "zone": "residential"
     },
     {
@@ -8894,7 +8894,7 @@
       "z": 1289.9,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.9356,
+      "facingHeading": 0.815,
       "zone": "residential"
     },
     {
@@ -8903,7 +8903,7 @@
       "z": 1326.8,
       "width": 22,
       "depth": 10,
-      "facingHeading": 4.2082,
+      "facingHeading": 0.817,
       "zone": "residential"
     },
     {
@@ -8912,7 +8912,16 @@
       "z": 1295.7,
       "width": 21.8,
       "depth": 10,
-      "facingHeading": 4.2463,
+      "facingHeading": -2.053,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_motinagar_osm_27",
+      "x": 929.8,
+      "z": 1319.2,
+      "width": 22,
+      "depth": 10,
+      "facingHeading": -0.527,
       "zone": "residential"
     },
     {
@@ -8921,7 +8930,16 @@
       "z": 1283.7,
       "width": 16.8,
       "depth": 10,
-      "facingHeading": 5.6865,
+      "facingHeading": 2.595,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_motinagar_osm_29",
+      "x": 882.6,
+      "z": 1286.3,
+      "width": 22,
+      "depth": 14.5,
+      "facingHeading": -2.064,
       "zone": "residential"
     },
     {
@@ -8930,7 +8948,7 @@
       "z": 1241.7,
       "width": 22,
       "depth": 16,
-      "facingHeading": 5.6865,
+      "facingHeading": 2.657,
       "zone": "residential"
     },
     {
@@ -8939,7 +8957,7 @@
       "z": 1245.2,
       "width": 22,
       "depth": 16,
-      "facingHeading": 2.8759,
+      "facingHeading": 1.666,
       "zone": "residential"
     },
     {
@@ -8948,7 +8966,7 @@
       "z": 1250.2,
       "width": 22,
       "depth": 16,
-      "facingHeading": 0,
+      "facingHeading": -1.534,
       "zone": "residential"
     },
     {
@@ -8957,7 +8975,7 @@
       "z": 1294.5,
       "width": 17.6,
       "depth": 10.5,
-      "facingHeading": 3.0624,
+      "facingHeading": 3.108,
       "zone": "residential"
     },
     {
@@ -8966,7 +8984,7 @@
       "z": 1292,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.2235,
+      "facingHeading": -3.142,
       "zone": "residential"
     },
     {
@@ -8975,7 +8993,7 @@
       "z": 1292.3,
       "width": 22,
       "depth": 16,
-      "facingHeading": 2.6956,
+      "facingHeading": -1.901,
       "zone": "residential"
     },
     {
@@ -8984,7 +9002,7 @@
       "z": 1581,
       "width": 22,
       "depth": 10,
-      "facingHeading": 2.0591,
+      "facingHeading": 1.59,
       "zone": "residential"
     },
     {
@@ -8993,7 +9011,7 @@
       "z": 1415.8,
       "width": 10.5,
       "depth": 10,
-      "facingHeading": 0.727,
+      "facingHeading": 0.01,
       "zone": "residential"
     },
     {
@@ -9002,7 +9020,7 @@
       "z": 1391.1,
       "width": 22,
       "depth": 11.3,
-      "facingHeading": 3.2315,
+      "facingHeading": -3.025,
       "zone": "residential"
     },
     {
@@ -9011,7 +9029,7 @@
       "z": 1610.6,
       "width": 17.7,
       "depth": 12.3,
-      "facingHeading": 3.8065,
+      "facingHeading": -2.424,
       "zone": "residential"
     },
     {
@@ -9020,7 +9038,7 @@
       "z": 1697.6,
       "width": 22,
       "depth": 16,
-      "facingHeading": 3.599,
+      "facingHeading": -1.197,
       "zone": "civic"
     },
     {
@@ -9029,7 +9047,7 @@
       "z": 1561.8,
       "width": 12.7,
       "depth": 12,
-      "facingHeading": 2.8338,
+      "facingHeading": 0.024,
       "zone": "residential"
     },
     {
@@ -9038,7 +9056,7 @@
       "z": 1570.1,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.8945,
+      "facingHeading": -0.936,
       "zone": "residential"
     },
     {
@@ -9047,7 +9065,7 @@
       "z": 1582.5,
       "width": 10,
       "depth": 10,
-      "facingHeading": 0.6148,
+      "facingHeading": -2.761,
       "zone": "residential"
     },
     {
@@ -9056,7 +9074,7 @@
       "z": 1605.2,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.7564,
+      "facingHeading": -1.022,
       "zone": "residential"
     },
     {
@@ -9065,16 +9083,7 @@
       "z": 1616.9,
       "width": 15.2,
       "depth": 10,
-      "facingHeading": 3.5493,
-      "zone": "residential"
-    },
-    {
-      "lotId": "lot_motinagar_osm_48",
-      "x": 983.8,
-      "z": 1624.9,
-      "width": 10,
-      "depth": 10,
-      "facingHeading": 3.5493,
+      "facingHeading": -2.557,
       "zone": "residential"
     },
     {
@@ -9083,7 +9092,7 @@
       "z": 1633,
       "width": 10,
       "depth": 10,
-      "facingHeading": 0.6125,
+      "facingHeading": 0.544,
       "zone": "residential"
     },
     {
@@ -9092,7 +9101,7 @@
       "z": 1651.4,
       "width": 10,
       "depth": 10,
-      "facingHeading": 5.8578,
+      "facingHeading": 2.655,
       "zone": "residential"
     },
     {
@@ -9101,16 +9110,25 @@
       "z": 1586.4,
       "width": 14.8,
       "depth": 10,
-      "facingHeading": 1.2465,
+      "facingHeading": 1.476,
       "zone": "residential"
     },
     {
-      "lotId": "lot_motinagar_osm_53",
-      "x": 929.7,
-      "z": 1598.6,
-      "width": 13.1,
+      "lotId": "lot_motinagar_osm_52",
+      "x": 936.2,
+      "z": 1587.4,
+      "width": 11.7,
       "depth": 10,
-      "facingHeading": 6.1698,
+      "facingHeading": -0.095,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_motinagar_osm_54",
+      "x": 940.4,
+      "z": 1602.2,
+      "width": 14.5,
+      "depth": 10,
+      "facingHeading": 1.488,
       "zone": "residential"
     },
     {
@@ -9119,7 +9137,25 @@
       "z": 1644.3,
       "width": 10,
       "depth": 10,
-      "facingHeading": 5.7137,
+      "facingHeading": 1.253,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_motinagar_osm_56",
+      "x": 926.2,
+      "z": 1632.5,
+      "width": 10,
+      "depth": 10,
+      "facingHeading": 2.858,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_motinagar_osm_57",
+      "x": 933.5,
+      "z": 1646.3,
+      "width": 17.2,
+      "depth": 10,
+      "facingHeading": 1.245,
       "zone": "residential"
     },
     {
@@ -9128,7 +9164,16 @@
       "z": 1690.2,
       "width": 11,
       "depth": 10,
-      "facingHeading": 2.7162,
+      "facingHeading": -0.374,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_motinagar_osm_60",
+      "x": 926.6,
+      "z": 1696.5,
+      "width": 17.4,
+      "depth": 10,
+      "facingHeading": 1.099,
       "zone": "residential"
     },
     {
@@ -9137,7 +9182,7 @@
       "z": 1707.7,
       "width": 10,
       "depth": 10,
-      "facingHeading": 5.7624,
+      "facingHeading": -0.372,
       "zone": "residential"
     },
     {
@@ -9146,7 +9191,7 @@
       "z": 1707.7,
       "width": 14.6,
       "depth": 12,
-      "facingHeading": 1.1867,
+      "facingHeading": -1.995,
       "zone": "residential"
     },
     {
@@ -9155,7 +9200,16 @@
       "z": 1666.9,
       "width": 10,
       "depth": 10,
-      "facingHeading": 5.8578,
+      "facingHeading": -0.507,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_motinagar_osm_64",
+      "x": 984.5,
+      "z": 1663.8,
+      "width": 10,
+      "depth": 10,
+      "facingHeading": 0.777,
       "zone": "residential"
     },
     {
@@ -9164,7 +9218,7 @@
       "z": 1644.5,
       "width": 18.5,
       "depth": 10,
-      "facingHeading": 0.6275,
+      "facingHeading": 0.644,
       "zone": "residential"
     },
     {
@@ -9173,7 +9227,7 @@
       "z": 1606.2,
       "width": 10,
       "depth": 10,
-      "facingHeading": 0.5246,
+      "facingHeading": -2.609,
       "zone": "residential"
     },
     {
@@ -9182,7 +9236,7 @@
       "z": 1592.2,
       "width": 12.4,
       "depth": 10,
-      "facingHeading": 0.5246,
+      "facingHeading": -2.623,
       "zone": "residential"
     },
     {
@@ -9191,7 +9245,7 @@
       "z": 1622,
       "width": 11.1,
       "depth": 10,
-      "facingHeading": 0.5246,
+      "facingHeading": 0.545,
       "zone": "residential"
     },
     {
@@ -9200,7 +9254,7 @@
       "z": 1638.9,
       "width": 12.1,
       "depth": 10,
-      "facingHeading": 3.6662,
+      "facingHeading": 0.549,
       "zone": "residential"
     },
     {
@@ -9209,7 +9263,7 @@
       "z": 1661.3,
       "width": 13.1,
       "depth": 10,
-      "facingHeading": 5.2402,
+      "facingHeading": -1.032,
       "zone": "residential"
     },
     {
@@ -9218,7 +9272,7 @@
       "z": 1647.1,
       "width": 10,
       "depth": 10,
-      "facingHeading": 0.4574,
+      "facingHeading": -1.021,
       "zone": "residential"
     },
     {
@@ -9227,7 +9281,7 @@
       "z": 1630.1,
       "width": 14.8,
       "depth": 10,
-      "facingHeading": 3.6662,
+      "facingHeading": -1.007,
       "zone": "residential"
     },
     {
@@ -9236,7 +9290,7 @@
       "z": 1635.1,
       "width": 16.1,
       "depth": 10,
-      "facingHeading": 0.4574,
+      "facingHeading": -2.672,
       "zone": "residential"
     },
     {
@@ -9245,7 +9299,7 @@
       "z": 1619.2,
       "width": 14.3,
       "depth": 10,
-      "facingHeading": 2.2237,
+      "facingHeading": -0.969,
       "zone": "residential"
     },
     {
@@ -9254,7 +9308,7 @@
       "z": 1631.4,
       "width": 10,
       "depth": 10,
-      "facingHeading": 2.2237,
+      "facingHeading": -2.548,
       "zone": "residential"
     },
     {
@@ -9263,7 +9317,7 @@
       "z": 1699.6,
       "width": 22,
       "depth": 16,
-      "facingHeading": 5.2851,
+      "facingHeading": 0.421,
       "zone": "residential"
     },
     {
@@ -9272,7 +9326,16 @@
       "z": 1700.3,
       "width": 10,
       "depth": 10,
-      "facingHeading": 2.158,
+      "facingHeading": 2.537,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_motinagar_osm_78",
+      "x": 1015.5,
+      "z": 1697.5,
+      "width": 10,
+      "depth": 10,
+      "facingHeading": -0.237,
       "zone": "residential"
     },
     {
@@ -9281,7 +9344,7 @@
       "z": 1712,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.3283,
+      "facingHeading": -0.355,
       "zone": "residential"
     },
     {
@@ -9290,7 +9353,7 @@
       "z": 1720.9,
       "width": 14.5,
       "depth": 10,
-      "facingHeading": 0.7717,
+      "facingHeading": -2.7,
       "zone": "residential"
     },
     {
@@ -9299,7 +9362,7 @@
       "z": 1712,
       "width": 10.4,
       "depth": 10,
-      "facingHeading": 4.176,
+      "facingHeading": -2.631,
       "zone": "residential"
     },
     {
@@ -9308,7 +9371,16 @@
       "z": 1718.7,
       "width": 10,
       "depth": 10,
-      "facingHeading": 2.772,
+      "facingHeading": 2.131,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_motinagar_osm_83",
+      "x": 1053.1,
+      "z": 1720.5,
+      "width": 13.1,
+      "depth": 10,
+      "facingHeading": 0.457,
       "zone": "residential"
     },
     {
@@ -9317,7 +9389,7 @@
       "z": 1731.4,
       "width": 12.1,
       "depth": 10.2,
-      "facingHeading": 5.6969,
+      "facingHeading": -0.193,
       "zone": "residential"
     },
     {
@@ -9326,7 +9398,7 @@
       "z": 1741.2,
       "width": 10,
       "depth": 10,
-      "facingHeading": 0.7717,
+      "facingHeading": 0.344,
       "zone": "residential"
     },
     {
@@ -9335,7 +9407,7 @@
       "z": 1762.1,
       "width": 10,
       "depth": 10,
-      "facingHeading": 0.7001,
+      "facingHeading": 2.324,
       "zone": "residential"
     },
     {
@@ -9344,7 +9416,7 @@
       "z": 1742.9,
       "width": 17.5,
       "depth": 10,
-      "facingHeading": 3.7309,
+      "facingHeading": 0.61,
       "zone": "residential"
     },
     {
@@ -9353,7 +9425,7 @@
       "z": 1400.8,
       "width": 22,
       "depth": 15,
-      "facingHeading": 5.4574,
+      "facingHeading": 0.77,
       "zone": "residential"
     },
     {
@@ -9362,7 +9434,7 @@
       "z": 1385.9,
       "width": 21.6,
       "depth": 10,
-      "facingHeading": 2.296,
+      "facingHeading": 0.9,
       "zone": "residential"
     },
     {
@@ -9371,7 +9443,7 @@
       "z": 1475.6,
       "width": 13.7,
       "depth": 10,
-      "facingHeading": 1.3485,
+      "facingHeading": -1.644,
       "zone": "residential"
     },
     {
@@ -9380,7 +9452,7 @@
       "z": 1453.8,
       "width": 10,
       "depth": 10,
-      "facingHeading": 0.8124,
+      "facingHeading": -1.734,
       "zone": "residential"
     },
     {
@@ -9389,7 +9461,7 @@
       "z": 1439.9,
       "width": 12.3,
       "depth": 10,
-      "facingHeading": 2.8873,
+      "facingHeading": 1.282,
       "zone": "residential"
     },
     {
@@ -9398,7 +9470,7 @@
       "z": 1413.2,
       "width": 16,
       "depth": 10.3,
-      "facingHeading": 1.0055,
+      "facingHeading": -1.962,
       "zone": "residential"
     },
     {
@@ -9407,7 +9479,7 @@
       "z": 1410.9,
       "width": 12.6,
       "depth": 10,
-      "facingHeading": 6.0069,
+      "facingHeading": 2.906,
       "zone": "residential"
     },
     {
@@ -9416,7 +9488,7 @@
       "z": 1401,
       "width": 10,
       "depth": 10,
-      "facingHeading": 5.9184,
+      "facingHeading": -2.006,
       "zone": "residential"
     },
     {
@@ -9425,7 +9497,16 @@
       "z": 1570.7,
       "width": 11.4,
       "depth": 10,
-      "facingHeading": 4.1997,
+      "facingHeading": -2.468,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_motinagar_osm_97",
+      "x": 1081.7,
+      "z": 1583.5,
+      "width": 14.9,
+      "depth": 13.2,
+      "facingHeading": -0.947,
       "zone": "residential"
     },
     {
@@ -9434,7 +9515,16 @@
       "z": 1603.2,
       "width": 18,
       "depth": 13.1,
-      "facingHeading": 5.2772,
+      "facingHeading": 2.21,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_motinagar_osm_99",
+      "x": 1048.2,
+      "z": 1593.2,
+      "width": 12.7,
+      "depth": 10,
+      "facingHeading": -2.457,
       "zone": "residential"
     },
     {
@@ -9443,7 +9533,7 @@
       "z": 1561.6,
       "width": 10,
       "depth": 10,
-      "facingHeading": 0.7268,
+      "facingHeading": 0.721,
       "zone": "residential"
     },
     {
@@ -9452,7 +9542,7 @@
       "z": 1539.1,
       "width": 15.9,
       "depth": 10,
-      "facingHeading": 6.2381,
+      "facingHeading": -2.334,
       "zone": "residential"
     },
     {
@@ -9461,7 +9551,16 @@
       "z": 1549.4,
       "width": 16.4,
       "depth": 15.2,
-      "facingHeading": 4.9668,
+      "facingHeading": 2.226,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_motinagar_osm_103",
+      "x": 1091.6,
+      "z": 1540.7,
+      "width": 10,
+      "depth": 10,
+      "facingHeading": 0.77,
       "zone": "residential"
     },
     {
@@ -9470,7 +9569,16 @@
       "z": 1709.8,
       "width": 21.2,
       "depth": 10,
-      "facingHeading": 4.5017,
+      "facingHeading": -2.119,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_motinagar_osm_105",
+      "x": 851.8,
+      "z": 1715.2,
+      "width": 22,
+      "depth": 10,
+      "facingHeading": -2.137,
       "zone": "residential"
     },
     {
@@ -9479,7 +9587,16 @@
       "z": 1764.9,
       "width": 19.6,
       "depth": 16,
-      "facingHeading": 5.7146,
+      "facingHeading": 2.582,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_motinagar_osm_107",
+      "x": 841.9,
+      "z": 1757.6,
+      "width": 16.9,
+      "depth": 10,
+      "facingHeading": 0.988,
       "zone": "residential"
     },
     {
@@ -9488,7 +9605,7 @@
       "z": 1766.3,
       "width": 10.9,
       "depth": 10,
-      "facingHeading": 2.5379,
+      "facingHeading": -0.129,
       "zone": "residential"
     },
     {
@@ -9497,7 +9614,7 @@
       "z": 1788.4,
       "width": 12.4,
       "depth": 12.2,
-      "facingHeading": 2.5379,
+      "facingHeading": 3.061,
       "zone": "residential"
     },
     {
@@ -9506,7 +9623,7 @@
       "z": 1755.1,
       "width": 22,
       "depth": 13.3,
-      "facingHeading": 3.2356,
+      "facingHeading": -3.051,
       "zone": "residential"
     },
     {
@@ -9515,7 +9632,16 @@
       "z": 1745.1,
       "width": 16.6,
       "depth": 10,
-      "facingHeading": 3.0367,
+      "facingHeading": 0.054,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_motinagar_osm_112",
+      "x": 700.9,
+      "z": 1743.6,
+      "width": 21.5,
+      "depth": 10.9,
+      "facingHeading": 0.093,
       "zone": "residential"
     },
     {
@@ -9524,7 +9650,7 @@
       "z": 1605.4,
       "width": 22,
       "depth": 16,
-      "facingHeading": 2.7077,
+      "facingHeading": -3.114,
       "zone": "residential"
     },
     {
@@ -9533,7 +9659,7 @@
       "z": 1603.5,
       "width": 22,
       "depth": 16,
-      "facingHeading": 2.7077,
+      "facingHeading": -0.434,
       "zone": "residential"
     },
     {
@@ -9542,7 +9668,7 @@
       "z": 1633.5,
       "width": 13,
       "depth": 10,
-      "facingHeading": 2.7077,
+      "facingHeading": 2.962,
       "zone": "residential"
     },
     {
@@ -9551,7 +9677,7 @@
       "z": 1700.6,
       "width": 22,
       "depth": 11.1,
-      "facingHeading": 4.8909,
+      "facingHeading": 1.615,
       "zone": "residential"
     },
     {
@@ -9560,7 +9686,7 @@
       "z": 1698.5,
       "width": 22,
       "depth": 16,
-      "facingHeading": 0.0823,
+      "facingHeading": -1.513,
       "zone": "residential"
     },
     {
@@ -9569,7 +9695,7 @@
       "z": 1687,
       "width": 22,
       "depth": 10,
-      "facingHeading": 6.1862,
+      "facingHeading": 1.502,
       "zone": "residential"
     },
     {
@@ -9578,7 +9704,7 @@
       "z": 1707.2,
       "width": 10,
       "depth": 10,
-      "facingHeading": 6.1862,
+      "facingHeading": -0.055,
       "zone": "residential"
     },
     {
@@ -9587,7 +9713,7 @@
       "z": 1678.4,
       "width": 17,
       "depth": 10,
-      "facingHeading": 2.6779,
+      "facingHeading": 2.952,
       "zone": "residential"
     },
     {
@@ -9596,7 +9722,7 @@
       "z": 1712.4,
       "width": 11.5,
       "depth": 10,
-      "facingHeading": 4.6986,
+      "facingHeading": -0.228,
       "zone": "residential"
     },
     {
@@ -9605,7 +9731,7 @@
       "z": 1717.8,
       "width": 10.2,
       "depth": 10,
-      "facingHeading": 1.2337,
+      "facingHeading": 1.343,
       "zone": "residential"
     },
     {
@@ -9614,7 +9740,7 @@
       "z": 1681.5,
       "width": 21.4,
       "depth": 10,
-      "facingHeading": 1.3601,
+      "facingHeading": -1.769,
       "zone": "residential"
     },
     {
@@ -9623,7 +9749,7 @@
       "z": 1701.9,
       "width": 10,
       "depth": 10,
-      "facingHeading": 5.7515,
+      "facingHeading": 1.429,
       "zone": "residential"
     },
     {
@@ -9632,7 +9758,7 @@
       "z": 1708.4,
       "width": 10.3,
       "depth": 10.2,
-      "facingHeading": 1.3601,
+      "facingHeading": 1.345,
       "zone": "residential"
     },
     {
@@ -9641,7 +9767,16 @@
       "z": 1714.7,
       "width": 21.1,
       "depth": 10,
-      "facingHeading": 5.7515,
+      "facingHeading": -0.235,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_motinagar_osm_128",
+      "x": 783.9,
+      "z": 1727.9,
+      "width": 10,
+      "depth": 10,
+      "facingHeading": 1.178,
       "zone": "residential"
     },
     {
@@ -9650,7 +9785,7 @@
       "z": 1566.1,
       "width": 22,
       "depth": 10,
-      "facingHeading": 4.5306,
+      "facingHeading": -0.181,
       "zone": "residential"
     },
     {
@@ -9659,7 +9794,7 @@
       "z": 1596.8,
       "width": 15,
       "depth": 10.3,
-      "facingHeading": 1.0417,
+      "facingHeading": -0.371,
       "zone": "residential"
     },
     {
@@ -9668,7 +9803,7 @@
       "z": 1632.6,
       "width": 13.3,
       "depth": 10,
-      "facingHeading": 5.8195,
+      "facingHeading": -0.403,
       "zone": "residential"
     },
     {
@@ -9677,7 +9812,7 @@
       "z": 1635.7,
       "width": 10.1,
       "depth": 10,
-      "facingHeading": 1.6722,
+      "facingHeading": 2.735,
       "zone": "residential"
     },
     {
@@ -9686,7 +9821,16 @@
       "z": 1571.1,
       "width": 12.6,
       "depth": 10,
-      "facingHeading": 1.3891,
+      "facingHeading": 3.07,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_motinagar_osm_134",
+      "x": 771.4,
+      "z": 1587.6,
+      "width": 22,
+      "depth": 16,
+      "facingHeading": 1.501,
       "zone": "residential"
     },
     {
@@ -9695,7 +9839,7 @@
       "z": 1552.1,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.3319,
+      "facingHeading": 1.524,
       "zone": "residential"
     },
     {
@@ -9704,7 +9848,7 @@
       "z": 1554,
       "width": 10,
       "depth": 10,
-      "facingHeading": 2.8338,
+      "facingHeading": 1.559,
       "zone": "residential"
     },
     {
@@ -9713,7 +9857,7 @@
       "z": 1621.7,
       "width": 10,
       "depth": 10,
-      "facingHeading": 0.056,
+      "facingHeading": 1.571,
       "zone": "residential"
     },
     {
@@ -9722,7 +9866,7 @@
       "z": 1578.8,
       "width": 11.2,
       "depth": 10,
-      "facingHeading": 4.0513,
+      "facingHeading": -1.918,
       "zone": "residential"
     },
     {
@@ -9731,7 +9875,7 @@
       "z": 1564,
       "width": 11.3,
       "depth": 10,
-      "facingHeading": 4.4492,
+      "facingHeading": -1.895,
       "zone": "residential"
     },
     {
@@ -9740,7 +9884,7 @@
       "z": 1567.7,
       "width": 12.6,
       "depth": 10,
-      "facingHeading": 4.4492,
+      "facingHeading": -1.756,
       "zone": "residential"
     },
     {
@@ -9749,7 +9893,16 @@
       "z": 1594.6,
       "width": 10,
       "depth": 10,
-      "facingHeading": 6.1543,
+      "facingHeading": 1.506,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_motinagar_osm_142",
+      "x": 911.6,
+      "z": 1566.7,
+      "width": 11.1,
+      "depth": 10,
+      "facingHeading": 3.115,
       "zone": "residential"
     },
     {
@@ -9758,7 +9911,7 @@
       "z": 1578.1,
       "width": 11.7,
       "depth": 10,
-      "facingHeading": 6.0354,
+      "facingHeading": 1.537,
       "zone": "residential"
     },
     {
@@ -9767,7 +9920,7 @@
       "z": 1578.6,
       "width": 10,
       "depth": 10,
-      "facingHeading": 6.1543,
+      "facingHeading": 0.013,
       "zone": "residential"
     },
     {
@@ -9776,7 +9929,7 @@
       "z": 1592.6,
       "width": 13,
       "depth": 10,
-      "facingHeading": 5.9837,
+      "facingHeading": -1.633,
       "zone": "residential"
     },
     {
@@ -9785,7 +9938,16 @@
       "z": 1619.1,
       "width": 10,
       "depth": 10,
-      "facingHeading": 2.8483,
+      "facingHeading": 2.824,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_motinagar_osm_147",
+      "x": 913.7,
+      "z": 1633.8,
+      "width": 15.2,
+      "depth": 10,
+      "facingHeading": -1.689,
       "zone": "residential"
     },
     {
@@ -9794,7 +9956,7 @@
       "z": 1664.5,
       "width": 10,
       "depth": 10,
-      "facingHeading": 5.8123,
+      "facingHeading": -2.059,
       "zone": "residential"
     },
     {
@@ -9803,7 +9965,7 @@
       "z": 1660.2,
       "width": 10,
       "depth": 10,
-      "facingHeading": 2.7549,
+      "facingHeading": 1.089,
       "zone": "residential"
     },
     {
@@ -9812,7 +9974,16 @@
       "z": 1689.3,
       "width": 13,
       "depth": 10,
-      "facingHeading": 1.2053,
+      "facingHeading": 1.664,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_motinagar_osm_151",
+      "x": 619.1,
+      "z": 1686.9,
+      "width": 11.5,
+      "depth": 10.7,
+      "facingHeading": -1.519,
       "zone": "residential"
     },
     {
@@ -9821,7 +9992,7 @@
       "z": 1674.6,
       "width": 10,
       "depth": 10,
-      "facingHeading": 5.8431,
+      "facingHeading": -1.471,
       "zone": "residential"
     },
     {
@@ -9830,7 +10001,7 @@
       "z": 1665,
       "width": 13.9,
       "depth": 12.7,
-      "facingHeading": 0.0446,
+      "facingHeading": 0.014,
       "zone": "residential"
     },
     {
@@ -9839,7 +10010,16 @@
       "z": 1649.7,
       "width": 17.4,
       "depth": 10,
-      "facingHeading": 6.273,
+      "facingHeading": 0.017,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_motinagar_osm_155",
+      "x": 615,
+      "z": 1654.9,
+      "width": 18.9,
+      "depth": 10.7,
+      "facingHeading": -1.55,
       "zone": "residential"
     },
     {
@@ -9848,7 +10028,7 @@
       "z": 1632.7,
       "width": 22,
       "depth": 16,
-      "facingHeading": 2.7077,
+      "facingHeading": 0.018,
       "zone": "residential"
     },
     {
@@ -9857,7 +10037,7 @@
       "z": 1631.5,
       "width": 13.9,
       "depth": 13.3,
-      "facingHeading": 2.7077,
+      "facingHeading": -3.127,
       "zone": "residential"
     },
     {
@@ -9866,7 +10046,7 @@
       "z": 1616.4,
       "width": 14.2,
       "depth": 10,
-      "facingHeading": 2.7077,
+      "facingHeading": 0.021,
       "zone": "residential"
     },
     {
@@ -9875,7 +10055,7 @@
       "z": 1403.5,
       "width": 11.6,
       "depth": 10,
-      "facingHeading": 3.3737,
+      "facingHeading": 0.13,
       "zone": "residential"
     },
     {
@@ -9884,7 +10064,7 @@
       "z": 1407.9,
       "width": 15.5,
       "depth": 10,
-      "facingHeading": 1.5215,
+      "facingHeading": -1.37,
       "zone": "residential"
     },
     {
@@ -9893,7 +10073,16 @@
       "z": 1414.6,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.7811,
+      "facingHeading": 0.122,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_motinagar_osm_162",
+      "x": 610.7,
+      "z": 1414.7,
+      "width": 10,
+      "depth": 10,
+      "facingHeading": -1.583,
       "zone": "residential"
     },
     {
@@ -9902,7 +10091,7 @@
       "z": 1426.6,
       "width": 10,
       "depth": 10,
-      "facingHeading": 0.8482,
+      "facingHeading": 1.635,
       "zone": "residential"
     },
     {
@@ -9911,7 +10100,7 @@
       "z": 1428.1,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.3029,
+      "facingHeading": -0.031,
       "zone": "residential"
     },
     {
@@ -9920,7 +10109,7 @@
       "z": 1455.6,
       "width": 19,
       "depth": 10,
-      "facingHeading": 1.7377,
+      "facingHeading": 1.513,
       "zone": "residential"
     },
     {
@@ -9929,7 +10118,7 @@
       "z": 1535.8,
       "width": 10.9,
       "depth": 10,
-      "facingHeading": 1.3823,
+      "facingHeading": -0.328,
       "zone": "residential"
     },
     {
@@ -9938,7 +10127,7 @@
       "z": 1551.5,
       "width": 10.8,
       "depth": 10,
-      "facingHeading": 1.3823,
+      "facingHeading": -0.41,
       "zone": "residential"
     },
     {
@@ -9947,7 +10136,7 @@
       "z": 1347.1,
       "width": 10.6,
       "depth": 10,
-      "facingHeading": 0.2166,
+      "facingHeading": -1.485,
       "zone": "residential"
     },
     {
@@ -9956,7 +10145,7 @@
       "z": 1348.6,
       "width": 11.6,
       "depth": 10,
-      "facingHeading": 0.285,
+      "facingHeading": 3.124,
       "zone": "residential"
     },
     {
@@ -9965,7 +10154,7 @@
       "z": 1334,
       "width": 11.2,
       "depth": 10.2,
-      "facingHeading": 1.6686,
+      "facingHeading": 1.768,
       "zone": "residential"
     },
     {
@@ -9974,7 +10163,7 @@
       "z": 1432.9,
       "width": 10,
       "depth": 10,
-      "facingHeading": 5.5657,
+      "facingHeading": -0.109,
       "zone": "residential"
     },
     {
@@ -9983,7 +10172,7 @@
       "z": 1475.5,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.7494,
+      "facingHeading": -1.608,
       "zone": "residential"
     },
     {
@@ -9992,7 +10181,7 @@
       "z": 1447.9,
       "width": 10,
       "depth": 10,
-      "facingHeading": 5.8195,
+      "facingHeading": 2.976,
       "zone": "residential"
     },
     {
@@ -10001,7 +10190,7 @@
       "z": 1457.4,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.9017,
+      "facingHeading": -1.776,
       "zone": "residential"
     },
     {
@@ -10010,7 +10199,16 @@
       "z": 1408,
       "width": 14.6,
       "depth": 10,
-      "facingHeading": 6.0289,
+      "facingHeading": 2.776,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_motinagar_osm_183",
+      "x": 903.2,
+      "z": 1399.1,
+      "width": 10,
+      "depth": 10,
+      "facingHeading": -1.845,
       "zone": "residential"
     },
     {
@@ -10019,7 +10217,7 @@
       "z": 1405,
       "width": 11.5,
       "depth": 10,
-      "facingHeading": 0.557,
+      "facingHeading": -1.693,
       "zone": "residential"
     },
     {
@@ -10028,7 +10226,7 @@
       "z": 1407.3,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.2501,
+      "facingHeading": -0.096,
       "zone": "residential"
     },
     {
@@ -10037,7 +10235,7 @@
       "z": 1390.3,
       "width": 10.7,
       "depth": 10,
-      "facingHeading": 0.1596,
+      "facingHeading": 0.019,
       "zone": "residential"
     },
     {
@@ -10046,7 +10244,7 @@
       "z": 1377.4,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.9732,
+      "facingHeading": 0.043,
       "zone": "residential"
     },
     {
@@ -10055,7 +10253,25 @@
       "z": 1389.3,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.9732,
+      "facingHeading": 3.02,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_motinagar_osm_190",
+      "x": 858,
+      "z": 1407.7,
+      "width": 10.6,
+      "depth": 10,
+      "facingHeading": 2.99,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_motinagar_osm_192",
+      "x": 787.4,
+      "z": 1515.8,
+      "width": 15.1,
+      "depth": 10,
+      "facingHeading": 1.478,
       "zone": "residential"
     },
     {
@@ -10064,7 +10280,7 @@
       "z": 1498.3,
       "width": 13.5,
       "depth": 10,
-      "facingHeading": 4.3044,
+      "facingHeading": -1.751,
       "zone": "residential"
     },
     {
@@ -10073,7 +10289,7 @@
       "z": 1424.1,
       "width": 10,
       "depth": 10,
-      "facingHeading": 6.0763,
+      "facingHeading": 3.004,
       "zone": "residential"
     },
     {
@@ -10082,7 +10298,16 @@
       "z": 1428.8,
       "width": 10,
       "depth": 10,
-      "facingHeading": 0.6444,
+      "facingHeading": 1.591,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_motinagar_osm_196",
+      "x": 855.2,
+      "z": 1432.4,
+      "width": 10,
+      "depth": 10,
+      "facingHeading": -1.544,
       "zone": "residential"
     },
     {
@@ -10091,7 +10316,16 @@
       "z": 1458.6,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.6095,
+      "facingHeading": 1.587,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_motinagar_osm_198",
+      "x": 848.2,
+      "z": 1470.4,
+      "width": 13.2,
+      "depth": 11.6,
+      "facingHeading": 0.015,
       "zone": "residential"
     },
     {
@@ -10100,7 +10334,7 @@
       "z": 1500.4,
       "width": 17.2,
       "depth": 10,
-      "facingHeading": 1.6048,
+      "facingHeading": -3.124,
       "zone": "residential"
     },
     {
@@ -10109,7 +10343,7 @@
       "z": 1551,
       "width": 15.7,
       "depth": 10,
-      "facingHeading": 2.583,
+      "facingHeading": 2.93,
       "zone": "residential"
     },
     {
@@ -10118,7 +10352,7 @@
       "z": 1558.3,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.023,
+      "facingHeading": -1.732,
       "zone": "residential"
     },
     {
@@ -10127,7 +10361,7 @@
       "z": 1519.5,
       "width": 11.8,
       "depth": 10,
-      "facingHeading": 4.6121,
+      "facingHeading": -1.725,
       "zone": "residential"
     },
     {
@@ -10136,7 +10370,7 @@
       "z": 1526.7,
       "width": 12.1,
       "depth": 11.7,
-      "facingHeading": 5.7246,
+      "facingHeading": -1.637,
       "zone": "residential"
     },
     {
@@ -10145,7 +10379,7 @@
       "z": 1324.2,
       "width": 22,
       "depth": 10,
-      "facingHeading": 1.2812,
+      "facingHeading": 2.814,
       "zone": "residential"
     },
     {
@@ -10154,7 +10388,16 @@
       "z": 1324.9,
       "width": 14.5,
       "depth": 10.5,
-      "facingHeading": 4.8602,
+      "facingHeading": -1.64,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_motinagar_osm_206",
+      "x": 761.8,
+      "z": 1334.6,
+      "width": 22,
+      "depth": 10,
+      "facingHeading": -0.336,
       "zone": "residential"
     },
     {
@@ -10163,7 +10406,7 @@
       "z": 1356.4,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.2827,
+      "facingHeading": -0.28,
       "zone": "residential"
     },
     {
@@ -10172,7 +10415,7 @@
       "z": 1354.9,
       "width": 16,
       "depth": 11.9,
-      "facingHeading": 4.5916,
+      "facingHeading": 2.953,
       "zone": "residential"
     },
     {
@@ -10181,7 +10424,16 @@
       "z": 1382.2,
       "width": 22,
       "depth": 10,
-      "facingHeading": 4.663,
+      "facingHeading": -0.01,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_motinagar_osm_211",
+      "x": 721.5,
+      "z": 1368.2,
+      "width": 16.7,
+      "depth": 10,
+      "facingHeading": 0.006,
       "zone": "residential"
     },
     {
@@ -10190,7 +10442,16 @@
       "z": 1368.2,
       "width": 22,
       "depth": 10,
-      "facingHeading": 6.1927,
+      "facingHeading": 2.991,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_motinagar_osm_213",
+      "x": 713.5,
+      "z": 1354.6,
+      "width": 14.7,
+      "depth": 10,
+      "facingHeading": 1.55,
       "zone": "residential"
     },
     {
@@ -10199,7 +10460,7 @@
       "z": 1341.3,
       "width": 13,
       "depth": 10,
-      "facingHeading": 1.45,
+      "facingHeading": 0.023,
       "zone": "residential"
     },
     {
@@ -10208,7 +10469,7 @@
       "z": 1498.6,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.6669,
+      "facingHeading": -3.102,
       "zone": "residential"
     },
     {
@@ -10217,7 +10478,7 @@
       "z": 1491.8,
       "width": 14.8,
       "depth": 10,
-      "facingHeading": 3.1541,
+      "facingHeading": -3.101,
       "zone": "residential"
     },
     {
@@ -10226,7 +10487,7 @@
       "z": 1520,
       "width": 12.3,
       "depth": 10,
-      "facingHeading": 1.1649,
+      "facingHeading": 0.041,
       "zone": "residential"
     },
     {
@@ -10235,7 +10496,7 @@
       "z": 1523.8,
       "width": 14.1,
       "depth": 10,
-      "facingHeading": 4.6968,
+      "facingHeading": -1.528,
       "zone": "residential"
     },
     {
@@ -10244,7 +10505,7 @@
       "z": 1537.7,
       "width": 11.6,
       "depth": 10,
-      "facingHeading": 6.2657,
+      "facingHeading": 0.043,
       "zone": "residential"
     },
     {
@@ -10253,7 +10514,7 @@
       "z": 1537.8,
       "width": 11.1,
       "depth": 10,
-      "facingHeading": 6.2657,
+      "facingHeading": -3.106,
       "zone": "residential"
     },
     {
@@ -10262,7 +10523,7 @@
       "z": 1536.8,
       "width": 12.4,
       "depth": 10,
-      "facingHeading": 3.5208,
+      "facingHeading": 0.04,
       "zone": "residential"
     },
     {
@@ -10271,7 +10532,7 @@
       "z": 1550.1,
       "width": 10.9,
       "depth": 10,
-      "facingHeading": 6.2657,
+      "facingHeading": 1.534,
       "zone": "residential"
     },
     {
@@ -10280,7 +10541,7 @@
       "z": 1583.5,
       "width": 13.2,
       "depth": 10,
-      "facingHeading": 3.1241,
+      "facingHeading": -0.076,
       "zone": "residential"
     },
     {
@@ -10289,7 +10550,16 @@
       "z": 1422.9,
       "width": 12.2,
       "depth": 10,
-      "facingHeading": 3.0511,
+      "facingHeading": -3.133,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_motinagar_osm_232",
+      "x": 765.5,
+      "z": 1433.6,
+      "width": 10.8,
+      "depth": 10,
+      "facingHeading": 3.114,
       "zone": "residential"
     },
     {
@@ -10298,7 +10568,16 @@
       "z": 1430.4,
       "width": 13,
       "depth": 10,
-      "facingHeading": 1.0487,
+      "facingHeading": 1.463,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_motinagar_osm_234",
+      "x": 781.6,
+      "z": 1418.1,
+      "width": 10.8,
+      "depth": 10,
+      "facingHeading": -0.168,
       "zone": "residential"
     },
     {
@@ -10307,7 +10586,7 @@
       "z": 1335,
       "width": 14,
       "depth": 10,
-      "facingHeading": 0.8059,
+      "facingHeading": -2.07,
       "zone": "residential"
     },
     {
@@ -10316,7 +10595,7 @@
       "z": 1343,
       "width": 10,
       "depth": 10,
-      "facingHeading": 5.8413,
+      "facingHeading": 1.102,
       "zone": "residential"
     },
     {
@@ -10325,7 +10604,7 @@
       "z": 1332.8,
       "width": 10.1,
       "depth": 10,
-      "facingHeading": 5.8413,
+      "facingHeading": 2.735,
       "zone": "residential"
     },
     {
@@ -10334,7 +10613,7 @@
       "z": 1329.8,
       "width": 10.4,
       "depth": 10.3,
-      "facingHeading": 5.8413,
+      "facingHeading": 1.133,
       "zone": "residential"
     },
     {
@@ -10343,7 +10622,7 @@
       "z": 1317.7,
       "width": 12.9,
       "depth": 11.6,
-      "facingHeading": 1.6323,
+      "facingHeading": 0.29,
       "zone": "residential"
     },
     {
@@ -10352,7 +10631,16 @@
       "z": 1315.2,
       "width": 13.9,
       "depth": 13.2,
-      "facingHeading": 1.6323,
+      "facingHeading": -3.004,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_motinagar_osm_243",
+      "x": 668.3,
+      "z": 1258.2,
+      "width": 10,
+      "depth": 10,
+      "facingHeading": -1.571,
       "zone": "residential"
     },
     {
@@ -10361,7 +10649,7 @@
       "z": 1294.6,
       "width": 22,
       "depth": 10,
-      "facingHeading": 4.7739,
+      "facingHeading": 3.113,
       "zone": "residential"
     },
     {
@@ -10370,7 +10658,7 @@
       "z": 1270.3,
       "width": 22,
       "depth": 16,
-      "facingHeading": 2.9412,
+      "facingHeading": -0.326,
       "zone": "residential"
     },
     {
@@ -10379,7 +10667,7 @@
       "z": 1283.8,
       "width": 22,
       "depth": 16,
-      "facingHeading": 2.7948,
+      "facingHeading": 1.137,
       "zone": "residential"
     },
     {
@@ -10388,7 +10676,7 @@
       "z": 1242.5,
       "width": 22,
       "depth": 12.1,
-      "facingHeading": 5.8315,
+      "facingHeading": -0.448,
       "zone": "residential"
     },
     {
@@ -10397,7 +10685,7 @@
       "z": 1283.6,
       "width": 20.6,
       "depth": 10,
-      "facingHeading": 4.5402,
+      "facingHeading": 2.937,
       "zone": "residential"
     },
     {
@@ -10406,7 +10694,7 @@
       "z": 1223.5,
       "width": 22,
       "depth": 10,
-      "facingHeading": 5.441,
+      "facingHeading": 0.034,
       "zone": "residential"
     },
     {
@@ -10415,7 +10703,7 @@
       "z": 1228.1,
       "width": 10,
       "depth": 10,
-      "facingHeading": 5.441,
+      "facingHeading": -0.711,
       "zone": "residential"
     },
     {
@@ -10424,7 +10712,7 @@
       "z": 1364.1,
       "width": 21.8,
       "depth": 10,
-      "facingHeading": 0.7947,
+      "facingHeading": -0.756,
       "zone": "residential"
     },
     {
@@ -10433,7 +10721,7 @@
       "z": 1279.5,
       "width": 22,
       "depth": 10,
-      "facingHeading": 1.0666,
+      "facingHeading": -0.525,
       "zone": "residential"
     },
     {
@@ -10442,7 +10730,7 @@
       "z": 1222.5,
       "width": 22,
       "depth": 10,
-      "facingHeading": 0.9518,
+      "facingHeading": 2.524,
       "zone": "residential"
     },
     {
@@ -10451,7 +10739,7 @@
       "z": 1327.2,
       "width": 20.8,
       "depth": 10,
-      "facingHeading": 5.4376,
+      "facingHeading": -0.871,
       "zone": "residential"
     },
     {
@@ -10460,7 +10748,7 @@
       "z": 1318,
       "width": 19.9,
       "depth": 10,
-      "facingHeading": 3.9356,
+      "facingHeading": -2.385,
       "zone": "residential"
     },
     {
@@ -10469,7 +10757,7 @@
       "z": 1216.1,
       "width": 15,
       "depth": 16,
-      "facingHeading": 1.0759,
+      "facingHeading": 2.3,
       "zone": "residential"
     },
     {
@@ -10478,7 +10766,7 @@
       "z": 1268.7,
       "width": 15.1,
       "depth": 16,
-      "facingHeading": 4.7496,
+      "facingHeading": 1.624,
       "zone": "residential"
     },
     {
@@ -10487,7 +10775,16 @@
       "z": 1310,
       "width": 22,
       "depth": 16,
-      "facingHeading": 2.8784,
+      "facingHeading": -1.192,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_motinagar_osm_259",
+      "x": 742.8,
+      "z": 1310.5,
+      "width": 12.3,
+      "depth": 10,
+      "facingHeading": 2.92,
       "zone": "residential"
     },
     {
@@ -10496,7 +10793,7 @@
       "z": 1440.5,
       "width": 10.2,
       "depth": 10,
-      "facingHeading": 4.0189,
+      "facingHeading": 1.778,
       "zone": "residential"
     },
     {
@@ -10505,7 +10802,7 @@
       "z": 1498.9,
       "width": 11.3,
       "depth": 10,
-      "facingHeading": 3.0485,
+      "facingHeading": 1.446,
       "zone": "residential"
     },
     {
@@ -10514,7 +10811,7 @@
       "z": 1578.1,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.1241,
+      "facingHeading": -1.631,
       "zone": "residential"
     },
     {
@@ -10523,7 +10820,7 @@
       "z": 1543.3,
       "width": 12.8,
       "depth": 11.7,
-      "facingHeading": 1.3823,
+      "facingHeading": 1.159,
       "zone": "residential"
     },
     {
@@ -10532,7 +10829,16 @@
       "z": 1455.8,
       "width": 14.2,
       "depth": 10,
-      "facingHeading": 5.6154,
+      "facingHeading": -2.79,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_motinagar_osm_265",
+      "x": 697.7,
+      "z": 1489.8,
+      "width": 10,
+      "depth": 10,
+      "facingHeading": 0.064,
       "zone": "residential"
     },
     {
@@ -10541,16 +10847,7 @@
       "z": 1782.8,
       "width": 10.8,
       "depth": 10,
-      "facingHeading": 2.1847,
-      "zone": "residential"
-    },
-    {
-      "lotId": "lot_motinagar_osm_267",
-      "x": 1109.9,
-      "z": 1774.7,
-      "width": 13.5,
-      "depth": 10,
-      "facingHeading": 3.8417,
+      "facingHeading": 0.522,
       "zone": "residential"
     },
     {
@@ -10559,7 +10856,7 @@
       "z": 1731.3,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.3283,
+      "facingHeading": 2.846,
       "zone": "residential"
     },
     {
@@ -10568,7 +10865,7 @@
       "z": 1668.7,
       "width": 14.3,
       "depth": 11.3,
-      "facingHeading": 2.5721,
+      "facingHeading": -0.482,
       "zone": "residential"
     },
     {
@@ -10577,7 +10874,7 @@
       "z": 1650.8,
       "width": 10,
       "depth": 10,
-      "facingHeading": 2.9403,
+      "facingHeading": -1.618,
       "zone": "residential"
     },
     {
@@ -10586,7 +10883,7 @@
       "z": 1620,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.0127,
+      "facingHeading": 1.634,
       "zone": "residential"
     },
     {
@@ -10595,7 +10892,7 @@
       "z": 1623.6,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.0127,
+      "facingHeading": -0.239,
       "zone": "residential"
     },
     {
@@ -10604,7 +10901,16 @@
       "z": 1444.2,
       "width": 10,
       "depth": 10,
-      "facingHeading": 2.8873,
+      "facingHeading": 1.305,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_motinagar_osm_274",
+      "x": 905.8,
+      "z": 1387.1,
+      "width": 12.2,
+      "depth": 10,
+      "facingHeading": -1.927,
       "zone": "residential"
     },
     {
@@ -10613,7 +10919,16 @@
       "z": 1453.7,
       "width": 11.1,
       "depth": 10.5,
-      "facingHeading": 5.5203,
+      "facingHeading": -1.654,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_motinagar_osm_276",
+      "x": 845.9,
+      "z": 1443.1,
+      "width": 16.8,
+      "depth": 10,
+      "facingHeading": 3.004,
       "zone": "residential"
     },
     {
@@ -10622,7 +10937,7 @@
       "z": 1440.8,
       "width": 10.5,
       "depth": 10,
-      "facingHeading": 2.3389,
+      "facingHeading": 2.942,
       "zone": "residential"
     },
     {
@@ -10631,7 +10946,7 @@
       "z": 1452.8,
       "width": 10.2,
       "depth": 10,
-      "facingHeading": 2.3389,
+      "facingHeading": 2.854,
       "zone": "residential"
     },
     {
@@ -10640,7 +10955,7 @@
       "z": 1458.8,
       "width": 11,
       "depth": 10,
-      "facingHeading": 4.0984,
+      "facingHeading": -0.091,
       "zone": "residential"
     },
     {
@@ -10649,7 +10964,7 @@
       "z": 1463.9,
       "width": 10,
       "depth": 10,
-      "facingHeading": 6.1857,
+      "facingHeading": -0.034,
       "zone": "residential"
     },
     {
@@ -10658,7 +10973,7 @@
       "z": 1483,
       "width": 12.8,
       "depth": 10,
-      "facingHeading": 5.486,
+      "facingHeading": 2.971,
       "zone": "residential"
     },
     {
@@ -10667,7 +10982,7 @@
       "z": 1519.4,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.374,
+      "facingHeading": -0.21,
       "zone": "residential"
     },
     {
@@ -10676,7 +10991,7 @@
       "z": 1523.7,
       "width": 10,
       "depth": 10,
-      "facingHeading": 5.9754,
+      "facingHeading": 1.52,
       "zone": "residential"
     },
     {
@@ -10685,7 +11000,7 @@
       "z": 1515.2,
       "width": 10.5,
       "depth": 10,
-      "facingHeading": 2.9565,
+      "facingHeading": 3.041,
       "zone": "residential"
     },
     {
@@ -10694,7 +11009,7 @@
       "z": 1526.9,
       "width": 11.1,
       "depth": 10,
-      "facingHeading": 6.2186,
+      "facingHeading": 1.544,
       "zone": "residential"
     },
     {
@@ -10703,7 +11018,7 @@
       "z": 1515.7,
       "width": 12.7,
       "depth": 10,
-      "facingHeading": 3.4544,
+      "facingHeading": 0.031,
       "zone": "residential"
     },
     {
@@ -10712,7 +11027,16 @@
       "z": 1530.9,
       "width": 10,
       "depth": 10,
-      "facingHeading": 6.2598,
+      "facingHeading": 1.616,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_motinagar_osm_290",
+      "x": 1025.2,
+      "z": 1549.1,
+      "width": 15,
+      "depth": 10,
+      "facingHeading": 0.833,
       "zone": "residential"
     },
     {
@@ -10721,7 +11045,7 @@
       "z": 1536.7,
       "width": 16.8,
       "depth": 10.7,
-      "facingHeading": 0.7268,
+      "facingHeading": 0.816,
       "zone": "residential"
     },
     {
@@ -10730,7 +11054,16 @@
       "z": 1530.5,
       "width": 10,
       "depth": 10,
-      "facingHeading": 5.4756,
+      "facingHeading": -1.808,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_motinagar_osm_293",
+      "x": 1013.4,
+      "z": 1520.3,
+      "width": 10.1,
+      "depth": 10,
+      "facingHeading": 1.307,
       "zone": "residential"
     },
     {
@@ -10739,7 +11072,7 @@
       "z": 1518.7,
       "width": 14,
       "depth": 10,
-      "facingHeading": 2.2719,
+      "facingHeading": -2.112,
       "zone": "residential"
     },
     {
@@ -10748,7 +11081,7 @@
       "z": 1509.4,
       "width": 21.5,
       "depth": 16,
-      "facingHeading": 2.2719,
+      "facingHeading": -1.86,
       "zone": "residential"
     },
     {
@@ -10757,16 +11090,16 @@
       "z": 1499.1,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.3906,
+      "facingHeading": -1.343,
       "zone": "residential"
     },
     {
-      "lotId": "lot_motinagar_osm_299",
-      "x": 1023.1,
-      "z": 1488.5,
-      "width": 15.1,
-      "depth": 13.4,
-      "facingHeading": 2.3389,
+      "lotId": "lot_motinagar_osm_297",
+      "x": 1010.2,
+      "z": 1490,
+      "width": 12.6,
+      "depth": 10,
+      "facingHeading": -1.544,
       "zone": "residential"
     },
     {
@@ -10775,7 +11108,7 @@
       "z": 1493.4,
       "width": 10.9,
       "depth": 10,
-      "facingHeading": 2.2719,
+      "facingHeading": 2.258,
       "zone": "residential"
     },
     {
@@ -10784,7 +11117,16 @@
       "z": 1573,
       "width": 11.4,
       "depth": 10,
-      "facingHeading": 3.8684,
+      "facingHeading": -0.965,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_motinagar_osm_302",
+      "x": 1074.9,
+      "z": 1565.5,
+      "width": 10,
+      "depth": 10,
+      "facingHeading": 0.683,
       "zone": "residential"
     },
     {
@@ -10793,7 +11135,7 @@
       "z": 1578.7,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.8684,
+      "facingHeading": 0.752,
       "zone": "residential"
     },
     {
@@ -10802,7 +11144,7 @@
       "z": 1565.3,
       "width": 10,
       "depth": 10,
-      "facingHeading": 2.267,
+      "facingHeading": 2.296,
       "zone": "residential"
     },
     {
@@ -10811,7 +11153,7 @@
       "z": 1780,
       "width": 17.7,
       "depth": 10,
-      "facingHeading": 5.6789,
+      "facingHeading": -2.156,
       "zone": "residential"
     },
     {
@@ -10820,7 +11162,7 @@
       "z": 1794.4,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.1322,
+      "facingHeading": -0.51,
       "zone": "residential"
     },
     {
@@ -10829,7 +11171,7 @@
       "z": 1363.4,
       "width": 22,
       "depth": 16,
-      "facingHeading": 5.4376,
+      "facingHeading": 2.317,
       "zone": "residential"
     },
     {
@@ -10838,7 +11180,7 @@
       "z": 1326.6,
       "width": 22,
       "depth": 16,
-      "facingHeading": 5.4376,
+      "facingHeading": -0.824,
       "zone": "residential"
     },
     {
@@ -10847,7 +11189,7 @@
       "z": 1782.7,
       "width": 18,
       "depth": 10,
-      "facingHeading": 4.8295,
+      "facingHeading": -2.348,
       "zone": "residential"
     },
     {
@@ -10856,7 +11198,7 @@
       "z": 1791.3,
       "width": 10.2,
       "depth": 10,
-      "facingHeading": 3.8417,
+      "facingHeading": 0.675,
       "zone": "residential"
     },
     {
@@ -10865,7 +11207,7 @@
       "z": 1695.8,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.5661,
+      "facingHeading": 1.571,
       "zone": "residential"
     },
     {
@@ -10874,7 +11216,7 @@
       "z": 1335.3,
       "width": 10.5,
       "depth": 10,
-      "facingHeading": 0.2166,
+      "facingHeading": -1.485,
       "zone": "residential"
     },
     {
@@ -10883,7 +11225,7 @@
       "z": 1635.2,
       "width": 12.9,
       "depth": 10,
-      "facingHeading": 2.7077,
+      "facingHeading": 1.501,
       "zone": "residential"
     },
     {
@@ -10892,7 +11234,7 @@
       "z": 1649.5,
       "width": 13,
       "depth": 10,
-      "facingHeading": 2.7077,
+      "facingHeading": 3.064,
       "zone": "residential"
     },
     {
@@ -10901,7 +11243,7 @@
       "z": 1685.9,
       "width": 12.9,
       "depth": 10,
-      "facingHeading": 0.0823,
+      "facingHeading": 3.064,
       "zone": "residential"
     },
     {
@@ -10910,7 +11252,16 @@
       "z": 1668.2,
       "width": 12.9,
       "depth": 10,
-      "facingHeading": 1.5689,
+      "facingHeading": -1.672,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_motinagar_osm_317",
+      "x": 767.9,
+      "z": 1617.6,
+      "width": 14.9,
+      "depth": 11.8,
+      "facingHeading": 2.784,
       "zone": "residential"
     },
     {
@@ -10919,7 +11270,16 @@
       "z": 1479.6,
       "width": 10,
       "depth": 10,
-      "facingHeading": 2.3389,
+      "facingHeading": -0.678,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_motinagar_osm_320",
+      "x": 1094.9,
+      "z": 1470,
+      "width": 20.8,
+      "depth": 10,
+      "facingHeading": -0.676,
       "zone": "residential"
     },
     {
@@ -10928,7 +11288,7 @@
       "z": 1656.9,
       "width": 11,
       "depth": 10,
-      "facingHeading": 1.5689,
+      "facingHeading": 1.598,
       "zone": "residential"
     },
     {
@@ -10937,7 +11297,16 @@
       "z": 1702.8,
       "width": 14.7,
       "depth": 10.9,
-      "facingHeading": 0.0823,
+      "facingHeading": -1.447,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_motinagar_osm_323",
+      "x": 669.3,
+      "z": 1246.3,
+      "width": 10.9,
+      "depth": 10,
+      "facingHeading": 1.525,
       "zone": "residential"
     },
     {
@@ -10946,7 +11315,7 @@
       "z": 1302.4,
       "width": 10,
       "depth": 10,
-      "facingHeading": 6.2335,
+      "facingHeading": -0.105,
       "zone": "residential"
     },
     {
@@ -10955,7 +11324,7 @@
       "z": 1352.1,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.5916,
+      "facingHeading": -0.076,
       "zone": "residential"
     },
     {
@@ -10964,7 +11333,7 @@
       "z": 1303.8,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.4228,
+      "facingHeading": 1.215,
       "zone": "residential"
     },
     {
@@ -10973,7 +11342,7 @@
       "z": 1705.1,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.7493,
+      "facingHeading": 0.13,
       "zone": "residential"
     },
     {
@@ -10982,7 +11351,7 @@
       "z": 1792,
       "width": 17.2,
       "depth": 13,
-      "facingHeading": 4.5314,
+      "facingHeading": -0.006,
       "zone": "residential"
     },
     {
@@ -10991,7 +11360,7 @@
       "z": 1587.8,
       "width": 10,
       "depth": 10,
-      "facingHeading": 5.9899,
+      "facingHeading": -0.33,
       "zone": "residential"
     },
     {
@@ -11000,7 +11369,16 @@
       "z": 1751.4,
       "width": 17.7,
       "depth": 10,
-      "facingHeading": 3.2356,
+      "facingHeading": -1.4,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_motinagar_osm_331",
+      "x": 844.2,
+      "z": 1416.3,
+      "width": 10,
+      "depth": 10,
+      "facingHeading": 3.007,
       "zone": "residential"
     },
     {
@@ -11009,7 +11387,7 @@
       "z": 1525.1,
       "width": 10,
       "depth": 10,
-      "facingHeading": 5.4029,
+      "facingHeading": 2.176,
       "zone": "residential"
     },
     {
@@ -11018,7 +11396,7 @@
       "z": 1685.3,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.7691,
+      "facingHeading": 1.571,
       "zone": "residential"
     },
     {
@@ -11027,7 +11405,7 @@
       "z": 1691.1,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.599,
+      "facingHeading": -1.069,
       "zone": "residential"
     },
     {
@@ -11036,7 +11414,16 @@
       "z": 1590,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.6578,
+      "facingHeading": 0.263,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_motinagar_osm_336",
+      "x": 807.5,
+      "z": 1605.1,
+      "width": 10,
+      "depth": 10,
+      "facingHeading": 2.749,
       "zone": "residential"
     },
     {
@@ -11045,7 +11432,7 @@
       "z": 1442.1,
       "width": 10,
       "depth": 10,
-      "facingHeading": 0.9568,
+      "facingHeading": -0.375,
       "zone": "residential"
     },
     {
@@ -11054,7 +11441,7 @@
       "z": 1210.6,
       "width": 10,
       "depth": 10,
-      "facingHeading": 6.0688,
+      "facingHeading": -1.866,
       "zone": "residential"
     },
     {
@@ -11063,7 +11450,16 @@
       "z": 1222.3,
       "width": 11,
       "depth": 10,
-      "facingHeading": 5.7016,
+      "facingHeading": -0.325,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_motinagar_osm_341",
+      "x": 634.6,
+      "z": 1619.2,
+      "width": 14.3,
+      "depth": 10,
+      "facingHeading": 0.021,
       "zone": "residential"
     },
     {
@@ -11072,7 +11468,7 @@
       "z": 1690.6,
       "width": 14.2,
       "depth": 10,
-      "facingHeading": 3.599,
+      "facingHeading": 1.922,
       "zone": "residential"
     }
   ]

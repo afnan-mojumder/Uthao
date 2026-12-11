@@ -8524,6 +8524,30 @@
         "flyover",
         "ramp"
       ]
+    },
+    {
+      "segmentId": "S_mohakhal_art_n0_n1",
+      "startNodeId": "mohakhal_art_n_0",
+      "endNodeId": "mohakhal_art_n_1",
+      "width": 12,
+      "surfaceCondition": 0.95,
+      "trafficDensity": 0.6,
+      "speedLimit": 50,
+      "turnRestrictions": [],
+      "motorcycleAccessible": true,
+      "pedestrianDensity": 0.1,
+      "riskLevel": 0.1,
+      "oneWay": false,
+      "divided": false,
+      "lanes": 2,
+      "roadType": "main",
+      "floodSensitivity": 0.1,
+      "pickupPractical": true,
+      "district": "mohakhal",
+      "tags": [
+        "osm",
+        "arterial_chain"
+      ]
     }
   ],
   "pois": [
@@ -8571,7 +8595,7 @@
       "z": 620.9,
       "width": 17,
       "depth": 16,
-      "facingHeading": 1.5135,
+      "facingHeading": 1.512,
       "zone": "commercial"
     },
     {
@@ -8580,7 +8604,7 @@
       "z": 737.1,
       "width": 10,
       "depth": 10,
-      "facingHeading": 0.4023,
+      "facingHeading": 0.02,
       "zone": "residential"
     },
     {
@@ -8589,7 +8613,7 @@
       "z": 771.1,
       "width": 10,
       "depth": 10,
-      "facingHeading": 0.1571,
+      "facingHeading": 1.657,
       "zone": "residential"
     },
     {
@@ -8598,7 +8622,16 @@
       "z": 1117,
       "width": 13.1,
       "depth": 10,
-      "facingHeading": 3.955,
+      "facingHeading": 1.609,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_mohakhal_osm_5",
+      "x": 986.3,
+      "z": 1113.6,
+      "width": 10.9,
+      "depth": 10,
+      "facingHeading": -1.552,
       "zone": "residential"
     },
     {
@@ -8607,7 +8640,7 @@
       "z": 1135.1,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.7578,
+      "facingHeading": -1.371,
       "zone": "residential"
     },
     {
@@ -8616,7 +8649,7 @@
       "z": 1126.8,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.7578,
+      "facingHeading": -1.373,
       "zone": "residential"
     },
     {
@@ -8625,7 +8658,7 @@
       "z": 1137.7,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.7578,
+      "facingHeading": -1.434,
       "zone": "residential"
     },
     {
@@ -8634,7 +8667,7 @@
       "z": 1150,
       "width": 10,
       "depth": 10,
-      "facingHeading": 5.9714,
+      "facingHeading": -1.217,
       "zone": "residential"
     },
     {
@@ -8643,7 +8676,7 @@
       "z": 1159.6,
       "width": 10,
       "depth": 10,
-      "facingHeading": 2.5399,
+      "facingHeading": 2.087,
       "zone": "residential"
     },
     {
@@ -8652,7 +8685,16 @@
       "z": 1175,
       "width": 10,
       "depth": 10,
-      "facingHeading": 5.5143,
+      "facingHeading": 0.131,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_mohakhal_osm_13",
+      "x": 1011.9,
+      "z": 1153.9,
+      "width": 10,
+      "depth": 10,
+      "facingHeading": 0.27,
       "zone": "residential"
     },
     {
@@ -8661,7 +8703,7 @@
       "z": 1153.7,
       "width": 15.2,
       "depth": 10,
-      "facingHeading": 3.2151,
+      "facingHeading": 0.286,
       "zone": "residential"
     },
     {
@@ -8670,7 +8712,7 @@
       "z": 1124.4,
       "width": 10,
       "depth": 10,
-      "facingHeading": 0.0736,
+      "facingHeading": 1.642,
       "zone": "residential"
     },
     {
@@ -8679,7 +8721,7 @@
       "z": 1194.9,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.7977,
+      "facingHeading": 3.117,
       "zone": "residential"
     },
     {
@@ -8688,7 +8730,7 @@
       "z": 1160.8,
       "width": 12,
       "depth": 10,
-      "facingHeading": 6.1106,
+      "facingHeading": -0.101,
       "zone": "residential"
     },
     {
@@ -8697,7 +8739,7 @@
       "z": 1182.5,
       "width": 10,
       "depth": 10,
-      "facingHeading": 2.969,
+      "facingHeading": 1.322,
       "zone": "residential"
     },
     {
@@ -8706,7 +8748,7 @@
       "z": 981.6,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.7985,
+      "facingHeading": -1.587,
       "zone": "residential"
     },
     {
@@ -8715,7 +8757,7 @@
       "z": 930.6,
       "width": 12,
       "depth": 10,
-      "facingHeading": 6.2517,
+      "facingHeading": 3.133,
       "zone": "residential"
     },
     {
@@ -8724,7 +8766,7 @@
       "z": 1182.5,
       "width": 10.9,
       "depth": 10,
-      "facingHeading": 1.7218,
+      "facingHeading": -1.589,
       "zone": "residential"
     },
     {
@@ -8733,7 +8775,7 @@
       "z": 825.2,
       "width": 22,
       "depth": 10,
-      "facingHeading": 3.2987,
+      "facingHeading": 0.09,
       "zone": "residential"
     },
     {
@@ -8742,7 +8784,7 @@
       "z": 767.1,
       "width": 14,
       "depth": 10,
-      "facingHeading": 3.4034,
+      "facingHeading": 1.521,
       "zone": "residential"
     },
     {
@@ -8751,7 +8793,7 @@
       "z": 772.2,
       "width": 22,
       "depth": 16,
-      "facingHeading": 1.5729,
+      "facingHeading": 1.543,
       "zone": "residential"
     },
     {
@@ -8760,7 +8802,7 @@
       "z": 714.3,
       "width": 13,
       "depth": 10,
-      "facingHeading": 3.0929,
+      "facingHeading": 0.054,
       "zone": "residential"
     },
     {
@@ -8769,7 +8811,7 @@
       "z": 723.3,
       "width": 10.1,
       "depth": 10,
-      "facingHeading": 0.2618,
+      "facingHeading": 3.072,
       "zone": "residential"
     },
     {
@@ -8778,7 +8820,7 @@
       "z": 710.3,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.0929,
+      "facingHeading": 0.024,
       "zone": "residential"
     },
     {
@@ -8787,7 +8829,7 @@
       "z": 725.8,
       "width": 14.4,
       "depth": 10,
-      "facingHeading": 0.3614,
+      "facingHeading": -0.042,
       "zone": "residential"
     },
     {
@@ -8796,7 +8838,7 @@
       "z": 734.6,
       "width": 10,
       "depth": 10,
-      "facingHeading": 0.4023,
+      "facingHeading": -1.539,
       "zone": "residential"
     },
     {
@@ -8805,7 +8847,7 @@
       "z": 724.3,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.0589,
+      "facingHeading": 1.591,
       "zone": "residential"
     },
     {
@@ -8814,7 +8856,7 @@
       "z": 747.7,
       "width": 11.3,
       "depth": 10,
-      "facingHeading": 0.4023,
+      "facingHeading": 1.597,
       "zone": "residential"
     },
     {
@@ -8823,7 +8865,7 @@
       "z": 736.1,
       "width": 10.1,
       "depth": 10,
-      "facingHeading": 0.4023,
+      "facingHeading": 1.64,
       "zone": "residential"
     },
     {
@@ -8832,7 +8874,7 @@
       "z": 747.1,
       "width": 13.7,
       "depth": 16,
-      "facingHeading": 0.1571,
+      "facingHeading": -1.542,
       "zone": "residential"
     },
     {
@@ -8841,7 +8883,7 @@
       "z": 714.2,
       "width": 12.3,
       "depth": 10,
-      "facingHeading": 3.0589,
+      "facingHeading": -1.546,
       "zone": "residential"
     },
     {
@@ -8850,7 +8892,7 @@
       "z": 698.9,
       "width": 15,
       "depth": 10,
-      "facingHeading": 3.0929,
+      "facingHeading": -0.114,
       "zone": "residential"
     },
     {
@@ -8859,7 +8901,7 @@
       "z": 877.4,
       "width": 11.3,
       "depth": 10,
-      "facingHeading": 0.2287,
+      "facingHeading": -1.713,
       "zone": "residential"
     },
     {
@@ -8868,7 +8910,7 @@
       "z": 848.6,
       "width": 10.3,
       "depth": 10,
-      "facingHeading": 4.2792,
+      "facingHeading": 1.61,
       "zone": "residential"
     },
     {
@@ -8877,7 +8919,7 @@
       "z": 883.8,
       "width": 11.9,
       "depth": 11.7,
-      "facingHeading": 0.2287,
+      "facingHeading": -1.571,
       "zone": "residential"
     },
     {
@@ -8886,7 +8928,7 @@
       "z": 944.4,
       "width": 11.3,
       "depth": 10,
-      "facingHeading": 0.9384,
+      "facingHeading": 3.106,
       "zone": "residential"
     },
     {
@@ -8895,7 +8937,16 @@
       "z": 942.4,
       "width": 10.8,
       "depth": 10.4,
-      "facingHeading": 1.1644,
+      "facingHeading": -3.142,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_mohakhal_osm_43",
+      "x": 1043.3,
+      "z": 942.5,
+      "width": 17.5,
+      "depth": 12.8,
+      "facingHeading": 3.13,
       "zone": "residential"
     },
     {
@@ -8904,7 +8955,7 @@
       "z": 936.1,
       "width": 10,
       "depth": 10,
-      "facingHeading": 5.3248,
+      "facingHeading": -1.571,
       "zone": "residential"
     },
     {
@@ -8913,7 +8964,7 @@
       "z": 919.6,
       "width": 22,
       "depth": 15,
-      "facingHeading": 3.0843,
+      "facingHeading": 3.067,
       "zone": "residential"
     },
     {
@@ -8922,7 +8973,7 @@
       "z": 922.1,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.0843,
+      "facingHeading": 1.571,
       "zone": "residential"
     },
     {
@@ -8931,7 +8982,7 @@
       "z": 961.5,
       "width": 22,
       "depth": 16,
-      "facingHeading": 1.5616,
+      "facingHeading": -1.648,
       "zone": "residential"
     },
     {
@@ -8940,7 +8991,7 @@
       "z": 822.3,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.1535,
+      "facingHeading": 1.55,
       "zone": "residential"
     },
     {
@@ -8949,7 +9000,7 @@
       "z": 1179.2,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.7223,
+      "facingHeading": 1.55,
       "zone": "residential"
     },
     {
@@ -8958,7 +9009,7 @@
       "z": 1190.5,
       "width": 10,
       "depth": 10,
-      "facingHeading": 2.1085,
+      "facingHeading": -1.635,
       "zone": "residential"
     },
     {
@@ -8967,7 +9018,7 @@
       "z": 786.1,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.7224,
+      "facingHeading": -1.489,
       "zone": "residential"
     },
     {
@@ -8976,7 +9027,7 @@
       "z": 1108.3,
       "width": 10.3,
       "depth": 10,
-      "facingHeading": 1.4277,
+      "facingHeading": -0.411,
       "zone": "residential"
     },
     {
@@ -8985,7 +9036,16 @@
       "z": 1094.4,
       "width": 11.3,
       "depth": 10,
-      "facingHeading": 1.2693,
+      "facingHeading": -0.356,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_mohakhal_osm_55",
+      "x": 694.9,
+      "z": 1102,
+      "width": 10,
+      "depth": 10,
+      "facingHeading": -3.097,
       "zone": "residential"
     },
     {
@@ -8994,7 +9054,7 @@
       "z": 1109.8,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.4209,
+      "facingHeading": -0.391,
       "zone": "residential"
     },
     {
@@ -9003,7 +9063,7 @@
       "z": 1130,
       "width": 18.5,
       "depth": 12.4,
-      "facingHeading": 1.5575,
+      "facingHeading": 2.929,
       "zone": "residential"
     },
     {
@@ -9012,7 +9072,7 @@
       "z": 807.8,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.2204,
+      "facingHeading": 1.628,
       "zone": "residential"
     },
     {
@@ -9021,7 +9081,7 @@
       "z": 828.6,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.4011,
+      "facingHeading": -3.091,
       "zone": "residential"
     },
     {
@@ -9030,7 +9090,7 @@
       "z": 1112.5,
       "width": 10.1,
       "depth": 10,
-      "facingHeading": 1.4223,
+      "facingHeading": -1.924,
       "zone": "residential"
     },
     {
@@ -9039,7 +9099,7 @@
       "z": 1143.4,
       "width": 15,
       "depth": 13.6,
-      "facingHeading": 1.5575,
+      "facingHeading": 1.916,
       "zone": "residential"
     },
     {
@@ -9048,7 +9108,7 @@
       "z": 1145.8,
       "width": 10.3,
       "depth": 10,
-      "facingHeading": 1.5575,
+      "facingHeading": -1.561,
       "zone": "residential"
     },
     {
@@ -9057,7 +9117,7 @@
       "z": 1157.3,
       "width": 11.5,
       "depth": 10,
-      "facingHeading": 1.5203,
+      "facingHeading": -1.571,
       "zone": "residential"
     },
     {
@@ -9066,7 +9126,7 @@
       "z": 1134.5,
       "width": 10.4,
       "depth": 10,
-      "facingHeading": 1.5575,
+      "facingHeading": -1.561,
       "zone": "residential"
     },
     {
@@ -9075,7 +9135,7 @@
       "z": 1159.5,
       "width": 10.6,
       "depth": 10,
-      "facingHeading": 1.5203,
+      "facingHeading": 0.048,
       "zone": "residential"
     },
     {
@@ -9084,7 +9144,7 @@
       "z": 1132.4,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.5575,
+      "facingHeading": 0.011,
       "zone": "residential"
     },
     {
@@ -9093,7 +9153,7 @@
       "z": 1145.2,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.5575,
+      "facingHeading": -3.07,
       "zone": "residential"
     },
     {
@@ -9102,7 +9162,7 @@
       "z": 1157.1,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.5203,
+      "facingHeading": 1.534,
       "zone": "residential"
     },
     {
@@ -9111,7 +9171,7 @@
       "z": 1169.6,
       "width": 11.5,
       "depth": 10,
-      "facingHeading": 1.5203,
+      "facingHeading": -3.133,
       "zone": "residential"
     },
     {
@@ -9120,7 +9180,7 @@
       "z": 930.8,
       "width": 10.7,
       "depth": 10,
-      "facingHeading": 3.0843,
+      "facingHeading": 3.11,
       "zone": "residential"
     },
     {
@@ -9129,7 +9189,7 @@
       "z": 945.1,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.5838,
+      "facingHeading": -3.128,
       "zone": "residential"
     },
     {
@@ -9138,7 +9198,7 @@
       "z": 755,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.586,
+      "facingHeading": -0.015,
       "zone": "residential"
     },
     {
@@ -9147,7 +9207,7 @@
       "z": 795.8,
       "width": 12.4,
       "depth": 10,
-      "facingHeading": 3.2204,
+      "facingHeading": -1.563,
       "zone": "residential"
     },
     {
@@ -9156,7 +9216,7 @@
       "z": 885.4,
       "width": 10,
       "depth": 10,
-      "facingHeading": 0,
+      "facingHeading": -0.089,
       "zone": "residential"
     },
     {
@@ -9165,7 +9225,7 @@
       "z": 852.3,
       "width": 22,
       "depth": 16,
-      "facingHeading": 0,
+      "facingHeading": -2.845,
       "zone": "residential"
     },
     {
@@ -9174,7 +9234,7 @@
       "z": 836.7,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.9252,
+      "facingHeading": 0.093,
       "zone": "residential"
     },
     {
@@ -9183,7 +9243,7 @@
       "z": 871.3,
       "width": 10,
       "depth": 10,
-      "facingHeading": 0,
+      "facingHeading": -1.603,
       "zone": "residential"
     },
     {
@@ -9192,7 +9252,7 @@
       "z": 861.5,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.7996,
+      "facingHeading": -1.595,
       "zone": "residential"
     },
     {
@@ -9201,7 +9261,7 @@
       "z": 849.1,
       "width": 18.7,
       "depth": 15.2,
-      "facingHeading": 1.716,
+      "facingHeading": -1.292,
       "zone": "residential"
     },
     {
@@ -9210,7 +9270,7 @@
       "z": 1050.8,
       "width": 22,
       "depth": 16,
-      "facingHeading": 3.1383,
+      "facingHeading": -3.142,
       "zone": "residential"
     },
     {
@@ -9219,7 +9279,7 @@
       "z": 816,
       "width": 14.4,
       "depth": 10,
-      "facingHeading": 3.2987,
+      "facingHeading": 2.981,
       "zone": "residential"
     },
     {
@@ -9228,7 +9288,7 @@
       "z": 1010.2,
       "width": 22,
       "depth": 12.4,
-      "facingHeading": 3.1383,
+      "facingHeading": -0.012,
       "zone": "residential"
     },
     {
@@ -9237,7 +9297,7 @@
       "z": 771.2,
       "width": 12.1,
       "depth": 10,
-      "facingHeading": 6.2753,
+      "facingHeading": -1.587,
       "zone": "residential"
     },
     {
@@ -9246,7 +9306,7 @@
       "z": 767.8,
       "width": 10,
       "depth": 10,
-      "facingHeading": 0.1571,
+      "facingHeading": 1.595,
       "zone": "residential"
     },
     {
@@ -9255,7 +9315,7 @@
       "z": 837.3,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.5322,
+      "facingHeading": 0.219,
       "zone": "residential"
     },
     {
@@ -9264,7 +9324,7 @@
       "z": 783.8,
       "width": 10,
       "depth": 10,
-      "facingHeading": 6.2753,
+      "facingHeading": -1.571,
       "zone": "residential"
     },
     {
@@ -9273,7 +9333,7 @@
       "z": 844.9,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.5708,
+      "facingHeading": -3.142,
       "zone": "residential"
     },
     {
@@ -9282,7 +9342,7 @@
       "z": 760.3,
       "width": 13,
       "depth": 10.7,
-      "facingHeading": 0.4023,
+      "facingHeading": 0.062,
       "zone": "residential"
     },
     {
@@ -9291,7 +9351,7 @@
       "z": 861.9,
       "width": 10,
       "depth": 10,
-      "facingHeading": 0.2287,
+      "facingHeading": -1.635,
       "zone": "residential"
     },
     {
@@ -9300,7 +9360,7 @@
       "z": 856.6,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.5708,
+      "facingHeading": 3.131,
       "zone": "residential"
     },
     {
@@ -9309,7 +9369,7 @@
       "z": 858.8,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.5601,
+      "facingHeading": -0.011,
       "zone": "residential"
     },
     {
@@ -9318,7 +9378,7 @@
       "z": 708.3,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.0929,
+      "facingHeading": -1.571,
       "zone": "residential"
     },
     {
@@ -9327,7 +9387,16 @@
       "z": 707.2,
       "width": 21.6,
       "depth": 10,
-      "facingHeading": 3.0929,
+      "facingHeading": -3.123,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_mohakhal_osm_96",
+      "x": 792.6,
+      "z": 725.2,
+      "width": 13.2,
+      "depth": 10,
+      "facingHeading": -1.563,
       "zone": "residential"
     },
     {
@@ -9336,7 +9405,7 @@
       "z": 705.4,
       "width": 12.8,
       "depth": 10,
-      "facingHeading": 3.0929,
+      "facingHeading": -1.586,
       "zone": "residential"
     },
     {
@@ -9345,7 +9414,7 @@
       "z": 1102.4,
       "width": 10,
       "depth": 10,
-      "facingHeading": 5.6157,
+      "facingHeading": 0.02,
       "zone": "residential"
     },
     {
@@ -9354,7 +9423,7 @@
       "z": 730.9,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.0929,
+      "facingHeading": -1.62,
       "zone": "residential"
     },
     {
@@ -9363,7 +9432,7 @@
       "z": 753.7,
       "width": 10,
       "depth": 10,
-      "facingHeading": 0.4023,
+      "facingHeading": 1.551,
       "zone": "residential"
     },
     {
@@ -9372,7 +9441,25 @@
       "z": 1043,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.6899,
+      "facingHeading": -3.109,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_mohakhal_osm_102",
+      "x": 782.9,
+      "z": 748.9,
+      "width": 15.1,
+      "depth": 10.6,
+      "facingHeading": 3.122,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_mohakhal_osm_103",
+      "x": 925.5,
+      "z": 755.8,
+      "width": 10,
+      "depth": 10,
+      "facingHeading": -0.02,
       "zone": "residential"
     },
     {
@@ -9381,7 +9468,16 @@
       "z": 769.3,
       "width": 11.2,
       "depth": 10,
-      "facingHeading": 0.0192,
+      "facingHeading": 3.133,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_mohakhal_osm_105",
+      "x": 970,
+      "z": 772,
+      "width": 10,
+      "depth": 10,
+      "facingHeading": -0.09,
       "zone": "residential"
     },
     {
@@ -9390,7 +9486,7 @@
       "z": 1141.4,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.5575,
+      "facingHeading": -1.571,
       "zone": "residential"
     },
     {
@@ -9399,7 +9495,7 @@
       "z": 1158.6,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.5203,
+      "facingHeading": -3.131,
       "zone": "residential"
     },
     {
@@ -9408,7 +9504,7 @@
       "z": 1175.1,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.5836,
+      "facingHeading": 0.032,
       "zone": "residential"
     },
     {
@@ -9417,7 +9513,7 @@
       "z": 1176.8,
       "width": 10.7,
       "depth": 10,
-      "facingHeading": 1.5988,
+      "facingHeading": -1.438,
       "zone": "residential"
     },
     {
@@ -9426,7 +9522,7 @@
       "z": 1162.6,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.5203,
+      "facingHeading": 1.717,
       "zone": "residential"
     },
     {
@@ -9435,7 +9531,7 @@
       "z": 1190,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.7682,
+      "facingHeading": 0,
       "zone": "residential"
     },
     {
@@ -9444,7 +9540,7 @@
       "z": 1121.6,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.5836,
+      "facingHeading": -3.142,
       "zone": "residential"
     },
     {
@@ -9453,7 +9549,7 @@
       "z": 1147.4,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.5575,
+      "facingHeading": 0.071,
       "zone": "residential"
     },
     {
@@ -9462,7 +9558,7 @@
       "z": 1174.1,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.5708,
+      "facingHeading": 0.055,
       "zone": "residential"
     },
     {
@@ -9471,7 +9567,7 @@
       "z": 1158.2,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.5203,
+      "facingHeading": -1.42,
       "zone": "residential"
     },
     {
@@ -9480,7 +9576,7 @@
       "z": 1195.5,
       "width": 10.3,
       "depth": 10,
-      "facingHeading": 1.8813,
+      "facingHeading": 0.01,
       "zone": "residential"
     },
     {
@@ -9489,7 +9585,7 @@
       "z": 1021.4,
       "width": 10,
       "depth": 10,
-      "facingHeading": 5.3057,
+      "facingHeading": 3.077,
       "zone": "residential"
     },
     {
@@ -9498,7 +9594,16 @@
       "z": 742.5,
       "width": 20.6,
       "depth": 10,
-      "facingHeading": 3.0088,
+      "facingHeading": 1.595,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_mohakhal_osm_121",
+      "x": 1054.2,
+      "z": 744.2,
+      "width": 16.1,
+      "depth": 10,
+      "facingHeading": 1.577,
       "zone": "residential"
     },
     {
@@ -9507,7 +9612,7 @@
       "z": 785.9,
       "width": 15.4,
       "depth": 11.5,
-      "facingHeading": 4.8773,
+      "facingHeading": -3.115,
       "zone": "civic"
     },
     {
@@ -9516,7 +9621,7 @@
       "z": 777.2,
       "width": 10,
       "depth": 10,
-      "facingHeading": 0.0119,
+      "facingHeading": 1.583,
       "zone": "residential"
     },
     {
@@ -9525,7 +9630,7 @@
       "z": 742.4,
       "width": 22,
       "depth": 10.8,
-      "facingHeading": 3.0088,
+      "facingHeading": 1.636,
       "zone": "residential"
     },
     {
@@ -9534,7 +9639,7 @@
       "z": 762.6,
       "width": 13.9,
       "depth": 10,
-      "facingHeading": 0.0737,
+      "facingHeading": -1.47,
       "zone": "residential"
     },
     {
@@ -9543,7 +9648,7 @@
       "z": 861.4,
       "width": 22,
       "depth": 14.2,
-      "facingHeading": 0,
+      "facingHeading": -0.295,
       "zone": "residential"
     },
     {
@@ -9552,7 +9657,7 @@
       "z": 836.4,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.015,
+      "facingHeading": 0.187,
       "zone": "residential"
     },
     {
@@ -9561,7 +9666,7 @@
       "z": 615.9,
       "width": 11.7,
       "depth": 10,
-      "facingHeading": 6.2008,
+      "facingHeading": -1.284,
       "zone": "residential"
     },
     {
@@ -9570,7 +9675,7 @@
       "z": 611,
       "width": 10,
       "depth": 10,
-      "facingHeading": 0.5328,
+      "facingHeading": -3.051,
       "zone": "residential"
     },
     {
@@ -9579,7 +9684,7 @@
       "z": 629.7,
       "width": 12.5,
       "depth": 10,
-      "facingHeading": 6.2008,
+      "facingHeading": -1.353,
       "zone": "residential"
     },
     {
@@ -9588,7 +9693,7 @@
       "z": 628.8,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.6397,
+      "facingHeading": 0,
       "zone": "residential"
     },
     {
@@ -9597,7 +9702,7 @@
       "z": 713.1,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.6181,
+      "facingHeading": 3.098,
       "zone": "residential"
     },
     {
@@ -9606,7 +9711,7 @@
       "z": 629,
       "width": 10.6,
       "depth": 10,
-      "facingHeading": 4.9247,
+      "facingHeading": 1.727,
       "zone": "residential"
     },
     {
@@ -9615,7 +9720,7 @@
       "z": 1087.6,
       "width": 17.2,
       "depth": 10,
-      "facingHeading": 3.1383,
+      "facingHeading": 1.664,
       "zone": "residential"
     },
     {
@@ -9624,7 +9729,7 @@
       "z": 1144.7,
       "width": 20.7,
       "depth": 11,
-      "facingHeading": 1.6501,
+      "facingHeading": -1.571,
       "zone": "residential"
     },
     {
@@ -9633,7 +9738,7 @@
       "z": 1136.5,
       "width": 13.7,
       "depth": 10,
-      "facingHeading": 4.7917,
+      "facingHeading": 3.127,
       "zone": "residential"
     },
     {
@@ -9642,7 +9747,7 @@
       "z": 1103.1,
       "width": 12.1,
       "depth": 11.2,
-      "facingHeading": 4.6798,
+      "facingHeading": 2.257,
       "zone": "residential"
     },
     {
@@ -9651,7 +9756,7 @@
       "z": 954.8,
       "width": 11,
       "depth": 10,
-      "facingHeading": 4.7253,
+      "facingHeading": -1.516,
       "zone": "residential"
     },
     {
@@ -9660,7 +9765,7 @@
       "z": 1020.2,
       "width": 16.5,
       "depth": 13.1,
-      "facingHeading": 4.7253,
+      "facingHeading": 1.547,
       "zone": "residential"
     },
     {
@@ -9669,7 +9774,7 @@
       "z": 975.9,
       "width": 13,
       "depth": 10.6,
-      "facingHeading": 4.7253,
+      "facingHeading": 2.41,
       "zone": "residential"
     },
     {
@@ -9678,7 +9783,7 @@
       "z": 994.6,
       "width": 16.7,
       "depth": 13.2,
-      "facingHeading": 4.7253,
+      "facingHeading": 0.841,
       "zone": "residential"
     },
     {
@@ -9687,7 +9792,7 @@
       "z": 1016.7,
       "width": 22,
       "depth": 12.7,
-      "facingHeading": 4.7253,
+      "facingHeading": 0.836,
       "zone": "residential"
     },
     {
@@ -9696,7 +9801,7 @@
       "z": 991.6,
       "width": 22,
       "depth": 11.4,
-      "facingHeading": 4.7253,
+      "facingHeading": -2.259,
       "zone": "residential"
     },
     {
@@ -9705,7 +9810,7 @@
       "z": 960.3,
       "width": 22,
       "depth": 16,
-      "facingHeading": 3.5177,
+      "facingHeading": -2.284,
       "zone": "residential"
     },
     {
@@ -9714,7 +9819,7 @@
       "z": 939.7,
       "width": 22,
       "depth": 16,
-      "facingHeading": 3.6415,
+      "facingHeading": 0.899,
       "zone": "residential"
     },
     {
@@ -9723,7 +9828,7 @@
       "z": 1007.8,
       "width": 14.7,
       "depth": 10,
-      "facingHeading": 4.7253,
+      "facingHeading": -1.537,
       "zone": "residential"
     },
     {
@@ -9732,7 +9837,7 @@
       "z": 1065.8,
       "width": 15.6,
       "depth": 10,
-      "facingHeading": 4.5589,
+      "facingHeading": -1.563,
       "zone": "residential"
     },
     {
@@ -9741,7 +9846,7 @@
       "z": 976.6,
       "width": 15.6,
       "depth": 10,
-      "facingHeading": 3.7148,
+      "facingHeading": -1.563,
       "zone": "residential"
     },
     {
@@ -9750,7 +9855,7 @@
       "z": 957.6,
       "width": 15.6,
       "depth": 10,
-      "facingHeading": 3.8989,
+      "facingHeading": -1.563,
       "zone": "residential"
     },
     {
@@ -9759,7 +9864,7 @@
       "z": 941.3,
       "width": 15.7,
       "depth": 10,
-      "facingHeading": 4.1153,
+      "facingHeading": -1.563,
       "zone": "residential"
     },
     {
@@ -9768,7 +9873,7 @@
       "z": 1038.7,
       "width": 11.1,
       "depth": 10,
-      "facingHeading": 4.8068,
+      "facingHeading": 1.562,
       "zone": "residential"
     },
     {
@@ -9777,7 +9882,7 @@
       "z": 1088,
       "width": 15.7,
       "depth": 10,
-      "facingHeading": 1.5382,
+      "facingHeading": -1.563,
       "zone": "residential"
     },
     {
@@ -9786,7 +9891,7 @@
       "z": 1036.8,
       "width": 22,
       "depth": 10,
-      "facingHeading": 1.6653,
+      "facingHeading": -1.538,
       "zone": "residential"
     },
     {
@@ -9795,7 +9900,7 @@
       "z": 961.8,
       "width": 22,
       "depth": 10,
-      "facingHeading": 1.5838,
+      "facingHeading": -1.538,
       "zone": "residential"
     },
     {
@@ -9804,7 +9909,7 @@
       "z": 998.9,
       "width": 22,
       "depth": 10,
-      "facingHeading": 1.5838,
+      "facingHeading": -1.535,
       "zone": "residential"
     },
     {
@@ -9813,7 +9918,16 @@
       "z": 899,
       "width": 12.3,
       "depth": 10,
-      "facingHeading": 3.3367,
+      "facingHeading": 0.041,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_mohakhal_osm_160",
+      "x": 1134.5,
+      "z": 896.7,
+      "width": 15.8,
+      "depth": 10,
+      "facingHeading": 0.013,
       "zone": "residential"
     },
     {
@@ -9822,7 +9936,7 @@
       "z": 903.6,
       "width": 19.5,
       "depth": 10,
-      "facingHeading": 3.3367,
+      "facingHeading": -3.085,
       "zone": "residential"
     },
     {
@@ -9831,7 +9945,7 @@
       "z": 879.2,
       "width": 22,
       "depth": 13.3,
-      "facingHeading": 0,
+      "facingHeading": 3.106,
       "zone": "residential"
     },
     {
@@ -9840,7 +9954,7 @@
       "z": 945.4,
       "width": 13.7,
       "depth": 10,
-      "facingHeading": 5.0289,
+      "facingHeading": 0,
       "zone": "residential"
     },
     {
@@ -9849,7 +9963,7 @@
       "z": 919.5,
       "width": 17.7,
       "depth": 10,
-      "facingHeading": 3.0843,
+      "facingHeading": 3.125,
       "zone": "residential"
     },
     {
@@ -9858,7 +9972,7 @@
       "z": 796.2,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.2204,
+      "facingHeading": -3.11,
       "zone": "residential"
     },
     {
@@ -9867,7 +9981,7 @@
       "z": 819.7,
       "width": 10.2,
       "depth": 10,
-      "facingHeading": 3.2204,
+      "facingHeading": -3.044,
       "zone": "residential"
     },
     {
@@ -9876,7 +9990,7 @@
       "z": 804.9,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.1608,
+      "facingHeading": -1.541,
       "zone": "residential"
     },
     {
@@ -9885,7 +9999,7 @@
       "z": 817,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.1682,
+      "facingHeading": 1.612,
       "zone": "residential"
     },
     {
@@ -9894,7 +10008,7 @@
       "z": 833.7,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.1715,
+      "facingHeading": -2.995,
       "zone": "residential"
     },
     {
@@ -9903,7 +10017,7 @@
       "z": 828.3,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.1608,
+      "facingHeading": 1.582,
       "zone": "residential"
     },
     {
@@ -9912,7 +10026,7 @@
       "z": 855.8,
       "width": 10,
       "depth": 10,
-      "facingHeading": 0,
+      "facingHeading": 1.687,
       "zone": "residential"
     },
     {
@@ -9921,7 +10035,7 @@
       "z": 851.3,
       "width": 12.1,
       "depth": 10,
-      "facingHeading": 1.4188,
+      "facingHeading": 0.116,
       "zone": "residential"
     },
     {
@@ -9930,7 +10044,7 @@
       "z": 822.1,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.7631,
+      "facingHeading": -1.543,
       "zone": "residential"
     },
     {
@@ -9939,7 +10053,7 @@
       "z": 815.3,
       "width": 17.1,
       "depth": 10,
-      "facingHeading": 1.6215,
+      "facingHeading": -3.083,
       "zone": "residential"
     },
     {
@@ -9948,7 +10062,7 @@
       "z": 779,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.8773,
+      "facingHeading": 0.016,
       "zone": "residential"
     },
     {
@@ -9957,7 +10071,7 @@
       "z": 763.7,
       "width": 15,
       "depth": 10,
-      "facingHeading": 4.8773,
+      "facingHeading": -3.122,
       "zone": "residential"
     },
     {
@@ -9966,7 +10080,7 @@
       "z": 843.1,
       "width": 14,
       "depth": 11,
-      "facingHeading": 0.7966,
+      "facingHeading": 1.592,
       "zone": "residential"
     },
     {
@@ -9975,7 +10089,7 @@
       "z": 821.9,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.4831,
+      "facingHeading": -3.119,
       "zone": "residential"
     },
     {
@@ -9984,7 +10098,16 @@
       "z": 841,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.9329,
+      "facingHeading": 1.623,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_mohakhal_osm_181",
+      "x": 1123,
+      "z": 837.4,
+      "width": 10,
+      "depth": 10,
+      "facingHeading": 0.016,
       "zone": "residential"
     },
     {
@@ -9993,7 +10116,7 @@
       "z": 873.9,
       "width": 10.8,
       "depth": 10,
-      "facingHeading": 0.2287,
+      "facingHeading": -1.571,
       "zone": "residential"
     },
     {
@@ -10002,7 +10125,7 @@
       "z": 865.9,
       "width": 14.1,
       "depth": 10.5,
-      "facingHeading": 1.5708,
+      "facingHeading": 0.014,
       "zone": "residential"
     },
     {
@@ -10011,7 +10134,16 @@
       "z": 758.7,
       "width": 10.6,
       "depth": 10,
-      "facingHeading": 1.6108,
+      "facingHeading": -1.542,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_mohakhal_osm_185",
+      "x": 1027.6,
+      "z": 735.9,
+      "width": 11.8,
+      "depth": 10,
+      "facingHeading": 1.622,
       "zone": "residential"
     },
     {
@@ -10020,7 +10152,7 @@
       "z": 738.8,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.8773,
+      "facingHeading": -3.104,
       "zone": "residential"
     },
     {
@@ -10029,7 +10161,16 @@
       "z": 748.7,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.1512,
+      "facingHeading": 0.14,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_mohakhal_osm_188",
+      "x": 1091.9,
+      "z": 775.2,
+      "width": 10,
+      "depth": 10,
+      "facingHeading": -1.597,
       "zone": "residential"
     },
     {
@@ -10038,7 +10179,7 @@
       "z": 652.3,
       "width": 22,
       "depth": 10,
-      "facingHeading": 3.3564,
+      "facingHeading": -1.543,
       "zone": "residential"
     },
     {
@@ -10047,7 +10188,7 @@
       "z": 611.3,
       "width": 15.6,
       "depth": 11.6,
-      "facingHeading": 5.332,
+      "facingHeading": -3.058,
       "zone": "residential"
     },
     {
@@ -10056,7 +10197,7 @@
       "z": 620.5,
       "width": 11.2,
       "depth": 10,
-      "facingHeading": 5.8135,
+      "facingHeading": -1.516,
       "zone": "residential"
     },
     {
@@ -10065,7 +10206,7 @@
       "z": 638.5,
       "width": 16.4,
       "depth": 10,
-      "facingHeading": 4.6564,
+      "facingHeading": -0.067,
       "zone": "residential"
     },
     {
@@ -10074,7 +10215,7 @@
       "z": 617.9,
       "width": 14.8,
       "depth": 10.1,
-      "facingHeading": 5.2372,
+      "facingHeading": -1.598,
       "zone": "residential"
     },
     {
@@ -10083,7 +10224,7 @@
       "z": 609.6,
       "width": 12.4,
       "depth": 10,
-      "facingHeading": 0.8748,
+      "facingHeading": -3.109,
       "zone": "residential"
     },
     {
@@ -10092,7 +10233,7 @@
       "z": 660.1,
       "width": 19.7,
       "depth": 13.2,
-      "facingHeading": 1.5265,
+      "facingHeading": 1.51,
       "zone": "residential"
     },
     {
@@ -10101,7 +10242,7 @@
       "z": 662.9,
       "width": 17.3,
       "depth": 13,
-      "facingHeading": 1.5265,
+      "facingHeading": -1.611,
       "zone": "residential"
     },
     {
@@ -10110,7 +10251,7 @@
       "z": 1049.7,
       "width": 12.6,
       "depth": 10,
-      "facingHeading": 1.5425,
+      "facingHeading": -1.587,
       "zone": "residential"
     },
     {
@@ -10119,7 +10260,7 @@
       "z": 1063.4,
       "width": 21.7,
       "depth": 10,
-      "facingHeading": 3.0324,
+      "facingHeading": 0.005,
       "zone": "residential"
     },
     {
@@ -10128,7 +10269,7 @@
       "z": 1043.5,
       "width": 22,
       "depth": 16,
-      "facingHeading": 3.1383,
+      "facingHeading": 3.121,
       "zone": "residential"
     },
     {
@@ -10137,7 +10278,7 @@
       "z": 1018,
       "width": 13,
       "depth": 10.9,
-      "facingHeading": 3.1383,
+      "facingHeading": -1.617,
       "zone": "residential"
     },
     {
@@ -10146,7 +10287,7 @@
       "z": 743.5,
       "width": 10,
       "depth": 10,
-      "facingHeading": 6.0213,
+      "facingHeading": -1.646,
       "zone": "residential"
     },
     {
@@ -10155,7 +10296,7 @@
       "z": 751,
       "width": 10,
       "depth": 10,
-      "facingHeading": 6.0213,
+      "facingHeading": -0.025,
       "zone": "residential"
     },
     {
@@ -10164,7 +10305,7 @@
       "z": 733.9,
       "width": 13.4,
       "depth": 10,
-      "facingHeading": 3.0929,
+      "facingHeading": 0.015,
       "zone": "residential"
     },
     {
@@ -10173,7 +10314,25 @@
       "z": 716.4,
       "width": 10.2,
       "depth": 10,
-      "facingHeading": 3.0929,
+      "facingHeading": 3.112,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_mohakhal_osm_209",
+      "x": 673.6,
+      "z": 743.3,
+      "width": 19,
+      "depth": 12.7,
+      "facingHeading": 1.571,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_mohakhal_osm_210",
+      "x": 661.3,
+      "z": 741.7,
+      "width": 10,
+      "depth": 10,
+      "facingHeading": -1.612,
       "zone": "residential"
     },
     {
@@ -10182,7 +10341,7 @@
       "z": 741.4,
       "width": 10,
       "depth": 10,
-      "facingHeading": 6.1618,
+      "facingHeading": 1.529,
       "zone": "residential"
     },
     {
@@ -10191,7 +10350,7 @@
       "z": 739.3,
       "width": 13.2,
       "depth": 10,
-      "facingHeading": 6.1618,
+      "facingHeading": -1.586,
       "zone": "residential"
     },
     {
@@ -10200,7 +10359,7 @@
       "z": 763.9,
       "width": 10,
       "depth": 10,
-      "facingHeading": 6.0213,
+      "facingHeading": -1.669,
       "zone": "residential"
     },
     {
@@ -10209,7 +10368,7 @@
       "z": 760.8,
       "width": 11.2,
       "depth": 10,
-      "facingHeading": 6.0213,
+      "facingHeading": -0.108,
       "zone": "residential"
     },
     {
@@ -10218,7 +10377,7 @@
       "z": 758.8,
       "width": 22,
       "depth": 10,
-      "facingHeading": 6.0213,
+      "facingHeading": -0.101,
       "zone": "residential"
     },
     {
@@ -10227,7 +10386,7 @@
       "z": 755.2,
       "width": 11.6,
       "depth": 10,
-      "facingHeading": 6.1618,
+      "facingHeading": -0.043,
       "zone": "residential"
     },
     {
@@ -10236,7 +10395,16 @@
       "z": 765.1,
       "width": 15.1,
       "depth": 10,
-      "facingHeading": 6.1618,
+      "facingHeading": -1.704,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_mohakhal_osm_218",
+      "x": 620.5,
+      "z": 759.9,
+      "width": 22,
+      "depth": 10.7,
+      "facingHeading": 1.507,
       "zone": "residential"
     },
     {
@@ -10245,7 +10413,7 @@
       "z": 740.1,
       "width": 10,
       "depth": 10,
-      "facingHeading": 0.3646,
+      "facingHeading": 1.529,
       "zone": "residential"
     },
     {
@@ -10254,7 +10422,7 @@
       "z": 687.5,
       "width": 17.8,
       "depth": 10,
-      "facingHeading": 1.746,
+      "facingHeading": 1.56,
       "zone": "residential"
     },
     {
@@ -10263,7 +10431,7 @@
       "z": 1084.1,
       "width": 11.7,
       "depth": 10,
-      "facingHeading": 2.9971,
+      "facingHeading": 0,
       "zone": "residential"
     },
     {
@@ -10272,7 +10440,7 @@
       "z": 1086.2,
       "width": 22,
       "depth": 10,
-      "facingHeading": 3.1383,
+      "facingHeading": -1.61,
       "zone": "residential"
     },
     {
@@ -10281,7 +10449,16 @@
       "z": 1104.9,
       "width": 12.8,
       "depth": 11.3,
-      "facingHeading": 3.1383,
+      "facingHeading": 0.07,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_mohakhal_osm_224",
+      "x": 668.4,
+      "z": 1090.1,
+      "width": 11.7,
+      "depth": 10,
+      "facingHeading": 0.009,
       "zone": "residential"
     },
     {
@@ -10290,7 +10467,7 @@
       "z": 1102.9,
       "width": 15.8,
       "depth": 10.8,
-      "facingHeading": 3.1383,
+      "facingHeading": 1.596,
       "zone": "residential"
     },
     {
@@ -10299,16 +10476,16 @@
       "z": 1086.9,
       "width": 12.9,
       "depth": 12,
-      "facingHeading": 3.1383,
+      "facingHeading": 1.579,
       "zone": "residential"
     },
     {
-      "lotId": "lot_mohakhal_osm_228",
-      "x": 732.7,
-      "z": 814.9,
-      "width": 16.2,
-      "depth": 10,
-      "facingHeading": 4.7652,
+      "lotId": "lot_mohakhal_osm_227",
+      "x": 713.8,
+      "z": 1038.3,
+      "width": 20.7,
+      "depth": 16,
+      "facingHeading": -1.615,
       "zone": "residential"
     },
     {
@@ -10317,7 +10494,7 @@
       "z": 932.6,
       "width": 22,
       "depth": 10,
-      "facingHeading": 3.243,
+      "facingHeading": 1.566,
       "zone": "residential"
     },
     {
@@ -10326,7 +10503,7 @@
       "z": 967.1,
       "width": 19,
       "depth": 10,
-      "facingHeading": 4.7374,
+      "facingHeading": -1.544,
       "zone": "residential"
     },
     {
@@ -10335,7 +10512,7 @@
       "z": 954,
       "width": 10.6,
       "depth": 10,
-      "facingHeading": 4.7374,
+      "facingHeading": 0,
       "zone": "residential"
     },
     {
@@ -10344,7 +10521,7 @@
       "z": 982,
       "width": 22,
       "depth": 10,
-      "facingHeading": 0.0153,
+      "facingHeading": -3.108,
       "zone": "residential"
     },
     {
@@ -10353,7 +10530,7 @@
       "z": 893.8,
       "width": 12.9,
       "depth": 10,
-      "facingHeading": 0.1494,
+      "facingHeading": 3.111,
       "zone": "residential"
     },
     {
@@ -10362,7 +10539,7 @@
       "z": 824.2,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.8419,
+      "facingHeading": 0.01,
       "zone": "residential"
     },
     {
@@ -10371,7 +10548,7 @@
       "z": 834.1,
       "width": 12.2,
       "depth": 10,
-      "facingHeading": 4.8419,
+      "facingHeading": -1.579,
       "zone": "residential"
     },
     {
@@ -10380,7 +10557,7 @@
       "z": 822.1,
       "width": 10.8,
       "depth": 10.3,
-      "facingHeading": 4.8419,
+      "facingHeading": -1.525,
       "zone": "residential"
     },
     {
@@ -10389,7 +10566,7 @@
       "z": 888.5,
       "width": 11.8,
       "depth": 10,
-      "facingHeading": 4.8419,
+      "facingHeading": 0.068,
       "zone": "residential"
     },
     {
@@ -10398,7 +10575,7 @@
       "z": 802.4,
       "width": 15.3,
       "depth": 10,
-      "facingHeading": 3.0202,
+      "facingHeading": 0.105,
       "zone": "residential"
     },
     {
@@ -10407,7 +10584,7 @@
       "z": 805,
       "width": 14.1,
       "depth": 10,
-      "facingHeading": 4.8419,
+      "facingHeading": 0.143,
       "zone": "residential"
     },
     {
@@ -10416,7 +10593,7 @@
       "z": 889.9,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.7003,
+      "facingHeading": -1.452,
       "zone": "residential"
     },
     {
@@ -10425,7 +10602,7 @@
       "z": 797.2,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.7003,
+      "facingHeading": -1.502,
       "zone": "residential"
     },
     {
@@ -10434,7 +10611,7 @@
       "z": 715.1,
       "width": 10,
       "depth": 10,
-      "facingHeading": 2.7665,
+      "facingHeading": 1.602,
       "zone": "residential"
     },
     {
@@ -10443,7 +10620,7 @@
       "z": 706.8,
       "width": 10,
       "depth": 10,
-      "facingHeading": 2.2595,
+      "facingHeading": 0.039,
       "zone": "residential"
     },
     {
@@ -10452,7 +10629,7 @@
       "z": 710.8,
       "width": 22,
       "depth": 10.3,
-      "facingHeading": 2.0895,
+      "facingHeading": 1.613,
       "zone": "residential"
     },
     {
@@ -10461,7 +10638,7 @@
       "z": 728.7,
       "width": 10,
       "depth": 10,
-      "facingHeading": 0.0719,
+      "facingHeading": 0.063,
       "zone": "residential"
     },
     {
@@ -10470,7 +10647,16 @@
       "z": 756.5,
       "width": 10,
       "depth": 10,
-      "facingHeading": 0.4205,
+      "facingHeading": -0.157,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_mohakhal_osm_248",
+      "x": 615.5,
+      "z": 702.5,
+      "width": 12.7,
+      "depth": 10,
+      "facingHeading": -3.118,
       "zone": "residential"
     },
     {
@@ -10479,7 +10665,25 @@
       "z": 688.3,
       "width": 17.4,
       "depth": 10,
-      "facingHeading": 1.709,
+      "facingHeading": -1.554,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_mohakhal_osm_251",
+      "x": 760.5,
+      "z": 759.8,
+      "width": 10,
+      "depth": 10,
+      "facingHeading": -1.543,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_mohakhal_osm_252",
+      "x": 763.4,
+      "z": 733.7,
+      "width": 10,
+      "depth": 10,
+      "facingHeading": -1.559,
       "zone": "residential"
     },
     {
@@ -10488,7 +10692,7 @@
       "z": 717.7,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.0929,
+      "facingHeading": -3.086,
       "zone": "residential"
     },
     {
@@ -10497,16 +10701,7 @@
       "z": 715.7,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.0929,
-      "zone": "residential"
-    },
-    {
-      "lotId": "lot_mohakhal_osm_255",
-      "x": 655.9,
-      "z": 731.1,
-      "width": 10.2,
-      "depth": 10,
-      "facingHeading": 6.1618,
+      "facingHeading": 1.533,
       "zone": "residential"
     },
     {
@@ -10515,7 +10710,16 @@
       "z": 727.1,
       "width": 14.3,
       "depth": 10,
-      "facingHeading": 6.1618,
+      "facingHeading": -0.028,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_mohakhal_osm_257",
+      "x": 736.1,
+      "z": 757.4,
+      "width": 10,
+      "depth": 10,
+      "facingHeading": 3.109,
       "zone": "residential"
     },
     {
@@ -10524,7 +10728,7 @@
       "z": 734.4,
       "width": 13.6,
       "depth": 13.1,
-      "facingHeading": 3.0929,
+      "facingHeading": 0.03,
       "zone": "residential"
     },
     {
@@ -10533,7 +10737,7 @@
       "z": 839.3,
       "width": 11.5,
       "depth": 10,
-      "facingHeading": 3.8066,
+      "facingHeading": 1.597,
       "zone": "residential"
     },
     {
@@ -10542,7 +10746,7 @@
       "z": 823.9,
       "width": 13.5,
       "depth": 10,
-      "facingHeading": 4.6409,
+      "facingHeading": -1.459,
       "zone": "residential"
     },
     {
@@ -10551,7 +10755,7 @@
       "z": 804.8,
       "width": 10,
       "depth": 10,
-      "facingHeading": 5.1086,
+      "facingHeading": -1.513,
       "zone": "residential"
     },
     {
@@ -10560,7 +10764,16 @@
       "z": 808.1,
       "width": 13.7,
       "depth": 10,
-      "facingHeading": 0.1234,
+      "facingHeading": 0.104,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_mohakhal_osm_264",
+      "x": 906.6,
+      "z": 810.6,
+      "width": 11.5,
+      "depth": 10,
+      "facingHeading": -1.519,
       "zone": "residential"
     },
     {
@@ -10569,7 +10782,7 @@
       "z": 782.5,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.4034,
+      "facingHeading": 0,
       "zone": "residential"
     },
     {
@@ -10578,7 +10791,16 @@
       "z": 737.8,
       "width": 10,
       "depth": 10,
-      "facingHeading": 0.2618,
+      "facingHeading": -1.621,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_mohakhal_osm_267",
+      "x": 818.7,
+      "z": 711.6,
+      "width": 10,
+      "depth": 10,
+      "facingHeading": 1.602,
       "zone": "residential"
     },
     {
@@ -10587,7 +10809,7 @@
       "z": 890.7,
       "width": 10,
       "depth": 10,
-      "facingHeading": 0,
+      "facingHeading": 1.56,
       "zone": "residential"
     },
     {
@@ -10596,7 +10818,7 @@
       "z": 848.8,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.1027,
+      "facingHeading": 0.055,
       "zone": "residential"
     },
     {
@@ -10605,7 +10827,16 @@
       "z": 770.4,
       "width": 10,
       "depth": 10,
-      "facingHeading": 0.0192,
+      "facingHeading": 0.039,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_mohakhal_osm_271",
+      "x": 1016.9,
+      "z": 1177.8,
+      "width": 10,
+      "depth": 10,
+      "facingHeading": 0.24,
       "zone": "residential"
     },
     {
@@ -10614,7 +10845,7 @@
       "z": 1191.8,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.8522,
+      "facingHeading": 1.618,
       "zone": "residential"
     },
     {
@@ -10623,7 +10854,16 @@
       "z": 1165.1,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.7016,
+      "facingHeading": 1.561,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_mohakhal_osm_274",
+      "x": 993.9,
+      "z": 1177.3,
+      "width": 10,
+      "depth": 10,
+      "facingHeading": 1.847,
       "zone": "residential"
     },
     {
@@ -10632,7 +10872,7 @@
       "z": 1176.7,
       "width": 22,
       "depth": 16,
-      "facingHeading": 4.5173,
+      "facingHeading": 0.653,
       "zone": "residential"
     },
     {
@@ -10641,7 +10881,7 @@
       "z": 1151.1,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.8432,
+      "facingHeading": 0,
       "zone": "residential"
     },
     {
@@ -10650,7 +10890,7 @@
       "z": 1136.3,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.9455,
+      "facingHeading": 0.017,
       "zone": "residential"
     },
     {
@@ -10659,7 +10899,7 @@
       "z": 1116.9,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.8355,
+      "facingHeading": 1.608,
       "zone": "residential"
     },
     {
@@ -10668,7 +10908,16 @@
       "z": 1164.4,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.1642,
+      "facingHeading": 1.764,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_mohakhal_osm_280",
+      "x": 1020.8,
+      "z": 1111.1,
+      "width": 10,
+      "depth": 10,
+      "facingHeading": 0.019,
       "zone": "residential"
     },
     {
@@ -10677,7 +10926,7 @@
       "z": 1189.3,
       "width": 12.7,
       "depth": 10.7,
-      "facingHeading": 4.876,
+      "facingHeading": -2.262,
       "zone": "residential"
     },
     {
@@ -10686,7 +10935,7 @@
       "z": 1018.3,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.1091,
+      "facingHeading": -0.032,
       "zone": "residential"
     },
     {
@@ -10695,7 +10944,7 @@
       "z": 981.5,
       "width": 11.6,
       "depth": 10,
-      "facingHeading": 6.1567,
+      "facingHeading": -0.172,
       "zone": "residential"
     },
     {
@@ -10704,7 +10953,7 @@
       "z": 928.3,
       "width": 10,
       "depth": 10,
-      "facingHeading": 6.2517,
+      "facingHeading": 3.099,
       "zone": "residential"
     },
     {
@@ -10713,7 +10962,16 @@
       "z": 927.4,
       "width": 10,
       "depth": 10,
-      "facingHeading": 0.6663,
+      "facingHeading": -1.606,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_mohakhal_osm_287",
+      "x": 855.1,
+      "z": 918,
+      "width": 16.1,
+      "depth": 10,
+      "facingHeading": -1.614,
       "zone": "residential"
     },
     {
@@ -10722,7 +10980,7 @@
       "z": 955.8,
       "width": 13.7,
       "depth": 10,
-      "facingHeading": 3.133,
+      "facingHeading": -0.088,
       "zone": "residential"
     },
     {
@@ -10731,7 +10989,7 @@
       "z": 963.2,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.1497,
+      "facingHeading": -0.012,
       "zone": "residential"
     },
     {
@@ -10740,7 +10998,7 @@
       "z": 867.5,
       "width": 10,
       "depth": 10,
-      "facingHeading": 0.1494,
+      "facingHeading": 1.593,
       "zone": "residential"
     },
     {
@@ -10749,7 +11007,7 @@
       "z": 876.9,
       "width": 10,
       "depth": 10,
-      "facingHeading": 0.1494,
+      "facingHeading": -1.557,
       "zone": "residential"
     },
     {
@@ -10758,7 +11016,7 @@
       "z": 889.8,
       "width": 11.6,
       "depth": 10,
-      "facingHeading": 0.1494,
+      "facingHeading": 0,
       "zone": "residential"
     },
     {
@@ -10767,7 +11025,7 @@
       "z": 863.3,
       "width": 12,
       "depth": 10,
-      "facingHeading": 4.8419,
+      "facingHeading": 0.785,
       "zone": "residential"
     },
     {
@@ -10776,7 +11034,7 @@
       "z": 865,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.7836,
+      "facingHeading": -2.242,
       "zone": "residential"
     },
     {
@@ -10785,7 +11043,7 @@
       "z": 1096.4,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.5103,
+      "facingHeading": 0.089,
       "zone": "residential"
     },
     {
@@ -10794,7 +11052,7 @@
       "z": 1083.8,
       "width": 11,
       "depth": 10,
-      "facingHeading": 0.3037,
+      "facingHeading": -1.58,
       "zone": "residential"
     },
     {
@@ -10803,7 +11061,7 @@
       "z": 1060.2,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.6433,
+      "facingHeading": -3.107,
       "zone": "residential"
     },
     {
@@ -10812,7 +11070,7 @@
       "z": 1084.1,
       "width": 10,
       "depth": 10,
-      "facingHeading": 0.0342,
+      "facingHeading": 3.1,
       "zone": "residential"
     },
     {
@@ -10821,7 +11079,7 @@
       "z": 1055.5,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.9604,
+      "facingHeading": -1.558,
       "zone": "residential"
     },
     {
@@ -10830,7 +11088,7 @@
       "z": 1068.1,
       "width": 11.3,
       "depth": 10,
-      "facingHeading": 1.9604,
+      "facingHeading": -1.571,
       "zone": "residential"
     },
     {
@@ -10839,7 +11097,7 @@
       "z": 968.8,
       "width": 10,
       "depth": 10,
-      "facingHeading": 6.2799,
+      "facingHeading": 0,
       "zone": "residential"
     },
     {
@@ -10848,7 +11106,7 @@
       "z": 969.9,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.5958,
+      "facingHeading": 0.045,
       "zone": "residential"
     },
     {
@@ -10857,7 +11115,16 @@
       "z": 930.5,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.9385,
+      "facingHeading": -1.571,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_mohakhal_osm_306",
+      "x": 698.9,
+      "z": 929.7,
+      "width": 10,
+      "depth": 10,
+      "facingHeading": -1.589,
       "zone": "residential"
     },
     {
@@ -10866,7 +11133,7 @@
       "z": 943.5,
       "width": 12.5,
       "depth": 10,
-      "facingHeading": 1.5958,
+      "facingHeading": 0.072,
       "zone": "residential"
     },
     {
@@ -10875,7 +11142,7 @@
       "z": 985.3,
       "width": 14.7,
       "depth": 10,
-      "facingHeading": 6.2799,
+      "facingHeading": -3.108,
       "zone": "residential"
     },
     {
@@ -10884,7 +11151,7 @@
       "z": 964.9,
       "width": 12.7,
       "depth": 10,
-      "facingHeading": 3.9385,
+      "facingHeading": -1.507,
       "zone": "residential"
     },
     {
@@ -10893,7 +11160,7 @@
       "z": 952.1,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.9385,
+      "facingHeading": -3.129,
       "zone": "residential"
     },
     {
@@ -10902,7 +11169,7 @@
       "z": 621,
       "width": 11.4,
       "depth": 10,
-      "facingHeading": 6.1028,
+      "facingHeading": 1.544,
       "zone": "residential"
     },
     {
@@ -10911,7 +11178,7 @@
       "z": 618.1,
       "width": 19.9,
       "depth": 10,
-      "facingHeading": 1.219,
+      "facingHeading": 1.566,
       "zone": "residential"
     },
     {
@@ -10920,7 +11187,7 @@
       "z": 1189.8,
       "width": 13.6,
       "depth": 10,
-      "facingHeading": 1.6955,
+      "facingHeading": -1.233,
       "zone": "residential"
     },
     {
@@ -10929,7 +11196,7 @@
       "z": 1139.3,
       "width": 14.3,
       "depth": 11.7,
-      "facingHeading": 3.1383,
+      "facingHeading": 1.906,
       "zone": "residential"
     },
     {
@@ -10938,7 +11205,7 @@
       "z": 1129.9,
       "width": 12.9,
       "depth": 11.7,
-      "facingHeading": 3.1341,
+      "facingHeading": 1.902,
       "zone": "residential"
     },
     {
@@ -10947,7 +11214,7 @@
       "z": 1176.9,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.5959,
+      "facingHeading": 0.077,
       "zone": "residential"
     },
     {
@@ -10956,16 +11223,7 @@
       "z": 1197.5,
       "width": 10.7,
       "depth": 10,
-      "facingHeading": 1.8063,
-      "zone": "residential"
-    },
-    {
-      "lotId": "lot_mohakhal_osm_318",
-      "x": 727.3,
-      "z": 1157,
-      "width": 10,
-      "depth": 10,
-      "facingHeading": 1.5203,
+      "facingHeading": -2.972,
       "zone": "residential"
     },
     {
@@ -10974,7 +11232,7 @@
       "z": 1117.9,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.5639,
+      "facingHeading": 2.962,
       "zone": "residential"
     },
     {
@@ -10983,7 +11241,7 @@
       "z": 1145.8,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.5575,
+      "facingHeading": -0.035,
       "zone": "residential"
     },
     {
@@ -10992,7 +11250,7 @@
       "z": 1133.7,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.5575,
+      "facingHeading": -1.512,
       "zone": "residential"
     },
     {
@@ -11001,7 +11259,7 @@
       "z": 1121.5,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.5836,
+      "facingHeading": 0,
       "zone": "residential"
     },
     {
@@ -11010,7 +11268,16 @@
       "z": 1181.1,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.9832,
+      "facingHeading": -1.571,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_mohakhal_osm_331",
+      "x": 628.1,
+      "z": 1113,
+      "width": 10,
+      "depth": 10,
+      "facingHeading": -1.48,
       "zone": "residential"
     },
     {
@@ -11019,7 +11286,7 @@
       "z": 1110.9,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.1383,
+      "facingHeading": -1.613,
       "zone": "residential"
     },
     {
@@ -11028,7 +11295,7 @@
       "z": 1120.5,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.1383,
+      "facingHeading": 1.762,
       "zone": "residential"
     },
     {
@@ -11037,7 +11304,7 @@
       "z": 623,
       "width": 16.5,
       "depth": 11.5,
-      "facingHeading": 1.5135,
+      "facingHeading": -1.662,
       "zone": "commercial"
     },
     {
@@ -11046,7 +11313,7 @@
       "z": 1084.9,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.6876,
+      "facingHeading": 0.02,
       "zone": "residential"
     },
     {
@@ -11055,7 +11322,7 @@
       "z": 621.2,
       "width": 19,
       "depth": 14.2,
-      "facingHeading": 1.5135,
+      "facingHeading": 1.471,
       "zone": "commercial"
     },
     {
@@ -11064,7 +11331,7 @@
       "z": 675.4,
       "width": 18.4,
       "depth": 10.6,
-      "facingHeading": 5.1883,
+      "facingHeading": 0.005,
       "zone": "residential"
     },
     {
@@ -11073,7 +11340,7 @@
       "z": 611.1,
       "width": 10,
       "depth": 10,
-      "facingHeading": 6.2208,
+      "facingHeading": 1.915,
       "zone": "residential"
     },
     {
@@ -11082,7 +11349,7 @@
       "z": 623.8,
       "width": 10.3,
       "depth": 10,
-      "facingHeading": 0.1711,
+      "facingHeading": -0.069,
       "zone": "residential"
     },
     {
@@ -11091,7 +11358,7 @@
       "z": 618.3,
       "width": 12.5,
       "depth": 10,
-      "facingHeading": 0.1301,
+      "facingHeading": -3.102,
       "zone": "residential"
     },
     {
@@ -11100,7 +11367,7 @@
       "z": 658.7,
       "width": 18.1,
       "depth": 10.4,
-      "facingHeading": 4.6252,
+      "facingHeading": 3.102,
       "zone": "residential"
     },
     {
@@ -11109,7 +11376,7 @@
       "z": 775.8,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.5438,
+      "facingHeading": -2.954,
       "zone": "residential"
     },
     {
@@ -11118,7 +11385,7 @@
       "z": 881,
       "width": 13.3,
       "depth": 10,
-      "facingHeading": 0,
+      "facingHeading": 1.298,
       "zone": "residential"
     },
     {
@@ -11127,7 +11394,7 @@
       "z": 882.4,
       "width": 12.7,
       "depth": 10,
-      "facingHeading": 0,
+      "facingHeading": -0.241,
       "zone": "residential"
     },
     {
@@ -11136,7 +11403,7 @@
       "z": 955.7,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.7032,
+      "facingHeading": 1.555,
       "zone": "residential"
     },
     {
@@ -11145,7 +11412,7 @@
       "z": 964.7,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.8385,
+      "facingHeading": 1.555,
       "zone": "residential"
     },
     {
@@ -11154,7 +11421,7 @@
       "z": 954.7,
       "width": 10,
       "depth": 10,
-      "facingHeading": 6.2376,
+      "facingHeading": -1.532,
       "zone": "residential"
     },
     {
@@ -11163,7 +11430,7 @@
       "z": 661.3,
       "width": 22,
       "depth": 16,
-      "facingHeading": 1.5265,
+      "facingHeading": -0.053,
       "zone": "residential"
     },
     {
@@ -11172,7 +11439,7 @@
       "z": 1073.2,
       "width": 16.4,
       "depth": 13.1,
-      "facingHeading": 6.1612,
+      "facingHeading": 1.546,
       "zone": "residential"
     },
     {
@@ -11181,7 +11448,7 @@
       "z": 683.9,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.7366,
+      "facingHeading": -0.115,
       "zone": "residential"
     },
     {
@@ -11190,7 +11457,7 @@
       "z": 692.5,
       "width": 10,
       "depth": 10,
-      "facingHeading": 2.3722,
+      "facingHeading": -1.63,
       "zone": "residential"
     },
     {
@@ -11199,7 +11466,16 @@
       "z": 696,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.0929,
+      "facingHeading": 3.059,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_mohakhal_osm_356",
+      "x": 724,
+      "z": 717.6,
+      "width": 10,
+      "depth": 10,
+      "facingHeading": -3.093,
       "zone": "residential"
     },
     {
@@ -11208,7 +11484,7 @@
       "z": 712.7,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.0929,
+      "facingHeading": -3.125,
       "zone": "residential"
     },
     {
@@ -11217,7 +11493,7 @@
       "z": 716.2,
       "width": 10,
       "depth": 10,
-      "facingHeading": 2.9682,
+      "facingHeading": -1.713,
       "zone": "residential"
     },
     {
@@ -11226,16 +11502,7 @@
       "z": 793.1,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.5881,
-      "zone": "residential"
-    },
-    {
-      "lotId": "lot_mohakhal_osm_361",
-      "x": 904.6,
-      "z": 797.1,
-      "width": 10,
-      "depth": 10,
-      "facingHeading": 0.1234,
+      "facingHeading": -1.59,
       "zone": "residential"
     },
     {
@@ -11244,7 +11511,7 @@
       "z": 802.5,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.1608,
+      "facingHeading": -1.553,
       "zone": "residential"
     },
     {
@@ -11253,7 +11520,16 @@
       "z": 797.1,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.2204,
+      "facingHeading": 3.099,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_mohakhal_osm_365",
+      "x": 672.2,
+      "z": 1075.8,
+      "width": 10,
+      "depth": 10,
+      "facingHeading": -0.045,
       "zone": "residential"
     },
     {
@@ -11262,7 +11538,7 @@
       "z": 1097.7,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.1949,
+      "facingHeading": 2.746,
       "zone": "residential"
     },
     {
@@ -11271,7 +11547,7 @@
       "z": 1021.9,
       "width": 15.4,
       "depth": 10,
-      "facingHeading": 3.1383,
+      "facingHeading": 1.564,
       "zone": "residential"
     },
     {
@@ -11280,25 +11556,16 @@
       "z": 872,
       "width": 10,
       "depth": 10,
-      "facingHeading": 0.2287,
+      "facingHeading": -0.012,
       "zone": "residential"
     },
     {
-      "lotId": "lot_mohakhal_osm_371",
-      "x": 604.7,
-      "z": 712.6,
-      "width": 10,
+      "lotId": "lot_mohakhal_osm_369",
+      "x": 797,
+      "z": 750.8,
+      "width": 16.4,
       "depth": 10,
-      "facingHeading": 0.2116,
-      "zone": "residential"
-    },
-    {
-      "lotId": "lot_mohakhal_osm_373",
-      "x": 681.8,
-      "z": 728.6,
-      "width": 10,
-      "depth": 10,
-      "facingHeading": 3.0929,
+      "facingHeading": -1.41,
       "zone": "residential"
     },
     {
@@ -11307,7 +11574,7 @@
       "z": 735.6,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.0929,
+      "facingHeading": 1.656,
       "zone": "residential"
     },
     {
@@ -11316,7 +11583,7 @@
       "z": 756.9,
       "width": 10,
       "depth": 10,
-      "facingHeading": 6.2753,
+      "facingHeading": -1.614,
       "zone": "residential"
     },
     {
@@ -11325,7 +11592,7 @@
       "z": 773.8,
       "width": 10,
       "depth": 10,
-      "facingHeading": 0.1571,
+      "facingHeading": 0.051,
       "zone": "residential"
     },
     {
@@ -11334,16 +11601,34 @@
       "z": 722.7,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.0929,
+      "facingHeading": -3.106,
       "zone": "residential"
     },
     {
-      "lotId": "lot_mohakhal_osm_381",
-      "x": 838.8,
-      "z": 715,
+      "lotId": "lot_mohakhal_osm_378",
+      "x": 780.1,
+      "z": 729.8,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.0589,
+      "facingHeading": -3.112,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_mohakhal_osm_379",
+      "x": 817.9,
+      "z": 740.4,
+      "width": 10,
+      "depth": 10,
+      "facingHeading": 1.551,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_mohakhal_osm_380",
+      "x": 795.2,
+      "z": 703.1,
+      "width": 10,
+      "depth": 10,
+      "facingHeading": 0.043,
       "zone": "residential"
     },
     {
@@ -11352,7 +11637,7 @@
       "z": 844.5,
       "width": 10.3,
       "depth": 10,
-      "facingHeading": 1.7003,
+      "facingHeading": 0.192,
       "zone": "residential"
     },
     {
@@ -11361,7 +11646,7 @@
       "z": 819.6,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.7003,
+      "facingHeading": -1.249,
       "zone": "residential"
     },
     {
@@ -11370,7 +11655,7 @@
       "z": 786.2,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.7003,
+      "facingHeading": -3.013,
       "zone": "residential"
     },
     {
@@ -11379,7 +11664,7 @@
       "z": 800.4,
       "width": 10,
       "depth": 10,
-      "facingHeading": 2.8797,
+      "facingHeading": -3.113,
       "zone": "residential"
     },
     {
@@ -11388,7 +11673,7 @@
       "z": 884.9,
       "width": 10,
       "depth": 10,
-      "facingHeading": 0,
+      "facingHeading": -3.106,
       "zone": "residential"
     },
     {
@@ -11397,7 +11682,7 @@
       "z": 874.2,
       "width": 10.7,
       "depth": 10,
-      "facingHeading": 0,
+      "facingHeading": 0.037,
       "zone": "residential"
     },
     {
@@ -11406,7 +11691,16 @@
       "z": 771.1,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.4034,
+      "facingHeading": 0,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_mohakhal_osm_389",
+      "x": 892.8,
+      "z": 789.2,
+      "width": 10,
+      "depth": 10,
+      "facingHeading": 0.018,
       "zone": "residential"
     },
     {
@@ -11415,7 +11709,16 @@
       "z": 839,
       "width": 11,
       "depth": 10,
-      "facingHeading": 3.265,
+      "facingHeading": 1.607,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_mohakhal_osm_391",
+      "x": 970.9,
+      "z": 839.9,
+      "width": 10,
+      "depth": 10,
+      "facingHeading": 0.183,
       "zone": "residential"
     },
     {
@@ -11424,7 +11727,7 @@
       "z": 821.8,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.7041,
+      "facingHeading": 0.162,
       "zone": "residential"
     },
     {
@@ -11433,7 +11736,7 @@
       "z": 862.6,
       "width": 10,
       "depth": 10,
-      "facingHeading": 0,
+      "facingHeading": 0.017,
       "zone": "residential"
     },
     {
@@ -11442,7 +11745,7 @@
       "z": 712.8,
       "width": 10,
       "depth": 10,
-      "facingHeading": 2.9682,
+      "facingHeading": -0.131,
       "zone": "residential"
     },
     {
@@ -11451,7 +11754,7 @@
       "z": 752.7,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.2801,
+      "facingHeading": 0.112,
       "zone": "residential"
     },
     {
@@ -11460,7 +11763,7 @@
       "z": 754.2,
       "width": 10.8,
       "depth": 10,
-      "facingHeading": 3.5132,
+      "facingHeading": -0.009,
       "zone": "residential"
     },
     {
@@ -11469,7 +11772,16 @@
       "z": 865.1,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.8301,
+      "facingHeading": -3.087,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_mohakhal_osm_400",
+      "x": 999.6,
+      "z": 845.7,
+      "width": 10,
+      "depth": 10,
+      "facingHeading": 0.054,
       "zone": "residential"
     },
     {
@@ -11478,7 +11790,7 @@
       "z": 820.7,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.2204,
+      "facingHeading": 0.305,
       "zone": "residential"
     },
     {
@@ -11487,7 +11799,16 @@
       "z": 876.4,
       "width": 11.6,
       "depth": 10,
-      "facingHeading": 3.1706,
+      "facingHeading": -0.096,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_mohakhal_osm_403",
+      "x": 1090.2,
+      "z": 863.2,
+      "width": 10,
+      "depth": 10,
+      "facingHeading": 0,
       "zone": "residential"
     },
     {
@@ -11496,7 +11817,7 @@
       "z": 800.4,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.2204,
+      "facingHeading": -3.091,
       "zone": "residential"
     },
     {
@@ -11505,7 +11826,7 @@
       "z": 765.7,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.7357,
+      "facingHeading": -1.465,
       "zone": "residential"
     },
     {
@@ -11514,7 +11835,16 @@
       "z": 898.3,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.3367,
+      "facingHeading": -3.114,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_mohakhal_osm_411",
+      "x": 983.7,
+      "z": 760.4,
+      "width": 10,
+      "depth": 10,
+      "facingHeading": -1.483,
       "zone": "residential"
     },
     {
@@ -11523,7 +11853,7 @@
       "z": 748.1,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.0561,
+      "facingHeading": 3.063,
       "zone": "residential"
     },
     {
@@ -11532,7 +11862,16 @@
       "z": 619,
       "width": 12,
       "depth": 10,
-      "facingHeading": 1.4664,
+      "facingHeading": 0.017,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_mohakhal_osm_414",
+      "x": 1060.4,
+      "z": 626.7,
+      "width": 15.1,
+      "depth": 10,
+      "facingHeading": -1.424,
       "zone": "residential"
     },
     {
@@ -11541,16 +11880,7 @@
       "z": 633.8,
       "width": 10.1,
       "depth": 10,
-      "facingHeading": 1.1166,
-      "zone": "residential"
-    },
-    {
-      "lotId": "lot_mohakhal_osm_417",
-      "x": 862.2,
-      "z": 618.7,
-      "width": 10,
-      "depth": 10,
-      "facingHeading": 6.175,
+      "facingHeading": 3.058,
       "zone": "residential"
     },
     {
@@ -11559,7 +11889,7 @@
       "z": 618.1,
       "width": 14.9,
       "depth": 10,
-      "facingHeading": 5.5336,
+      "facingHeading": 1.517,
       "zone": "residential"
     },
     {
@@ -11568,7 +11898,7 @@
       "z": 1034.6,
       "width": 10.2,
       "depth": 10,
-      "facingHeading": 0.8666,
+      "facingHeading": -1.561,
       "zone": "residential"
     },
     {
@@ -11577,7 +11907,7 @@
       "z": 940.4,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.5627,
+      "facingHeading": -0.024,
       "zone": "residential"
     },
     {
@@ -11586,7 +11916,7 @@
       "z": 800.4,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.2204,
+      "facingHeading": -0.043,
       "zone": "residential"
     },
     {
@@ -11595,7 +11925,7 @@
       "z": 615.7,
       "width": 10,
       "depth": 10,
-      "facingHeading": 6.2008,
+      "facingHeading": 0.329,
       "zone": "residential"
     },
     {
@@ -11604,7 +11934,7 @@
       "z": 951.9,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.9385,
+      "facingHeading": 1.587,
       "zone": "residential"
     },
     {
@@ -11613,7 +11943,7 @@
       "z": 700.7,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.0929,
+      "facingHeading": 0,
       "zone": "residential"
     },
     {
@@ -11622,7 +11952,7 @@
       "z": 790,
       "width": 11.4,
       "depth": 10,
-      "facingHeading": 3.5438,
+      "facingHeading": -2.792,
       "zone": "residential"
     },
     {
@@ -11631,7 +11961,7 @@
       "z": 1032.4,
       "width": 22,
       "depth": 10,
-      "facingHeading": 2.0503,
+      "facingHeading": -1.677,
       "zone": "residential"
     },
     {
@@ -11640,7 +11970,7 @@
       "z": 1056,
       "width": 10.7,
       "depth": 10,
-      "facingHeading": 1.5018,
+      "facingHeading": 3.02,
       "zone": "residential"
     }
   ]

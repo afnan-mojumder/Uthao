@@ -5463,7 +5463,7 @@
       "z": 909.9,
       "width": 22,
       "depth": 16,
-      "facingHeading": 2.092,
+      "facingHeading": 2.13,
       "zone": "market"
     },
     {
@@ -5472,7 +5472,7 @@
       "z": 753.3,
       "width": 22,
       "depth": 16,
-      "facingHeading": 3.1875,
+      "facingHeading": -1.525,
       "zone": "residential"
     },
     {
@@ -5481,7 +5481,7 @@
       "z": 764.3,
       "width": 22,
       "depth": 16,
-      "facingHeading": 3.1727,
+      "facingHeading": -1.544,
       "zone": "residential"
     },
     {
@@ -5490,7 +5490,7 @@
       "z": 759.9,
       "width": 22,
       "depth": 16,
-      "facingHeading": 3.1727,
+      "facingHeading": 1.621,
       "zone": "residential"
     },
     {
@@ -5499,7 +5499,7 @@
       "z": 811.6,
       "width": 22,
       "depth": 16,
-      "facingHeading": 5.2049,
+      "facingHeading": 2.034,
       "zone": "residential"
     },
     {
@@ -5508,7 +5508,7 @@
       "z": 739.7,
       "width": 20.3,
       "depth": 10,
-      "facingHeading": 3.1727,
+      "facingHeading": -3.092,
       "zone": "commercial"
     },
     {
@@ -5517,7 +5517,16 @@
       "z": 807,
       "width": 22,
       "depth": 16,
-      "facingHeading": 5.2049,
+      "facingHeading": -3.015,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_dhanbagh_osm_8",
+      "x": 395.3,
+      "z": 829.5,
+      "width": 22,
+      "depth": 12.3,
+      "facingHeading": 0.145,
       "zone": "residential"
     },
     {
@@ -5526,7 +5535,7 @@
       "z": 935.3,
       "width": 22,
       "depth": 16,
-      "facingHeading": 0.3047,
+      "facingHeading": 2.017,
       "zone": "commercial"
     },
     {
@@ -5535,7 +5544,7 @@
       "z": 835.3,
       "width": 18.1,
       "depth": 10,
-      "facingHeading": 5.2163,
+      "facingHeading": 0.47,
       "zone": "residential"
     },
     {
@@ -5544,7 +5553,7 @@
       "z": 823.5,
       "width": 14.7,
       "depth": 10,
-      "facingHeading": 3.1727,
+      "facingHeading": 0.384,
       "zone": "residential"
     },
     {
@@ -5553,7 +5562,7 @@
       "z": 816.9,
       "width": 12,
       "depth": 10,
-      "facingHeading": 3.1727,
+      "facingHeading": 0.417,
       "zone": "residential"
     },
     {
@@ -5562,7 +5571,7 @@
       "z": 813.6,
       "width": 14.1,
       "depth": 10,
-      "facingHeading": 3.1727,
+      "facingHeading": -2.306,
       "zone": "residential"
     },
     {
@@ -5571,7 +5580,7 @@
       "z": 815.6,
       "width": 17.1,
       "depth": 10,
-      "facingHeading": 3.1727,
+      "facingHeading": -2.327,
       "zone": "residential"
     },
     {
@@ -5580,7 +5589,7 @@
       "z": 847.9,
       "width": 22,
       "depth": 12.6,
-      "facingHeading": 0.5874,
+      "facingHeading": 0.506,
       "zone": "residential"
     },
     {
@@ -5589,7 +5598,7 @@
       "z": 834.9,
       "width": 22,
       "depth": 10.6,
-      "facingHeading": 0.2723,
+      "facingHeading": 0.15,
       "zone": "residential"
     },
     {
@@ -5598,7 +5607,7 @@
       "z": 789.2,
       "width": 14.1,
       "depth": 10,
-      "facingHeading": 3.1727,
+      "facingHeading": -3.055,
       "zone": "residential"
     },
     {
@@ -5607,7 +5616,7 @@
       "z": 787.7,
       "width": 15.7,
       "depth": 10,
-      "facingHeading": 3.1727,
+      "facingHeading": 0.077,
       "zone": "residential"
     },
     {
@@ -5616,7 +5625,7 @@
       "z": 793.9,
       "width": 19,
       "depth": 10,
-      "facingHeading": 3.1727,
+      "facingHeading": -2.349,
       "zone": "residential"
     },
     {
@@ -5625,7 +5634,7 @@
       "z": 826.7,
       "width": 22,
       "depth": 13,
-      "facingHeading": 0.9107,
+      "facingHeading": 0.158,
       "zone": "residential"
     },
     {
@@ -5634,7 +5643,7 @@
       "z": 861.8,
       "width": 12.4,
       "depth": 13.5,
-      "facingHeading": 0.2309,
+      "facingHeading": 0.113,
       "zone": "residential"
     },
     {
@@ -5643,7 +5652,7 @@
       "z": 845.7,
       "width": 12,
       "depth": 11.1,
-      "facingHeading": 6.2464,
+      "facingHeading": -1.529,
       "zone": "residential"
     },
     {
@@ -5652,7 +5661,7 @@
       "z": 1013,
       "width": 22,
       "depth": 16,
-      "facingHeading": 0.5965,
+      "facingHeading": 2.164,
       "zone": "residential"
     },
     {
@@ -5661,7 +5670,7 @@
       "z": 986.6,
       "width": 22,
       "depth": 16,
-      "facingHeading": 0.5965,
+      "facingHeading": 2.159,
       "zone": "residential"
     },
     {
@@ -5670,7 +5679,7 @@
       "z": 961.7,
       "width": 22,
       "depth": 16,
-      "facingHeading": 0.5965,
+      "facingHeading": -0.977,
       "zone": "residential"
     },
     {
@@ -5679,7 +5688,7 @@
       "z": 935.3,
       "width": 22,
       "depth": 16,
-      "facingHeading": 3.7281,
+      "facingHeading": -0.995,
       "zone": "residential"
     },
     {
@@ -5688,7 +5697,7 @@
       "z": 987.3,
       "width": 19.7,
       "depth": 16,
-      "facingHeading": 3.7304,
+      "facingHeading": 2.162,
       "zone": "residential"
     },
     {
@@ -5697,7 +5706,16 @@
       "z": 1013,
       "width": 11.4,
       "depth": 11.1,
-      "facingHeading": 5.206,
+      "facingHeading": 0.498,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_dhanbagh_osm_29",
+      "x": 200.3,
+      "z": 992.3,
+      "width": 10.7,
+      "depth": 14,
+      "facingHeading": -2.585,
       "zone": "residential"
     },
     {
@@ -5706,7 +5724,7 @@
       "z": 1032.6,
       "width": 17.8,
       "depth": 14,
-      "facingHeading": 5.206,
+      "facingHeading": 0.605,
       "zone": "residential"
     },
     {
@@ -5715,7 +5733,16 @@
       "z": 1004.5,
       "width": 12.4,
       "depth": 11.8,
-      "facingHeading": 3.7304,
+      "facingHeading": -2.612,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_dhanbagh_osm_32",
+      "x": 207.1,
+      "z": 1046.4,
+      "width": 17.9,
+      "depth": 11.3,
+      "facingHeading": -2.532,
       "zone": "residential"
     },
     {
@@ -5724,7 +5751,7 @@
       "z": 1083,
       "width": 22,
       "depth": 16,
-      "facingHeading": 0.6346,
+      "facingHeading": 0.617,
       "zone": "residential"
     },
     {
@@ -5733,7 +5760,7 @@
       "z": 1147.8,
       "width": 22,
       "depth": 10,
-      "facingHeading": 2.6159,
+      "facingHeading": -3.089,
       "zone": "residential"
     },
     {
@@ -5742,7 +5769,7 @@
       "z": 1116,
       "width": 18.8,
       "depth": 13.7,
-      "facingHeading": 3.7381,
+      "facingHeading": -2.73,
       "zone": "residential"
     },
     {
@@ -5751,7 +5778,7 @@
       "z": 1150.9,
       "width": 22,
       "depth": 10,
-      "facingHeading": 2.8899,
+      "facingHeading": 1.604,
       "zone": "residential"
     },
     {
@@ -5760,7 +5787,7 @@
       "z": 1176,
       "width": 20.1,
       "depth": 16,
-      "facingHeading": 2.9646,
+      "facingHeading": -3.125,
       "zone": "residential"
     },
     {
@@ -5769,7 +5796,7 @@
       "z": 1187.6,
       "width": 22,
       "depth": 16,
-      "facingHeading": 1.7557,
+      "facingHeading": 0.045,
       "zone": "residential"
     },
     {
@@ -5778,7 +5805,7 @@
       "z": 1142.1,
       "width": 13.6,
       "depth": 10,
-      "facingHeading": 1.9572,
+      "facingHeading": -2.608,
       "zone": "residential"
     },
     {
@@ -5787,7 +5814,7 @@
       "z": 1051.7,
       "width": 18.5,
       "depth": 15.2,
-      "facingHeading": 3.7313,
+      "facingHeading": 0.597,
       "zone": "residential"
     },
     {
@@ -5796,7 +5823,7 @@
       "z": 1000.4,
       "width": 22,
       "depth": 16,
-      "facingHeading": 5.1973,
+      "facingHeading": 0.454,
       "zone": "residential"
     },
     {
@@ -5805,7 +5832,7 @@
       "z": 1078.1,
       "width": 19.2,
       "depth": 10,
-      "facingHeading": 3.7306,
+      "facingHeading": -2.153,
       "zone": "residential"
     },
     {
@@ -5814,7 +5841,7 @@
       "z": 1102.4,
       "width": 22,
       "depth": 12.4,
-      "facingHeading": 2.8812,
+      "facingHeading": 2.188,
       "zone": "residential"
     },
     {
@@ -5823,7 +5850,7 @@
       "z": 1002.3,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.7304,
+      "facingHeading": 0.67,
       "zone": "residential"
     },
     {
@@ -5832,7 +5859,7 @@
       "z": 732.8,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.0219,
+      "facingHeading": 3.119,
       "zone": "residential"
     },
     {
@@ -5841,7 +5868,7 @@
       "z": 751.1,
       "width": 16.2,
       "depth": 10,
-      "facingHeading": 3.6601,
+      "facingHeading": -1.528,
       "zone": "residential"
     },
     {
@@ -5850,7 +5877,7 @@
       "z": 1181.4,
       "width": 21.7,
       "depth": 16,
-      "facingHeading": 3.2038,
+      "facingHeading": -0.991,
       "zone": "residential"
     },
     {
@@ -5859,7 +5886,7 @@
       "z": 1011.1,
       "width": 22,
       "depth": 16,
-      "facingHeading": 0.3942,
+      "facingHeading": -1.107,
       "zone": "commercial"
     },
     {
@@ -5868,7 +5895,7 @@
       "z": 1090.1,
       "width": 22,
       "depth": 16,
-      "facingHeading": 4.9188,
+      "facingHeading": -1.153,
       "zone": "residential"
     },
     {
@@ -5877,7 +5904,7 @@
       "z": 1116.9,
       "width": 14,
       "depth": 11.3,
-      "facingHeading": 4.8402,
+      "facingHeading": -1.31,
       "zone": "residential"
     },
     {
@@ -5886,7 +5913,7 @@
       "z": 1094.7,
       "width": 14.6,
       "depth": 13.5,
-      "facingHeading": 3.3727,
+      "facingHeading": 0.041,
       "zone": "residential"
     },
     {
@@ -5895,7 +5922,16 @@
       "z": 1038.9,
       "width": 18.7,
       "depth": 16,
-      "facingHeading": 3.7313,
+      "facingHeading": -2.582,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_dhanbagh_osm_54",
+      "x": 54.2,
+      "z": 1053.4,
+      "width": 17.9,
+      "depth": 11.8,
+      "facingHeading": -2.575,
       "zone": "residential"
     },
     {
@@ -5904,7 +5940,7 @@
       "z": 950.1,
       "width": 22,
       "depth": 16,
-      "facingHeading": 3.7328,
+      "facingHeading": -0.984,
       "zone": "market"
     },
     {
@@ -5913,7 +5949,7 @@
       "z": 1107.7,
       "width": 22,
       "depth": 16,
-      "facingHeading": 0.3696,
+      "facingHeading": -1.217,
       "zone": "residential"
     },
     {
@@ -5922,7 +5958,7 @@
       "z": 1043.3,
       "width": 13.9,
       "depth": 10,
-      "facingHeading": 3.7306,
+      "facingHeading": -1.089,
       "zone": "residential"
     },
     {
@@ -5931,7 +5967,7 @@
       "z": 1170,
       "width": 22,
       "depth": 16,
-      "facingHeading": 4.9784,
+      "facingHeading": 0.044,
       "zone": "residential"
     },
     {
@@ -5940,7 +5976,7 @@
       "z": 959.4,
       "width": 16.7,
       "depth": 10,
-      "facingHeading": 3.3061,
+      "facingHeading": 0.223,
       "zone": "residential"
     },
     {
@@ -5949,7 +5985,7 @@
       "z": 967.4,
       "width": 16.5,
       "depth": 10,
-      "facingHeading": 2.9101,
+      "facingHeading": 0.226,
       "zone": "residential"
     },
     {
@@ -5958,7 +5994,7 @@
       "z": 989,
       "width": 17.1,
       "depth": 10,
-      "facingHeading": 3.0968,
+      "facingHeading": -2.929,
       "zone": "residential"
     },
     {
@@ -5967,7 +6003,7 @@
       "z": 967.4,
       "width": 17,
       "depth": 10,
-      "facingHeading": 3.4009,
+      "facingHeading": 0.225,
       "zone": "residential"
     },
     {
@@ -5976,7 +6012,7 @@
       "z": 982.2,
       "width": 16.6,
       "depth": 10,
-      "facingHeading": 4.9431,
+      "facingHeading": 0.232,
       "zone": "residential"
     },
     {
@@ -5985,7 +6021,7 @@
       "z": 1003.6,
       "width": 16.6,
       "depth": 10,
-      "facingHeading": 4.9431,
+      "facingHeading": 0.213,
       "zone": "residential"
     },
     {
@@ -5994,7 +6030,7 @@
       "z": 1011.7,
       "width": 16.7,
       "depth": 10,
-      "facingHeading": 4.9431,
+      "facingHeading": -2.911,
       "zone": "residential"
     },
     {
@@ -6003,7 +6039,7 @@
       "z": 1029.5,
       "width": 22,
       "depth": 10,
-      "facingHeading": 5.1497,
+      "facingHeading": -2.936,
       "zone": "residential"
     },
     {
@@ -6012,7 +6048,16 @@
       "z": 1009.4,
       "width": 17,
       "depth": 10,
-      "facingHeading": 3.1764,
+      "facingHeading": -2.945,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_dhanbagh_osm_71",
+      "x": 552.4,
+      "z": 1012.2,
+      "width": 17.3,
+      "depth": 12.3,
+      "facingHeading": -1.484,
       "zone": "residential"
     },
     {
@@ -6021,7 +6066,7 @@
       "z": 1157.5,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.2221,
+      "facingHeading": -3.142,
       "zone": "residential"
     },
     {
@@ -6030,7 +6075,16 @@
       "z": 985.5,
       "width": 17.4,
       "depth": 13.6,
-      "facingHeading": 3.7381,
+      "facingHeading": 2.034,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_dhanbagh_osm_74",
+      "x": 332,
+      "z": 953.7,
+      "width": 13.7,
+      "depth": 10.3,
+      "facingHeading": -2.57,
       "zone": "residential"
     },
     {
@@ -6039,7 +6093,7 @@
       "z": 945.2,
       "width": 22,
       "depth": 16,
-      "facingHeading": 0.5965,
+      "facingHeading": 2.113,
       "zone": "residential"
     },
     {
@@ -6048,7 +6102,7 @@
       "z": 742.2,
       "width": 14,
       "depth": 10,
-      "facingHeading": 3.1727,
+      "facingHeading": -3.134,
       "zone": "residential"
     },
     {
@@ -6057,7 +6111,7 @@
       "z": 943.4,
       "width": 22,
       "depth": 10,
-      "facingHeading": 0.1873,
+      "facingHeading": 0.165,
       "zone": "residential"
     },
     {
@@ -6066,7 +6120,7 @@
       "z": 923.2,
       "width": 22,
       "depth": 11.3,
-      "facingHeading": 4.8042,
+      "facingHeading": 0.004,
       "zone": "residential"
     },
     {
@@ -6075,7 +6129,7 @@
       "z": 1142.4,
       "width": 18.4,
       "depth": 14.5,
-      "facingHeading": 3.2184,
+      "facingHeading": -2.573,
       "zone": "residential"
     },
     {
@@ -6084,7 +6138,16 @@
       "z": 1160.5,
       "width": 16.7,
       "depth": 14.6,
-      "facingHeading": 3.2979,
+      "facingHeading": -2.579,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_dhanbagh_osm_81",
+      "x": 39.8,
+      "z": 1174.3,
+      "width": 19.2,
+      "depth": 14.3,
+      "facingHeading": 0.617,
       "zone": "residential"
     },
     {
@@ -6093,7 +6156,7 @@
       "z": 1139.8,
       "width": 22,
       "depth": 16,
-      "facingHeading": 2.039,
+      "facingHeading": -1.408,
       "zone": "residential"
     },
     {
@@ -6102,7 +6165,16 @@
       "z": 1116.3,
       "width": 16.3,
       "depth": 10,
-      "facingHeading": 3.3233,
+      "facingHeading": 0.54,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_dhanbagh_osm_84",
+      "x": 75.7,
+      "z": 1098.4,
+      "width": 22,
+      "depth": 15.4,
+      "facingHeading": 2.133,
       "zone": "residential"
     },
     {
@@ -6111,7 +6183,7 @@
       "z": 694.7,
       "width": 19,
       "depth": 10,
-      "facingHeading": 1.9505,
+      "facingHeading": -2.753,
       "zone": "residential"
     },
     {
@@ -6120,7 +6192,7 @@
       "z": 621.1,
       "width": 19.7,
       "depth": 10,
-      "facingHeading": 0.3729,
+      "facingHeading": 0.38,
       "zone": "residential"
     },
     {
@@ -6129,7 +6201,7 @@
       "z": 622.2,
       "width": 22,
       "depth": 10.1,
-      "facingHeading": 0.3729,
+      "facingHeading": -2.774,
       "zone": "residential"
     },
     {
@@ -6138,7 +6210,7 @@
       "z": 822.3,
       "width": 14.7,
       "depth": 10,
-      "facingHeading": 2.0566,
+      "facingHeading": -2.71,
       "zone": "residential"
     },
     {
@@ -6147,7 +6219,7 @@
       "z": 821.4,
       "width": 22,
       "depth": 16,
-      "facingHeading": 0.4958,
+      "facingHeading": -2.727,
       "zone": "residential"
     },
     {
@@ -6156,7 +6228,7 @@
       "z": 796.6,
       "width": 22,
       "depth": 16,
-      "facingHeading": 2.0432,
+      "facingHeading": -1.14,
       "zone": "residential"
     },
     {
@@ -6165,7 +6237,7 @@
       "z": 796.9,
       "width": 19,
       "depth": 11.8,
-      "facingHeading": 5.1848,
+      "facingHeading": -2.612,
       "zone": "residential"
     },
     {
@@ -6174,7 +6246,16 @@
       "z": 781.3,
       "width": 21.5,
       "depth": 10,
-      "facingHeading": 2.0593,
+      "facingHeading": -2.647,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_dhanbagh_osm_93",
+      "x": 249.9,
+      "z": 771.6,
+      "width": 14.9,
+      "depth": 10.8,
+      "facingHeading": 0.516,
       "zone": "residential"
     },
     {
@@ -6183,7 +6264,7 @@
       "z": 737.4,
       "width": 16,
       "depth": 11.8,
-      "facingHeading": 3.625,
+      "facingHeading": 2.133,
       "zone": "residential"
     },
     {
@@ -6192,8 +6273,17 @@
       "z": 693.6,
       "width": 22,
       "depth": 10,
-      "facingHeading": 0.4834,
+      "facingHeading": 2.056,
       "zone": "residential"
+    },
+    {
+      "lotId": "lot_dhanbagh_osm_96",
+      "x": 211.8,
+      "z": 686.8,
+      "width": 19.9,
+      "depth": 13.4,
+      "facingHeading": -1.107,
+      "zone": "civic"
     },
     {
       "lotId": "lot_dhanbagh_osm_97",
@@ -6201,7 +6291,16 @@
       "z": 660.4,
       "width": 17.5,
       "depth": 10,
-      "facingHeading": 4.5037,
+      "facingHeading": 2.06,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_dhanbagh_osm_98",
+      "x": 176,
+      "z": 624,
+      "width": 22,
+      "depth": 11.9,
+      "facingHeading": -0.069,
       "zone": "residential"
     },
     {
@@ -6210,7 +6309,7 @@
       "z": 611.2,
       "width": 17.4,
       "depth": 10,
-      "facingHeading": 5.897,
+      "facingHeading": -0.109,
       "zone": "residential"
     },
     {
@@ -6219,7 +6318,7 @@
       "z": 640.7,
       "width": 16.7,
       "depth": 10,
-      "facingHeading": 5.8121,
+      "facingHeading": -1.051,
       "zone": "residential"
     },
     {
@@ -6228,7 +6327,7 @@
       "z": 760,
       "width": 22,
       "depth": 10,
-      "facingHeading": 3.1968,
+      "facingHeading": -3.11,
       "zone": "civic"
     },
     {
@@ -6237,7 +6336,7 @@
       "z": 1170.2,
       "width": 22,
       "depth": 14.4,
-      "facingHeading": 3.5112,
+      "facingHeading": 0.257,
       "zone": "residential"
     },
     {
@@ -6246,7 +6345,7 @@
       "z": 1142.4,
       "width": 15.5,
       "depth": 14.6,
-      "facingHeading": 2.0552,
+      "facingHeading": 0.516,
       "zone": "residential"
     },
     {
@@ -6255,7 +6354,7 @@
       "z": 892.2,
       "width": 12.7,
       "depth": 10,
-      "facingHeading": 0.3428,
+      "facingHeading": -3.102,
       "zone": "residential"
     },
     {
@@ -6264,7 +6363,7 @@
       "z": 911.3,
       "width": 10,
       "depth": 10,
-      "facingHeading": 0.1873,
+      "facingHeading": -2.993,
       "zone": "residential"
     },
     {
@@ -6273,7 +6372,7 @@
       "z": 889.7,
       "width": 11.6,
       "depth": 10,
-      "facingHeading": 1.0196,
+      "facingHeading": -3.107,
       "zone": "residential"
     },
     {
@@ -6282,7 +6381,7 @@
       "z": 979.6,
       "width": 11.5,
       "depth": 10.3,
-      "facingHeading": 1.8015,
+      "facingHeading": -2.858,
       "zone": "residential"
     },
     {
@@ -6291,7 +6390,7 @@
       "z": 903.5,
       "width": 12.6,
       "depth": 10,
-      "facingHeading": 0.9935,
+      "facingHeading": 0.257,
       "zone": "residential"
     },
     {
@@ -6300,7 +6399,7 @@
       "z": 915.9,
       "width": 19,
       "depth": 10,
-      "facingHeading": 2.4318,
+      "facingHeading": 1.677,
       "zone": "residential"
     },
     {
@@ -6309,7 +6408,7 @@
       "z": 937.4,
       "width": 10.3,
       "depth": 10,
-      "facingHeading": 6.2728,
+      "facingHeading": -1.473,
       "zone": "residential"
     },
     {
@@ -6318,7 +6417,7 @@
       "z": 926.6,
       "width": 15.7,
       "depth": 15.3,
-      "facingHeading": 0.5895,
+      "facingHeading": 0.581,
       "zone": "residential"
     },
     {
@@ -6327,7 +6426,7 @@
       "z": 906.4,
       "width": 14.6,
       "depth": 13,
-      "facingHeading": 0.5912,
+      "facingHeading": 0.103,
       "zone": "residential"
     },
     {
@@ -6336,7 +6435,7 @@
       "z": 886.1,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.7982,
+      "facingHeading": -3,
       "zone": "residential"
     },
     {
@@ -6345,7 +6444,7 @@
       "z": 868.7,
       "width": 10.2,
       "depth": 10,
-      "facingHeading": 1.7169,
+      "facingHeading": 1.699,
       "zone": "residential"
     },
     {
@@ -6354,7 +6453,16 @@
       "z": 793.5,
       "width": 14.9,
       "depth": 10,
-      "facingHeading": 1.6513,
+      "facingHeading": 0.121,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_dhanbagh_osm_119",
+      "x": 148.2,
+      "z": 783.6,
+      "width": 22,
+      "depth": 10,
+      "facingHeading": -3.061,
       "zone": "residential"
     },
     {
@@ -6363,7 +6471,7 @@
       "z": 771.7,
       "width": 15.1,
       "depth": 10,
-      "facingHeading": 1.7647,
+      "facingHeading": -3.008,
       "zone": "residential"
     },
     {
@@ -6372,7 +6480,7 @@
       "z": 828.3,
       "width": 10.8,
       "depth": 10,
-      "facingHeading": 4.8177,
+      "facingHeading": -3.095,
       "zone": "residential"
     },
     {
@@ -6381,7 +6489,7 @@
       "z": 819.4,
       "width": 15.9,
       "depth": 10,
-      "facingHeading": 1.6916,
+      "facingHeading": 0.038,
       "zone": "residential"
     },
     {
@@ -6390,7 +6498,7 @@
       "z": 776.7,
       "width": 10.8,
       "depth": 10.5,
-      "facingHeading": 3.1727,
+      "facingHeading": 0.177,
       "zone": "residential"
     },
     {
@@ -6399,7 +6507,7 @@
       "z": 761.8,
       "width": 11.4,
       "depth": 10,
-      "facingHeading": 3.1727,
+      "facingHeading": 0.168,
       "zone": "residential"
     },
     {
@@ -6408,7 +6516,7 @@
       "z": 776.7,
       "width": 22,
       "depth": 16,
-      "facingHeading": 5.2049,
+      "facingHeading": -3.073,
       "zone": "residential"
     },
     {
@@ -6417,7 +6525,7 @@
       "z": 749.1,
       "width": 22,
       "depth": 13.2,
-      "facingHeading": 3.1727,
+      "facingHeading": -3.099,
       "zone": "residential"
     },
     {
@@ -6426,7 +6534,7 @@
       "z": 750.5,
       "width": 11.8,
       "depth": 10,
-      "facingHeading": 3.3519,
+      "facingHeading": -1.52,
       "zone": "residential"
     },
     {
@@ -6435,7 +6543,7 @@
       "z": 786.5,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.1727,
+      "facingHeading": -1.51,
       "zone": "residential"
     },
     {
@@ -6444,7 +6552,7 @@
       "z": 758.1,
       "width": 22,
       "depth": 10,
-      "facingHeading": 3.1727,
+      "facingHeading": -1.03,
       "zone": "residential"
     },
     {
@@ -6453,7 +6561,7 @@
       "z": 985.6,
       "width": 12.9,
       "depth": 10.5,
-      "facingHeading": 3.3289,
+      "facingHeading": -2.817,
       "zone": "residential"
     },
     {
@@ -6462,7 +6570,7 @@
       "z": 795.2,
       "width": 12.4,
       "depth": 10,
-      "facingHeading": 0.0137,
+      "facingHeading": 1.595,
       "zone": "residential"
     },
     {
@@ -6471,7 +6579,7 @@
       "z": 892.6,
       "width": 10,
       "depth": 10,
-      "facingHeading": 0.1379,
+      "facingHeading": 1.686,
       "zone": "residential"
     },
     {
@@ -6480,7 +6588,25 @@
       "z": 922,
       "width": 12.8,
       "depth": 10.1,
-      "facingHeading": 1.4395,
+      "facingHeading": -1.412,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_dhanbagh_osm_141",
+      "x": 483.5,
+      "z": 915.9,
+      "width": 10.5,
+      "depth": 10,
+      "facingHeading": -1.319,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_dhanbagh_osm_142",
+      "x": 528.3,
+      "z": 903.3,
+      "width": 18.2,
+      "depth": 10,
+      "facingHeading": 1.742,
       "zone": "residential"
     },
     {
@@ -6489,7 +6615,7 @@
       "z": 908.3,
       "width": 16,
       "depth": 10.3,
-      "facingHeading": 0.1379,
+      "facingHeading": 0.163,
       "zone": "residential"
     },
     {
@@ -6498,7 +6624,7 @@
       "z": 929.5,
       "width": 10.3,
       "depth": 10,
-      "facingHeading": 0.1873,
+      "facingHeading": -2.994,
       "zone": "residential"
     },
     {
@@ -6507,7 +6633,16 @@
       "z": 917.4,
       "width": 10,
       "depth": 11.3,
-      "facingHeading": 0.1873,
+      "facingHeading": 1.617,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_dhanbagh_osm_147",
+      "x": 435,
+      "z": 877.2,
+      "width": 13.7,
+      "depth": 10,
+      "facingHeading": 0.015,
       "zone": "residential"
     },
     {
@@ -6516,7 +6651,7 @@
       "z": 858.3,
       "width": 11.6,
       "depth": 10.4,
-      "facingHeading": 5.2163,
+      "facingHeading": -3.124,
       "zone": "residential"
     },
     {
@@ -6525,7 +6660,7 @@
       "z": 848.4,
       "width": 11.1,
       "depth": 12,
-      "facingHeading": 5.2163,
+      "facingHeading": -1.597,
       "zone": "residential"
     },
     {
@@ -6534,7 +6669,7 @@
       "z": 861.4,
       "width": 11.4,
       "depth": 11.7,
-      "facingHeading": 5.2163,
+      "facingHeading": -1.601,
       "zone": "residential"
     },
     {
@@ -6543,7 +6678,7 @@
       "z": 878.3,
       "width": 11.5,
       "depth": 11.7,
-      "facingHeading": 5.221,
+      "facingHeading": -1.602,
       "zone": "residential"
     },
     {
@@ -6552,7 +6687,16 @@
       "z": 895.7,
       "width": 11.5,
       "depth": 11.7,
-      "facingHeading": 5.221,
+      "facingHeading": -1.602,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_dhanbagh_osm_153",
+      "x": 298.3,
+      "z": 972.3,
+      "width": 22,
+      "depth": 16,
+      "facingHeading": 2.164,
       "zone": "residential"
     },
     {
@@ -6561,7 +6705,7 @@
       "z": 923.7,
       "width": 22,
       "depth": 16,
-      "facingHeading": 3.7281,
+      "facingHeading": 2.149,
       "zone": "residential"
     },
     {
@@ -6570,7 +6714,7 @@
       "z": 960.9,
       "width": 17,
       "depth": 14.9,
-      "facingHeading": 3.7281,
+      "facingHeading": 2.151,
       "zone": "residential"
     },
     {
@@ -6579,7 +6723,7 @@
       "z": 900.9,
       "width": 17.4,
       "depth": 15.8,
-      "facingHeading": 3.7448,
+      "facingHeading": -0.986,
       "zone": "residential"
     },
     {
@@ -6588,7 +6732,16 @@
       "z": 889.2,
       "width": 22,
       "depth": 16,
-      "facingHeading": 3.7235,
+      "facingHeading": -0.962,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_dhanbagh_osm_158",
+      "x": 285.8,
+      "z": 883.2,
+      "width": 22,
+      "depth": 10.1,
+      "facingHeading": -0.96,
       "zone": "residential"
     },
     {
@@ -6597,7 +6750,7 @@
       "z": 876.4,
       "width": 22,
       "depth": 10.8,
-      "facingHeading": 0.5861,
+      "facingHeading": 2.189,
       "zone": "residential"
     },
     {
@@ -6606,7 +6759,16 @@
       "z": 1064.7,
       "width": 18.9,
       "depth": 11.5,
-      "facingHeading": 3.7313,
+      "facingHeading": 0.597,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_dhanbagh_osm_161",
+      "x": 131.9,
+      "z": 1053.7,
+      "width": 11.2,
+      "depth": 10,
+      "facingHeading": -1.135,
       "zone": "residential"
     },
     {
@@ -6615,7 +6777,16 @@
       "z": 1032.4,
       "width": 13.6,
       "depth": 10,
-      "facingHeading": 2.0644,
+      "facingHeading": 0.49,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_dhanbagh_osm_163",
+      "x": 146.8,
+      "z": 1035.3,
+      "width": 18.7,
+      "depth": 10,
+      "facingHeading": 2.212,
       "zone": "residential"
     },
     {
@@ -6624,7 +6795,16 @@
       "z": 1067.9,
       "width": 11.9,
       "depth": 11.9,
-      "facingHeading": 3.7306,
+      "facingHeading": -0.983,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_dhanbagh_osm_165",
+      "x": 183.1,
+      "z": 1187.3,
+      "width": 13.9,
+      "depth": 10,
+      "facingHeading": -1.52,
       "zone": "residential"
     },
     {
@@ -6633,7 +6813,7 @@
       "z": 1172.8,
       "width": 12.2,
       "depth": 10.4,
-      "facingHeading": 2.5647,
+      "facingHeading": -1.522,
       "zone": "residential"
     },
     {
@@ -6642,7 +6822,7 @@
       "z": 1163.4,
       "width": 14.2,
       "depth": 10.4,
-      "facingHeading": 2.7041,
+      "facingHeading": -0.014,
       "zone": "residential"
     },
     {
@@ -6651,7 +6831,7 @@
       "z": 1065,
       "width": 21.2,
       "depth": 16,
-      "facingHeading": 0.5965,
+      "facingHeading": -0.997,
       "zone": "residential"
     },
     {
@@ -6660,7 +6840,7 @@
       "z": 1179.6,
       "width": 17.4,
       "depth": 10,
-      "facingHeading": 2.4354,
+      "facingHeading": 0.556,
       "zone": "residential"
     },
     {
@@ -6669,7 +6849,7 @@
       "z": 1158,
       "width": 18.5,
       "depth": 16,
-      "facingHeading": 2.0491,
+      "facingHeading": 2.12,
       "zone": "residential"
     },
     {
@@ -6678,7 +6858,7 @@
       "z": 1118.1,
       "width": 22,
       "depth": 15.1,
-      "facingHeading": 2.8081,
+      "facingHeading": 2.137,
       "zone": "residential"
     },
     {
@@ -6687,7 +6867,7 @@
       "z": 1168,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.2221,
+      "facingHeading": 1.608,
       "zone": "residential"
     },
     {
@@ -6696,7 +6876,7 @@
       "z": 1188.4,
       "width": 15.3,
       "depth": 10,
-      "facingHeading": 4.538,
+      "facingHeading": -3.115,
       "zone": "residential"
     },
     {
@@ -6705,7 +6885,7 @@
       "z": 1150.1,
       "width": 11.3,
       "depth": 10,
-      "facingHeading": 3.2221,
+      "facingHeading": 0.009,
       "zone": "residential"
     },
     {
@@ -6714,7 +6894,16 @@
       "z": 1136.9,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.2221,
+      "facingHeading": 0.011,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_dhanbagh_osm_177",
+      "x": 584.9,
+      "z": 1144.6,
+      "width": 11.2,
+      "depth": 10,
+      "facingHeading": -3.133,
       "zone": "residential"
     },
     {
@@ -6723,7 +6912,16 @@
       "z": 1128.5,
       "width": 14.2,
       "depth": 10,
-      "facingHeading": 3.2221,
+      "facingHeading": 0.014,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_dhanbagh_osm_179",
+      "x": 588.8,
+      "z": 1091.5,
+      "width": 10.3,
+      "depth": 10,
+      "facingHeading": -3.132,
       "zone": "residential"
     },
     {
@@ -6732,7 +6930,16 @@
       "z": 1095.8,
       "width": 10,
       "depth": 10,
-      "facingHeading": 0.0805,
+      "facingHeading": -1.559,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_dhanbagh_osm_181",
+      "x": 562.3,
+      "z": 1090.4,
+      "width": 11.6,
+      "depth": 10,
+      "facingHeading": -1.553,
       "zone": "residential"
     },
     {
@@ -6741,16 +6948,7 @@
       "z": 1078.8,
       "width": 10,
       "depth": 10,
-      "facingHeading": 0.7778,
-      "zone": "residential"
-    },
-    {
-      "lotId": "lot_dhanbagh_osm_183",
-      "x": 561.7,
-      "z": 1079.4,
-      "width": 10.6,
-      "depth": 10,
-      "facingHeading": 5.1497,
+      "facingHeading": -3.13,
       "zone": "residential"
     },
     {
@@ -6759,7 +6957,7 @@
       "z": 1189.9,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.2221,
+      "facingHeading": -3.1,
       "zone": "residential"
     },
     {
@@ -6768,7 +6966,7 @@
       "z": 1179.5,
       "width": 11,
       "depth": 10,
-      "facingHeading": 3.2221,
+      "facingHeading": -3.105,
       "zone": "residential"
     },
     {
@@ -6777,7 +6975,16 @@
       "z": 1191,
       "width": 11.6,
       "depth": 10,
-      "facingHeading": 4.5439,
+      "facingHeading": 0.043,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_dhanbagh_osm_187",
+      "x": 572.5,
+      "z": 1180.2,
+      "width": 10,
+      "depth": 10,
+      "facingHeading": 3.118,
       "zone": "residential"
     },
     {
@@ -6786,7 +6993,7 @@
       "z": 1051.4,
       "width": 10,
       "depth": 10,
-      "facingHeading": 5.1497,
+      "facingHeading": 1.694,
       "zone": "residential"
     },
     {
@@ -6795,7 +7002,7 @@
       "z": 1066.7,
       "width": 10.1,
       "depth": 10,
-      "facingHeading": 5.1497,
+      "facingHeading": 1.69,
       "zone": "residential"
     },
     {
@@ -6804,7 +7011,7 @@
       "z": 1058.1,
       "width": 11.4,
       "depth": 10.7,
-      "facingHeading": 5.1497,
+      "facingHeading": 1.729,
       "zone": "residential"
     },
     {
@@ -6813,7 +7020,7 @@
       "z": 1055.8,
       "width": 12.8,
       "depth": 10,
-      "facingHeading": 0.1905,
+      "facingHeading": -2.969,
       "zone": "residential"
     },
     {
@@ -6822,7 +7029,7 @@
       "z": 1166,
       "width": 21.8,
       "depth": 15,
-      "facingHeading": 1.628,
+      "facingHeading": -1.575,
       "zone": "residential"
     },
     {
@@ -6831,7 +7038,7 @@
       "z": 1064.6,
       "width": 19.8,
       "depth": 13.8,
-      "facingHeading": 3.5358,
+      "facingHeading": -1.209,
       "zone": "residential"
     },
     {
@@ -6840,7 +7047,16 @@
       "z": 1048.9,
       "width": 15.1,
       "depth": 10.4,
-      "facingHeading": 3.5358,
+      "facingHeading": -2.794,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_dhanbagh_osm_197",
+      "x": 383.8,
+      "z": 1063.4,
+      "width": 22,
+      "depth": 16,
+      "facingHeading": 1.942,
       "zone": "residential"
     },
     {
@@ -6849,7 +7065,7 @@
       "z": 1063.5,
       "width": 16.2,
       "depth": 10,
-      "facingHeading": 3.5358,
+      "facingHeading": -1.176,
       "zone": "residential"
     },
     {
@@ -6858,7 +7074,7 @@
       "z": 1081.1,
       "width": 22,
       "depth": 16,
-      "facingHeading": 3.5358,
+      "facingHeading": 1.932,
       "zone": "residential"
     },
     {
@@ -6867,7 +7083,16 @@
       "z": 1080.9,
       "width": 18.5,
       "depth": 14.5,
-      "facingHeading": 4.8402,
+      "facingHeading": -1.244,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_dhanbagh_osm_201",
+      "x": 327.3,
+      "z": 1098.4,
+      "width": 17.1,
+      "depth": 10.4,
+      "facingHeading": -2.844,
       "zone": "residential"
     },
     {
@@ -6876,7 +7101,7 @@
       "z": 1134.5,
       "width": 14.3,
       "depth": 12.1,
-      "facingHeading": 0.2398,
+      "facingHeading": 0.226,
       "zone": "residential"
     },
     {
@@ -6885,7 +7110,25 @@
       "z": 1115,
       "width": 17.3,
       "depth": 10.8,
-      "facingHeading": 4.8402,
+      "facingHeading": 1.907,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_dhanbagh_osm_204",
+      "x": 360.8,
+      "z": 1121,
+      "width": 22,
+      "depth": 13,
+      "facingHeading": 1.942,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_dhanbagh_osm_205",
+      "x": 394.1,
+      "z": 1101.1,
+      "width": 16.7,
+      "depth": 14.4,
+      "facingHeading": 1.946,
       "zone": "residential"
     },
     {
@@ -6894,7 +7137,34 @@
       "z": 1094.7,
       "width": 20.4,
       "depth": 15.9,
-      "facingHeading": 0.3696,
+      "facingHeading": -1.188,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_dhanbagh_osm_207",
+      "x": 357.6,
+      "z": 1068,
+      "width": 12.1,
+      "depth": 11,
+      "facingHeading": -1.141,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_dhanbagh_osm_208",
+      "x": 428.9,
+      "z": 1087.6,
+      "width": 22,
+      "depth": 14,
+      "facingHeading": 1.955,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_dhanbagh_osm_209",
+      "x": 452.5,
+      "z": 1124.1,
+      "width": 18.9,
+      "depth": 12.1,
+      "facingHeading": -1.197,
       "zone": "residential"
     },
     {
@@ -6903,7 +7173,7 @@
       "z": 1140,
       "width": 14.6,
       "depth": 12.4,
-      "facingHeading": 3.5112,
+      "facingHeading": -1.199,
       "zone": "residential"
     },
     {
@@ -6912,7 +7182,16 @@
       "z": 1146.7,
       "width": 22,
       "depth": 16,
-      "facingHeading": 3.5112,
+      "facingHeading": 1.931,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_dhanbagh_osm_212",
+      "x": 399.5,
+      "z": 1149.7,
+      "width": 22,
+      "depth": 16,
+      "facingHeading": -1.212,
       "zone": "residential"
     },
     {
@@ -6921,7 +7200,7 @@
       "z": 1187.2,
       "width": 14.4,
       "depth": 11,
-      "facingHeading": 3.4768,
+      "facingHeading": -1.201,
       "zone": "commercial"
     },
     {
@@ -6930,7 +7209,7 @@
       "z": 1163.6,
       "width": 22,
       "depth": 16,
-      "facingHeading": 2.0552,
+      "facingHeading": 2.011,
       "zone": "residential"
     },
     {
@@ -6939,7 +7218,7 @@
       "z": 1174.2,
       "width": 17.7,
       "depth": 10,
-      "facingHeading": 3.5112,
+      "facingHeading": 0.357,
       "zone": "residential"
     },
     {
@@ -6948,7 +7227,16 @@
       "z": 1171.6,
       "width": 22,
       "depth": 16,
-      "facingHeading": 2.0552,
+      "facingHeading": 1.925,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_dhanbagh_osm_217",
+      "x": 250.5,
+      "z": 1067.4,
+      "width": 22,
+      "depth": 16,
+      "facingHeading": -1.192,
       "zone": "residential"
     },
     {
@@ -6957,7 +7245,7 @@
       "z": 1082,
       "width": 18.6,
       "depth": 13,
-      "facingHeading": 5.0068,
+      "facingHeading": 0.245,
       "zone": "residential"
     },
     {
@@ -6966,7 +7254,7 @@
       "z": 1111.3,
       "width": 21.6,
       "depth": 16,
-      "facingHeading": 4.9188,
+      "facingHeading": -2.751,
       "zone": "residential"
     },
     {
@@ -6975,7 +7263,16 @@
       "z": 1059.2,
       "width": 17.9,
       "depth": 12.5,
-      "facingHeading": 1.0135,
+      "facingHeading": -2.69,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_dhanbagh_osm_222",
+      "x": 273.7,
+      "z": 1066.8,
+      "width": 20.3,
+      "depth": 10.1,
+      "facingHeading": -2.773,
       "zone": "residential"
     },
     {
@@ -6984,7 +7281,7 @@
       "z": 1130,
       "width": 10,
       "depth": 10,
-      "facingHeading": 0.0597,
+      "facingHeading": 0.029,
       "zone": "residential"
     },
     {
@@ -6993,7 +7290,7 @@
       "z": 1128.3,
       "width": 10,
       "depth": 10,
-      "facingHeading": 0.0597,
+      "facingHeading": 0.033,
       "zone": "residential"
     },
     {
@@ -7002,7 +7299,7 @@
       "z": 1143.9,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.5927,
+      "facingHeading": 1.821,
       "zone": "residential"
     },
     {
@@ -7011,7 +7308,7 @@
       "z": 1141.5,
       "width": 10.6,
       "depth": 10,
-      "facingHeading": 3.5927,
+      "facingHeading": -1.399,
       "zone": "residential"
     },
     {
@@ -7020,7 +7317,7 @@
       "z": 1167.7,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.2221,
+      "facingHeading": 1.647,
       "zone": "residential"
     },
     {
@@ -7029,7 +7326,25 @@
       "z": 1161.5,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.5927,
+      "facingHeading": 1.662,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_dhanbagh_osm_229",
+      "x": 224.3,
+      "z": 1020.1,
+      "width": 22,
+      "depth": 15.4,
+      "facingHeading": 2.163,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_dhanbagh_osm_230",
+      "x": 261.3,
+      "z": 993.6,
+      "width": 22,
+      "depth": 16,
+      "facingHeading": -0.979,
       "zone": "residential"
     },
     {
@@ -7038,7 +7353,16 @@
       "z": 1022.2,
       "width": 14.8,
       "depth": 10.2,
-      "facingHeading": 0.3942,
+      "facingHeading": 0.433,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_dhanbagh_osm_232",
+      "x": 341.1,
+      "z": 1032.1,
+      "width": 22,
+      "depth": 11.9,
+      "facingHeading": -1.081,
       "zone": "residential"
     },
     {
@@ -7047,7 +7371,7 @@
       "z": 1039.1,
       "width": 21.8,
       "depth": 13.9,
-      "facingHeading": 0.3942,
+      "facingHeading": 2.09,
       "zone": "residential"
     },
     {
@@ -7056,7 +7380,7 @@
       "z": 994.9,
       "width": 19.6,
       "depth": 10,
-      "facingHeading": 3.7381,
+      "facingHeading": 0.425,
       "zone": "residential"
     },
     {
@@ -7065,7 +7389,16 @@
       "z": 1010,
       "width": 21.2,
       "depth": 14.5,
-      "facingHeading": 3.7381,
+      "facingHeading": 2.117,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_dhanbagh_osm_237",
+      "x": 317.2,
+      "z": 1018.1,
+      "width": 18.1,
+      "depth": 13.8,
+      "facingHeading": 2.106,
       "zone": "residential"
     },
     {
@@ -7074,7 +7407,16 @@
       "z": 1025.1,
       "width": 17.1,
       "depth": 10,
-      "facingHeading": 3.7381,
+      "facingHeading": 2.139,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_dhanbagh_osm_239",
+      "x": 293.2,
+      "z": 1027.6,
+      "width": 10.5,
+      "depth": 10,
+      "facingHeading": 0.527,
       "zone": "residential"
     },
     {
@@ -7083,7 +7425,7 @@
       "z": 1039.1,
       "width": 17.4,
       "depth": 15.9,
-      "facingHeading": 3.7381,
+      "facingHeading": -1.045,
       "zone": "civic"
     },
     {
@@ -7092,7 +7434,16 @@
       "z": 1052.5,
       "width": 17,
       "depth": 13.3,
-      "facingHeading": 3.7381,
+      "facingHeading": -2.712,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_dhanbagh_osm_242",
+      "x": 468.1,
+      "z": 998.9,
+      "width": 18.6,
+      "depth": 12,
+      "facingHeading": -2.864,
       "zone": "residential"
     },
     {
@@ -7101,7 +7452,7 @@
       "z": 1013.2,
       "width": 12.9,
       "depth": 10,
-      "facingHeading": 1.8015,
+      "facingHeading": -2.842,
       "zone": "residential"
     },
     {
@@ -7110,7 +7461,7 @@
       "z": 1021.8,
       "width": 21,
       "depth": 10,
-      "facingHeading": 5.1942,
+      "facingHeading": 0.361,
       "zone": "residential"
     },
     {
@@ -7119,7 +7470,7 @@
       "z": 1034.6,
       "width": 22,
       "depth": 16,
-      "facingHeading": 1.8015,
+      "facingHeading": -2.95,
       "zone": "residential"
     },
     {
@@ -7128,7 +7479,7 @@
       "z": 1066,
       "width": 22,
       "depth": 11.5,
-      "facingHeading": 5.1942,
+      "facingHeading": -2.647,
       "zone": "residential"
     },
     {
@@ -7137,7 +7488,7 @@
       "z": 1063.9,
       "width": 22,
       "depth": 11.2,
-      "facingHeading": 2.0081,
+      "facingHeading": -2.648,
       "zone": "residential"
     },
     {
@@ -7146,7 +7497,25 @@
       "z": 1088.6,
       "width": 21.9,
       "depth": 11.6,
-      "facingHeading": 5.1942,
+      "facingHeading": -2.641,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_dhanbagh_osm_249",
+      "x": 522.6,
+      "z": 1082.9,
+      "width": 22,
+      "depth": 10.9,
+      "facingHeading": -2.646,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_dhanbagh_osm_250",
+      "x": 500.4,
+      "z": 1109.3,
+      "width": 22,
+      "depth": 10.6,
+      "facingHeading": -2.643,
       "zone": "residential"
     },
     {
@@ -7155,7 +7524,7 @@
       "z": 782,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.1727,
+      "facingHeading": 2.1,
       "zone": "residential"
     },
     {
@@ -7164,8 +7533,17 @@
       "z": 862.7,
       "width": 22,
       "depth": 10,
-      "facingHeading": 5.2336,
+      "facingHeading": -3.053,
       "zone": "residential"
+    },
+    {
+      "lotId": "lot_dhanbagh_osm_254",
+      "x": 184.8,
+      "z": 700.5,
+      "width": 22,
+      "depth": 10,
+      "facingHeading": 2.08,
+      "zone": "commercial"
     },
     {
       "lotId": "lot_dhanbagh_osm_255",
@@ -7173,8 +7551,17 @@
       "z": 973.9,
       "width": 10.7,
       "depth": 10,
-      "facingHeading": 3.7304,
+      "facingHeading": -0.985,
       "zone": "residential"
+    },
+    {
+      "lotId": "lot_dhanbagh_osm_256",
+      "x": 393.5,
+      "z": 1184.3,
+      "width": 14.4,
+      "depth": 11,
+      "facingHeading": -1.201,
+      "zone": "commercial"
     },
     {
       "lotId": "lot_dhanbagh_osm_257",
@@ -7182,7 +7569,7 @@
       "z": 757.7,
       "width": 13.6,
       "depth": 10,
-      "facingHeading": 3.1827,
+      "facingHeading": -3.12,
       "zone": "civic"
     },
     {
@@ -7191,16 +7578,16 @@
       "z": 1140.3,
       "width": 21.9,
       "depth": 15,
-      "facingHeading": 3.1638,
+      "facingHeading": 1.566,
       "zone": "residential"
     },
     {
-      "lotId": "lot_dhanbagh_osm_260",
-      "x": 124.5,
-      "z": 1039.4,
-      "width": 15.1,
+      "lotId": "lot_dhanbagh_osm_259",
+      "x": 286.3,
+      "z": 1125.2,
+      "width": 16.4,
       "depth": 10,
-      "facingHeading": 3.7306,
+      "facingHeading": -1.516,
       "zone": "residential"
     },
     {
@@ -7209,7 +7596,7 @@
       "z": 978.3,
       "width": 22,
       "depth": 10,
-      "facingHeading": 2.0786,
+      "facingHeading": -1.062,
       "zone": "residential"
     },
     {
@@ -7218,7 +7605,7 @@
       "z": 1104,
       "width": 16,
       "depth": 10,
-      "facingHeading": 0.3696,
+      "facingHeading": 0.343,
       "zone": "residential"
     },
     {
@@ -7227,7 +7614,7 @@
       "z": 1089.2,
       "width": 16,
       "depth": 10,
-      "facingHeading": 0.3696,
+      "facingHeading": 0.338,
       "zone": "residential"
     },
     {
@@ -7236,7 +7623,7 @@
       "z": 981.6,
       "width": 10,
       "depth": 10,
-      "facingHeading": 0.6311,
+      "facingHeading": 2.104,
       "zone": "residential"
     },
     {
@@ -7245,7 +7632,7 @@
       "z": 751.3,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.2481,
+      "facingHeading": 1.655,
       "zone": "residential"
     },
     {
@@ -7254,7 +7641,7 @@
       "z": 876,
       "width": 12.1,
       "depth": 12,
-      "facingHeading": 0.0858,
+      "facingHeading": -3.034,
       "zone": "residential"
     },
     {
@@ -7263,7 +7650,7 @@
       "z": 939.6,
       "width": 22,
       "depth": 16,
-      "facingHeading": 2.8934,
+      "facingHeading": -0.016,
       "zone": "residential"
     },
     {
@@ -7272,7 +7659,7 @@
       "z": 1015.1,
       "width": 10,
       "depth": 10,
-      "facingHeading": 0.5897,
+      "facingHeading": -1.063,
       "zone": "residential"
     },
     {
@@ -7281,7 +7668,16 @@
       "z": 627.8,
       "width": 22,
       "depth": 16,
-      "facingHeading": 5.6871,
+      "facingHeading": -2.744,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_dhanbagh_osm_271",
+      "x": 293.9,
+      "z": 833.6,
+      "width": 14.3,
+      "depth": 10,
+      "facingHeading": 0.57,
       "zone": "residential"
     },
     {
@@ -7290,7 +7686,7 @@
       "z": 838.8,
       "width": 13.4,
       "depth": 10.5,
-      "facingHeading": 3.6385,
+      "facingHeading": -2.61,
       "zone": "residential"
     },
     {
@@ -7299,7 +7695,7 @@
       "z": 849,
       "width": 10.2,
       "depth": 10,
-      "facingHeading": 5.3335,
+      "facingHeading": -1.022,
       "zone": "residential"
     },
     {
@@ -7308,16 +7704,34 @@
       "z": 884.7,
       "width": 13.7,
       "depth": 10,
-      "facingHeading": 0.6032,
+      "facingHeading": 0.578,
       "zone": "residential"
     },
     {
-      "lotId": "lot_dhanbagh_osm_277",
-      "x": 96.4,
-      "z": 612.9,
-      "width": 10.8,
+      "lotId": "lot_dhanbagh_osm_275",
+      "x": 214.7,
+      "z": 870.5,
+      "width": 13.1,
+      "depth": 10.8,
+      "facingHeading": -2.587,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_dhanbagh_osm_276",
+      "x": 50.6,
+      "z": 882,
+      "width": 22,
+      "depth": 12.7,
+      "facingHeading": 1.692,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_dhanbagh_osm_279",
+      "x": 5.2,
+      "z": 664.4,
+      "width": 10,
       "depth": 10,
-      "facingHeading": 0.3729,
+      "facingHeading": 1.867,
       "zone": "residential"
     },
     {
@@ -7326,7 +7740,16 @@
       "z": 1045.4,
       "width": 10,
       "depth": 10,
-      "facingHeading": 5.1942,
+      "facingHeading": -2.921,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_dhanbagh_osm_281",
+      "x": 454.4,
+      "z": 1010.3,
+      "width": 12.5,
+      "depth": 10,
+      "facingHeading": -2.774,
       "zone": "residential"
     },
     {
@@ -7335,7 +7758,25 @@
       "z": 1151.7,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.5927,
+      "facingHeading": -3.055,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_dhanbagh_osm_284",
+      "x": 234.5,
+      "z": 1182.4,
+      "width": 11.1,
+      "depth": 10,
+      "facingHeading": 0.054,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_dhanbagh_osm_285",
+      "x": 523.3,
+      "z": 809.2,
+      "width": 15.8,
+      "depth": 10,
+      "facingHeading": -1.52,
       "zone": "residential"
     }
   ]

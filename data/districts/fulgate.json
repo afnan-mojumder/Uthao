@@ -7438,7 +7438,7 @@
       "z": 55.2,
       "width": 22,
       "depth": 16,
-      "facingHeading": 3.1837,
+      "facingHeading": 0.025,
       "zone": "residential"
     },
     {
@@ -7447,7 +7447,7 @@
       "z": 72.8,
       "width": 22,
       "depth": 16,
-      "facingHeading": 0.0389,
+      "facingHeading": 0.032,
       "zone": "residential"
     },
     {
@@ -7456,7 +7456,7 @@
       "z": 45.7,
       "width": 22,
       "depth": 10,
-      "facingHeading": 4.7372,
+      "facingHeading": -3.099,
       "zone": "residential"
     },
     {
@@ -7465,7 +7465,7 @@
       "z": 137.8,
       "width": 22,
       "depth": 10.5,
-      "facingHeading": 4.7531,
+      "facingHeading": -1.549,
       "zone": "residential"
     },
     {
@@ -7474,7 +7474,7 @@
       "z": 158.5,
       "width": 14.9,
       "depth": 10,
-      "facingHeading": 0.0522,
+      "facingHeading": 0.027,
       "zone": "residential"
     },
     {
@@ -7483,7 +7483,7 @@
       "z": 155.9,
       "width": 14.9,
       "depth": 10.4,
-      "facingHeading": 0.0522,
+      "facingHeading": 0.013,
       "zone": "residential"
     },
     {
@@ -7492,7 +7492,7 @@
       "z": 119.4,
       "width": 22,
       "depth": 16,
-      "facingHeading": 1.7976,
+      "facingHeading": 0.07,
       "zone": "residential"
     },
     {
@@ -7501,7 +7501,7 @@
       "z": 120.5,
       "width": 22,
       "depth": 16,
-      "facingHeading": 3.1805,
+      "facingHeading": 1.584,
       "zone": "residential"
     },
     {
@@ -7510,8 +7510,17 @@
       "z": 158.9,
       "width": 22,
       "depth": 14.7,
-      "facingHeading": 0.0522,
+      "facingHeading": -3.082,
       "zone": "civic"
+    },
+    {
+      "lotId": "lot_fulgate_osm_11",
+      "x": 946.7,
+      "z": 385.5,
+      "width": 22,
+      "depth": 16,
+      "facingHeading": -1.319,
+      "zone": "commercial"
     },
     {
       "lotId": "lot_fulgate_osm_12",
@@ -7519,7 +7528,7 @@
       "z": 476.2,
       "width": 22,
       "depth": 16,
-      "facingHeading": 4.5838,
+      "facingHeading": -1.549,
       "zone": "residential"
     },
     {
@@ -7528,7 +7537,7 @@
       "z": 427.6,
       "width": 15.5,
       "depth": 13.4,
-      "facingHeading": 5.0551,
+      "facingHeading": 1.532,
       "zone": "commercial"
     },
     {
@@ -7537,7 +7546,7 @@
       "z": 341.2,
       "width": 22,
       "depth": 16,
-      "facingHeading": 1.6622,
+      "facingHeading": 0.003,
       "zone": "civic"
     },
     {
@@ -7546,7 +7555,7 @@
       "z": 370,
       "width": 19,
       "depth": 10,
-      "facingHeading": 1.7834,
+      "facingHeading": 3.064,
       "zone": "civic"
     },
     {
@@ -7555,7 +7564,16 @@
       "z": 573.6,
       "width": 16.3,
       "depth": 12.1,
-      "facingHeading": 5.0839,
+      "facingHeading": -1.267,
+      "zone": "commercial"
+    },
+    {
+      "lotId": "lot_fulgate_osm_19",
+      "x": 1066.6,
+      "z": 588.8,
+      "width": 12.3,
+      "depth": 11.2,
+      "facingHeading": -1.349,
       "zone": "commercial"
     },
     {
@@ -7564,7 +7582,16 @@
       "z": 327,
       "width": 19.2,
       "depth": 10,
-      "facingHeading": 1.3505,
+      "facingHeading": -0.141,
+      "zone": "commercial"
+    },
+    {
+      "lotId": "lot_fulgate_osm_25",
+      "x": 926.3,
+      "z": 154.2,
+      "width": 22,
+      "depth": 10,
+      "facingHeading": -2.658,
       "zone": "commercial"
     },
     {
@@ -7573,7 +7600,7 @@
       "z": 457.4,
       "width": 15.4,
       "depth": 10,
-      "facingHeading": 1.6334,
+      "facingHeading": -1.571,
       "zone": "residential"
     },
     {
@@ -7582,7 +7609,7 @@
       "z": 428.5,
       "width": 21.1,
       "depth": 10,
-      "facingHeading": 3.2339,
+      "facingHeading": -1.552,
       "zone": "residential"
     },
     {
@@ -7591,7 +7618,7 @@
       "z": 439.2,
       "width": 10,
       "depth": 10,
-      "facingHeading": 2.8882,
+      "facingHeading": -2.554,
       "zone": "residential"
     },
     {
@@ -7600,7 +7627,7 @@
       "z": 417.2,
       "width": 10,
       "depth": 10,
-      "facingHeading": 0.9629,
+      "facingHeading": 1.316,
       "zone": "residential"
     },
     {
@@ -7609,7 +7636,7 @@
       "z": 9.5,
       "width": 12,
       "depth": 12,
-      "facingHeading": 4.8659,
+      "facingHeading": -1.546,
       "zone": "residential"
     },
     {
@@ -7618,7 +7645,7 @@
       "z": 22.5,
       "width": 10,
       "depth": 10,
-      "facingHeading": 0.0736,
+      "facingHeading": -0.011,
       "zone": "residential"
     },
     {
@@ -7627,7 +7654,7 @@
       "z": 40.2,
       "width": 10.8,
       "depth": 10,
-      "facingHeading": 0.129,
+      "facingHeading": -3.114,
       "zone": "residential"
     },
     {
@@ -7636,7 +7663,7 @@
       "z": 75.9,
       "width": 22,
       "depth": 10,
-      "facingHeading": 5.0408,
+      "facingHeading": -2.271,
       "zone": "residential"
     },
     {
@@ -7645,7 +7672,7 @@
       "z": 32.6,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.7224,
+      "facingHeading": 0.192,
       "zone": "residential"
     },
     {
@@ -7654,7 +7681,7 @@
       "z": 58.8,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.89,
+      "facingHeading": 1.625,
       "zone": "residential"
     },
     {
@@ -7663,7 +7690,7 @@
       "z": 44.4,
       "width": 11.9,
       "depth": 10,
-      "facingHeading": 4.5512,
+      "facingHeading": -2.981,
       "zone": "residential"
     },
     {
@@ -7672,7 +7699,7 @@
       "z": 32.1,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.7399,
+      "facingHeading": -1.496,
       "zone": "residential"
     },
     {
@@ -7681,7 +7708,16 @@
       "z": 16.9,
       "width": 15.8,
       "depth": 13.2,
-      "facingHeading": 4.8659,
+      "facingHeading": 1.691,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_fulgate_osm_44",
+      "x": 983.5,
+      "z": 14.1,
+      "width": 11.7,
+      "depth": 13.5,
+      "facingHeading": -3.081,
       "zone": "residential"
     },
     {
@@ -7690,7 +7726,7 @@
       "z": 8.5,
       "width": 16.9,
       "depth": 10,
-      "facingHeading": 4.8659,
+      "facingHeading": -3.041,
       "zone": "residential"
     },
     {
@@ -7699,7 +7735,7 @@
       "z": 25.7,
       "width": 22,
       "depth": 16,
-      "facingHeading": 4.895,
+      "facingHeading": 1.722,
       "zone": "residential"
     },
     {
@@ -7708,7 +7744,7 @@
       "z": 6.4,
       "width": 16.2,
       "depth": 10.3,
-      "facingHeading": 5.6298,
+      "facingHeading": 0.074,
       "zone": "residential"
     },
     {
@@ -7717,7 +7753,7 @@
       "z": 54,
       "width": 10.4,
       "depth": 10,
-      "facingHeading": 0.0389,
+      "facingHeading": -1.571,
       "zone": "residential"
     },
     {
@@ -7726,7 +7762,7 @@
       "z": 37.4,
       "width": 22,
       "depth": 16,
-      "facingHeading": 2.2857,
+      "facingHeading": -3.089,
       "zone": "residential"
     },
     {
@@ -7735,7 +7771,7 @@
       "z": 512.1,
       "width": 10.4,
       "depth": 10,
-      "facingHeading": 4.6222,
+      "facingHeading": -1.648,
       "zone": "residential"
     },
     {
@@ -7744,7 +7780,7 @@
       "z": 449.4,
       "width": 17.8,
       "depth": 12.3,
-      "facingHeading": 1.1532,
+      "facingHeading": -0.388,
       "zone": "residential"
     },
     {
@@ -7753,7 +7789,7 @@
       "z": 437.5,
       "width": 13.1,
       "depth": 10,
-      "facingHeading": 3.1104,
+      "facingHeading": -0.053,
       "zone": "residential"
     },
     {
@@ -7762,7 +7798,7 @@
       "z": 458.6,
       "width": 10,
       "depth": 10,
-      "facingHeading": 5.9809,
+      "facingHeading": -0.347,
       "zone": "residential"
     },
     {
@@ -7771,7 +7807,7 @@
       "z": 505,
       "width": 10.6,
       "depth": 10,
-      "facingHeading": 3.2984,
+      "facingHeading": 0.047,
       "zone": "residential"
     },
     {
@@ -7780,7 +7816,7 @@
       "z": 279.6,
       "width": 10,
       "depth": 10,
-      "facingHeading": 2.5704,
+      "facingHeading": 1.014,
       "zone": "residential"
     },
     {
@@ -7789,7 +7825,7 @@
       "z": 296.3,
       "width": 10,
       "depth": 10,
-      "facingHeading": 2.7279,
+      "facingHeading": 1.267,
       "zone": "residential"
     },
     {
@@ -7798,7 +7834,7 @@
       "z": 315.3,
       "width": 15,
       "depth": 10,
-      "facingHeading": 2.7279,
+      "facingHeading": 1.3,
       "zone": "residential"
     },
     {
@@ -7807,7 +7843,7 @@
       "z": 316.4,
       "width": 11.6,
       "depth": 10,
-      "facingHeading": 5.0551,
+      "facingHeading": 1.326,
       "zone": "residential"
     },
     {
@@ -7816,7 +7852,7 @@
       "z": 310.8,
       "width": 16.8,
       "depth": 11.6,
-      "facingHeading": 5.0551,
+      "facingHeading": -0.295,
       "zone": "residential"
     },
     {
@@ -7825,7 +7861,7 @@
       "z": 407.8,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.3322,
+      "facingHeading": 3.064,
       "zone": "residential"
     },
     {
@@ -7834,7 +7870,7 @@
       "z": 416.4,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.4422,
+      "facingHeading": 1.363,
       "zone": "residential"
     },
     {
@@ -7843,7 +7879,7 @@
       "z": 432.8,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.4422,
+      "facingHeading": -0.124,
       "zone": "residential"
     },
     {
@@ -7852,7 +7888,7 @@
       "z": 434.7,
       "width": 15.9,
       "depth": 10,
-      "facingHeading": 1.4422,
+      "facingHeading": -1.696,
       "zone": "residential"
     },
     {
@@ -7861,7 +7897,7 @@
       "z": 460.8,
       "width": 22,
       "depth": 10,
-      "facingHeading": 5.5833,
+      "facingHeading": -1.724,
       "zone": "residential"
     },
     {
@@ -7870,7 +7906,7 @@
       "z": 446.8,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.4422,
+      "facingHeading": -1.779,
       "zone": "residential"
     },
     {
@@ -7879,7 +7915,7 @@
       "z": 501,
       "width": 15.5,
       "depth": 14.4,
-      "facingHeading": 4.7171,
+      "facingHeading": -0.026,
       "zone": "residential"
     },
     {
@@ -7888,7 +7924,7 @@
       "z": 498.7,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.7569,
+      "facingHeading": 0.014,
       "zone": "residential"
     },
     {
@@ -7897,7 +7933,7 @@
       "z": 510.8,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.7569,
+      "facingHeading": 0,
       "zone": "residential"
     },
     {
@@ -7906,7 +7942,7 @@
       "z": 482.1,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.7569,
+      "facingHeading": 3.094,
       "zone": "residential"
     },
     {
@@ -7915,7 +7951,7 @@
       "z": 473.2,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.5755,
+      "facingHeading": 1.571,
       "zone": "residential"
     },
     {
@@ -7924,7 +7960,7 @@
       "z": 470.1,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.648,
+      "facingHeading": 1.581,
       "zone": "residential"
     },
     {
@@ -7933,7 +7969,7 @@
       "z": 475.6,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.5755,
+      "facingHeading": -0.066,
       "zone": "residential"
     },
     {
@@ -7942,7 +7978,7 @@
       "z": 490.9,
       "width": 11,
       "depth": 10,
-      "facingHeading": 1.5755,
+      "facingHeading": 3.123,
       "zone": "residential"
     },
     {
@@ -7951,7 +7987,7 @@
       "z": 484.5,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.7569,
+      "facingHeading": 1.571,
       "zone": "residential"
     },
     {
@@ -7960,7 +7996,7 @@
       "z": 449,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.9228,
+      "facingHeading": 3.129,
       "zone": "residential"
     },
     {
@@ -7969,7 +8005,7 @@
       "z": 453.5,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.9228,
+      "facingHeading": -1.593,
       "zone": "residential"
     },
     {
@@ -7978,7 +8014,16 @@
       "z": 452.6,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.1734,
+      "facingHeading": 1.591,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_fulgate_osm_84",
+      "x": 624,
+      "z": 458.1,
+      "width": 10,
+      "depth": 10,
+      "facingHeading": -1.508,
       "zone": "residential"
     },
     {
@@ -7987,7 +8032,7 @@
       "z": 416.1,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.3062,
+      "facingHeading": -1.535,
       "zone": "residential"
     },
     {
@@ -7996,8 +8041,17 @@
       "z": 440.8,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.6596,
+      "facingHeading": -3.039,
       "zone": "residential"
+    },
+    {
+      "lotId": "lot_fulgate_osm_87",
+      "x": 894.3,
+      "z": 340.1,
+      "width": 22,
+      "depth": 10.5,
+      "facingHeading": -0.095,
+      "zone": "commercial"
     },
     {
       "lotId": "lot_fulgate_osm_88",
@@ -8005,7 +8059,7 @@
       "z": 465,
       "width": 10,
       "depth": 10,
-      "facingHeading": 6.2693,
+      "facingHeading": 1.6,
       "zone": "residential"
     },
     {
@@ -8014,7 +8068,7 @@
       "z": 378.7,
       "width": 21.2,
       "depth": 10.8,
-      "facingHeading": 4.6287,
+      "facingHeading": 2.651,
       "zone": "residential"
     },
     {
@@ -8023,7 +8077,7 @@
       "z": 385.6,
       "width": 14.6,
       "depth": 10,
-      "facingHeading": 0.7583,
+      "facingHeading": 2.826,
       "zone": "residential"
     },
     {
@@ -8032,7 +8086,7 @@
       "z": 404.8,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.9764,
+      "facingHeading": -3.119,
       "zone": "residential"
     },
     {
@@ -8041,7 +8095,7 @@
       "z": 439,
       "width": 11.1,
       "depth": 10,
-      "facingHeading": 4.9228,
+      "facingHeading": 0,
       "zone": "residential"
     },
     {
@@ -8050,7 +8104,7 @@
       "z": 417.5,
       "width": 14.4,
       "depth": 10,
-      "facingHeading": 1.9837,
+      "facingHeading": 1.578,
       "zone": "residential"
     },
     {
@@ -8059,7 +8113,7 @@
       "z": 439,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.5184,
+      "facingHeading": 1.571,
       "zone": "residential"
     },
     {
@@ -8068,7 +8122,16 @@
       "z": 437.6,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.369,
+      "facingHeading": 1.598,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_fulgate_osm_96",
+      "x": 743.8,
+      "z": 434.3,
+      "width": 10.1,
+      "depth": 10,
+      "facingHeading": 0,
       "zone": "residential"
     },
     {
@@ -8077,7 +8140,7 @@
       "z": 448.2,
       "width": 15.2,
       "depth": 10,
-      "facingHeading": 6.1371,
+      "facingHeading": -3.074,
       "zone": "residential"
     },
     {
@@ -8086,7 +8149,16 @@
       "z": 451.1,
       "width": 10,
       "depth": 10,
-      "facingHeading": 5.1085,
+      "facingHeading": -1.095,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_fulgate_osm_99",
+      "x": 855.2,
+      "z": 466.7,
+      "width": 10.5,
+      "depth": 10.6,
+      "facingHeading": -2.039,
       "zone": "residential"
     },
     {
@@ -8095,7 +8167,7 @@
       "z": 437,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.3322,
+      "facingHeading": -3.142,
       "zone": "residential"
     },
     {
@@ -8104,7 +8176,16 @@
       "z": 393.7,
       "width": 14.1,
       "depth": 10,
-      "facingHeading": 1.5105,
+      "facingHeading": -1.549,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_fulgate_osm_103",
+      "x": 797.5,
+      "z": 395.8,
+      "width": 21.3,
+      "depth": 10,
+      "facingHeading": 0.217,
       "zone": "residential"
     },
     {
@@ -8113,7 +8194,7 @@
       "z": 380.8,
       "width": 13.5,
       "depth": 10,
-      "facingHeading": 6.152,
+      "facingHeading": 0.227,
       "zone": "residential"
     },
     {
@@ -8122,7 +8203,7 @@
       "z": 364.4,
       "width": 15.7,
       "depth": 10,
-      "facingHeading": 3.0904,
+      "facingHeading": 3.103,
       "zone": "residential"
     },
     {
@@ -8131,7 +8212,7 @@
       "z": 351.7,
       "width": 12.6,
       "depth": 10,
-      "facingHeading": 4.6521,
+      "facingHeading": -0.056,
       "zone": "residential"
     },
     {
@@ -8140,7 +8221,7 @@
       "z": 362.6,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.0904,
+      "facingHeading": 1.571,
       "zone": "residential"
     },
     {
@@ -8149,7 +8230,7 @@
       "z": 369.9,
       "width": 17.1,
       "depth": 16,
-      "facingHeading": 2.8567,
+      "facingHeading": -1.538,
       "zone": "residential"
     },
     {
@@ -8158,7 +8239,7 @@
       "z": 352.6,
       "width": 10,
       "depth": 10,
-      "facingHeading": 2.8567,
+      "facingHeading": -1.555,
       "zone": "residential"
     },
     {
@@ -8167,7 +8248,7 @@
       "z": 354.8,
       "width": 10,
       "depth": 10,
-      "facingHeading": 2.8567,
+      "facingHeading": -0.017,
       "zone": "residential"
     },
     {
@@ -8176,25 +8257,7 @@
       "z": 328.8,
       "width": 21.8,
       "depth": 10.5,
-      "facingHeading": 0.2898,
-      "zone": "residential"
-    },
-    {
-      "lotId": "lot_fulgate_osm_116",
-      "x": 718.1,
-      "z": 310.7,
-      "width": 11.3,
-      "depth": 10,
-      "facingHeading": 5.9983,
-      "zone": "residential"
-    },
-    {
-      "lotId": "lot_fulgate_osm_117",
-      "x": 736.9,
-      "z": 316,
-      "width": 12.2,
-      "depth": 10,
-      "facingHeading": 5.9983,
+      "facingHeading": 1.506,
       "zone": "residential"
     },
     {
@@ -8203,7 +8266,7 @@
       "z": 33.6,
       "width": 22,
       "depth": 10,
-      "facingHeading": 0.8682,
+      "facingHeading": -2.317,
       "zone": "residential"
     },
     {
@@ -8212,7 +8275,7 @@
       "z": 79.8,
       "width": 22,
       "depth": 11.5,
-      "facingHeading": 4.0098,
+      "facingHeading": 1.642,
       "zone": "residential"
     },
     {
@@ -8221,7 +8284,16 @@
       "z": 93,
       "width": 16.8,
       "depth": 10,
-      "facingHeading": 0.1024,
+      "facingHeading": -1.595,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_fulgate_osm_124",
+      "x": 1131.7,
+      "z": 216.6,
+      "width": 22,
+      "depth": 10,
+      "facingHeading": 1.779,
       "zone": "residential"
     },
     {
@@ -8230,7 +8302,7 @@
       "z": 365.8,
       "width": 12.7,
       "depth": 11.8,
-      "facingHeading": 2.726,
+      "facingHeading": 2.966,
       "zone": "residential"
     },
     {
@@ -8239,7 +8311,7 @@
       "z": 424.2,
       "width": 11.1,
       "depth": 10.7,
-      "facingHeading": 5.8807,
+      "facingHeading": -1.607,
       "zone": "residential"
     },
     {
@@ -8248,7 +8320,7 @@
       "z": 402.4,
       "width": 12,
       "depth": 10,
-      "facingHeading": 4.7633,
+      "facingHeading": 0.117,
       "zone": "residential"
     },
     {
@@ -8257,7 +8329,16 @@
       "z": 429.8,
       "width": 10.4,
       "depth": 10,
-      "facingHeading": 6.1381,
+      "facingHeading": -1.494,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_fulgate_osm_129",
+      "x": 1147.4,
+      "z": 424.1,
+      "width": 11.5,
+      "depth": 10.1,
+      "facingHeading": 3.106,
       "zone": "residential"
     },
     {
@@ -8266,7 +8347,7 @@
       "z": 390.6,
       "width": 18.1,
       "depth": 12.6,
-      "facingHeading": 1.668,
+      "facingHeading": -3.097,
       "zone": "residential"
     },
     {
@@ -8275,7 +8356,7 @@
       "z": 474.7,
       "width": 11.2,
       "depth": 10,
-      "facingHeading": 2.9965,
+      "facingHeading": 3.115,
       "zone": "residential"
     },
     {
@@ -8284,7 +8365,7 @@
       "z": 52.1,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.1625,
+      "facingHeading": 0.042,
       "zone": "residential"
     },
     {
@@ -8293,7 +8374,7 @@
       "z": 9.8,
       "width": 10,
       "depth": 10,
-      "facingHeading": 0.0421,
+      "facingHeading": 0.019,
       "zone": "residential"
     },
     {
@@ -8302,7 +8383,16 @@
       "z": 38.5,
       "width": 12.1,
       "depth": 10,
-      "facingHeading": 3.1625,
+      "facingHeading": -1.546,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_fulgate_osm_135",
+      "x": 605.9,
+      "z": 15.9,
+      "width": 13.5,
+      "depth": 10,
+      "facingHeading": -1.452,
       "zone": "residential"
     },
     {
@@ -8311,7 +8401,7 @@
       "z": 416.1,
       "width": 10,
       "depth": 10,
-      "facingHeading": 2.3848,
+      "facingHeading": -3.124,
       "zone": "residential"
     },
     {
@@ -8320,7 +8410,7 @@
       "z": 405.4,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.9764,
+      "facingHeading": -3.123,
       "zone": "residential"
     },
     {
@@ -8329,7 +8419,16 @@
       "z": 461.2,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.6334,
+      "facingHeading": -0.014,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_fulgate_osm_139",
+      "x": 685.1,
+      "z": 393.1,
+      "width": 12.4,
+      "depth": 10,
+      "facingHeading": 1.587,
       "zone": "residential"
     },
     {
@@ -8338,7 +8437,7 @@
       "z": 417.4,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.7985,
+      "facingHeading": 0.015,
       "zone": "residential"
     },
     {
@@ -8347,7 +8446,7 @@
       "z": 402,
       "width": 10,
       "depth": 15.9,
-      "facingHeading": 4.0376,
+      "facingHeading": -3.028,
       "zone": "residential"
     },
     {
@@ -8356,7 +8455,7 @@
       "z": 370.2,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.6287,
+      "facingHeading": 3.115,
       "zone": "residential"
     },
     {
@@ -8365,7 +8464,7 @@
       "z": 355.8,
       "width": 10,
       "depth": 10,
-      "facingHeading": 2.8567,
+      "facingHeading": 1.518,
       "zone": "residential"
     },
     {
@@ -8374,16 +8473,7 @@
       "z": 356,
       "width": 11.4,
       "depth": 10,
-      "facingHeading": 4.6287,
-      "zone": "residential"
-    },
-    {
-      "lotId": "lot_fulgate_osm_145",
-      "x": 720.1,
-      "z": 341.4,
-      "width": 13.4,
-      "depth": 10,
-      "facingHeading": 2.8567,
+      "facingHeading": -0.159,
       "zone": "residential"
     },
     {
@@ -8392,7 +8482,7 @@
       "z": 343.4,
       "width": 10.5,
       "depth": 10.3,
-      "facingHeading": 2.8567,
+      "facingHeading": -1.648,
       "zone": "residential"
     },
     {
@@ -8401,7 +8491,7 @@
       "z": 347,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.6287,
+      "facingHeading": 1.518,
       "zone": "residential"
     },
     {
@@ -8410,7 +8500,7 @@
       "z": 378.3,
       "width": 10.1,
       "depth": 10,
-      "facingHeading": 0.0923,
+      "facingHeading": -1.571,
       "zone": "residential"
     },
     {
@@ -8419,7 +8509,7 @@
       "z": 507.4,
       "width": 10,
       "depth": 11,
-      "facingHeading": 2.9955,
+      "facingHeading": -1.571,
       "zone": "residential"
     },
     {
@@ -8428,7 +8518,7 @@
       "z": 370,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.4871,
+      "facingHeading": 1.606,
       "zone": "residential"
     },
     {
@@ -8437,7 +8527,7 @@
       "z": 378,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.6144,
+      "facingHeading": -0.01,
       "zone": "residential"
     },
     {
@@ -8446,7 +8536,7 @@
       "z": 491.4,
       "width": 12.1,
       "depth": 10,
-      "facingHeading": 2.9955,
+      "facingHeading": 1.563,
       "zone": "residential"
     },
     {
@@ -8455,7 +8545,7 @@
       "z": 364.7,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.6144,
+      "facingHeading": 0,
       "zone": "residential"
     },
     {
@@ -8464,7 +8554,7 @@
       "z": 498.8,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.7569,
+      "facingHeading": -0.057,
       "zone": "residential"
     },
     {
@@ -8473,7 +8563,7 @@
       "z": 489.5,
       "width": 11.9,
       "depth": 10,
-      "facingHeading": 1.4806,
+      "facingHeading": -1.571,
       "zone": "residential"
     },
     {
@@ -8482,7 +8572,7 @@
       "z": 335.8,
       "width": 14.2,
       "depth": 10.9,
-      "facingHeading": 1.6144,
+      "facingHeading": 1.508,
       "zone": "residential"
     },
     {
@@ -8491,7 +8581,7 @@
       "z": 365.6,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.756,
+      "facingHeading": 0.026,
       "zone": "residential"
     },
     {
@@ -8500,7 +8590,7 @@
       "z": 342.1,
       "width": 17.6,
       "depth": 10,
-      "facingHeading": 4.756,
+      "facingHeading": 1.599,
       "zone": "residential"
     },
     {
@@ -8509,7 +8599,7 @@
       "z": 471.9,
       "width": 12.2,
       "depth": 10,
-      "facingHeading": 1.0761,
+      "facingHeading": -1.571,
       "zone": "residential"
     },
     {
@@ -8518,7 +8608,7 @@
       "z": 486.6,
       "width": 10,
       "depth": 10,
-      "facingHeading": 2.9955,
+      "facingHeading": -3.128,
       "zone": "residential"
     },
     {
@@ -8527,7 +8617,7 @@
       "z": 510,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.7569,
+      "facingHeading": -3.125,
       "zone": "residential"
     },
     {
@@ -8536,7 +8626,16 @@
       "z": 462.9,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.5064,
+      "facingHeading": -1.583,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_fulgate_osm_164",
+      "x": 847,
+      "z": 334.5,
+      "width": 10,
+      "depth": 10,
+      "facingHeading": -0.031,
       "zone": "residential"
     },
     {
@@ -8545,7 +8644,7 @@
       "z": 405.3,
       "width": 15.6,
       "depth": 10,
-      "facingHeading": 4.6521,
+      "facingHeading": 0.824,
       "zone": "residential"
     },
     {
@@ -8554,7 +8653,16 @@
       "z": 385,
       "width": 10,
       "depth": 10,
-      "facingHeading": 0.0923,
+      "facingHeading": -3.09,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_fulgate_osm_169",
+      "x": 717.4,
+      "z": 272.1,
+      "width": 12.2,
+      "depth": 10,
+      "facingHeading": -1.628,
       "zone": "residential"
     },
     {
@@ -8563,7 +8671,7 @@
       "z": 249.5,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.6389,
+      "facingHeading": 0.107,
       "zone": "civic"
     },
     {
@@ -8572,7 +8680,25 @@
       "z": 367.7,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.0904,
+      "facingHeading": -1.536,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_fulgate_osm_174",
+      "x": 849.3,
+      "z": 391.8,
+      "width": 10,
+      "depth": 10,
+      "facingHeading": 2.834,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_fulgate_osm_177",
+      "x": 874.4,
+      "z": 324.7,
+      "width": 13.5,
+      "depth": 12.7,
+      "facingHeading": -0.044,
       "zone": "residential"
     },
     {
@@ -8581,7 +8707,7 @@
       "z": 315.1,
       "width": 10,
       "depth": 10,
-      "facingHeading": 5.9983,
+      "facingHeading": 3.082,
       "zone": "residential"
     },
     {
@@ -8590,7 +8716,16 @@
       "z": 302.7,
       "width": 10,
       "depth": 10,
-      "facingHeading": 5.9983,
+      "facingHeading": -1.571,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_fulgate_osm_184",
+      "x": 883.2,
+      "z": 312.2,
+      "width": 10.2,
+      "depth": 10,
+      "facingHeading": 1.453,
       "zone": "residential"
     },
     {
@@ -8599,7 +8734,7 @@
       "z": 296.2,
       "width": 10.4,
       "depth": 10,
-      "facingHeading": 3.2287,
+      "facingHeading": 3.113,
       "zone": "residential"
     },
     {
@@ -8608,7 +8743,7 @@
       "z": 127.7,
       "width": 12.6,
       "depth": 10,
-      "facingHeading": 1.8992,
+      "facingHeading": 0.226,
       "zone": "residential"
     },
     {
@@ -8617,7 +8752,7 @@
       "z": 110.1,
       "width": 14.1,
       "depth": 10,
-      "facingHeading": 1.8871,
+      "facingHeading": -2.838,
       "zone": "residential"
     },
     {
@@ -8626,7 +8761,7 @@
       "z": 149.3,
       "width": 10,
       "depth": 10,
-      "facingHeading": 0.9625,
+      "facingHeading": 0.328,
       "zone": "residential"
     },
     {
@@ -8635,7 +8770,7 @@
       "z": 113.8,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.8992,
+      "facingHeading": -2.812,
       "zone": "residential"
     },
     {
@@ -8644,7 +8779,7 @@
       "z": 123.9,
       "width": 10,
       "depth": 10,
-      "facingHeading": 5.0287,
+      "facingHeading": 0.34,
       "zone": "residential"
     },
     {
@@ -8653,7 +8788,7 @@
       "z": 143.2,
       "width": 15.8,
       "depth": 11.2,
-      "facingHeading": 5.0287,
+      "facingHeading": 1.935,
       "zone": "residential"
     },
     {
@@ -8662,7 +8797,7 @@
       "z": 134.9,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.8992,
+      "facingHeading": 1.515,
       "zone": "residential"
     },
     {
@@ -8671,7 +8806,16 @@
       "z": 91,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.8871,
+      "facingHeading": 0.254,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_fulgate_osm_195",
+      "x": 1008.9,
+      "z": 147.5,
+      "width": 10.4,
+      "depth": 10,
+      "facingHeading": -2.808,
       "zone": "residential"
     },
     {
@@ -8680,7 +8824,7 @@
       "z": 103,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.8992,
+      "facingHeading": -1.238,
       "zone": "residential"
     },
     {
@@ -8689,7 +8833,7 @@
       "z": 114.7,
       "width": 19,
       "depth": 14.2,
-      "facingHeading": 4.895,
+      "facingHeading": 1.939,
       "zone": "residential"
     },
     {
@@ -8698,7 +8842,7 @@
       "z": 128.3,
       "width": 14.9,
       "depth": 10,
-      "facingHeading": 1.8871,
+      "facingHeading": -2.807,
       "zone": "residential"
     },
     {
@@ -8707,7 +8851,7 @@
       "z": 191.3,
       "width": 21.6,
       "depth": 10,
-      "facingHeading": 0.9625,
+      "facingHeading": 2.032,
       "zone": "residential"
     },
     {
@@ -8716,7 +8860,7 @@
       "z": 106.4,
       "width": 11.5,
       "depth": 10.7,
-      "facingHeading": 0.1024,
+      "facingHeading": 0.009,
       "zone": "residential"
     },
     {
@@ -8725,7 +8869,16 @@
       "z": 161.5,
       "width": 13.2,
       "depth": 10,
-      "facingHeading": 4.5565,
+      "facingHeading": 0.389,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_fulgate_osm_202",
+      "x": 1181.4,
+      "z": 89.2,
+      "width": 14.4,
+      "depth": 10,
+      "facingHeading": -1.606,
       "zone": "residential"
     },
     {
@@ -8734,7 +8887,7 @@
       "z": 311,
       "width": 10,
       "depth": 10,
-      "facingHeading": 5.8126,
+      "facingHeading": 1.553,
       "zone": "residential"
     },
     {
@@ -8743,7 +8896,7 @@
       "z": 97,
       "width": 15.6,
       "depth": 13.9,
-      "facingHeading": 4.0098,
+      "facingHeading": 0.119,
       "zone": "residential"
     },
     {
@@ -8752,7 +8905,7 @@
       "z": 122.9,
       "width": 16.3,
       "depth": 10,
-      "facingHeading": 0.092,
+      "facingHeading": -1.411,
       "zone": "residential"
     },
     {
@@ -8761,7 +8914,7 @@
       "z": 109.8,
       "width": 10,
       "depth": 10,
-      "facingHeading": 0.1024,
+      "facingHeading": -1.571,
       "zone": "residential"
     },
     {
@@ -8770,7 +8923,7 @@
       "z": 89.9,
       "width": 11.8,
       "depth": 10,
-      "facingHeading": 6.1228,
+      "facingHeading": 1.596,
       "zone": "residential"
     },
     {
@@ -8779,7 +8932,16 @@
       "z": 330.5,
       "width": 10,
       "depth": 10,
-      "facingHeading": 5.6412,
+      "facingHeading": -1.591,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_fulgate_osm_209",
+      "x": 1097.3,
+      "z": 110.6,
+      "width": 10.7,
+      "depth": 10,
+      "facingHeading": -1.554,
       "zone": "residential"
     },
     {
@@ -8788,7 +8950,7 @@
       "z": 486,
       "width": 10,
       "depth": 10,
-      "facingHeading": 2.7391,
+      "facingHeading": -0.034,
       "zone": "residential"
     },
     {
@@ -8797,7 +8959,7 @@
       "z": 500.1,
       "width": 13.4,
       "depth": 10,
-      "facingHeading": 2.7391,
+      "facingHeading": -1.586,
       "zone": "residential"
     },
     {
@@ -8806,7 +8968,16 @@
       "z": 486.6,
       "width": 10,
       "depth": 10,
-      "facingHeading": 0.0181,
+      "facingHeading": -1.559,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_fulgate_osm_215",
+      "x": 1151.4,
+      "z": 484.3,
+      "width": 10,
+      "depth": 10,
+      "facingHeading": -1.553,
       "zone": "residential"
     },
     {
@@ -8815,7 +8986,7 @@
       "z": 494.6,
       "width": 15,
       "depth": 10,
-      "facingHeading": 2.7391,
+      "facingHeading": -1.584,
       "zone": "residential"
     },
     {
@@ -8824,7 +8995,7 @@
       "z": 406,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.4422,
+      "facingHeading": -1.658,
       "zone": "residential"
     },
     {
@@ -8833,7 +9004,7 @@
       "z": 455,
       "width": 12.6,
       "depth": 10,
-      "facingHeading": 5.8807,
+      "facingHeading": -1.698,
       "zone": "residential"
     },
     {
@@ -8842,7 +9013,25 @@
       "z": 509.5,
       "width": 13.5,
       "depth": 10,
-      "facingHeading": 5.809,
+      "facingHeading": 0,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_fulgate_osm_220",
+      "x": 1186.7,
+      "z": 491.2,
+      "width": 12.3,
+      "depth": 10,
+      "facingHeading": -0.024,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_fulgate_osm_221",
+      "x": 1183.2,
+      "z": 520.9,
+      "width": 10.4,
+      "depth": 10,
+      "facingHeading": 0.116,
       "zone": "residential"
     },
     {
@@ -8851,7 +9040,7 @@
       "z": 380.5,
       "width": 13.3,
       "depth": 10,
-      "facingHeading": 4.7633,
+      "facingHeading": 1.654,
       "zone": "residential"
     },
     {
@@ -8860,7 +9049,7 @@
       "z": 348.6,
       "width": 10,
       "depth": 10,
-      "facingHeading": 5.8977,
+      "facingHeading": 0,
       "zone": "residential"
     },
     {
@@ -8869,7 +9058,7 @@
       "z": 165.8,
       "width": 18.9,
       "depth": 10,
-      "facingHeading": 2.5074,
+      "facingHeading": 0.219,
       "zone": "residential"
     },
     {
@@ -8878,7 +9067,7 @@
       "z": 414.2,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.4585,
+      "facingHeading": -1.497,
       "zone": "residential"
     },
     {
@@ -8887,7 +9076,7 @@
       "z": 386.7,
       "width": 11.7,
       "depth": 10,
-      "facingHeading": 2.9977,
+      "facingHeading": 0.009,
       "zone": "residential"
     },
     {
@@ -8896,7 +9085,16 @@
       "z": 433.5,
       "width": 22,
       "depth": 10,
-      "facingHeading": 5.8807,
+      "facingHeading": -1.574,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_fulgate_osm_228",
+      "x": 1178.8,
+      "z": 154.4,
+      "width": 10,
+      "depth": 10,
+      "facingHeading": 1.793,
       "zone": "residential"
     },
     {
@@ -8905,7 +9103,7 @@
       "z": 369.7,
       "width": 11.8,
       "depth": 10,
-      "facingHeading": 2.8992,
+      "facingHeading": -1.898,
       "zone": "residential"
     },
     {
@@ -8914,7 +9112,7 @@
       "z": 441.7,
       "width": 10,
       "depth": 10,
-      "facingHeading": 5.8807,
+      "facingHeading": 1.436,
       "zone": "residential"
     },
     {
@@ -8923,7 +9121,7 @@
       "z": 471.9,
       "width": 17.3,
       "depth": 10,
-      "facingHeading": 5.2667,
+      "facingHeading": 1.431,
       "zone": "residential"
     },
     {
@@ -8932,7 +9130,7 @@
       "z": 223.6,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.0181,
+      "facingHeading": 2.616,
       "zone": "residential"
     },
     {
@@ -8941,7 +9139,7 @@
       "z": 336.7,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.8038,
+      "facingHeading": -3.128,
       "zone": "residential"
     },
     {
@@ -8950,7 +9148,16 @@
       "z": 442.5,
       "width": 11.6,
       "depth": 11,
-      "facingHeading": 0.1647,
+      "facingHeading": -3.081,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_fulgate_osm_235",
+      "x": 1160.1,
+      "z": 382.2,
+      "width": 12.2,
+      "depth": 10,
+      "facingHeading": 1.653,
       "zone": "residential"
     },
     {
@@ -8959,7 +9166,7 @@
       "z": 393.5,
       "width": 12.6,
       "depth": 10,
-      "facingHeading": 3.4243,
+      "facingHeading": 0.191,
       "zone": "residential"
     },
     {
@@ -8968,7 +9175,25 @@
       "z": 513.5,
       "width": 11.4,
       "depth": 10,
-      "facingHeading": 0.5031,
+      "facingHeading": 0,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_fulgate_osm_238",
+      "x": 1183,
+      "z": 372,
+      "width": 10,
+      "depth": 10,
+      "facingHeading": -1.906,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_fulgate_osm_239",
+      "x": 1197.6,
+      "z": 454.5,
+      "width": 10,
+      "depth": 10,
+      "facingHeading": -1.703,
       "zone": "residential"
     },
     {
@@ -8977,7 +9202,7 @@
       "z": 450.1,
       "width": 16.7,
       "depth": 10,
-      "facingHeading": 5.8807,
+      "facingHeading": -0.006,
       "zone": "residential"
     },
     {
@@ -8986,7 +9211,7 @@
       "z": 399.4,
       "width": 15.5,
       "depth": 10,
-      "facingHeading": 4.7633,
+      "facingHeading": -1.551,
       "zone": "residential"
     },
     {
@@ -8995,7 +9220,7 @@
       "z": 431.6,
       "width": 10,
       "depth": 10,
-      "facingHeading": 0.1647,
+      "facingHeading": 1.638,
       "zone": "residential"
     },
     {
@@ -9004,7 +9229,7 @@
       "z": 356.1,
       "width": 22,
       "depth": 10,
-      "facingHeading": 4.529,
+      "facingHeading": -1.657,
       "zone": "residential"
     },
     {
@@ -9013,7 +9238,7 @@
       "z": 404.1,
       "width": 11.7,
       "depth": 10,
-      "facingHeading": 3.0884,
+      "facingHeading": 0.017,
       "zone": "residential"
     },
     {
@@ -9022,7 +9247,7 @@
       "z": 235.7,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.1146,
+      "facingHeading": -0.517,
       "zone": "residential"
     },
     {
@@ -9031,7 +9256,7 @@
       "z": 416.8,
       "width": 14.7,
       "depth": 10,
-      "facingHeading": 5.8807,
+      "facingHeading": -0.007,
       "zone": "residential"
     },
     {
@@ -9040,7 +9265,7 @@
       "z": 383.5,
       "width": 12.6,
       "depth": 10,
-      "facingHeading": 2.726,
+      "facingHeading": 1.65,
       "zone": "residential"
     },
     {
@@ -9049,7 +9274,7 @@
       "z": 230.7,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.0781,
+      "facingHeading": -0.522,
       "zone": "residential"
     },
     {
@@ -9058,16 +9283,7 @@
       "z": 394.8,
       "width": 22,
       "depth": 16,
-      "facingHeading": 2.6548,
-      "zone": "residential"
-    },
-    {
-      "lotId": "lot_fulgate_osm_250",
-      "x": 1048.4,
-      "z": 440.7,
-      "width": 18.3,
-      "depth": 10,
-      "facingHeading": 0.1647,
+      "facingHeading": 1.517,
       "zone": "residential"
     },
     {
@@ -9076,7 +9292,7 @@
       "z": 241,
       "width": 22,
       "depth": 10,
-      "facingHeading": 5.8695,
+      "facingHeading": -0.114,
       "zone": "residential"
     },
     {
@@ -9085,7 +9301,7 @@
       "z": 183.5,
       "width": 17.3,
       "depth": 10,
-      "facingHeading": 4.1041,
+      "facingHeading": 2.908,
       "zone": "residential"
     },
     {
@@ -9094,7 +9310,7 @@
       "z": 252.8,
       "width": 22,
       "depth": 10,
-      "facingHeading": 5.8695,
+      "facingHeading": 2.721,
       "zone": "residential"
     },
     {
@@ -9103,7 +9319,7 @@
       "z": 224.9,
       "width": 22,
       "depth": 10,
-      "facingHeading": 2.2171,
+      "facingHeading": -1.531,
       "zone": "residential"
     },
     {
@@ -9112,7 +9328,7 @@
       "z": 494.2,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.6771,
+      "facingHeading": -1.657,
       "zone": "residential"
     },
     {
@@ -9121,7 +9337,7 @@
       "z": 236.2,
       "width": 16.8,
       "depth": 10,
-      "facingHeading": 4.1041,
+      "facingHeading": -1.874,
       "zone": "residential"
     },
     {
@@ -9130,16 +9346,7 @@
       "z": 518.9,
       "width": 12.5,
       "depth": 12.2,
-      "facingHeading": 4.6771,
-      "zone": "residential"
-    },
-    {
-      "lotId": "lot_fulgate_osm_258",
-      "x": 982.6,
-      "z": 484.3,
-      "width": 10,
-      "depth": 10,
-      "facingHeading": 6.1048,
+      "facingHeading": 1.627,
       "zone": "residential"
     },
     {
@@ -9148,7 +9355,7 @@
       "z": 264.3,
       "width": 22,
       "depth": 10.1,
-      "facingHeading": 5.8695,
+      "facingHeading": -1.534,
       "zone": "residential"
     },
     {
@@ -9157,7 +9364,7 @@
       "z": 202.2,
       "width": 22,
       "depth": 10,
-      "facingHeading": 4.1041,
+      "facingHeading": -1.531,
       "zone": "residential"
     },
     {
@@ -9166,7 +9373,7 @@
       "z": 216.1,
       "width": 18.3,
       "depth": 10,
-      "facingHeading": 4.1041,
+      "facingHeading": -1.813,
       "zone": "residential"
     },
     {
@@ -9175,7 +9382,7 @@
       "z": 500.4,
       "width": 14.2,
       "depth": 12.4,
-      "facingHeading": 6.2787,
+      "facingHeading": 3.064,
       "zone": "residential"
     },
     {
@@ -9184,7 +9391,25 @@
       "z": 183.3,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.1041,
+      "facingHeading": 1.354,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_fulgate_osm_265",
+      "x": 1154.6,
+      "z": 436.8,
+      "width": 13.3,
+      "depth": 12.7,
+      "facingHeading": -0.076,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_fulgate_osm_266",
+      "x": 1123.3,
+      "z": 517.5,
+      "width": 17.9,
+      "depth": 13.6,
+      "facingHeading": 0.028,
       "zone": "residential"
     },
     {
@@ -9193,7 +9418,7 @@
       "z": 25.2,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.0098,
+      "facingHeading": -1.589,
       "zone": "residential"
     },
     {
@@ -9202,7 +9427,7 @@
       "z": 37.1,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.1097,
+      "facingHeading": 1.582,
       "zone": "residential"
     },
     {
@@ -9211,7 +9436,7 @@
       "z": 8,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.6449,
+      "facingHeading": 1.511,
       "zone": "residential"
     },
     {
@@ -9220,7 +9445,7 @@
       "z": 66.7,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.0098,
+      "facingHeading": 0.032,
       "zone": "residential"
     },
     {
@@ -9229,7 +9454,16 @@
       "z": 62.3,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.0098,
+      "facingHeading": 1.545,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_fulgate_osm_272",
+      "x": 1178.8,
+      "z": 51.2,
+      "width": 10,
+      "depth": 10,
+      "facingHeading": -3.142,
       "zone": "residential"
     },
     {
@@ -9238,7 +9472,7 @@
       "z": 77.4,
       "width": 16.8,
       "depth": 10,
-      "facingHeading": 5.0287,
+      "facingHeading": -1.361,
       "zone": "residential"
     },
     {
@@ -9247,7 +9481,16 @@
       "z": 56.9,
       "width": 10,
       "depth": 10,
-      "facingHeading": 0.9424,
+      "facingHeading": -3.045,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_fulgate_osm_275",
+      "x": 1178.8,
+      "z": 21,
+      "width": 13.2,
+      "depth": 10,
+      "facingHeading": -0.122,
       "zone": "residential"
     },
     {
@@ -9256,7 +9499,7 @@
       "z": 80.3,
       "width": 10.3,
       "depth": 10,
-      "facingHeading": 1.7484,
+      "facingHeading": 1.747,
       "zone": "residential"
     },
     {
@@ -9265,7 +9508,7 @@
       "z": 76.4,
       "width": 10,
       "depth": 10,
-      "facingHeading": 6.1859,
+      "facingHeading": 1.631,
       "zone": "residential"
     },
     {
@@ -9274,7 +9517,7 @@
       "z": 28.3,
       "width": 12.4,
       "depth": 10,
-      "facingHeading": 0.8682,
+      "facingHeading": -1.506,
       "zone": "residential"
     },
     {
@@ -9283,7 +9526,7 @@
       "z": 6.4,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.6871,
+      "facingHeading": 0,
       "zone": "residential"
     },
     {
@@ -9292,7 +9535,7 @@
       "z": 18.5,
       "width": 12.7,
       "depth": 10,
-      "facingHeading": 0.8682,
+      "facingHeading": 0.819,
       "zone": "residential"
     },
     {
@@ -9301,7 +9544,7 @@
       "z": 61,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.89,
+      "facingHeading": 0.182,
       "zone": "residential"
     },
     {
@@ -9310,7 +9553,7 @@
       "z": 50.9,
       "width": 19.6,
       "depth": 13.8,
-      "facingHeading": 0.8682,
+      "facingHeading": -0.739,
       "zone": "residential"
     },
     {
@@ -9319,7 +9562,7 @@
       "z": 94.5,
       "width": 18,
       "depth": 10,
-      "facingHeading": 4.0098,
+      "facingHeading": -3.036,
       "zone": "residential"
     },
     {
@@ -9328,7 +9571,7 @@
       "z": 53.8,
       "width": 10,
       "depth": 10,
-      "facingHeading": 0.1996,
+      "facingHeading": 0.011,
       "zone": "residential"
     },
     {
@@ -9337,7 +9580,7 @@
       "z": 9.8,
       "width": 12.6,
       "depth": 10.8,
-      "facingHeading": 0.8961,
+      "facingHeading": 0.016,
       "zone": "residential"
     },
     {
@@ -9346,7 +9589,7 @@
       "z": 537.6,
       "width": 11.7,
       "depth": 10,
-      "facingHeading": 4.761,
+      "facingHeading": -3.065,
       "zone": "residential"
     },
     {
@@ -9355,7 +9598,7 @@
       "z": 517.4,
       "width": 16.9,
       "depth": 10,
-      "facingHeading": 6.2787,
+      "facingHeading": -0.012,
       "zone": "residential"
     },
     {
@@ -9364,7 +9607,7 @@
       "z": 564.4,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.6939,
+      "facingHeading": -3.044,
       "zone": "residential"
     },
     {
@@ -9373,7 +9616,7 @@
       "z": 551.7,
       "width": 11.9,
       "depth": 10,
-      "facingHeading": 4.6939,
+      "facingHeading": 1.834,
       "zone": "residential"
     },
     {
@@ -9382,16 +9625,7 @@
       "z": 550.5,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.2069,
-      "zone": "residential"
-    },
-    {
-      "lotId": "lot_fulgate_osm_297",
-      "x": 1072.9,
-      "z": 571.2,
-      "width": 10,
-      "depth": 10,
-      "facingHeading": 2.0708,
+      "facingHeading": 1.66,
       "zone": "residential"
     },
     {
@@ -9400,7 +9634,25 @@
       "z": 572,
       "width": 10,
       "depth": 10,
-      "facingHeading": 6.2502,
+      "facingHeading": 0.021,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_fulgate_osm_305",
+      "x": 930.2,
+      "z": 532.8,
+      "width": 10,
+      "depth": 10,
+      "facingHeading": 0.347,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_fulgate_osm_306",
+      "x": 925.3,
+      "z": 522.8,
+      "width": 11.7,
+      "depth": 10,
+      "facingHeading": -2.844,
       "zone": "residential"
     },
     {
@@ -9409,7 +9661,25 @@
       "z": 515.9,
       "width": 13.7,
       "depth": 10.2,
-      "facingHeading": 3.2984,
+      "facingHeading": -2.98,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_fulgate_osm_313",
+      "x": 990.4,
+      "z": 593.4,
+      "width": 10,
+      "depth": 10,
+      "facingHeading": -3.081,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_fulgate_osm_314",
+      "x": 979.1,
+      "z": 593,
+      "width": 10,
+      "depth": 10,
+      "facingHeading": 0.053,
       "zone": "residential"
     },
     {
@@ -9418,7 +9688,7 @@
       "z": 593.3,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.989,
+      "facingHeading": -0.194,
       "zone": "residential"
     },
     {
@@ -9427,7 +9697,7 @@
       "z": 587,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.7602,
+      "facingHeading": 1.326,
       "zone": "residential"
     },
     {
@@ -9436,7 +9706,7 @@
       "z": 560.8,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.1377,
+      "facingHeading": 1.177,
       "zone": "residential"
     },
     {
@@ -9445,7 +9715,7 @@
       "z": 568.5,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.1377,
+      "facingHeading": -0.083,
       "zone": "residential"
     },
     {
@@ -9454,7 +9724,7 @@
       "z": 570.7,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.2091,
+      "facingHeading": -2.019,
       "zone": "residential"
     },
     {
@@ -9463,7 +9733,16 @@
       "z": 584.1,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.5947,
+      "facingHeading": 1.185,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_fulgate_osm_322",
+      "x": 779.9,
+      "z": 594.8,
+      "width": 10,
+      "depth": 10,
+      "facingHeading": 1.119,
       "zone": "residential"
     },
     {
@@ -9472,7 +9751,7 @@
       "z": 591.4,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.7366,
+      "facingHeading": -1.845,
       "zone": "residential"
     },
     {
@@ -9481,7 +9760,7 @@
       "z": 576.9,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.4528,
+      "facingHeading": -0.287,
       "zone": "residential"
     },
     {
@@ -9490,7 +9769,7 @@
       "z": 561.6,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.1377,
+      "facingHeading": 2.697,
       "zone": "residential"
     },
     {
@@ -9499,7 +9778,7 @@
       "z": 558.7,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.1377,
+      "facingHeading": -0.261,
       "zone": "residential"
     },
     {
@@ -9508,7 +9787,7 @@
       "z": 544.9,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.1377,
+      "facingHeading": 1.332,
       "zone": "residential"
     },
     {
@@ -9517,7 +9796,7 @@
       "z": 544.4,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.9524,
+      "facingHeading": 1.082,
       "zone": "residential"
     },
     {
@@ -9526,7 +9805,7 @@
       "z": 543.3,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.1377,
+      "facingHeading": 2.716,
       "zone": "residential"
     },
     {
@@ -9535,7 +9814,7 @@
       "z": 559.5,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.5581,
+      "facingHeading": -0.025,
       "zone": "residential"
     },
     {
@@ -9544,7 +9823,16 @@
       "z": 543.8,
       "width": 11.4,
       "depth": 10,
-      "facingHeading": 3.5302,
+      "facingHeading": 1.202,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_fulgate_osm_333",
+      "x": 739.1,
+      "z": 537.2,
+      "width": 11.3,
+      "depth": 10,
+      "facingHeading": -0.372,
       "zone": "residential"
     },
     {
@@ -9553,7 +9841,7 @@
       "z": 529.6,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.2442,
+      "facingHeading": 2.761,
       "zone": "residential"
     },
     {
@@ -9562,7 +9850,7 @@
       "z": 517.4,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.5164,
+      "facingHeading": -1.853,
       "zone": "residential"
     },
     {
@@ -9571,7 +9859,16 @@
       "z": 524.9,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.6022,
+      "facingHeading": 1.299,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_fulgate_osm_337",
+      "x": 747.1,
+      "z": 514.4,
+      "width": 11,
+      "depth": 10,
+      "facingHeading": 3.032,
       "zone": "residential"
     },
     {
@@ -9580,7 +9877,16 @@
       "z": 591.5,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.7177,
+      "facingHeading": 2.897,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_fulgate_osm_339",
+      "x": 719.4,
+      "z": 593.9,
+      "width": 10,
+      "depth": 10,
+      "facingHeading": -1.665,
       "zone": "residential"
     },
     {
@@ -9589,7 +9895,7 @@
       "z": 590,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.0943,
+      "facingHeading": -1.571,
       "zone": "residential"
     },
     {
@@ -9598,7 +9904,7 @@
       "z": 577.1,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.0434,
+      "facingHeading": 1.442,
       "zone": "residential"
     },
     {
@@ -9607,7 +9913,7 @@
       "z": 575.5,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.8992,
+      "facingHeading": -1.571,
       "zone": "residential"
     },
     {
@@ -9616,7 +9922,25 @@
       "z": 568.3,
       "width": 12.8,
       "depth": 10,
-      "facingHeading": 3.7911,
+      "facingHeading": -3.094,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_fulgate_osm_344",
+      "x": 687.3,
+      "z": 582.8,
+      "width": 18.6,
+      "depth": 13.3,
+      "facingHeading": 0.032,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_fulgate_osm_345",
+      "x": 682.5,
+      "z": 568.7,
+      "width": 11.1,
+      "depth": 10.3,
+      "facingHeading": 0.027,
       "zone": "residential"
     },
     {
@@ -9625,7 +9949,7 @@
       "z": 554.8,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.2374,
+      "facingHeading": 0.037,
       "zone": "residential"
     },
     {
@@ -9634,7 +9958,7 @@
       "z": 556.4,
       "width": 10.5,
       "depth": 10,
-      "facingHeading": 3.7214,
+      "facingHeading": -3.113,
       "zone": "residential"
     },
     {
@@ -9643,7 +9967,34 @@
       "z": 540.3,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.571,
+      "facingHeading": -3.12,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_fulgate_osm_349",
+      "x": 685.8,
+      "z": 540.5,
+      "width": 10.9,
+      "depth": 10,
+      "facingHeading": 0.009,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_fulgate_osm_350",
+      "x": 728,
+      "z": 565.7,
+      "width": 10,
+      "depth": 10,
+      "facingHeading": -0.057,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_fulgate_osm_351",
+      "x": 742.8,
+      "z": 595.5,
+      "width": 10,
+      "depth": 10,
+      "facingHeading": -0.086,
       "zone": "residential"
     },
     {
@@ -9652,7 +10003,7 @@
       "z": 578.9,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.2145,
+      "facingHeading": 3.034,
       "zone": "residential"
     },
     {
@@ -9661,7 +10012,7 @@
       "z": 563.1,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.2657,
+      "facingHeading": 1.543,
       "zone": "residential"
     },
     {
@@ -9670,7 +10021,7 @@
       "z": 548.5,
       "width": 10,
       "depth": 10,
-      "facingHeading": 2.8756,
+      "facingHeading": 1.527,
       "zone": "residential"
     },
     {
@@ -9679,7 +10030,7 @@
       "z": 537.2,
       "width": 10,
       "depth": 10,
-      "facingHeading": 2.4819,
+      "facingHeading": -1.583,
       "zone": "residential"
     },
     {
@@ -9688,7 +10039,7 @@
       "z": 526.3,
       "width": 10,
       "depth": 10,
-      "facingHeading": 2.0344,
+      "facingHeading": 1.609,
       "zone": "residential"
     },
     {
@@ -9697,7 +10048,7 @@
       "z": 530.1,
       "width": 10,
       "depth": 10,
-      "facingHeading": 2.7573,
+      "facingHeading": -2.039,
       "zone": "residential"
     },
     {
@@ -9706,7 +10057,7 @@
       "z": 591.9,
       "width": 10.6,
       "depth": 10,
-      "facingHeading": 4.8543,
+      "facingHeading": -1.637,
       "zone": "residential"
     },
     {
@@ -9715,7 +10066,7 @@
       "z": 595.9,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.6796,
+      "facingHeading": -3.093,
       "zone": "residential"
     },
     {
@@ -9724,7 +10075,7 @@
       "z": 579.3,
       "width": 11.8,
       "depth": 10,
-      "facingHeading": 5.1503,
+      "facingHeading": 0,
       "zone": "residential"
     },
     {
@@ -9733,7 +10084,7 @@
       "z": 576.2,
       "width": 10,
       "depth": 10,
-      "facingHeading": 6.0509,
+      "facingHeading": 1.451,
       "zone": "residential"
     },
     {
@@ -9742,7 +10093,7 @@
       "z": 573.5,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.5081,
+      "facingHeading": 2.96,
       "zone": "residential"
     },
     {
@@ -9751,7 +10102,7 @@
       "z": 558.7,
       "width": 13.2,
       "depth": 10,
-      "facingHeading": 4.5081,
+      "facingHeading": 3.081,
       "zone": "residential"
     },
     {
@@ -9760,7 +10111,7 @@
       "z": 538.4,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.5081,
+      "facingHeading": -1.706,
       "zone": "residential"
     },
     {
@@ -9769,7 +10120,16 @@
       "z": 538.3,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.9077,
+      "facingHeading": 3.131,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_fulgate_osm_367",
+      "x": 640.6,
+      "z": 552.1,
+      "width": 15.6,
+      "depth": 10,
+      "facingHeading": -0.064,
       "zone": "residential"
     },
     {
@@ -9778,7 +10138,7 @@
       "z": 563,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.5081,
+      "facingHeading": -0.031,
       "zone": "residential"
     },
     {
@@ -9787,7 +10147,16 @@
       "z": 573.1,
       "width": 10,
       "depth": 10,
-      "facingHeading": 5.5166,
+      "facingHeading": 0.033,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_fulgate_osm_370",
+      "x": 662.1,
+      "z": 567.1,
+      "width": 10.4,
+      "depth": 10,
+      "facingHeading": 3.074,
       "zone": "residential"
     },
     {
@@ -9796,7 +10165,7 @@
       "z": 551.3,
       "width": 10,
       "depth": 10,
-      "facingHeading": 2.74,
+      "facingHeading": -0.122,
       "zone": "residential"
     },
     {
@@ -9805,7 +10174,7 @@
       "z": 512.3,
       "width": 10.6,
       "depth": 10,
-      "facingHeading": 2.4702,
+      "facingHeading": 2.001,
       "zone": "residential"
     },
     {
@@ -9814,7 +10183,7 @@
       "z": 504.3,
       "width": 14.6,
       "depth": 10,
-      "facingHeading": 4.2574,
+      "facingHeading": 1.025,
       "zone": "residential"
     },
     {
@@ -9823,7 +10192,7 @@
       "z": 164,
       "width": 22,
       "depth": 10,
-      "facingHeading": 3.2336,
+      "facingHeading": 0.105,
       "zone": "residential"
     },
     {
@@ -9832,7 +10201,7 @@
       "z": 196.4,
       "width": 22,
       "depth": 16,
-      "facingHeading": 1.7131,
+      "facingHeading": 0.322,
       "zone": "residential"
     },
     {
@@ -9841,7 +10210,7 @@
       "z": 152.6,
       "width": 10,
       "depth": 10,
-      "facingHeading": 0.0522,
+      "facingHeading": -1.556,
       "zone": "residential"
     },
     {
@@ -9850,7 +10219,7 @@
       "z": 226.7,
       "width": 22,
       "depth": 16,
-      "facingHeading": 1.6389,
+      "facingHeading": 1.626,
       "zone": "residential"
     },
     {
@@ -9859,7 +10228,16 @@
       "z": 144.3,
       "width": 10,
       "depth": 10,
-      "facingHeading": 0.0522,
+      "facingHeading": -1.549,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_fulgate_osm_381",
+      "x": 796,
+      "z": 109,
+      "width": 10,
+      "depth": 10,
+      "facingHeading": -3.11,
       "zone": "residential"
     },
     {
@@ -9868,7 +10246,7 @@
       "z": 128,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.1805,
+      "facingHeading": 1.614,
       "zone": "residential"
     },
     {
@@ -9877,7 +10255,7 @@
       "z": 125.9,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.1805,
+      "facingHeading": 1.609,
       "zone": "residential"
     },
     {
@@ -9886,7 +10264,7 @@
       "z": 112.8,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.1805,
+      "facingHeading": 1.609,
       "zone": "residential"
     },
     {
@@ -9895,7 +10273,7 @@
       "z": 108.8,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.1805,
+      "facingHeading": 0.023,
       "zone": "residential"
     },
     {
@@ -9904,7 +10282,7 @@
       "z": 61.9,
       "width": 20.7,
       "depth": 10,
-      "facingHeading": 1.7484,
+      "facingHeading": 1.643,
       "zone": "residential"
     },
     {
@@ -9913,7 +10291,7 @@
       "z": 119.2,
       "width": 12.7,
       "depth": 11.1,
-      "facingHeading": 5.2244,
+      "facingHeading": -1.531,
       "zone": "residential"
     },
     {
@@ -9922,7 +10300,7 @@
       "z": 278.8,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.5191,
+      "facingHeading": -1.602,
       "zone": "residential"
     },
     {
@@ -9931,7 +10309,7 @@
       "z": 222.7,
       "width": 14.8,
       "depth": 10,
-      "facingHeading": 1.8784,
+      "facingHeading": 0.034,
       "zone": "residential"
     },
     {
@@ -9940,7 +10318,7 @@
       "z": 343.7,
       "width": 13.3,
       "depth": 10,
-      "facingHeading": 1.4871,
+      "facingHeading": -0.139,
       "zone": "residential"
     },
     {
@@ -9949,7 +10327,7 @@
       "z": 546.2,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.7277,
+      "facingHeading": 1.745,
       "zone": "residential"
     },
     {
@@ -9958,7 +10336,7 @@
       "z": 566.2,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.8685,
+      "facingHeading": 0.269,
       "zone": "residential"
     },
     {
@@ -9967,7 +10345,7 @@
       "z": 525.6,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.5355,
+      "facingHeading": 3.079,
       "zone": "residential"
     },
     {
@@ -9976,7 +10354,7 @@
       "z": 547.2,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.6194,
+      "facingHeading": -0.078,
       "zone": "residential"
     },
     {
@@ -9985,7 +10363,7 @@
       "z": 509.7,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.1597,
+      "facingHeading": 0,
       "zone": "residential"
     },
     {
@@ -9994,7 +10372,7 @@
       "z": 586,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.7063,
+      "facingHeading": -1.212,
       "zone": "residential"
     },
     {
@@ -10003,7 +10381,7 @@
       "z": 561.3,
       "width": 10,
       "depth": 10,
-      "facingHeading": 5.0025,
+      "facingHeading": 1.543,
       "zone": "residential"
     },
     {
@@ -10012,16 +10390,7 @@
       "z": 404.3,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.4565,
-      "zone": "residential"
-    },
-    {
-      "lotId": "lot_fulgate_osm_402",
-      "x": 920.2,
-      "z": 143.6,
-      "width": 12.2,
-      "depth": 11.4,
-      "facingHeading": 4.9489,
+      "facingHeading": -1.571,
       "zone": "residential"
     },
     {
@@ -10030,7 +10399,16 @@
       "z": 59.3,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.895,
+      "facingHeading": -3.019,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_fulgate_osm_404",
+      "x": 968.6,
+      "z": 448,
+      "width": 19,
+      "depth": 15.3,
+      "facingHeading": 1.449,
       "zone": "residential"
     },
     {
@@ -10039,7 +10417,7 @@
       "z": 420.3,
       "width": 13,
       "depth": 10,
-      "facingHeading": 4.3322,
+      "facingHeading": -1.78,
       "zone": "residential"
     },
     {
@@ -10048,7 +10426,7 @@
       "z": 75.8,
       "width": 13.4,
       "depth": 10,
-      "facingHeading": 0.1024,
+      "facingHeading": 3.029,
       "zone": "residential"
     },
     {
@@ -10057,7 +10435,16 @@
       "z": 55.4,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.0098,
+      "facingHeading": 0.058,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_fulgate_osm_409",
+      "x": 1138.3,
+      "z": 44.8,
+      "width": 10,
+      "depth": 10,
+      "facingHeading": 0.043,
       "zone": "residential"
     },
     {
@@ -10066,7 +10453,7 @@
       "z": 107.2,
       "width": 14.1,
       "depth": 10,
-      "facingHeading": 0.1024,
+      "facingHeading": 0.036,
       "zone": "residential"
     },
     {
@@ -10075,7 +10462,16 @@
       "z": 108.8,
       "width": 10,
       "depth": 10,
-      "facingHeading": 0.1024,
+      "facingHeading": -1.571,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_fulgate_osm_412",
+      "x": 1160,
+      "z": 36,
+      "width": 10,
+      "depth": 10,
+      "facingHeading": -1.557,
       "zone": "residential"
     },
     {
@@ -10084,7 +10480,16 @@
       "z": 250.8,
       "width": 10,
       "depth": 10,
-      "facingHeading": 3.8918,
+      "facingHeading": -0.524,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_fulgate_osm_414",
+      "x": 1010,
+      "z": 309.6,
+      "width": 15.1,
+      "depth": 10,
+      "facingHeading": 1.302,
       "zone": "residential"
     },
     {
@@ -10093,7 +10498,7 @@
       "z": 380.5,
       "width": 10,
       "depth": 10,
-      "facingHeading": 5.0551,
+      "facingHeading": -1.391,
       "zone": "residential"
     },
     {
@@ -10102,7 +10507,7 @@
       "z": 505.1,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.6771,
+      "facingHeading": 1.486,
       "zone": "residential"
     },
     {
@@ -10111,7 +10516,7 @@
       "z": 393.9,
       "width": 10,
       "depth": 10,
-      "facingHeading": 0.0923,
+      "facingHeading": 0,
       "zone": "residential"
     },
     {
@@ -10120,7 +10525,25 @@
       "z": 418.8,
       "width": 10,
       "depth": 10,
-      "facingHeading": 5.5367,
+      "facingHeading": 0.293,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_fulgate_osm_422",
+      "x": 713.1,
+      "z": 395.9,
+      "width": 10,
+      "depth": 10,
+      "facingHeading": 1.586,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_fulgate_osm_423",
+      "x": 779.2,
+      "z": 432.5,
+      "width": 10,
+      "depth": 10,
+      "facingHeading": 1.518,
       "zone": "residential"
     },
     {
@@ -10129,7 +10552,16 @@
       "z": 284.1,
       "width": 10,
       "depth": 10,
-      "facingHeading": 6.1727,
+      "facingHeading": -0.022,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_fulgate_osm_425",
+      "x": 1176.3,
+      "z": 414.8,
+      "width": 10,
+      "depth": 10,
+      "facingHeading": 1.571,
       "zone": "residential"
     },
     {
@@ -10138,7 +10570,7 @@
       "z": 285.3,
       "width": 22,
       "depth": 10,
-      "facingHeading": 5.8865,
+      "facingHeading": -1.562,
       "zone": "residential"
     },
     {
@@ -10147,7 +10579,7 @@
       "z": 75.7,
       "width": 10,
       "depth": 10,
-      "facingHeading": 4.8181,
+      "facingHeading": 0.019,
       "zone": "residential"
     },
     {
@@ -10156,7 +10588,7 @@
       "z": 106.1,
       "width": 10,
       "depth": 10,
-      "facingHeading": 5.0287,
+      "facingHeading": -1.232,
       "zone": "residential"
     },
     {
@@ -10165,7 +10597,7 @@
       "z": 440.7,
       "width": 10.5,
       "depth": 10,
-      "facingHeading": 6.1381,
+      "facingHeading": -1.495,
       "zone": "residential"
     },
     {
@@ -10174,7 +10606,16 @@
       "z": 532,
       "width": 10,
       "depth": 10,
-      "facingHeading": 1.1377,
+      "facingHeading": 1.29,
+      "zone": "residential"
+    },
+    {
+      "lotId": "lot_fulgate_osm_434",
+      "x": 979.9,
+      "z": 192.6,
+      "width": 10,
+      "depth": 10,
+      "facingHeading": -0.644,
       "zone": "residential"
     },
     {
@@ -10183,7 +10624,7 @@
       "z": 497.3,
       "width": 10,
       "depth": 10,
-      "facingHeading": 2.6319,
+      "facingHeading": -0.495,
       "zone": "residential"
     },
     {
@@ -10192,7 +10633,7 @@
       "z": 384.9,
       "width": 10,
       "depth": 10,
-      "facingHeading": 2.5261,
+      "facingHeading": -1.849,
       "zone": "residential"
     }
   ]
