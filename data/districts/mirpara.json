@@ -58,6 +58,15 @@
       ]
     },
     {
+      "nodeId": "mirpara_alley_ped_end",
+      "x": 154.5,
+      "z": 26.7,
+      "kind": "deadEnd",
+      "tags": [
+        "pedestrian_alley"
+      ]
+    },
+    {
       "nodeId": "res_s1_2",
       "x": 43.5,
       "z": 22.7,
@@ -2828,15 +2837,6 @@
         "shape"
       ],
       "signal": true
-    },
-    {
-      "nodeId": "mirpara_alley_ped_end",
-      "x": 154.5,
-      "z": 26.7,
-      "kind": "deadEnd",
-      "tags": [
-        "pedestrian_alley"
-      ]
     }
   ],
   "segments": [
