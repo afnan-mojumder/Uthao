@@ -162,7 +162,7 @@ describe('T3.10 Menus & Settings Store', () => {
     });
 
     expect(vnode).not.toBeNull();
-    const json = JSON.stringify(vnode);
+    const json = JSON.stringify(vnode, (k, v) => (k === '__source' || k === '__self' ? undefined : v));
     expect(json).toContain('credits-modal');
     expect(json).toContain('Kenney');
     expect(json).toContain('CC0');
@@ -186,7 +186,7 @@ describe('T3.10 Menus & Settings Store', () => {
       onEndShiftEarly: vi.fn(),
       endShiftBlockedKey: 'pause.end_shift_blocked_early',
     });
-    const json = JSON.stringify(vnode);
+    const json = JSON.stringify(vnode, (k, v) => (k === '__source' || k === '__self' ? undefined : v));
     expect(json).toContain('pause-btn-end-shift');
     expect(json).toContain('"disabled":true');
     expect(json).toContain('pause-end-shift-notice');
