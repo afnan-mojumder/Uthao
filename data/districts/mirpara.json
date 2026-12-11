@@ -3302,19 +3302,20 @@
       "speedLimit": 30,
       "turnRestrictions": [],
       "motorcycleAccessible": true,
-      "pedestrianDensity": 0.3,
+      "pedestrianDensity": 0.75,
       "riskLevel": 0.12,
       "oneWay": false,
       "divided": false,
       "lanes": 4,
-      "roadType": "main",
+      "roadType": "market",
       "floodSensitivity": 0.3,
       "pickupPractical": true,
       "district": "mirpara",
       "tags": [
         "osm",
         "highway:tertiary",
-        "osm:way/24402813"
+        "osm:way/24402813",
+        "market"
       ]
     },
     {

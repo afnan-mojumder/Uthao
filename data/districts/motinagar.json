@@ -10266,15 +10266,6 @@
       "zone": "residential"
     },
     {
-      "lotId": "lot_motinagar_osm_192",
-      "x": 787.4,
-      "z": 1515.8,
-      "width": 15.1,
-      "depth": 10,
-      "facingHeading": 1.478,
-      "zone": "residential"
-    },
-    {
       "lotId": "lot_motinagar_osm_193",
       "x": 794.2,
       "z": 1498.3,

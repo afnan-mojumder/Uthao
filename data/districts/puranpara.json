@@ -63,9 +63,9 @@
       ]
     },
     {
-      "nodeId": "puranpara_alley_ped_end",
-      "x": 229,
-      "z": 1526.4,
+      "nodeId": "puranpara_alley_gate_6",
+      "x": 241.6,
+      "z": 1786.6,
       "kind": "deadEnd",
       "tags": [
         "pedestrian_alley"
@@ -483,7 +483,7 @@
       ]
     },
     {
-      "nodeId": "puranpara_alley_gate_6",
+      "nodeId": "puranpara_osm_gate6_orig",
       "x": 569.7,
       "z": 1383.7,
       "kind": "junction",
@@ -5219,7 +5219,7 @@
     {
       "segmentId": "S_puranpara_osm_34",
       "startNodeId": "puranpara_osm_n42",
-      "endNodeId": "puranpara_alley_gate_6",
+      "endNodeId": "puranpara_osm_gate6_orig",
       "width": 1.2,
       "surfaceCondition": 0.7,
       "trafficDensity": 0.1,
@@ -5244,7 +5244,7 @@
     },
     {
       "segmentId": "S_puranpara_osm_35",
-      "startNodeId": "puranpara_alley_gate_6",
+      "startNodeId": "puranpara_osm_gate6_orig",
       "endNodeId": "puranpara_osm_n44",
       "width": 1.2,
       "surfaceCondition": 0.7,
@@ -15924,8 +15924,8 @@
     },
     {
       "segmentId": "S_puranpara_alley_ped_1",
-      "startNodeId": "puranpara_osm_n417",
-      "endNodeId": "puranpara_alley_ped_end",
+      "startNodeId": "puranpara_osm_n0",
+      "endNodeId": "puranpara_alley_gate_6",
       "width": 2.5,
       "surfaceCondition": 0.7,
       "trafficDensity": 0.05,
