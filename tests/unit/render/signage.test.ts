@@ -100,6 +100,6 @@ describe('storefront signs follow the language', () => {
     const enKeys = Object.keys(signsEn);
     expect(bnValues.length).toBeGreaterThanOrEqual(12);
     expect(Object.keys(signsBn).length).toBe(enKeys.length);
-    expect(bnValues.some((v) => v.includes('ফুলগেট'))).toBe(true);
+    expect(bnValues.some((v) => v.includes('ফার্মগেট'))).toBe(true);
   });
 });

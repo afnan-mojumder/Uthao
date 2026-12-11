@@ -390,14 +390,15 @@ describe('T11.2 character rules', () => {
   });
 });
 
-describe('T11.2 names (decisions 3 and 4)', () => {
-  it('Fulgate reads Fulgate in Bangla and the real Farmgate is gone from player-facing text', () => {
+describe('T11.2 names (real Dhaka DNCC/DSCC areas)', () => {
+  it('Farmgate reads Farmgate in Bangla and English and fictional district names are replaced', () => {
     const d = (world as unknown as { districts: { name: { bn: string; en: string } }[] }).districts ?? [];
     const names = JSON.stringify(world);
-    expect(names).toContain('ফুলগেট');
+    expect(names).toContain('ফার্মগেট');
+    expect(names).toContain('Farmgate');
     const all = JSON.stringify([bnUi, bnEnc, bnMis, enUi, enEnc, enMis, world]);
-    expect(all).not.toContain('ফার্মগেট');
-    expect(all).not.toMatch(/Farmgate/i);
+    expect(all).not.toContain('ফুলগেট');
+    expect(all).not.toMatch(/Fulgate/);
     expect(d).toBeDefined();
   });
 

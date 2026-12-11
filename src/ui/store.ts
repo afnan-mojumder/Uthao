@@ -537,7 +537,7 @@ export const DEFAULT_HUD_STATE: HudState = {
   chargeSpot: null,
   canRecoverBike: true,
   districtId: 'mirpara',
-  districtName: 'Mirpara',
+  districtName: 'Mirpur',
   conditionPct: 100,
   objectiveText: 'Waiting for ride requests...',
   todayNetEarnings: 0,

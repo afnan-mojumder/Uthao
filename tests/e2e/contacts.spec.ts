@@ -146,7 +146,7 @@ test.describe('T4.3 Phone Contacts and Regulars E2E @dev-only', () => {
     await expect(requestCard).not.toContainText('res_n2_1');
     await expect(requestCard).not.toContainText('art_n_2');
     await expect(requestCard).toContainText(/(মিন্টুর চায়ের টং|Mintu's Tea Stall)/);
-    await expect(requestCard).toContainText(/(মিরপাড়া কাঁচাবাজার|Mirpara Kacha Bazaar)/);
+    await expect(requestCard).toContainText(/(মিরপুর কাঁচাবাজার|Mirpur Kacha Bazaar)/);
     await expect(page.getByTestId('request-timeout-bar')).toBeVisible();
     await expect(page.getByTestId('request-risk-badges')).toBeVisible();
 

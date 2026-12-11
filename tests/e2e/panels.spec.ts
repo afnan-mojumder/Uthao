@@ -222,7 +222,7 @@ test.describe('P6.3 UiSheet, KarmaPanel, Journal & Hotkeys E2E', () => {
 
     const selectionCard = page.getByTestId('map-selection-card');
     await expect(selectionCard).toBeVisible({ timeout: 5000 });
-    await expect(selectionCard).toContainText(/Motinagar|Puran Para|মতি|পুরান/);
-    await expect(selectionCard).not.toContainText(/Mirpara|মিরপাড়া/);
+    await expect(selectionCard).toContainText(/Motijheel|Puran Dhaka|মতিঝিল|পুরান ঢাকা/);
+    await expect(selectionCard).not.toContainText(/Mirpur|মিরপুর/);
   });
 });

@@ -3,8 +3,8 @@
     {
       "districtId": "mirpara",
       "name": {
-        "bn": "মিরপাড়া",
-        "en": "Mirpara"
+        "bn": "মিরপুর",
+        "en": "Mirpur"
       },
       "file": "data/districts/mirpara.json",
       "bounds": {
@@ -17,8 +17,8 @@
     {
       "districtId": "fulgate",
       "name": {
-        "bn": "ফুলগেট",
-        "en": "Fulgate"
+        "bn": "ফার্মগেট",
+        "en": "Farmgate"
       },
       "file": "data/districts/fulgate.json",
       "bounds": {
@@ -31,8 +31,8 @@
     {
       "districtId": "dhanbagh",
       "name": {
-        "bn": "ধানবাগ",
-        "en": "Dhanbagh"
+        "bn": "ধানমন্ডি",
+        "en": "Dhanmondi"
       },
       "file": "data/districts/dhanbagh.json",
       "bounds": {
@@ -45,8 +45,8 @@
     {
       "districtId": "mohakhal",
       "name": {
-        "bn": "মহাখাল",
-        "en": "Mohakhal"
+        "bn": "মহাখালী",
+        "en": "Mohakhali"
       },
       "file": "data/districts/mohakhal.json",
       "bounds": {
@@ -59,8 +59,8 @@
     {
       "districtId": "gulbari",
       "name": {
-        "bn": "গুলবাড়ি",
-        "en": "Gulbari"
+        "bn": "গুলশান",
+        "en": "Gulshan"
       },
       "file": "data/districts/gulbari.json",
       "bounds": {
@@ -73,8 +73,8 @@
     {
       "districtId": "puranpara",
       "name": {
-        "bn": "পুরানপাড়া",
-        "en": "Puran Para"
+        "bn": "পুরান ঢাকা",
+        "en": "Puran Dhaka"
       },
       "file": "data/districts/puranpara.json",
       "bounds": {
@@ -87,8 +87,8 @@
     {
       "districtId": "motinagar",
       "name": {
-        "bn": "মতিনগর",
-        "en": "Motinagar"
+        "bn": "মতিঝিল",
+        "en": "Motijheel"
       },
       "file": "data/districts/motinagar.json",
       "bounds": {
