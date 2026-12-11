@@ -29,17 +29,37 @@
     },
     {
       "nodeId": "gulbari_osm_n2",
+      "x": 1767.3,
+      "z": 904.7,
+      "kind": "deadEnd",
+      "tags": [
+        "osm",
+        "osm:node/11718470253"
+      ]
+    },
+    {
+      "nodeId": "gulbari_osm_n3",
+      "x": 1661.3,
+      "z": 914,
+      "kind": "junction",
+      "tags": [
+        "osm",
+        "osm:node/1812645125",
+        "shape"
+      ]
+    },
+    {
+      "nodeId": "gulbari_osm_n4",
       "x": 1590,
       "z": 914.6,
       "kind": "junction",
       "tags": [
         "osm",
-        "osm:node/1812632814",
-        "shape"
+        "osm:node/1812632814"
       ]
     },
     {
-      "nodeId": "gulbari_osm_n3",
+      "nodeId": "gulbari_osm_n5",
       "x": 1538.4,
       "z": 912.2,
       "kind": "junction",
@@ -49,7 +69,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n4",
+      "nodeId": "gulbari_osm_n6",
       "x": 1460.1,
       "z": 836.5,
       "kind": "junction",
@@ -59,7 +79,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n5",
+      "nodeId": "gulbari_osm_n7",
       "x": 1459,
       "z": 778.5,
       "kind": "junction",
@@ -69,7 +89,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n6",
+      "nodeId": "gulbari_osm_n8",
       "x": 1312.8,
       "z": 673.6,
       "kind": "junction",
@@ -80,7 +100,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n7",
+      "nodeId": "gulbari_osm_n9",
       "x": 1401.4,
       "z": 671.5,
       "kind": "junction",
@@ -90,7 +110,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n8",
+      "nodeId": "gulbari_osm_n10",
       "x": 1453.3,
       "z": 672,
       "kind": "junction",
@@ -100,7 +120,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n9",
+      "nodeId": "gulbari_osm_n11",
       "x": 1511.3,
       "z": 671.9,
       "kind": "junction",
@@ -111,7 +131,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n10",
+      "nodeId": "gulbari_osm_n12",
       "x": 1500,
       "z": 1103,
       "kind": "junction",
@@ -121,7 +141,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n11",
+      "nodeId": "gulbari_osm_n13",
       "x": 1579,
       "z": 1111.7,
       "kind": "junction",
@@ -131,7 +151,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n12",
+      "nodeId": "gulbari_osm_n14",
       "x": 1659.6,
       "z": 1119.9,
       "kind": "junction",
@@ -142,7 +162,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n13",
+      "nodeId": "gulbari_osm_n15",
       "x": 1276.8,
       "z": 1099,
       "kind": "junction",
@@ -152,7 +172,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n14",
+      "nodeId": "gulbari_osm_n16",
       "x": 1352.8,
       "z": 1102.6,
       "kind": "junction",
@@ -162,7 +182,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n15",
+      "nodeId": "gulbari_osm_n17",
       "x": 1402.1,
       "z": 1105.9,
       "kind": "junction",
@@ -172,7 +192,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n16",
+      "nodeId": "gulbari_osm_n18",
       "x": 1489.2,
       "z": 1109.9,
       "kind": "junction",
@@ -182,7 +202,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n17",
+      "nodeId": "gulbari_osm_n19",
       "x": 1527.9,
       "z": 626.6,
       "kind": "junction",
@@ -193,7 +213,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n18",
+      "nodeId": "gulbari_osm_n20",
       "x": 1510.7,
       "z": 775.1,
       "kind": "junction",
@@ -203,7 +223,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n19",
+      "nodeId": "gulbari_osm_n21",
       "x": 1508.1,
       "z": 801.7,
       "kind": "junction",
@@ -213,7 +233,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n20",
+      "nodeId": "gulbari_osm_n22",
       "x": 1504.2,
       "z": 839.4,
       "kind": "junction",
@@ -223,7 +243,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n21",
+      "nodeId": "gulbari_osm_n23",
       "x": 1502,
       "z": 866.7,
       "kind": "junction",
@@ -233,7 +253,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n22",
+      "nodeId": "gulbari_osm_n24",
       "x": 1502.4,
       "z": 884.9,
       "kind": "junction",
@@ -244,7 +264,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n23",
+      "nodeId": "gulbari_osm_n25",
       "x": 1505.6,
       "z": 896.3,
       "kind": "junction",
@@ -254,7 +274,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n24",
+      "nodeId": "gulbari_osm_n26",
       "x": 1393.5,
       "z": 1187,
       "kind": "junction",
@@ -265,7 +285,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n25",
+      "nodeId": "gulbari_osm_n27",
       "x": 1584.4,
       "z": 1061.2,
       "kind": "junction",
@@ -275,7 +295,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n26",
+      "nodeId": "gulbari_osm_n28",
       "x": 1505,
       "z": 1057.2,
       "kind": "junction",
@@ -285,7 +305,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n27",
+      "nodeId": "gulbari_osm_n29",
       "x": 1670.7,
       "z": 1069.9,
       "kind": "deadEnd",
@@ -295,7 +315,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n28",
+      "nodeId": "gulbari_osm_n30",
       "x": 1581.3,
       "z": 992.3,
       "kind": "junction",
@@ -305,7 +325,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n29",
+      "nodeId": "gulbari_osm_n31",
       "x": 1661.3,
       "z": 1174.5,
       "kind": "deadEnd",
@@ -315,7 +335,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n30",
+      "nodeId": "gulbari_osm_n32",
       "x": 1273.1,
       "z": 1180.7,
       "kind": "junction",
@@ -325,7 +345,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n31",
+      "nodeId": "gulbari_osm_n33",
       "x": 1222.3,
       "z": 1180.5,
       "kind": "deadEnd",
@@ -335,7 +355,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n32",
+      "nodeId": "gulbari_osm_n34",
       "x": 1354.5,
       "z": 1069.3,
       "kind": "junction",
@@ -345,7 +365,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n33",
+      "nodeId": "gulbari_osm_n35",
       "x": 1357.2,
       "z": 1011.9,
       "kind": "junction",
@@ -355,7 +375,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n34",
+      "nodeId": "gulbari_osm_n36",
       "x": 1357.9,
       "z": 997.2,
       "kind": "junction",
@@ -365,7 +385,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n35",
+      "nodeId": "gulbari_osm_n37",
       "x": 1361.4,
       "z": 925.6,
       "kind": "junction",
@@ -375,7 +395,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n36",
+      "nodeId": "gulbari_osm_n38",
       "x": 1500.3,
       "z": 1003.9,
       "kind": "junction",
@@ -385,7 +405,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n37",
+      "nodeId": "gulbari_osm_n39",
       "x": 1280.1,
       "z": 1025.5,
       "kind": "junction",
@@ -395,7 +415,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n38",
+      "nodeId": "gulbari_osm_n40",
       "x": 1209.9,
       "z": 1022.9,
       "kind": "junction",
@@ -406,7 +426,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n39",
+      "nodeId": "gulbari_osm_n41",
       "x": 1215.6,
       "z": 922.7,
       "kind": "junction",
@@ -416,7 +436,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n40",
+      "nodeId": "gulbari_osm_n42",
       "x": 1284.9,
       "z": 918.7,
       "kind": "junction",
@@ -426,7 +446,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n41",
+      "nodeId": "gulbari_osm_n43",
       "x": 1284.7,
       "z": 924.5,
       "kind": "junction",
@@ -436,7 +456,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n42",
+      "nodeId": "gulbari_osm_n44",
       "x": 1280.8,
       "z": 1009.8,
       "kind": "junction",
@@ -446,7 +466,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n43",
+      "nodeId": "gulbari_osm_n45",
       "x": 1578.7,
       "z": 879.7,
       "kind": "junction",
@@ -467,7 +487,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n45",
+      "nodeId": "gulbari_osm_n47",
       "x": 1523.3,
       "z": 867.5,
       "kind": "junction",
@@ -478,7 +498,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n46",
+      "nodeId": "gulbari_osm_n48",
       "x": 1647.7,
       "z": 783.3,
       "kind": "junction",
@@ -489,7 +509,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n47",
+      "nodeId": "gulbari_osm_n49",
       "x": 1588.7,
       "z": 779.8,
       "kind": "junction",
@@ -499,7 +519,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n48",
+      "nodeId": "gulbari_osm_n50",
       "x": 1399.1,
       "z": 620.5,
       "kind": "junction",
@@ -510,7 +530,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n49",
+      "nodeId": "gulbari_osm_n51",
       "x": 1401.5,
       "z": 722.4,
       "kind": "junction",
@@ -520,7 +540,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n50",
+      "nodeId": "gulbari_osm_n52",
       "x": 1403.2,
       "z": 779.8,
       "kind": "junction",
@@ -530,7 +550,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n51",
+      "nodeId": "gulbari_osm_n53",
       "x": 1334.7,
       "z": 621.1,
       "kind": "deadEnd",
@@ -540,7 +560,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n52",
+      "nodeId": "gulbari_osm_n54",
       "x": 1494.1,
       "z": 836.6,
       "kind": "junction",
@@ -550,7 +570,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n53",
+      "nodeId": "gulbari_osm_n55",
       "x": 1464.1,
       "z": 836.5,
       "kind": "junction",
@@ -560,7 +580,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n54",
+      "nodeId": "gulbari_osm_n56",
       "x": 1424.9,
       "z": 836.4,
       "kind": "junction",
@@ -570,7 +590,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n55",
+      "nodeId": "gulbari_osm_n57",
       "x": 1412,
       "z": 836.4,
       "kind": "junction",
@@ -580,7 +600,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n56",
+      "nodeId": "gulbari_osm_n58",
       "x": 1346.9,
       "z": 837,
       "kind": "junction",
@@ -590,7 +610,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n57",
+      "nodeId": "gulbari_osm_n59",
       "x": 1346.3,
       "z": 853.6,
       "kind": "junction",
@@ -600,7 +620,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n58",
+      "nodeId": "gulbari_osm_n60",
       "x": 1312.6,
       "z": 853.2,
       "kind": "junction",
@@ -610,7 +630,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n59",
+      "nodeId": "gulbari_osm_n61",
       "x": 1273.1,
       "z": 853.5,
       "kind": "junction",
@@ -631,7 +651,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n61",
+      "nodeId": "gulbari_osm_n63",
       "x": 1235.4,
       "z": 759.1,
       "kind": "deadEnd",
@@ -641,7 +661,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n62",
+      "nodeId": "gulbari_osm_n64",
       "x": 1313.2,
       "z": 781.4,
       "kind": "junction",
@@ -651,7 +671,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n63",
+      "nodeId": "gulbari_osm_n65",
       "x": 1637.7,
       "z": 879.2,
       "kind": "junction",
@@ -662,18 +682,17 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n64",
+      "nodeId": "gulbari_osm_n66",
       "x": 1637.9,
       "z": 909.9,
       "kind": "junction",
       "tags": [
         "osm",
-        "osm:node/321605360",
-        "shape"
+        "osm:node/321605360"
       ]
     },
     {
-      "nodeId": "gulbari_osm_n65",
+      "nodeId": "gulbari_osm_n67",
       "x": 1313.9,
       "z": 721.7,
       "kind": "junction",
@@ -683,7 +702,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n66",
+      "nodeId": "gulbari_osm_n68",
       "x": 1345.7,
       "z": 918.9,
       "kind": "junction",
@@ -693,7 +712,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n67",
+      "nodeId": "gulbari_osm_n69",
       "x": 1346,
       "z": 872.6,
       "kind": "junction",
@@ -703,7 +722,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n68",
+      "nodeId": "gulbari_osm_n70",
       "x": 1347.4,
       "z": 780.8,
       "kind": "junction",
@@ -713,7 +732,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n69",
+      "nodeId": "gulbari_osm_n71",
       "x": 1271.9,
       "z": 783.4,
       "kind": "junction",
@@ -723,7 +742,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n70",
+      "nodeId": "gulbari_osm_n72",
       "x": 1267.3,
       "z": 754.2,
       "kind": "deadEnd",
@@ -733,7 +752,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n71",
+      "nodeId": "gulbari_osm_n73",
       "x": 1411.4,
       "z": 890.4,
       "kind": "junction",
@@ -743,7 +762,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n72",
+      "nodeId": "gulbari_osm_n74",
       "x": 1458,
       "z": 888.4,
       "kind": "junction",
@@ -754,7 +773,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n73",
+      "nodeId": "gulbari_osm_n75",
       "x": 1459.7,
       "z": 864,
       "kind": "junction",
@@ -764,7 +783,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n74",
+      "nodeId": "gulbari_osm_n76",
       "x": 1581.6,
       "z": 673.2,
       "kind": "junction",
@@ -774,7 +793,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n75",
+      "nodeId": "gulbari_osm_n77",
       "x": 1678.2,
       "z": 678.4,
       "kind": "deadEnd",
@@ -784,7 +803,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n76",
+      "nodeId": "gulbari_osm_n78",
       "x": 1669.9,
       "z": 728.4,
       "kind": "deadEnd",
@@ -794,7 +813,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n77",
+      "nodeId": "gulbari_osm_n79",
       "x": 1583.4,
       "z": 726.8,
       "kind": "junction",
@@ -804,7 +823,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n78",
+      "nodeId": "gulbari_osm_n80",
       "x": 1453.4,
       "z": 720.5,
       "kind": "junction",
@@ -814,7 +833,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n79",
+      "nodeId": "gulbari_osm_n81",
       "x": 1582.3,
       "z": 624.9,
       "kind": "junction",
@@ -824,7 +843,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n80",
+      "nodeId": "gulbari_osm_n82",
       "x": 1640.3,
       "z": 621.5,
       "kind": "junction",
@@ -835,7 +854,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n81",
+      "nodeId": "gulbari_osm_n83",
       "x": 1688.4,
       "z": 623.4,
       "kind": "deadEnd",
@@ -845,7 +864,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n82",
+      "nodeId": "gulbari_osm_n84",
       "x": 1585.9,
       "z": 807.5,
       "kind": "junction",
@@ -855,7 +874,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n83",
+      "nodeId": "gulbari_osm_n85",
       "x": 1582.3,
       "z": 846.8,
       "kind": "junction",
@@ -865,7 +884,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n84",
+      "nodeId": "gulbari_osm_n86",
       "x": 1576.9,
       "z": 909,
       "kind": "junction",
@@ -875,7 +894,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n85",
+      "nodeId": "gulbari_osm_n87",
       "x": 1411.5,
       "z": 872.8,
       "kind": "junction",
@@ -885,7 +904,27 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n86",
+      "nodeId": "gulbari_osm_n88",
+      "x": 1639.9,
+      "z": 909.9,
+      "kind": "junction",
+      "tags": [
+        "osm",
+        "osm:node/418811439"
+      ]
+    },
+    {
+      "nodeId": "gulbari_osm_n89",
+      "x": 1641.9,
+      "z": 859,
+      "kind": "deadEnd",
+      "tags": [
+        "osm",
+        "osm:node/418811444"
+      ]
+    },
+    {
+      "nodeId": "gulbari_osm_n90",
       "x": 1422.6,
       "z": 779.5,
       "kind": "junction",
@@ -895,7 +934,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n87",
+      "nodeId": "gulbari_osm_n91",
       "x": 1215.5,
       "z": 916.4,
       "kind": "junction",
@@ -906,7 +945,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n88",
+      "nodeId": "gulbari_osm_n92",
       "x": 1411.2,
       "z": 921.4,
       "kind": "junction",
@@ -916,7 +955,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n89",
+      "nodeId": "gulbari_osm_n93",
       "x": 1471.3,
       "z": 921,
       "kind": "junction",
@@ -926,7 +965,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n90",
+      "nodeId": "gulbari_osm_n94",
       "x": 1411.9,
       "z": 863.8,
       "kind": "junction",
@@ -936,7 +975,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n91",
+      "nodeId": "gulbari_osm_n95",
       "x": 1500.8,
       "z": 913.4,
       "kind": "junction",
@@ -947,7 +986,7 @@
       "signal": true
     },
     {
-      "nodeId": "gulbari_osm_n92",
+      "nodeId": "gulbari_osm_n96",
       "x": 1491.6,
       "z": 879.3,
       "kind": "junction",
@@ -957,7 +996,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n93",
+      "nodeId": "gulbari_osm_n97",
       "x": 1500.7,
       "z": 778.1,
       "kind": "junction",
@@ -967,7 +1006,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n94",
+      "nodeId": "gulbari_osm_n98",
       "x": 1493.4,
       "z": 1072.6,
       "kind": "junction",
@@ -977,7 +1016,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n95",
+      "nodeId": "gulbari_osm_n99",
       "x": 1505.9,
       "z": 944.2,
       "kind": "junction",
@@ -987,7 +1026,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n96",
+      "nodeId": "gulbari_osm_n100",
       "x": 1479.3,
       "z": 926.7,
       "kind": "junction",
@@ -997,7 +1036,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n97",
+      "nodeId": "gulbari_osm_n101",
       "x": 1534.6,
       "z": 906.7,
       "kind": "junction",
@@ -1007,7 +1046,28 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n98",
+      "nodeId": "gulbari_osm_n102",
+      "x": 1659.8,
+      "z": 910,
+      "kind": "junction",
+      "tags": [
+        "osm",
+        "osm:node/1812645071",
+        "shape"
+      ]
+    },
+    {
+      "nodeId": "gulbari_osm_n103",
+      "x": 1788.3,
+      "z": 896.3,
+      "kind": "deadEnd",
+      "tags": [
+        "osm",
+        "osm:node/257203016"
+      ]
+    },
+    {
+      "nodeId": "gulbari_osm_n104",
       "x": 1419.9,
       "z": 927.4,
       "kind": "junction",
@@ -1017,7 +1077,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n99",
+      "nodeId": "gulbari_osm_n105",
       "x": 1529.2,
       "z": 920,
       "kind": "junction",
@@ -1028,7 +1088,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n100",
+      "nodeId": "gulbari_osm_n106",
       "x": 1517.6,
       "z": 937.1,
       "kind": "junction",
@@ -1038,7 +1098,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n101",
+      "nodeId": "gulbari_osm_n107",
       "x": 1502.6,
       "z": 920,
       "kind": "junction",
@@ -1049,7 +1109,7 @@
       "signal": true
     },
     {
-      "nodeId": "gulbari_osm_n102",
+      "nodeId": "gulbari_osm_n108",
       "x": 1511.4,
       "z": 986.5,
       "kind": "junction",
@@ -1059,7 +1119,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n103",
+      "nodeId": "gulbari_osm_n109",
       "x": 1654.5,
       "z": 997.1,
       "kind": "deadEnd",
@@ -1069,7 +1129,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n104",
+      "nodeId": "gulbari_osm_n110",
       "x": 1456.9,
       "z": 778.5,
       "kind": "junction",
@@ -1079,7 +1139,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n105",
+      "nodeId": "gulbari_osm_n111",
       "x": 1519.6,
       "z": 903.7,
       "kind": "junction",
@@ -1090,7 +1150,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n106",
+      "nodeId": "gulbari_osm_n112",
       "x": 1480.7,
       "z": 911.3,
       "kind": "junction",
@@ -1101,7 +1161,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n107",
+      "nodeId": "gulbari_osm_n113",
       "x": 1486.4,
       "z": 901.3,
       "kind": "junction",
@@ -1112,7 +1172,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n108",
+      "nodeId": "gulbari_osm_n114",
       "x": 1516.4,
       "z": 963.5,
       "kind": "junction",
@@ -1123,7 +1183,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n109",
+      "nodeId": "gulbari_osm_n115",
       "x": 1416.5,
       "z": 944.5,
       "kind": "junction",
@@ -1134,7 +1194,7 @@
       ]
     },
     {
-      "nodeId": "gulbari_osm_n110",
+      "nodeId": "gulbari_osm_n116",
       "x": 1378.7,
       "z": 945.1,
       "kind": "deadEnd",
@@ -1151,7 +1211,7 @@
       "endNodeId": "gulbari_art_n_1",
       "width": 11,
       "surfaceCondition": 0.9,
-      "trafficDensity": 0.34,
+      "trafficDensity": 0.6,
       "speedLimit": 40,
       "turnRestrictions": [],
       "motorcycleAccessible": true,
@@ -1176,7 +1236,59 @@
       "endNodeId": "gulbari_osm_n3",
       "width": 12,
       "surfaceCondition": 0.95,
-      "trafficDensity": 0.34,
+      "trafficDensity": 0.75,
+      "speedLimit": 40,
+      "turnRestrictions": [],
+      "motorcycleAccessible": true,
+      "pedestrianDensity": 0.2,
+      "riskLevel": 0.15,
+      "oneWay": false,
+      "divided": false,
+      "lanes": 2,
+      "roadType": "main",
+      "floodSensitivity": 0.2,
+      "pickupPractical": true,
+      "district": "gulbari",
+      "tags": [
+        "osm",
+        "highway:primary",
+        "osm:oneway-relaxed",
+        "osm:way/23747533"
+      ]
+    },
+    {
+      "segmentId": "S_gulbari_osm_3",
+      "startNodeId": "gulbari_osm_n3",
+      "endNodeId": "gulbari_osm_n4",
+      "width": 12,
+      "surfaceCondition": 0.95,
+      "trafficDensity": 0.75,
+      "speedLimit": 40,
+      "turnRestrictions": [],
+      "motorcycleAccessible": true,
+      "pedestrianDensity": 0.2,
+      "riskLevel": 0.15,
+      "oneWay": false,
+      "divided": false,
+      "lanes": 2,
+      "roadType": "main",
+      "floodSensitivity": 0.2,
+      "pickupPractical": true,
+      "district": "gulbari",
+      "tags": [
+        "osm",
+        "highway:primary",
+        "osm:oneway-relaxed",
+        "osm:way/23747533"
+      ]
+    },
+    {
+      "segmentId": "S_gulbari_osm_4",
+      "startNodeId": "gulbari_osm_n4",
+      "endNodeId": "gulbari_osm_n5",
+      "width": 12,
+      "surfaceCondition": 0.95,
+      "trafficDensity": 0.75,
       "speedLimit": 40,
       "turnRestrictions": [],
       "motorcycleAccessible": true,
@@ -1196,32 +1308,7 @@
       ]
     },
     {
-      "segmentId": "S_gulbari_osm_3",
-      "startNodeId": "gulbari_osm_n4",
-      "endNodeId": "gulbari_osm_n5",
-      "width": 7,
-      "surfaceCondition": 0.85,
-      "trafficDensity": 0.3,
-      "speedLimit": 25,
-      "turnRestrictions": [],
-      "motorcycleAccessible": true,
-      "pedestrianDensity": 0.35,
-      "riskLevel": 0.1,
-      "oneWay": false,
-      "divided": false,
-      "lanes": 1,
-      "roadType": "residential",
-      "floodSensitivity": 0.4,
-      "pickupPractical": true,
-      "district": "gulbari",
-      "tags": [
-        "osm",
-        "highway:residential",
-        "osm:way/23896027"
-      ]
-    },
-    {
-      "segmentId": "S_gulbari_osm_4",
+      "segmentId": "S_gulbari_osm_5",
       "startNodeId": "gulbari_osm_n6",
       "endNodeId": "gulbari_osm_n7",
       "width": 7,
@@ -1242,32 +1329,7 @@
       "tags": [
         "osm",
         "highway:residential",
-        "osm:way/24337629"
-      ]
-    },
-    {
-      "segmentId": "S_gulbari_osm_5",
-      "startNodeId": "gulbari_osm_n7",
-      "endNodeId": "gulbari_osm_n8",
-      "width": 7,
-      "surfaceCondition": 0.85,
-      "trafficDensity": 0.3,
-      "speedLimit": 25,
-      "turnRestrictions": [],
-      "motorcycleAccessible": true,
-      "pedestrianDensity": 0.35,
-      "riskLevel": 0.1,
-      "oneWay": false,
-      "divided": false,
-      "lanes": 1,
-      "roadType": "residential",
-      "floodSensitivity": 0.4,
-      "pickupPractical": true,
-      "district": "gulbari",
-      "tags": [
-        "osm",
-        "highway:residential",
-        "osm:way/24337629"
+        "osm:way/23896027"
       ]
     },
     {
@@ -1297,6 +1359,31 @@
     },
     {
       "segmentId": "S_gulbari_osm_7",
+      "startNodeId": "gulbari_osm_n9",
+      "endNodeId": "gulbari_osm_n10",
+      "width": 7,
+      "surfaceCondition": 0.85,
+      "trafficDensity": 0.3,
+      "speedLimit": 25,
+      "turnRestrictions": [],
+      "motorcycleAccessible": true,
+      "pedestrianDensity": 0.35,
+      "riskLevel": 0.1,
+      "oneWay": false,
+      "divided": false,
+      "lanes": 1,
+      "roadType": "residential",
+      "floodSensitivity": 0.4,
+      "pickupPractical": true,
+      "district": "gulbari",
+      "tags": [
+        "osm",
+        "highway:residential",
+        "osm:way/24337629"
+      ]
+    },
+    {
+      "segmentId": "S_gulbari_osm_8",
       "startNodeId": "gulbari_osm_n10",
       "endNodeId": "gulbari_osm_n11",
       "width": 7,
@@ -1317,13 +1404,13 @@
       "tags": [
         "osm",
         "highway:residential",
-        "osm:way/24337833"
+        "osm:way/24337629"
       ]
     },
     {
-      "segmentId": "S_gulbari_osm_8",
-      "startNodeId": "gulbari_osm_n11",
-      "endNodeId": "gulbari_osm_n12",
+      "segmentId": "S_gulbari_osm_9",
+      "startNodeId": "gulbari_osm_n12",
+      "endNodeId": "gulbari_osm_n13",
       "width": 7,
       "surfaceCondition": 0.85,
       "trafficDensity": 0.3,
@@ -1346,7 +1433,7 @@
       ]
     },
     {
-      "segmentId": "S_gulbari_osm_9",
+      "segmentId": "S_gulbari_osm_10",
       "startNodeId": "gulbari_osm_n13",
       "endNodeId": "gulbari_osm_n14",
       "width": 7,
@@ -1359,7 +1446,7 @@
       "riskLevel": 0.1,
       "oneWay": false,
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "roadType": "residential",
       "floodSensitivity": 0.4,
       "pickupPractical": true,
@@ -1367,32 +1454,7 @@
       "tags": [
         "osm",
         "highway:residential",
-        "osm:way/24337835"
-      ]
-    },
-    {
-      "segmentId": "S_gulbari_osm_10",
-      "startNodeId": "gulbari_osm_n14",
-      "endNodeId": "gulbari_osm_n15",
-      "width": 7,
-      "surfaceCondition": 0.85,
-      "trafficDensity": 0.3,
-      "speedLimit": 25,
-      "turnRestrictions": [],
-      "motorcycleAccessible": true,
-      "pedestrianDensity": 0.35,
-      "riskLevel": 0.1,
-      "oneWay": false,
-      "divided": false,
-      "lanes": 2,
-      "roadType": "residential",
-      "floodSensitivity": 0.4,
-      "pickupPractical": true,
-      "district": "gulbari",
-      "tags": [
-        "osm",
-        "highway:residential",
-        "osm:way/24337835"
+        "osm:way/24337833"
       ]
     },
     {
@@ -1422,52 +1484,52 @@
     },
     {
       "segmentId": "S_gulbari_osm_12",
-      "startNodeId": "gulbari_osm_n17",
-      "endNodeId": "gulbari_osm_n18",
-      "width": 11,
-      "surfaceCondition": 0.9,
-      "trafficDensity": 0.34,
-      "speedLimit": 40,
+      "startNodeId": "gulbari_osm_n16",
+      "endNodeId": "gulbari_osm_n17",
+      "width": 7,
+      "surfaceCondition": 0.85,
+      "trafficDensity": 0.3,
+      "speedLimit": 25,
       "turnRestrictions": [],
       "motorcycleAccessible": true,
-      "pedestrianDensity": 0.25,
-      "riskLevel": 0.15,
-      "oneWay": true,
+      "pedestrianDensity": 0.35,
+      "riskLevel": 0.1,
+      "oneWay": false,
       "divided": false,
-      "lanes": 3,
-      "roadType": "main",
-      "floodSensitivity": 0.25,
+      "lanes": 2,
+      "roadType": "residential",
+      "floodSensitivity": 0.4,
       "pickupPractical": true,
       "district": "gulbari",
       "tags": [
         "osm",
-        "highway:secondary",
-        "osm:way/24375222"
+        "highway:residential",
+        "osm:way/24337835"
       ]
     },
     {
       "segmentId": "S_gulbari_osm_13",
-      "startNodeId": "gulbari_osm_n18",
-      "endNodeId": "gulbari_osm_n19",
-      "width": 11,
-      "surfaceCondition": 0.9,
-      "trafficDensity": 0.34,
-      "speedLimit": 40,
+      "startNodeId": "gulbari_osm_n17",
+      "endNodeId": "gulbari_osm_n18",
+      "width": 7,
+      "surfaceCondition": 0.85,
+      "trafficDensity": 0.3,
+      "speedLimit": 25,
       "turnRestrictions": [],
       "motorcycleAccessible": true,
-      "pedestrianDensity": 0.25,
-      "riskLevel": 0.15,
-      "oneWay": true,
+      "pedestrianDensity": 0.35,
+      "riskLevel": 0.1,
+      "oneWay": false,
       "divided": false,
-      "lanes": 3,
-      "roadType": "main",
-      "floodSensitivity": 0.25,
+      "lanes": 2,
+      "roadType": "residential",
+      "floodSensitivity": 0.4,
       "pickupPractical": true,
       "district": "gulbari",
       "tags": [
         "osm",
-        "highway:secondary",
-        "osm:way/24375222"
+        "highway:residential",
+        "osm:way/24337835"
       ]
     },
     {
@@ -1476,7 +1538,7 @@
       "endNodeId": "gulbari_osm_n20",
       "width": 11,
       "surfaceCondition": 0.9,
-      "trafficDensity": 0.34,
+      "trafficDensity": 0.6,
       "speedLimit": 40,
       "turnRestrictions": [],
       "motorcycleAccessible": true,
@@ -1501,7 +1563,7 @@
       "endNodeId": "gulbari_osm_n21",
       "width": 11,
       "surfaceCondition": 0.9,
-      "trafficDensity": 0.34,
+      "trafficDensity": 0.6,
       "speedLimit": 40,
       "turnRestrictions": [],
       "motorcycleAccessible": true,
@@ -1526,7 +1588,7 @@
       "endNodeId": "gulbari_osm_n22",
       "width": 11,
       "surfaceCondition": 0.9,
-      "trafficDensity": 0.34,
+      "trafficDensity": 0.6,
       "speedLimit": 40,
       "turnRestrictions": [],
       "motorcycleAccessible": true,
@@ -1551,7 +1613,7 @@
       "endNodeId": "gulbari_osm_n23",
       "width": 11,
       "surfaceCondition": 0.9,
-      "trafficDensity": 0.34,
+      "trafficDensity": 0.6,
       "speedLimit": 40,
       "turnRestrictions": [],
       "motorcycleAccessible": true,
@@ -1572,8 +1634,58 @@
     },
     {
       "segmentId": "S_gulbari_osm_18",
-      "startNodeId": "gulbari_osm_n15",
+      "startNodeId": "gulbari_osm_n23",
       "endNodeId": "gulbari_osm_n24",
+      "width": 11,
+      "surfaceCondition": 0.9,
+      "trafficDensity": 0.6,
+      "speedLimit": 40,
+      "turnRestrictions": [],
+      "motorcycleAccessible": true,
+      "pedestrianDensity": 0.25,
+      "riskLevel": 0.15,
+      "oneWay": true,
+      "divided": false,
+      "lanes": 3,
+      "roadType": "main",
+      "floodSensitivity": 0.25,
+      "pickupPractical": true,
+      "district": "gulbari",
+      "tags": [
+        "osm",
+        "highway:secondary",
+        "osm:way/24375222"
+      ]
+    },
+    {
+      "segmentId": "S_gulbari_osm_19",
+      "startNodeId": "gulbari_osm_n24",
+      "endNodeId": "gulbari_osm_n25",
+      "width": 11,
+      "surfaceCondition": 0.9,
+      "trafficDensity": 0.6,
+      "speedLimit": 40,
+      "turnRestrictions": [],
+      "motorcycleAccessible": true,
+      "pedestrianDensity": 0.25,
+      "riskLevel": 0.15,
+      "oneWay": true,
+      "divided": false,
+      "lanes": 3,
+      "roadType": "main",
+      "floodSensitivity": 0.25,
+      "pickupPractical": true,
+      "district": "gulbari",
+      "tags": [
+        "osm",
+        "highway:secondary",
+        "osm:way/24375222"
+      ]
+    },
+    {
+      "segmentId": "S_gulbari_osm_20",
+      "startNodeId": "gulbari_osm_n17",
+      "endNodeId": "gulbari_osm_n26",
       "width": 7,
       "surfaceCondition": 0.85,
       "trafficDensity": 0.3,
@@ -1596,9 +1708,9 @@
       ]
     },
     {
-      "segmentId": "S_gulbari_osm_19",
-      "startNodeId": "gulbari_osm_n11",
-      "endNodeId": "gulbari_osm_n25",
+      "segmentId": "S_gulbari_osm_21",
+      "startNodeId": "gulbari_osm_n13",
+      "endNodeId": "gulbari_osm_n27",
       "width": 7,
       "surfaceCondition": 0.85,
       "trafficDensity": 0.3,
@@ -1621,33 +1733,8 @@
       ]
     },
     {
-      "segmentId": "S_gulbari_osm_20",
-      "startNodeId": "gulbari_osm_n26",
-      "endNodeId": "gulbari_osm_n25",
-      "width": 7,
-      "surfaceCondition": 0.85,
-      "trafficDensity": 0.3,
-      "speedLimit": 25,
-      "turnRestrictions": [],
-      "motorcycleAccessible": true,
-      "pedestrianDensity": 0.35,
-      "riskLevel": 0.1,
-      "oneWay": false,
-      "divided": false,
-      "lanes": 1,
-      "roadType": "residential",
-      "floodSensitivity": 0.4,
-      "pickupPractical": true,
-      "district": "gulbari",
-      "tags": [
-        "osm",
-        "highway:residential",
-        "osm:way/29023945"
-      ]
-    },
-    {
-      "segmentId": "S_gulbari_osm_21",
-      "startNodeId": "gulbari_osm_n25",
+      "segmentId": "S_gulbari_osm_22",
+      "startNodeId": "gulbari_osm_n28",
       "endNodeId": "gulbari_osm_n27",
       "width": 7,
       "surfaceCondition": 0.85,
@@ -1671,9 +1758,34 @@
       ]
     },
     {
-      "segmentId": "S_gulbari_osm_22",
-      "startNodeId": "gulbari_osm_n2",
-      "endNodeId": "gulbari_osm_n28",
+      "segmentId": "S_gulbari_osm_23",
+      "startNodeId": "gulbari_osm_n27",
+      "endNodeId": "gulbari_osm_n29",
+      "width": 7,
+      "surfaceCondition": 0.85,
+      "trafficDensity": 0.3,
+      "speedLimit": 25,
+      "turnRestrictions": [],
+      "motorcycleAccessible": true,
+      "pedestrianDensity": 0.35,
+      "riskLevel": 0.1,
+      "oneWay": false,
+      "divided": false,
+      "lanes": 1,
+      "roadType": "residential",
+      "floodSensitivity": 0.4,
+      "pickupPractical": true,
+      "district": "gulbari",
+      "tags": [
+        "osm",
+        "highway:residential",
+        "osm:way/29023945"
+      ]
+    },
+    {
+      "segmentId": "S_gulbari_osm_24",
+      "startNodeId": "gulbari_osm_n4",
+      "endNodeId": "gulbari_osm_n30",
       "width": 7,
       "surfaceCondition": 0.85,
       "trafficDensity": 0.3,
@@ -1696,9 +1808,9 @@
       ]
     },
     {
-      "segmentId": "S_gulbari_osm_23",
-      "startNodeId": "gulbari_osm_n12",
-      "endNodeId": "gulbari_osm_n29",
+      "segmentId": "S_gulbari_osm_25",
+      "startNodeId": "gulbari_osm_n14",
+      "endNodeId": "gulbari_osm_n31",
       "width": 7,
       "surfaceCondition": 0.85,
       "trafficDensity": 0.3,
@@ -1721,58 +1833,8 @@
       ]
     },
     {
-      "segmentId": "S_gulbari_osm_24",
-      "startNodeId": "gulbari_osm_n24",
-      "endNodeId": "gulbari_osm_n30",
-      "width": 7,
-      "surfaceCondition": 0.85,
-      "trafficDensity": 0.3,
-      "speedLimit": 25,
-      "turnRestrictions": [],
-      "motorcycleAccessible": true,
-      "pedestrianDensity": 0.35,
-      "riskLevel": 0.1,
-      "oneWay": false,
-      "divided": false,
-      "lanes": 1,
-      "roadType": "residential",
-      "floodSensitivity": 0.4,
-      "pickupPractical": true,
-      "district": "gulbari",
-      "tags": [
-        "osm",
-        "highway:residential",
-        "osm:way/29024101"
-      ]
-    },
-    {
-      "segmentId": "S_gulbari_osm_25",
-      "startNodeId": "gulbari_osm_n30",
-      "endNodeId": "gulbari_osm_n31",
-      "width": 7,
-      "surfaceCondition": 0.85,
-      "trafficDensity": 0.3,
-      "speedLimit": 25,
-      "turnRestrictions": [],
-      "motorcycleAccessible": true,
-      "pedestrianDensity": 0.35,
-      "riskLevel": 0.1,
-      "oneWay": false,
-      "divided": false,
-      "lanes": 1,
-      "roadType": "residential",
-      "floodSensitivity": 0.4,
-      "pickupPractical": true,
-      "district": "gulbari",
-      "tags": [
-        "osm",
-        "highway:residential",
-        "osm:way/29024101"
-      ]
-    },
-    {
       "segmentId": "S_gulbari_osm_26",
-      "startNodeId": "gulbari_osm_n14",
+      "startNodeId": "gulbari_osm_n26",
       "endNodeId": "gulbari_osm_n32",
       "width": 7,
       "surfaceCondition": 0.85,
@@ -1792,7 +1854,7 @@
       "tags": [
         "osm",
         "highway:residential",
-        "osm:way/29024142"
+        "osm:way/29024101"
       ]
     },
     {
@@ -1817,12 +1879,12 @@
       "tags": [
         "osm",
         "highway:residential",
-        "osm:way/29024142"
+        "osm:way/29024101"
       ]
     },
     {
       "segmentId": "S_gulbari_osm_28",
-      "startNodeId": "gulbari_osm_n33",
+      "startNodeId": "gulbari_osm_n16",
       "endNodeId": "gulbari_osm_n34",
       "width": 7,
       "surfaceCondition": 0.85,
@@ -1872,8 +1934,58 @@
     },
     {
       "segmentId": "S_gulbari_osm_30",
-      "startNodeId": "gulbari_osm_n34",
+      "startNodeId": "gulbari_osm_n35",
       "endNodeId": "gulbari_osm_n36",
+      "width": 7,
+      "surfaceCondition": 0.85,
+      "trafficDensity": 0.3,
+      "speedLimit": 25,
+      "turnRestrictions": [],
+      "motorcycleAccessible": true,
+      "pedestrianDensity": 0.35,
+      "riskLevel": 0.1,
+      "oneWay": false,
+      "divided": false,
+      "lanes": 1,
+      "roadType": "residential",
+      "floodSensitivity": 0.4,
+      "pickupPractical": true,
+      "district": "gulbari",
+      "tags": [
+        "osm",
+        "highway:residential",
+        "osm:way/29024142"
+      ]
+    },
+    {
+      "segmentId": "S_gulbari_osm_31",
+      "startNodeId": "gulbari_osm_n36",
+      "endNodeId": "gulbari_osm_n37",
+      "width": 7,
+      "surfaceCondition": 0.85,
+      "trafficDensity": 0.3,
+      "speedLimit": 25,
+      "turnRestrictions": [],
+      "motorcycleAccessible": true,
+      "pedestrianDensity": 0.35,
+      "riskLevel": 0.1,
+      "oneWay": false,
+      "divided": false,
+      "lanes": 1,
+      "roadType": "residential",
+      "floodSensitivity": 0.4,
+      "pickupPractical": true,
+      "district": "gulbari",
+      "tags": [
+        "osm",
+        "highway:residential",
+        "osm:way/29024142"
+      ]
+    },
+    {
+      "segmentId": "S_gulbari_osm_32",
+      "startNodeId": "gulbari_osm_n36",
+      "endNodeId": "gulbari_osm_n38",
       "width": 7,
       "surfaceCondition": 0.85,
       "trafficDensity": 0.3,
@@ -1896,9 +2008,9 @@
       ]
     },
     {
-      "segmentId": "S_gulbari_osm_31",
-      "startNodeId": "gulbari_osm_n37",
-      "endNodeId": "gulbari_osm_n38",
+      "segmentId": "S_gulbari_osm_33",
+      "startNodeId": "gulbari_osm_n39",
+      "endNodeId": "gulbari_osm_n40",
       "width": 7,
       "surfaceCondition": 0.85,
       "trafficDensity": 0.3,
@@ -1921,9 +2033,9 @@
       ]
     },
     {
-      "segmentId": "S_gulbari_osm_32",
-      "startNodeId": "gulbari_osm_n39",
-      "endNodeId": "gulbari_osm_n38",
+      "segmentId": "S_gulbari_osm_34",
+      "startNodeId": "gulbari_osm_n41",
+      "endNodeId": "gulbari_osm_n40",
       "width": 7,
       "surfaceCondition": 0.85,
       "trafficDensity": 0.3,
@@ -1946,9 +2058,9 @@
       ]
     },
     {
-      "segmentId": "S_gulbari_osm_33",
-      "startNodeId": "gulbari_osm_n40",
-      "endNodeId": "gulbari_osm_n41",
+      "segmentId": "S_gulbari_osm_35",
+      "startNodeId": "gulbari_osm_n42",
+      "endNodeId": "gulbari_osm_n43",
       "width": 7,
       "surfaceCondition": 0.85,
       "trafficDensity": 0.3,
@@ -1971,9 +2083,9 @@
       ]
     },
     {
-      "segmentId": "S_gulbari_osm_34",
-      "startNodeId": "gulbari_osm_n42",
-      "endNodeId": "gulbari_osm_n33",
+      "segmentId": "S_gulbari_osm_36",
+      "startNodeId": "gulbari_osm_n44",
+      "endNodeId": "gulbari_osm_n35",
       "width": 7,
       "surfaceCondition": 0.85,
       "trafficDensity": 0.3,
@@ -1996,8 +2108,8 @@
       ]
     },
     {
-      "segmentId": "S_gulbari_osm_35",
-      "startNodeId": "gulbari_osm_n43",
+      "segmentId": "S_gulbari_osm_37",
+      "startNodeId": "gulbari_osm_n45",
       "endNodeId": "gulbari_art_n_3",
       "width": 7,
       "surfaceCondition": 0.85,
@@ -2021,58 +2133,8 @@
       ]
     },
     {
-      "segmentId": "S_gulbari_osm_36",
-      "startNodeId": "gulbari_art_n_3",
-      "endNodeId": "gulbari_osm_n45",
-      "width": 7,
-      "surfaceCondition": 0.85,
-      "trafficDensity": 0.3,
-      "speedLimit": 25,
-      "turnRestrictions": [],
-      "motorcycleAccessible": true,
-      "pedestrianDensity": 0.35,
-      "riskLevel": 0.1,
-      "oneWay": false,
-      "divided": false,
-      "lanes": 1,
-      "roadType": "residential",
-      "floodSensitivity": 0.4,
-      "pickupPractical": true,
-      "district": "gulbari",
-      "tags": [
-        "osm",
-        "highway:residential",
-        "osm:way/29047128"
-      ]
-    },
-    {
-      "segmentId": "S_gulbari_osm_37",
-      "startNodeId": "gulbari_osm_n45",
-      "endNodeId": "gulbari_osm_n21",
-      "width": 7,
-      "surfaceCondition": 0.85,
-      "trafficDensity": 0.3,
-      "speedLimit": 25,
-      "turnRestrictions": [],
-      "motorcycleAccessible": true,
-      "pedestrianDensity": 0.35,
-      "riskLevel": 0.1,
-      "oneWay": false,
-      "divided": false,
-      "lanes": 1,
-      "roadType": "residential",
-      "floodSensitivity": 0.4,
-      "pickupPractical": true,
-      "district": "gulbari",
-      "tags": [
-        "osm",
-        "highway:residential",
-        "osm:way/29047128"
-      ]
-    },
-    {
       "segmentId": "S_gulbari_osm_38",
-      "startNodeId": "gulbari_osm_n46",
+      "startNodeId": "gulbari_art_n_3",
       "endNodeId": "gulbari_osm_n47",
       "width": 7,
       "surfaceCondition": 0.85,
@@ -2092,13 +2154,13 @@
       "tags": [
         "osm",
         "highway:residential",
-        "osm:way/29047135"
+        "osm:way/29047128"
       ]
     },
     {
       "segmentId": "S_gulbari_osm_39",
       "startNodeId": "gulbari_osm_n47",
-      "endNodeId": "gulbari_osm_n18",
+      "endNodeId": "gulbari_osm_n23",
       "width": 7,
       "surfaceCondition": 0.85,
       "trafficDensity": 0.3,
@@ -2117,37 +2179,12 @@
       "tags": [
         "osm",
         "highway:residential",
-        "osm:way/29047135"
+        "osm:way/29047128"
       ]
     },
     {
       "segmentId": "S_gulbari_osm_40",
       "startNodeId": "gulbari_osm_n48",
-      "endNodeId": "gulbari_osm_n7",
-      "width": 7,
-      "surfaceCondition": 0.85,
-      "trafficDensity": 0.3,
-      "speedLimit": 25,
-      "turnRestrictions": [],
-      "motorcycleAccessible": true,
-      "pedestrianDensity": 0.35,
-      "riskLevel": 0.1,
-      "oneWay": false,
-      "divided": false,
-      "lanes": 1,
-      "roadType": "residential",
-      "floodSensitivity": 0.4,
-      "pickupPractical": true,
-      "district": "gulbari",
-      "tags": [
-        "osm",
-        "highway:residential",
-        "osm:way/29047235"
-      ]
-    },
-    {
-      "segmentId": "S_gulbari_osm_41",
-      "startNodeId": "gulbari_osm_n7",
       "endNodeId": "gulbari_osm_n49",
       "width": 7,
       "surfaceCondition": 0.85,
@@ -2167,13 +2204,38 @@
       "tags": [
         "osm",
         "highway:residential",
-        "osm:way/29047235"
+        "osm:way/29047135"
+      ]
+    },
+    {
+      "segmentId": "S_gulbari_osm_41",
+      "startNodeId": "gulbari_osm_n49",
+      "endNodeId": "gulbari_osm_n20",
+      "width": 7,
+      "surfaceCondition": 0.85,
+      "trafficDensity": 0.3,
+      "speedLimit": 25,
+      "turnRestrictions": [],
+      "motorcycleAccessible": true,
+      "pedestrianDensity": 0.35,
+      "riskLevel": 0.1,
+      "oneWay": false,
+      "divided": false,
+      "lanes": 1,
+      "roadType": "residential",
+      "floodSensitivity": 0.4,
+      "pickupPractical": true,
+      "district": "gulbari",
+      "tags": [
+        "osm",
+        "highway:residential",
+        "osm:way/29047135"
       ]
     },
     {
       "segmentId": "S_gulbari_osm_42",
-      "startNodeId": "gulbari_osm_n49",
-      "endNodeId": "gulbari_osm_n50",
+      "startNodeId": "gulbari_osm_n50",
+      "endNodeId": "gulbari_osm_n9",
       "width": 7,
       "surfaceCondition": 0.85,
       "trafficDensity": 0.3,
@@ -2197,8 +2259,58 @@
     },
     {
       "segmentId": "S_gulbari_osm_43",
-      "startNodeId": "gulbari_osm_n48",
+      "startNodeId": "gulbari_osm_n9",
       "endNodeId": "gulbari_osm_n51",
+      "width": 7,
+      "surfaceCondition": 0.85,
+      "trafficDensity": 0.3,
+      "speedLimit": 25,
+      "turnRestrictions": [],
+      "motorcycleAccessible": true,
+      "pedestrianDensity": 0.35,
+      "riskLevel": 0.1,
+      "oneWay": false,
+      "divided": false,
+      "lanes": 1,
+      "roadType": "residential",
+      "floodSensitivity": 0.4,
+      "pickupPractical": true,
+      "district": "gulbari",
+      "tags": [
+        "osm",
+        "highway:residential",
+        "osm:way/29047235"
+      ]
+    },
+    {
+      "segmentId": "S_gulbari_osm_44",
+      "startNodeId": "gulbari_osm_n51",
+      "endNodeId": "gulbari_osm_n52",
+      "width": 7,
+      "surfaceCondition": 0.85,
+      "trafficDensity": 0.3,
+      "speedLimit": 25,
+      "turnRestrictions": [],
+      "motorcycleAccessible": true,
+      "pedestrianDensity": 0.35,
+      "riskLevel": 0.1,
+      "oneWay": false,
+      "divided": false,
+      "lanes": 1,
+      "roadType": "residential",
+      "floodSensitivity": 0.4,
+      "pickupPractical": true,
+      "district": "gulbari",
+      "tags": [
+        "osm",
+        "highway:residential",
+        "osm:way/29047235"
+      ]
+    },
+    {
+      "segmentId": "S_gulbari_osm_45",
+      "startNodeId": "gulbari_osm_n50",
+      "endNodeId": "gulbari_osm_n53",
       "width": 7,
       "surfaceCondition": 0.85,
       "trafficDensity": 0.3,
@@ -2221,82 +2333,7 @@
       ]
     },
     {
-      "segmentId": "S_gulbari_osm_44",
-      "startNodeId": "gulbari_osm_n52",
-      "endNodeId": "gulbari_osm_n53",
-      "width": 7,
-      "surfaceCondition": 0.85,
-      "trafficDensity": 0.3,
-      "speedLimit": 25,
-      "turnRestrictions": [],
-      "motorcycleAccessible": true,
-      "pedestrianDensity": 0.35,
-      "riskLevel": 0.1,
-      "oneWay": false,
-      "divided": false,
-      "lanes": 1,
-      "roadType": "residential",
-      "floodSensitivity": 0.4,
-      "pickupPractical": true,
-      "district": "gulbari",
-      "tags": [
-        "osm",
-        "highway:residential",
-        "osm:way/29047356"
-      ]
-    },
-    {
-      "segmentId": "S_gulbari_osm_45",
-      "startNodeId": "gulbari_osm_n53",
-      "endNodeId": "gulbari_osm_n4",
-      "width": 7,
-      "surfaceCondition": 0.85,
-      "trafficDensity": 0.3,
-      "speedLimit": 25,
-      "turnRestrictions": [],
-      "motorcycleAccessible": true,
-      "pedestrianDensity": 0.35,
-      "riskLevel": 0.1,
-      "oneWay": false,
-      "divided": false,
-      "lanes": 1,
-      "roadType": "residential",
-      "floodSensitivity": 0.4,
-      "pickupPractical": true,
-      "district": "gulbari",
-      "tags": [
-        "osm",
-        "highway:residential",
-        "osm:way/29047356"
-      ]
-    },
-    {
       "segmentId": "S_gulbari_osm_46",
-      "startNodeId": "gulbari_osm_n4",
-      "endNodeId": "gulbari_osm_n54",
-      "width": 7,
-      "surfaceCondition": 0.85,
-      "trafficDensity": 0.3,
-      "speedLimit": 25,
-      "turnRestrictions": [],
-      "motorcycleAccessible": true,
-      "pedestrianDensity": 0.35,
-      "riskLevel": 0.1,
-      "oneWay": false,
-      "divided": false,
-      "lanes": 1,
-      "roadType": "residential",
-      "floodSensitivity": 0.4,
-      "pickupPractical": true,
-      "district": "gulbari",
-      "tags": [
-        "osm",
-        "highway:residential",
-        "osm:way/29047356"
-      ]
-    },
-    {
-      "segmentId": "S_gulbari_osm_47",
       "startNodeId": "gulbari_osm_n54",
       "endNodeId": "gulbari_osm_n55",
       "width": 7,
@@ -2321,8 +2358,33 @@
       ]
     },
     {
-      "segmentId": "S_gulbari_osm_48",
+      "segmentId": "S_gulbari_osm_47",
       "startNodeId": "gulbari_osm_n55",
+      "endNodeId": "gulbari_osm_n6",
+      "width": 7,
+      "surfaceCondition": 0.85,
+      "trafficDensity": 0.3,
+      "speedLimit": 25,
+      "turnRestrictions": [],
+      "motorcycleAccessible": true,
+      "pedestrianDensity": 0.35,
+      "riskLevel": 0.1,
+      "oneWay": false,
+      "divided": false,
+      "lanes": 1,
+      "roadType": "residential",
+      "floodSensitivity": 0.4,
+      "pickupPractical": true,
+      "district": "gulbari",
+      "tags": [
+        "osm",
+        "highway:residential",
+        "osm:way/29047356"
+      ]
+    },
+    {
+      "segmentId": "S_gulbari_osm_48",
+      "startNodeId": "gulbari_osm_n6",
       "endNodeId": "gulbari_osm_n56",
       "width": 7,
       "surfaceCondition": 0.85,
@@ -2347,6 +2409,31 @@
     },
     {
       "segmentId": "S_gulbari_osm_49",
+      "startNodeId": "gulbari_osm_n56",
+      "endNodeId": "gulbari_osm_n57",
+      "width": 7,
+      "surfaceCondition": 0.85,
+      "trafficDensity": 0.3,
+      "speedLimit": 25,
+      "turnRestrictions": [],
+      "motorcycleAccessible": true,
+      "pedestrianDensity": 0.35,
+      "riskLevel": 0.1,
+      "oneWay": false,
+      "divided": false,
+      "lanes": 1,
+      "roadType": "residential",
+      "floodSensitivity": 0.4,
+      "pickupPractical": true,
+      "district": "gulbari",
+      "tags": [
+        "osm",
+        "highway:residential",
+        "osm:way/29047356"
+      ]
+    },
+    {
+      "segmentId": "S_gulbari_osm_50",
       "startNodeId": "gulbari_osm_n57",
       "endNodeId": "gulbari_osm_n58",
       "width": 7,
@@ -2367,38 +2454,13 @@
       "tags": [
         "osm",
         "highway:residential",
-        "osm:way/29047361"
-      ]
-    },
-    {
-      "segmentId": "S_gulbari_osm_50",
-      "startNodeId": "gulbari_osm_n58",
-      "endNodeId": "gulbari_osm_n59",
-      "width": 7,
-      "surfaceCondition": 0.85,
-      "trafficDensity": 0.3,
-      "speedLimit": 25,
-      "turnRestrictions": [],
-      "motorcycleAccessible": true,
-      "pedestrianDensity": 0.35,
-      "riskLevel": 0.1,
-      "oneWay": false,
-      "divided": false,
-      "lanes": 1,
-      "roadType": "residential",
-      "floodSensitivity": 0.4,
-      "pickupPractical": true,
-      "district": "gulbari",
-      "tags": [
-        "osm",
-        "highway:residential",
-        "osm:way/29047361"
+        "osm:way/29047356"
       ]
     },
     {
       "segmentId": "S_gulbari_osm_51",
       "startNodeId": "gulbari_osm_n59",
-      "endNodeId": "gulbari_art_s_0",
+      "endNodeId": "gulbari_osm_n60",
       "width": 7,
       "surfaceCondition": 0.85,
       "trafficDensity": 0.3,
@@ -2422,8 +2484,58 @@
     },
     {
       "segmentId": "S_gulbari_osm_52",
-      "startNodeId": "gulbari_art_s_0",
+      "startNodeId": "gulbari_osm_n60",
       "endNodeId": "gulbari_osm_n61",
+      "width": 7,
+      "surfaceCondition": 0.85,
+      "trafficDensity": 0.3,
+      "speedLimit": 25,
+      "turnRestrictions": [],
+      "motorcycleAccessible": true,
+      "pedestrianDensity": 0.35,
+      "riskLevel": 0.1,
+      "oneWay": false,
+      "divided": false,
+      "lanes": 1,
+      "roadType": "residential",
+      "floodSensitivity": 0.4,
+      "pickupPractical": true,
+      "district": "gulbari",
+      "tags": [
+        "osm",
+        "highway:residential",
+        "osm:way/29047361"
+      ]
+    },
+    {
+      "segmentId": "S_gulbari_osm_53",
+      "startNodeId": "gulbari_osm_n61",
+      "endNodeId": "gulbari_art_s_0",
+      "width": 7,
+      "surfaceCondition": 0.85,
+      "trafficDensity": 0.3,
+      "speedLimit": 25,
+      "turnRestrictions": [],
+      "motorcycleAccessible": true,
+      "pedestrianDensity": 0.35,
+      "riskLevel": 0.1,
+      "oneWay": false,
+      "divided": false,
+      "lanes": 1,
+      "roadType": "residential",
+      "floodSensitivity": 0.4,
+      "pickupPractical": true,
+      "district": "gulbari",
+      "tags": [
+        "osm",
+        "highway:residential",
+        "osm:way/29047361"
+      ]
+    },
+    {
+      "segmentId": "S_gulbari_osm_54",
+      "startNodeId": "gulbari_art_s_0",
+      "endNodeId": "gulbari_osm_n63",
       "width": 5,
       "surfaceCondition": 0.85,
       "trafficDensity": 0.3,
@@ -2446,9 +2558,9 @@
       ]
     },
     {
-      "segmentId": "S_gulbari_osm_53",
-      "startNodeId": "gulbari_osm_n58",
-      "endNodeId": "gulbari_osm_n62",
+      "segmentId": "S_gulbari_osm_55",
+      "startNodeId": "gulbari_osm_n60",
+      "endNodeId": "gulbari_osm_n64",
       "width": 5,
       "surfaceCondition": 0.85,
       "trafficDensity": 0.3,
@@ -2471,59 +2583,59 @@
       ]
     },
     {
-      "segmentId": "S_gulbari_osm_54",
-      "startNodeId": "gulbari_osm_n46",
-      "endNodeId": "gulbari_osm_n63",
-      "width": 5,
-      "surfaceCondition": 0.85,
-      "trafficDensity": 0.3,
-      "speedLimit": 25,
-      "turnRestrictions": [],
-      "motorcycleAccessible": true,
-      "pedestrianDensity": 0.35,
-      "riskLevel": 0.1,
-      "oneWay": false,
-      "divided": false,
-      "lanes": 1,
-      "roadType": "residential",
-      "floodSensitivity": 0.4,
-      "pickupPractical": true,
-      "district": "gulbari",
-      "tags": [
-        "osm",
-        "highway:residential",
-        "osm:way/29240864"
-      ]
-    },
-    {
-      "segmentId": "S_gulbari_osm_55",
-      "startNodeId": "gulbari_osm_n63",
-      "endNodeId": "gulbari_osm_n64",
-      "width": 5,
-      "surfaceCondition": 0.85,
-      "trafficDensity": 0.3,
-      "speedLimit": 25,
-      "turnRestrictions": [],
-      "motorcycleAccessible": true,
-      "pedestrianDensity": 0.35,
-      "riskLevel": 0.1,
-      "oneWay": false,
-      "divided": false,
-      "lanes": 1,
-      "roadType": "residential",
-      "floodSensitivity": 0.4,
-      "pickupPractical": true,
-      "district": "gulbari",
-      "tags": [
-        "osm",
-        "highway:residential",
-        "osm:way/29240864"
-      ]
-    },
-    {
       "segmentId": "S_gulbari_osm_56",
-      "startNodeId": "gulbari_osm_n62",
+      "startNodeId": "gulbari_osm_n48",
       "endNodeId": "gulbari_osm_n65",
+      "width": 5,
+      "surfaceCondition": 0.85,
+      "trafficDensity": 0.3,
+      "speedLimit": 25,
+      "turnRestrictions": [],
+      "motorcycleAccessible": true,
+      "pedestrianDensity": 0.35,
+      "riskLevel": 0.1,
+      "oneWay": false,
+      "divided": false,
+      "lanes": 1,
+      "roadType": "residential",
+      "floodSensitivity": 0.4,
+      "pickupPractical": true,
+      "district": "gulbari",
+      "tags": [
+        "osm",
+        "highway:residential",
+        "osm:way/29240864"
+      ]
+    },
+    {
+      "segmentId": "S_gulbari_osm_57",
+      "startNodeId": "gulbari_osm_n65",
+      "endNodeId": "gulbari_osm_n66",
+      "width": 5,
+      "surfaceCondition": 0.85,
+      "trafficDensity": 0.3,
+      "speedLimit": 25,
+      "turnRestrictions": [],
+      "motorcycleAccessible": true,
+      "pedestrianDensity": 0.35,
+      "riskLevel": 0.1,
+      "oneWay": false,
+      "divided": false,
+      "lanes": 1,
+      "roadType": "residential",
+      "floodSensitivity": 0.4,
+      "pickupPractical": true,
+      "district": "gulbari",
+      "tags": [
+        "osm",
+        "highway:residential",
+        "osm:way/29240864"
+      ]
+    },
+    {
+      "segmentId": "S_gulbari_osm_58",
+      "startNodeId": "gulbari_osm_n64",
+      "endNodeId": "gulbari_osm_n67",
       "width": 5,
       "surfaceCondition": 0.85,
       "trafficDensity": 0.3,
@@ -2546,59 +2658,9 @@
       ]
     },
     {
-      "segmentId": "S_gulbari_osm_57",
-      "startNodeId": "gulbari_osm_n66",
-      "endNodeId": "gulbari_osm_n67",
-      "width": 5,
-      "surfaceCondition": 0.85,
-      "trafficDensity": 0.3,
-      "speedLimit": 25,
-      "turnRestrictions": [],
-      "motorcycleAccessible": true,
-      "pedestrianDensity": 0.35,
-      "riskLevel": 0.1,
-      "oneWay": false,
-      "divided": false,
-      "lanes": 1,
-      "roadType": "residential",
-      "floodSensitivity": 0.4,
-      "pickupPractical": true,
-      "district": "gulbari",
-      "tags": [
-        "osm",
-        "highway:residential",
-        "osm:way/29240869"
-      ]
-    },
-    {
-      "segmentId": "S_gulbari_osm_58",
-      "startNodeId": "gulbari_osm_n67",
-      "endNodeId": "gulbari_osm_n57",
-      "width": 5,
-      "surfaceCondition": 0.85,
-      "trafficDensity": 0.3,
-      "speedLimit": 25,
-      "turnRestrictions": [],
-      "motorcycleAccessible": true,
-      "pedestrianDensity": 0.35,
-      "riskLevel": 0.1,
-      "oneWay": false,
-      "divided": false,
-      "lanes": 1,
-      "roadType": "residential",
-      "floodSensitivity": 0.4,
-      "pickupPractical": true,
-      "district": "gulbari",
-      "tags": [
-        "osm",
-        "highway:residential",
-        "osm:way/29240869"
-      ]
-    },
-    {
       "segmentId": "S_gulbari_osm_59",
-      "startNodeId": "gulbari_osm_n57",
-      "endNodeId": "gulbari_osm_n56",
+      "startNodeId": "gulbari_osm_n68",
+      "endNodeId": "gulbari_osm_n69",
       "width": 5,
       "surfaceCondition": 0.85,
       "trafficDensity": 0.3,
@@ -2622,8 +2684,8 @@
     },
     {
       "segmentId": "S_gulbari_osm_60",
-      "startNodeId": "gulbari_osm_n56",
-      "endNodeId": "gulbari_osm_n68",
+      "startNodeId": "gulbari_osm_n69",
+      "endNodeId": "gulbari_osm_n59",
       "width": 5,
       "surfaceCondition": 0.85,
       "trafficDensity": 0.3,
@@ -2647,8 +2709,58 @@
     },
     {
       "segmentId": "S_gulbari_osm_61",
-      "startNodeId": "gulbari_osm_n69",
+      "startNodeId": "gulbari_osm_n59",
+      "endNodeId": "gulbari_osm_n58",
+      "width": 5,
+      "surfaceCondition": 0.85,
+      "trafficDensity": 0.3,
+      "speedLimit": 25,
+      "turnRestrictions": [],
+      "motorcycleAccessible": true,
+      "pedestrianDensity": 0.35,
+      "riskLevel": 0.1,
+      "oneWay": false,
+      "divided": false,
+      "lanes": 1,
+      "roadType": "residential",
+      "floodSensitivity": 0.4,
+      "pickupPractical": true,
+      "district": "gulbari",
+      "tags": [
+        "osm",
+        "highway:residential",
+        "osm:way/29240869"
+      ]
+    },
+    {
+      "segmentId": "S_gulbari_osm_62",
+      "startNodeId": "gulbari_osm_n58",
       "endNodeId": "gulbari_osm_n70",
+      "width": 5,
+      "surfaceCondition": 0.85,
+      "trafficDensity": 0.3,
+      "speedLimit": 25,
+      "turnRestrictions": [],
+      "motorcycleAccessible": true,
+      "pedestrianDensity": 0.35,
+      "riskLevel": 0.1,
+      "oneWay": false,
+      "divided": false,
+      "lanes": 1,
+      "roadType": "residential",
+      "floodSensitivity": 0.4,
+      "pickupPractical": true,
+      "district": "gulbari",
+      "tags": [
+        "osm",
+        "highway:residential",
+        "osm:way/29240869"
+      ]
+    },
+    {
+      "segmentId": "S_gulbari_osm_63",
+      "startNodeId": "gulbari_osm_n71",
+      "endNodeId": "gulbari_osm_n72",
       "width": 5,
       "surfaceCondition": 0.85,
       "trafficDensity": 0.3,
@@ -2671,59 +2783,59 @@
       ]
     },
     {
-      "segmentId": "S_gulbari_osm_62",
-      "startNodeId": "gulbari_osm_n71",
-      "endNodeId": "gulbari_osm_n72",
-      "width": 5,
-      "surfaceCondition": 0.85,
-      "trafficDensity": 0.3,
-      "speedLimit": 25,
-      "turnRestrictions": [],
-      "motorcycleAccessible": true,
-      "pedestrianDensity": 0.35,
-      "riskLevel": 0.1,
-      "oneWay": false,
-      "divided": false,
-      "lanes": 1,
-      "roadType": "residential",
-      "floodSensitivity": 0.4,
-      "pickupPractical": true,
-      "district": "gulbari",
-      "tags": [
-        "osm",
-        "highway:residential",
-        "osm:way/29240871"
-      ]
-    },
-    {
-      "segmentId": "S_gulbari_osm_63",
-      "startNodeId": "gulbari_osm_n72",
-      "endNodeId": "gulbari_osm_n73",
-      "width": 5,
-      "surfaceCondition": 0.85,
-      "trafficDensity": 0.3,
-      "speedLimit": 25,
-      "turnRestrictions": [],
-      "motorcycleAccessible": true,
-      "pedestrianDensity": 0.35,
-      "riskLevel": 0.1,
-      "oneWay": false,
-      "divided": false,
-      "lanes": 1,
-      "roadType": "residential",
-      "floodSensitivity": 0.4,
-      "pickupPractical": true,
-      "district": "gulbari",
-      "tags": [
-        "osm",
-        "highway:residential",
-        "osm:way/29240871"
-      ]
-    },
-    {
       "segmentId": "S_gulbari_osm_64",
+      "startNodeId": "gulbari_osm_n73",
+      "endNodeId": "gulbari_osm_n74",
+      "width": 5,
+      "surfaceCondition": 0.85,
+      "trafficDensity": 0.3,
+      "speedLimit": 25,
+      "turnRestrictions": [],
+      "motorcycleAccessible": true,
+      "pedestrianDensity": 0.35,
+      "riskLevel": 0.1,
+      "oneWay": false,
+      "divided": false,
+      "lanes": 1,
+      "roadType": "residential",
+      "floodSensitivity": 0.4,
+      "pickupPractical": true,
+      "district": "gulbari",
+      "tags": [
+        "osm",
+        "highway:residential",
+        "osm:way/29240871"
+      ]
+    },
+    {
+      "segmentId": "S_gulbari_osm_65",
       "startNodeId": "gulbari_osm_n74",
       "endNodeId": "gulbari_osm_n75",
+      "width": 5,
+      "surfaceCondition": 0.85,
+      "trafficDensity": 0.3,
+      "speedLimit": 25,
+      "turnRestrictions": [],
+      "motorcycleAccessible": true,
+      "pedestrianDensity": 0.35,
+      "riskLevel": 0.1,
+      "oneWay": false,
+      "divided": false,
+      "lanes": 1,
+      "roadType": "residential",
+      "floodSensitivity": 0.4,
+      "pickupPractical": true,
+      "district": "gulbari",
+      "tags": [
+        "osm",
+        "highway:residential",
+        "osm:way/29240871"
+      ]
+    },
+    {
+      "segmentId": "S_gulbari_osm_66",
+      "startNodeId": "gulbari_osm_n76",
+      "endNodeId": "gulbari_osm_n77",
       "width": 7,
       "surfaceCondition": 0.85,
       "trafficDensity": 0.3,
@@ -2746,9 +2858,9 @@
       ]
     },
     {
-      "segmentId": "S_gulbari_osm_65",
-      "startNodeId": "gulbari_osm_n76",
-      "endNodeId": "gulbari_osm_n77",
+      "segmentId": "S_gulbari_osm_67",
+      "startNodeId": "gulbari_osm_n78",
+      "endNodeId": "gulbari_osm_n79",
       "width": 5,
       "surfaceCondition": 0.85,
       "trafficDensity": 0.3,
@@ -2771,59 +2883,9 @@
       ]
     },
     {
-      "segmentId": "S_gulbari_osm_66",
-      "startNodeId": "gulbari_osm_n78",
-      "endNodeId": "gulbari_osm_n49",
-      "width": 7,
-      "surfaceCondition": 0.85,
-      "trafficDensity": 0.3,
-      "speedLimit": 25,
-      "turnRestrictions": [],
-      "motorcycleAccessible": true,
-      "pedestrianDensity": 0.35,
-      "riskLevel": 0.1,
-      "oneWay": false,
-      "divided": false,
-      "lanes": 1,
-      "roadType": "residential",
-      "floodSensitivity": 0.4,
-      "pickupPractical": true,
-      "district": "gulbari",
-      "tags": [
-        "osm",
-        "highway:residential",
-        "osm:way/29260919"
-      ]
-    },
-    {
-      "segmentId": "S_gulbari_osm_67",
-      "startNodeId": "gulbari_osm_n49",
-      "endNodeId": "gulbari_osm_n65",
-      "width": 7,
-      "surfaceCondition": 0.85,
-      "trafficDensity": 0.3,
-      "speedLimit": 25,
-      "turnRestrictions": [],
-      "motorcycleAccessible": true,
-      "pedestrianDensity": 0.35,
-      "riskLevel": 0.1,
-      "oneWay": false,
-      "divided": false,
-      "lanes": 1,
-      "roadType": "residential",
-      "floodSensitivity": 0.4,
-      "pickupPractical": true,
-      "district": "gulbari",
-      "tags": [
-        "osm",
-        "highway:residential",
-        "osm:way/29260919"
-      ]
-    },
-    {
       "segmentId": "S_gulbari_osm_68",
-      "startNodeId": "gulbari_osm_n17",
-      "endNodeId": "gulbari_osm_n79",
+      "startNodeId": "gulbari_osm_n80",
+      "endNodeId": "gulbari_osm_n51",
       "width": 7,
       "surfaceCondition": 0.85,
       "trafficDensity": 0.3,
@@ -2842,13 +2904,13 @@
       "tags": [
         "osm",
         "highway:residential",
-        "osm:way/29261132"
+        "osm:way/29260919"
       ]
     },
     {
       "segmentId": "S_gulbari_osm_69",
-      "startNodeId": "gulbari_osm_n79",
-      "endNodeId": "gulbari_osm_n80",
+      "startNodeId": "gulbari_osm_n51",
+      "endNodeId": "gulbari_osm_n67",
       "width": 7,
       "surfaceCondition": 0.85,
       "trafficDensity": 0.3,
@@ -2867,12 +2929,12 @@
       "tags": [
         "osm",
         "highway:residential",
-        "osm:way/29261132"
+        "osm:way/29260919"
       ]
     },
     {
       "segmentId": "S_gulbari_osm_70",
-      "startNodeId": "gulbari_osm_n80",
+      "startNodeId": "gulbari_osm_n19",
       "endNodeId": "gulbari_osm_n81",
       "width": 7,
       "surfaceCondition": 0.85,
@@ -2897,9 +2959,9 @@
     },
     {
       "segmentId": "S_gulbari_osm_71",
-      "startNodeId": "gulbari_osm_n79",
-      "endNodeId": "gulbari_osm_n74",
-      "width": 4,
+      "startNodeId": "gulbari_osm_n81",
+      "endNodeId": "gulbari_osm_n82",
+      "width": 7,
       "surfaceCondition": 0.85,
       "trafficDensity": 0.3,
       "speedLimit": 25,
@@ -2917,14 +2979,14 @@
       "tags": [
         "osm",
         "highway:residential",
-        "osm:way/29288480"
+        "osm:way/29261132"
       ]
     },
     {
       "segmentId": "S_gulbari_osm_72",
-      "startNodeId": "gulbari_osm_n74",
-      "endNodeId": "gulbari_osm_n77",
-      "width": 4,
+      "startNodeId": "gulbari_osm_n82",
+      "endNodeId": "gulbari_osm_n83",
+      "width": 7,
       "surfaceCondition": 0.85,
       "trafficDensity": 0.3,
       "speedLimit": 25,
@@ -2942,13 +3004,13 @@
       "tags": [
         "osm",
         "highway:residential",
-        "osm:way/29288480"
+        "osm:way/29261132"
       ]
     },
     {
       "segmentId": "S_gulbari_osm_73",
-      "startNodeId": "gulbari_osm_n77",
-      "endNodeId": "gulbari_osm_n47",
+      "startNodeId": "gulbari_osm_n81",
+      "endNodeId": "gulbari_osm_n76",
       "width": 4,
       "surfaceCondition": 0.85,
       "trafficDensity": 0.3,
@@ -2972,8 +3034,8 @@
     },
     {
       "segmentId": "S_gulbari_osm_74",
-      "startNodeId": "gulbari_osm_n47",
-      "endNodeId": "gulbari_osm_n82",
+      "startNodeId": "gulbari_osm_n76",
+      "endNodeId": "gulbari_osm_n79",
       "width": 4,
       "surfaceCondition": 0.85,
       "trafficDensity": 0.3,
@@ -2997,8 +3059,8 @@
     },
     {
       "segmentId": "S_gulbari_osm_75",
-      "startNodeId": "gulbari_osm_n82",
-      "endNodeId": "gulbari_osm_n83",
+      "startNodeId": "gulbari_osm_n79",
+      "endNodeId": "gulbari_osm_n49",
       "width": 4,
       "surfaceCondition": 0.85,
       "trafficDensity": 0.3,
@@ -3022,8 +3084,8 @@
     },
     {
       "segmentId": "S_gulbari_osm_76",
-      "startNodeId": "gulbari_osm_n83",
-      "endNodeId": "gulbari_osm_n43",
+      "startNodeId": "gulbari_osm_n49",
+      "endNodeId": "gulbari_osm_n84",
       "width": 4,
       "surfaceCondition": 0.85,
       "trafficDensity": 0.3,
@@ -3047,8 +3109,8 @@
     },
     {
       "segmentId": "S_gulbari_osm_77",
-      "startNodeId": "gulbari_osm_n43",
-      "endNodeId": "gulbari_osm_n84",
+      "startNodeId": "gulbari_osm_n84",
+      "endNodeId": "gulbari_osm_n85",
       "width": 4,
       "surfaceCondition": 0.85,
       "trafficDensity": 0.3,
@@ -3072,8 +3134,58 @@
     },
     {
       "segmentId": "S_gulbari_osm_78",
-      "startNodeId": "gulbari_osm_n20",
-      "endNodeId": "gulbari_osm_n83",
+      "startNodeId": "gulbari_osm_n85",
+      "endNodeId": "gulbari_osm_n45",
+      "width": 4,
+      "surfaceCondition": 0.85,
+      "trafficDensity": 0.3,
+      "speedLimit": 25,
+      "turnRestrictions": [],
+      "motorcycleAccessible": true,
+      "pedestrianDensity": 0.35,
+      "riskLevel": 0.1,
+      "oneWay": false,
+      "divided": false,
+      "lanes": 1,
+      "roadType": "residential",
+      "floodSensitivity": 0.4,
+      "pickupPractical": true,
+      "district": "gulbari",
+      "tags": [
+        "osm",
+        "highway:residential",
+        "osm:way/29288480"
+      ]
+    },
+    {
+      "segmentId": "S_gulbari_osm_79",
+      "startNodeId": "gulbari_osm_n45",
+      "endNodeId": "gulbari_osm_n86",
+      "width": 4,
+      "surfaceCondition": 0.85,
+      "trafficDensity": 0.3,
+      "speedLimit": 25,
+      "turnRestrictions": [],
+      "motorcycleAccessible": true,
+      "pedestrianDensity": 0.35,
+      "riskLevel": 0.1,
+      "oneWay": false,
+      "divided": false,
+      "lanes": 1,
+      "roadType": "residential",
+      "floodSensitivity": 0.4,
+      "pickupPractical": true,
+      "district": "gulbari",
+      "tags": [
+        "osm",
+        "highway:residential",
+        "osm:way/29288480"
+      ]
+    },
+    {
+      "segmentId": "S_gulbari_osm_80",
+      "startNodeId": "gulbari_osm_n22",
+      "endNodeId": "gulbari_osm_n85",
       "width": 7,
       "surfaceCondition": 0.85,
       "trafficDensity": 0.3,
@@ -3096,9 +3208,9 @@
       ]
     },
     {
-      "segmentId": "S_gulbari_osm_79",
-      "startNodeId": "gulbari_osm_n67",
-      "endNodeId": "gulbari_osm_n85",
+      "segmentId": "S_gulbari_osm_81",
+      "startNodeId": "gulbari_osm_n69",
+      "endNodeId": "gulbari_osm_n87",
       "width": 5,
       "surfaceCondition": 0.85,
       "trafficDensity": 0.3,
@@ -3121,9 +3233,9 @@
       ]
     },
     {
-      "segmentId": "S_gulbari_osm_80",
-      "startNodeId": "gulbari_osm_n59",
-      "endNodeId": "gulbari_osm_n69",
+      "segmentId": "S_gulbari_osm_82",
+      "startNodeId": "gulbari_osm_n61",
+      "endNodeId": "gulbari_osm_n71",
       "width": 4,
       "surfaceCondition": 0.85,
       "trafficDensity": 0.3,
@@ -3146,9 +3258,35 @@
       ]
     },
     {
-      "segmentId": "S_gulbari_osm_81",
-      "startNodeId": "gulbari_osm_n54",
-      "endNodeId": "gulbari_osm_n86",
+      "segmentId": "S_gulbari_osm_83",
+      "startNodeId": "gulbari_osm_n88",
+      "endNodeId": "gulbari_osm_n89",
+      "width": 6,
+      "surfaceCondition": 0.75,
+      "trafficDensity": 0.5,
+      "speedLimit": 15,
+      "turnRestrictions": [],
+      "motorcycleAccessible": true,
+      "pedestrianDensity": 0.8,
+      "riskLevel": 0.2,
+      "oneWay": false,
+      "divided": false,
+      "lanes": 1,
+      "roadType": "market",
+      "floodSensitivity": 0.5,
+      "pickupPractical": true,
+      "district": "gulbari",
+      "tags": [
+        "osm",
+        "highway:pedestrian",
+        "osm:way/35823176",
+        "market"
+      ]
+    },
+    {
+      "segmentId": "S_gulbari_osm_84",
+      "startNodeId": "gulbari_osm_n56",
+      "endNodeId": "gulbari_osm_n90",
       "width": 5,
       "surfaceCondition": 0.85,
       "trafficDensity": 0.3,
@@ -3171,87 +3309,12 @@
       ]
     },
     {
-      "segmentId": "S_gulbari_osm_82",
-      "startNodeId": "gulbari_osm_n87",
-      "endNodeId": "gulbari_osm_n40",
-      "width": 12,
-      "surfaceCondition": 0.95,
-      "trafficDensity": 0.34,
-      "speedLimit": 50,
-      "turnRestrictions": [],
-      "motorcycleAccessible": true,
-      "pedestrianDensity": 0.2,
-      "riskLevel": 0.15,
-      "oneWay": true,
-      "divided": false,
-      "lanes": 2,
-      "roadType": "main",
-      "floodSensitivity": 0.2,
-      "pickupPractical": true,
-      "district": "gulbari",
-      "tags": [
-        "osm",
-        "highway:primary",
-        "osm:way/143955381"
-      ]
-    },
-    {
-      "segmentId": "S_gulbari_osm_83",
-      "startNodeId": "gulbari_osm_n40",
-      "endNodeId": "gulbari_osm_n66",
-      "width": 12,
-      "surfaceCondition": 0.95,
-      "trafficDensity": 0.34,
-      "speedLimit": 50,
-      "turnRestrictions": [],
-      "motorcycleAccessible": true,
-      "pedestrianDensity": 0.2,
-      "riskLevel": 0.15,
-      "oneWay": true,
-      "divided": false,
-      "lanes": 2,
-      "roadType": "main",
-      "floodSensitivity": 0.2,
-      "pickupPractical": true,
-      "district": "gulbari",
-      "tags": [
-        "osm",
-        "highway:primary",
-        "osm:way/143955381"
-      ]
-    },
-    {
-      "segmentId": "S_gulbari_osm_84",
-      "startNodeId": "gulbari_osm_n66",
-      "endNodeId": "gulbari_osm_n88",
-      "width": 12,
-      "surfaceCondition": 0.95,
-      "trafficDensity": 0.34,
-      "speedLimit": 50,
-      "turnRestrictions": [],
-      "motorcycleAccessible": true,
-      "pedestrianDensity": 0.2,
-      "riskLevel": 0.15,
-      "oneWay": true,
-      "divided": false,
-      "lanes": 2,
-      "roadType": "main",
-      "floodSensitivity": 0.2,
-      "pickupPractical": true,
-      "district": "gulbari",
-      "tags": [
-        "osm",
-        "highway:primary",
-        "osm:way/143955381"
-      ]
-    },
-    {
       "segmentId": "S_gulbari_osm_85",
-      "startNodeId": "gulbari_osm_n88",
-      "endNodeId": "gulbari_osm_n89",
+      "startNodeId": "gulbari_osm_n91",
+      "endNodeId": "gulbari_osm_n42",
       "width": 12,
       "surfaceCondition": 0.95,
-      "trafficDensity": 0.34,
+      "trafficDensity": 0.75,
       "speedLimit": 50,
       "turnRestrictions": [],
       "motorcycleAccessible": true,
@@ -3272,58 +3335,83 @@
     },
     {
       "segmentId": "S_gulbari_osm_86",
-      "startNodeId": "gulbari_osm_n71",
-      "endNodeId": "gulbari_osm_n85",
-      "width": 5,
-      "surfaceCondition": 0.85,
-      "trafficDensity": 0.3,
-      "speedLimit": 25,
+      "startNodeId": "gulbari_osm_n42",
+      "endNodeId": "gulbari_osm_n68",
+      "width": 12,
+      "surfaceCondition": 0.95,
+      "trafficDensity": 0.75,
+      "speedLimit": 50,
       "turnRestrictions": [],
       "motorcycleAccessible": true,
-      "pedestrianDensity": 0.35,
-      "riskLevel": 0.1,
-      "oneWay": false,
+      "pedestrianDensity": 0.2,
+      "riskLevel": 0.15,
+      "oneWay": true,
       "divided": false,
-      "lanes": 1,
-      "roadType": "residential",
-      "floodSensitivity": 0.4,
+      "lanes": 2,
+      "roadType": "main",
+      "floodSensitivity": 0.2,
       "pickupPractical": true,
       "district": "gulbari",
       "tags": [
         "osm",
-        "highway:residential",
-        "osm:way/143955383"
+        "highway:primary",
+        "osm:way/143955381"
       ]
     },
     {
       "segmentId": "S_gulbari_osm_87",
-      "startNodeId": "gulbari_osm_n85",
-      "endNodeId": "gulbari_osm_n90",
-      "width": 5,
-      "surfaceCondition": 0.85,
-      "trafficDensity": 0.3,
-      "speedLimit": 25,
+      "startNodeId": "gulbari_osm_n68",
+      "endNodeId": "gulbari_osm_n92",
+      "width": 12,
+      "surfaceCondition": 0.95,
+      "trafficDensity": 0.75,
+      "speedLimit": 50,
       "turnRestrictions": [],
       "motorcycleAccessible": true,
-      "pedestrianDensity": 0.35,
-      "riskLevel": 0.1,
-      "oneWay": false,
+      "pedestrianDensity": 0.2,
+      "riskLevel": 0.15,
+      "oneWay": true,
       "divided": false,
-      "lanes": 1,
-      "roadType": "residential",
-      "floodSensitivity": 0.4,
+      "lanes": 2,
+      "roadType": "main",
+      "floodSensitivity": 0.2,
       "pickupPractical": true,
       "district": "gulbari",
       "tags": [
         "osm",
-        "highway:residential",
-        "osm:way/143955383"
+        "highway:primary",
+        "osm:way/143955381"
       ]
     },
     {
       "segmentId": "S_gulbari_osm_88",
-      "startNodeId": "gulbari_osm_n90",
-      "endNodeId": "gulbari_osm_n55",
+      "startNodeId": "gulbari_osm_n92",
+      "endNodeId": "gulbari_osm_n93",
+      "width": 12,
+      "surfaceCondition": 0.95,
+      "trafficDensity": 0.75,
+      "speedLimit": 50,
+      "turnRestrictions": [],
+      "motorcycleAccessible": true,
+      "pedestrianDensity": 0.2,
+      "riskLevel": 0.15,
+      "oneWay": true,
+      "divided": false,
+      "lanes": 2,
+      "roadType": "main",
+      "floodSensitivity": 0.2,
+      "pickupPractical": true,
+      "district": "gulbari",
+      "tags": [
+        "osm",
+        "highway:primary",
+        "osm:way/143955381"
+      ]
+    },
+    {
+      "segmentId": "S_gulbari_osm_89",
+      "startNodeId": "gulbari_osm_n73",
+      "endNodeId": "gulbari_osm_n87",
       "width": 5,
       "surfaceCondition": 0.85,
       "trafficDensity": 0.3,
@@ -3346,87 +3434,62 @@
       ]
     },
     {
-      "segmentId": "S_gulbari_osm_89",
-      "startNodeId": "gulbari_osm_n91",
-      "endNodeId": "gulbari_osm_n92",
-      "width": 11,
-      "surfaceCondition": 0.9,
-      "trafficDensity": 0.34,
-      "speedLimit": 40,
-      "turnRestrictions": [],
-      "motorcycleAccessible": true,
-      "pedestrianDensity": 0.25,
-      "riskLevel": 0.15,
-      "oneWay": true,
-      "divided": false,
-      "lanes": 3,
-      "roadType": "main",
-      "floodSensitivity": 0.25,
-      "pickupPractical": true,
-      "district": "gulbari",
-      "tags": [
-        "osm",
-        "highway:secondary",
-        "osm:way/143957229"
-      ]
-    },
-    {
       "segmentId": "S_gulbari_osm_90",
-      "startNodeId": "gulbari_osm_n92",
-      "endNodeId": "gulbari_osm_n52",
-      "width": 11,
-      "surfaceCondition": 0.9,
-      "trafficDensity": 0.34,
-      "speedLimit": 40,
+      "startNodeId": "gulbari_osm_n87",
+      "endNodeId": "gulbari_osm_n94",
+      "width": 5,
+      "surfaceCondition": 0.85,
+      "trafficDensity": 0.3,
+      "speedLimit": 25,
       "turnRestrictions": [],
       "motorcycleAccessible": true,
-      "pedestrianDensity": 0.25,
-      "riskLevel": 0.15,
-      "oneWay": true,
+      "pedestrianDensity": 0.35,
+      "riskLevel": 0.1,
+      "oneWay": false,
       "divided": false,
-      "lanes": 3,
-      "roadType": "main",
-      "floodSensitivity": 0.25,
+      "lanes": 1,
+      "roadType": "residential",
+      "floodSensitivity": 0.4,
       "pickupPractical": true,
       "district": "gulbari",
       "tags": [
         "osm",
-        "highway:secondary",
-        "osm:way/143957229"
+        "highway:residential",
+        "osm:way/143955383"
       ]
     },
     {
       "segmentId": "S_gulbari_osm_91",
-      "startNodeId": "gulbari_osm_n52",
-      "endNodeId": "gulbari_osm_n93",
-      "width": 11,
-      "surfaceCondition": 0.9,
-      "trafficDensity": 0.34,
-      "speedLimit": 40,
+      "startNodeId": "gulbari_osm_n94",
+      "endNodeId": "gulbari_osm_n57",
+      "width": 5,
+      "surfaceCondition": 0.85,
+      "trafficDensity": 0.3,
+      "speedLimit": 25,
       "turnRestrictions": [],
       "motorcycleAccessible": true,
-      "pedestrianDensity": 0.25,
-      "riskLevel": 0.15,
-      "oneWay": true,
+      "pedestrianDensity": 0.35,
+      "riskLevel": 0.1,
+      "oneWay": false,
       "divided": false,
-      "lanes": 3,
-      "roadType": "main",
-      "floodSensitivity": 0.25,
+      "lanes": 1,
+      "roadType": "residential",
+      "floodSensitivity": 0.4,
       "pickupPractical": true,
       "district": "gulbari",
       "tags": [
         "osm",
-        "highway:secondary",
-        "osm:way/143957229"
+        "highway:residential",
+        "osm:way/143955383"
       ]
     },
     {
       "segmentId": "S_gulbari_osm_92",
-      "startNodeId": "gulbari_osm_n93",
-      "endNodeId": "gulbari_osm_n9",
+      "startNodeId": "gulbari_osm_n95",
+      "endNodeId": "gulbari_osm_n96",
       "width": 11,
       "surfaceCondition": 0.9,
-      "trafficDensity": 0.34,
+      "trafficDensity": 0.6,
       "speedLimit": 40,
       "turnRestrictions": [],
       "motorcycleAccessible": true,
@@ -3447,8 +3510,83 @@
     },
     {
       "segmentId": "S_gulbari_osm_93",
-      "startNodeId": "gulbari_osm_n93",
-      "endNodeId": "gulbari_osm_n5",
+      "startNodeId": "gulbari_osm_n96",
+      "endNodeId": "gulbari_osm_n54",
+      "width": 11,
+      "surfaceCondition": 0.9,
+      "trafficDensity": 0.6,
+      "speedLimit": 40,
+      "turnRestrictions": [],
+      "motorcycleAccessible": true,
+      "pedestrianDensity": 0.25,
+      "riskLevel": 0.15,
+      "oneWay": true,
+      "divided": false,
+      "lanes": 3,
+      "roadType": "main",
+      "floodSensitivity": 0.25,
+      "pickupPractical": true,
+      "district": "gulbari",
+      "tags": [
+        "osm",
+        "highway:secondary",
+        "osm:way/143957229"
+      ]
+    },
+    {
+      "segmentId": "S_gulbari_osm_94",
+      "startNodeId": "gulbari_osm_n54",
+      "endNodeId": "gulbari_osm_n97",
+      "width": 11,
+      "surfaceCondition": 0.9,
+      "trafficDensity": 0.6,
+      "speedLimit": 40,
+      "turnRestrictions": [],
+      "motorcycleAccessible": true,
+      "pedestrianDensity": 0.25,
+      "riskLevel": 0.15,
+      "oneWay": true,
+      "divided": false,
+      "lanes": 3,
+      "roadType": "main",
+      "floodSensitivity": 0.25,
+      "pickupPractical": true,
+      "district": "gulbari",
+      "tags": [
+        "osm",
+        "highway:secondary",
+        "osm:way/143957229"
+      ]
+    },
+    {
+      "segmentId": "S_gulbari_osm_95",
+      "startNodeId": "gulbari_osm_n97",
+      "endNodeId": "gulbari_osm_n11",
+      "width": 11,
+      "surfaceCondition": 0.9,
+      "trafficDensity": 0.6,
+      "speedLimit": 40,
+      "turnRestrictions": [],
+      "motorcycleAccessible": true,
+      "pedestrianDensity": 0.25,
+      "riskLevel": 0.15,
+      "oneWay": true,
+      "divided": false,
+      "lanes": 3,
+      "roadType": "main",
+      "floodSensitivity": 0.25,
+      "pickupPractical": true,
+      "district": "gulbari",
+      "tags": [
+        "osm",
+        "highway:secondary",
+        "osm:way/143957229"
+      ]
+    },
+    {
+      "segmentId": "S_gulbari_osm_96",
+      "startNodeId": "gulbari_osm_n97",
+      "endNodeId": "gulbari_osm_n7",
       "width": 7,
       "surfaceCondition": 0.85,
       "trafficDensity": 0.3,
@@ -3471,9 +3609,9 @@
       ]
     },
     {
-      "segmentId": "S_gulbari_osm_94",
-      "startNodeId": "gulbari_osm_n94",
-      "endNodeId": "gulbari_osm_n32",
+      "segmentId": "S_gulbari_osm_97",
+      "startNodeId": "gulbari_osm_n98",
+      "endNodeId": "gulbari_osm_n34",
       "width": 7,
       "surfaceCondition": 0.85,
       "trafficDensity": 0.3,
@@ -3496,12 +3634,12 @@
       ]
     },
     {
-      "segmentId": "S_gulbari_osm_95",
-      "startNodeId": "gulbari_osm_n95",
-      "endNodeId": "gulbari_osm_n96",
+      "segmentId": "S_gulbari_osm_98",
+      "startNodeId": "gulbari_osm_n99",
+      "endNodeId": "gulbari_osm_n100",
       "width": 12,
       "surfaceCondition": 0.95,
-      "trafficDensity": 0.34,
+      "trafficDensity": 0.75,
       "speedLimit": 50,
       "turnRestrictions": [],
       "motorcycleAccessible": true,
@@ -3521,88 +3659,13 @@
       ]
     },
     {
-      "segmentId": "S_gulbari_osm_96",
-      "startNodeId": "gulbari_osm_n97",
-      "endNodeId": "gulbari_osm_n84",
-      "width": 12,
-      "surfaceCondition": 0.95,
-      "trafficDensity": 0.34,
-      "speedLimit": 40,
-      "turnRestrictions": [],
-      "motorcycleAccessible": true,
-      "pedestrianDensity": 0.2,
-      "riskLevel": 0.15,
-      "oneWay": true,
-      "divided": false,
-      "lanes": 2,
-      "roadType": "main",
-      "floodSensitivity": 0.2,
-      "pickupPractical": true,
-      "district": "gulbari",
-      "tags": [
-        "osm",
-        "highway:primary",
-        "osm:way/170115770"
-      ]
-    },
-    {
-      "segmentId": "S_gulbari_osm_97",
-      "startNodeId": "gulbari_osm_n84",
-      "endNodeId": "gulbari_osm_n64",
-      "width": 12,
-      "surfaceCondition": 0.95,
-      "trafficDensity": 0.34,
-      "speedLimit": 40,
-      "turnRestrictions": [],
-      "motorcycleAccessible": true,
-      "pedestrianDensity": 0.2,
-      "riskLevel": 0.15,
-      "oneWay": true,
-      "divided": false,
-      "lanes": 2,
-      "roadType": "main",
-      "floodSensitivity": 0.2,
-      "pickupPractical": true,
-      "district": "gulbari",
-      "tags": [
-        "osm",
-        "highway:primary",
-        "osm:way/170115770"
-      ]
-    },
-    {
-      "segmentId": "S_gulbari_osm_98",
-      "startNodeId": "gulbari_osm_n96",
-      "endNodeId": "gulbari_osm_n98",
-      "width": 12,
-      "surfaceCondition": 0.95,
-      "trafficDensity": 0.34,
-      "speedLimit": 50,
-      "turnRestrictions": [],
-      "motorcycleAccessible": true,
-      "pedestrianDensity": 0.2,
-      "riskLevel": 0.15,
-      "oneWay": true,
-      "divided": false,
-      "lanes": 2,
-      "roadType": "main",
-      "floodSensitivity": 0.2,
-      "pickupPractical": true,
-      "district": "gulbari",
-      "tags": [
-        "osm",
-        "highway:primary",
-        "osm:way/170115771"
-      ]
-    },
-    {
       "segmentId": "S_gulbari_osm_99",
-      "startNodeId": "gulbari_osm_n98",
-      "endNodeId": "gulbari_osm_n35",
+      "startNodeId": "gulbari_osm_n101",
+      "endNodeId": "gulbari_osm_n86",
       "width": 12,
       "surfaceCondition": 0.95,
-      "trafficDensity": 0.34,
-      "speedLimit": 50,
+      "trafficDensity": 0.75,
+      "speedLimit": 40,
       "turnRestrictions": [],
       "motorcycleAccessible": true,
       "pedestrianDensity": 0.2,
@@ -3617,16 +3680,119 @@
       "tags": [
         "osm",
         "highway:primary",
-        "osm:way/170115771"
+        "osm:way/170115770"
       ]
     },
     {
       "segmentId": "S_gulbari_osm_100",
-      "startNodeId": "gulbari_osm_n35",
-      "endNodeId": "gulbari_osm_n41",
+      "startNodeId": "gulbari_osm_n86",
+      "endNodeId": "gulbari_osm_n66",
       "width": 12,
       "surfaceCondition": 0.95,
-      "trafficDensity": 0.34,
+      "trafficDensity": 0.75,
+      "speedLimit": 40,
+      "turnRestrictions": [],
+      "motorcycleAccessible": true,
+      "pedestrianDensity": 0.2,
+      "riskLevel": 0.15,
+      "oneWay": true,
+      "divided": false,
+      "lanes": 2,
+      "roadType": "main",
+      "floodSensitivity": 0.2,
+      "pickupPractical": true,
+      "district": "gulbari",
+      "tags": [
+        "osm",
+        "highway:primary",
+        "osm:way/170115770"
+      ]
+    },
+    {
+      "segmentId": "S_gulbari_osm_101",
+      "startNodeId": "gulbari_osm_n66",
+      "endNodeId": "gulbari_osm_n88",
+      "width": 12,
+      "surfaceCondition": 0.95,
+      "trafficDensity": 0.75,
+      "speedLimit": 40,
+      "turnRestrictions": [],
+      "motorcycleAccessible": true,
+      "pedestrianDensity": 0.2,
+      "riskLevel": 0.15,
+      "oneWay": false,
+      "divided": false,
+      "lanes": 2,
+      "roadType": "main",
+      "floodSensitivity": 0.2,
+      "pickupPractical": true,
+      "district": "gulbari",
+      "tags": [
+        "osm",
+        "highway:primary",
+        "osm:oneway-relaxed",
+        "osm:way/170115770"
+      ]
+    },
+    {
+      "segmentId": "S_gulbari_osm_102",
+      "startNodeId": "gulbari_osm_n88",
+      "endNodeId": "gulbari_osm_n102",
+      "width": 12,
+      "surfaceCondition": 0.95,
+      "trafficDensity": 0.75,
+      "speedLimit": 40,
+      "turnRestrictions": [],
+      "motorcycleAccessible": true,
+      "pedestrianDensity": 0.2,
+      "riskLevel": 0.15,
+      "oneWay": false,
+      "divided": false,
+      "lanes": 2,
+      "roadType": "main",
+      "floodSensitivity": 0.2,
+      "pickupPractical": true,
+      "district": "gulbari",
+      "tags": [
+        "osm",
+        "highway:primary",
+        "osm:oneway-relaxed",
+        "osm:way/170115770"
+      ]
+    },
+    {
+      "segmentId": "S_gulbari_osm_103",
+      "startNodeId": "gulbari_osm_n102",
+      "endNodeId": "gulbari_osm_n103",
+      "width": 12,
+      "surfaceCondition": 0.95,
+      "trafficDensity": 0.75,
+      "speedLimit": 40,
+      "turnRestrictions": [],
+      "motorcycleAccessible": true,
+      "pedestrianDensity": 0.2,
+      "riskLevel": 0.15,
+      "oneWay": false,
+      "divided": false,
+      "lanes": 2,
+      "roadType": "main",
+      "floodSensitivity": 0.2,
+      "pickupPractical": true,
+      "district": "gulbari",
+      "tags": [
+        "osm",
+        "highway:primary",
+        "osm:oneway-relaxed",
+        "osm:way/170115770"
+      ]
+    },
+    {
+      "segmentId": "S_gulbari_osm_104",
+      "startNodeId": "gulbari_osm_n100",
+      "endNodeId": "gulbari_osm_n104",
+      "width": 12,
+      "surfaceCondition": 0.95,
+      "trafficDensity": 0.75,
       "speedLimit": 50,
       "turnRestrictions": [],
       "motorcycleAccessible": true,
@@ -3646,12 +3812,62 @@
       ]
     },
     {
-      "segmentId": "S_gulbari_osm_101",
-      "startNodeId": "gulbari_osm_n3",
-      "endNodeId": "gulbari_osm_n99",
+      "segmentId": "S_gulbari_osm_105",
+      "startNodeId": "gulbari_osm_n104",
+      "endNodeId": "gulbari_osm_n37",
       "width": 12,
       "surfaceCondition": 0.95,
-      "trafficDensity": 0.34,
+      "trafficDensity": 0.75,
+      "speedLimit": 50,
+      "turnRestrictions": [],
+      "motorcycleAccessible": true,
+      "pedestrianDensity": 0.2,
+      "riskLevel": 0.15,
+      "oneWay": true,
+      "divided": false,
+      "lanes": 2,
+      "roadType": "main",
+      "floodSensitivity": 0.2,
+      "pickupPractical": true,
+      "district": "gulbari",
+      "tags": [
+        "osm",
+        "highway:primary",
+        "osm:way/170115771"
+      ]
+    },
+    {
+      "segmentId": "S_gulbari_osm_106",
+      "startNodeId": "gulbari_osm_n37",
+      "endNodeId": "gulbari_osm_n43",
+      "width": 12,
+      "surfaceCondition": 0.95,
+      "trafficDensity": 0.75,
+      "speedLimit": 50,
+      "turnRestrictions": [],
+      "motorcycleAccessible": true,
+      "pedestrianDensity": 0.2,
+      "riskLevel": 0.15,
+      "oneWay": true,
+      "divided": false,
+      "lanes": 2,
+      "roadType": "main",
+      "floodSensitivity": 0.2,
+      "pickupPractical": true,
+      "district": "gulbari",
+      "tags": [
+        "osm",
+        "highway:primary",
+        "osm:way/170115771"
+      ]
+    },
+    {
+      "segmentId": "S_gulbari_osm_107",
+      "startNodeId": "gulbari_osm_n5",
+      "endNodeId": "gulbari_osm_n105",
+      "width": 12,
+      "surfaceCondition": 0.95,
+      "trafficDensity": 0.75,
       "speedLimit": 50,
       "turnRestrictions": [],
       "motorcycleAccessible": true,
@@ -3671,12 +3887,12 @@
       ]
     },
     {
-      "segmentId": "S_gulbari_osm_102",
-      "startNodeId": "gulbari_osm_n99",
-      "endNodeId": "gulbari_osm_n100",
+      "segmentId": "S_gulbari_osm_108",
+      "startNodeId": "gulbari_osm_n105",
+      "endNodeId": "gulbari_osm_n106",
       "width": 12,
       "surfaceCondition": 0.95,
-      "trafficDensity": 0.34,
+      "trafficDensity": 0.75,
       "speedLimit": 50,
       "turnRestrictions": [],
       "motorcycleAccessible": true,
@@ -3696,9 +3912,9 @@
       ]
     },
     {
-      "segmentId": "S_gulbari_osm_103",
-      "startNodeId": "gulbari_osm_n82",
-      "endNodeId": "gulbari_osm_n19",
+      "segmentId": "S_gulbari_osm_109",
+      "startNodeId": "gulbari_osm_n84",
+      "endNodeId": "gulbari_osm_n21",
       "width": 7,
       "surfaceCondition": 0.85,
       "trafficDensity": 0.3,
@@ -3721,12 +3937,12 @@
       ]
     },
     {
-      "segmentId": "S_gulbari_osm_104",
-      "startNodeId": "gulbari_osm_n16",
-      "endNodeId": "gulbari_osm_n94",
+      "segmentId": "S_gulbari_osm_110",
+      "startNodeId": "gulbari_osm_n18",
+      "endNodeId": "gulbari_osm_n98",
       "width": 11,
       "surfaceCondition": 0.9,
-      "trafficDensity": 0.34,
+      "trafficDensity": 0.6,
       "speedLimit": 40,
       "turnRestrictions": [],
       "motorcycleAccessible": true,
@@ -3746,12 +3962,12 @@
       ]
     },
     {
-      "segmentId": "S_gulbari_osm_105",
-      "startNodeId": "gulbari_osm_n94",
-      "endNodeId": "gulbari_osm_n36",
+      "segmentId": "S_gulbari_osm_111",
+      "startNodeId": "gulbari_osm_n98",
+      "endNodeId": "gulbari_osm_n38",
       "width": 11,
       "surfaceCondition": 0.9,
-      "trafficDensity": 0.34,
+      "trafficDensity": 0.6,
       "speedLimit": 40,
       "turnRestrictions": [],
       "motorcycleAccessible": true,
@@ -3771,12 +3987,12 @@
       ]
     },
     {
-      "segmentId": "S_gulbari_osm_106",
-      "startNodeId": "gulbari_osm_n36",
-      "endNodeId": "gulbari_osm_n95",
+      "segmentId": "S_gulbari_osm_112",
+      "startNodeId": "gulbari_osm_n38",
+      "endNodeId": "gulbari_osm_n99",
       "width": 11,
       "surfaceCondition": 0.9,
-      "trafficDensity": 0.34,
+      "trafficDensity": 0.6,
       "speedLimit": 40,
       "turnRestrictions": [],
       "motorcycleAccessible": true,
@@ -3796,12 +4012,12 @@
       ]
     },
     {
-      "segmentId": "S_gulbari_osm_107",
-      "startNodeId": "gulbari_osm_n95",
-      "endNodeId": "gulbari_osm_n101",
+      "segmentId": "S_gulbari_osm_113",
+      "startNodeId": "gulbari_osm_n99",
+      "endNodeId": "gulbari_osm_n107",
       "width": 11,
       "surfaceCondition": 0.9,
-      "trafficDensity": 0.34,
+      "trafficDensity": 0.6,
       "speedLimit": 40,
       "turnRestrictions": [],
       "motorcycleAccessible": true,
@@ -3821,9 +4037,9 @@
       ]
     },
     {
-      "segmentId": "S_gulbari_osm_108",
-      "startNodeId": "gulbari_osm_n87",
-      "endNodeId": "gulbari_osm_n39",
+      "segmentId": "S_gulbari_osm_114",
+      "startNodeId": "gulbari_osm_n91",
+      "endNodeId": "gulbari_osm_n41",
       "width": 7,
       "surfaceCondition": 0.85,
       "trafficDensity": 0.3,
@@ -3846,9 +4062,9 @@
       ]
     },
     {
-      "segmentId": "S_gulbari_osm_109",
-      "startNodeId": "gulbari_osm_n90",
-      "endNodeId": "gulbari_osm_n73",
+      "segmentId": "S_gulbari_osm_115",
+      "startNodeId": "gulbari_osm_n94",
+      "endNodeId": "gulbari_osm_n75",
       "width": 7,
       "surfaceCondition": 0.85,
       "trafficDensity": 0.3,
@@ -3871,9 +4087,9 @@
       ]
     },
     {
-      "segmentId": "S_gulbari_osm_110",
-      "startNodeId": "gulbari_osm_n53",
-      "endNodeId": "gulbari_osm_n73",
+      "segmentId": "S_gulbari_osm_116",
+      "startNodeId": "gulbari_osm_n55",
+      "endNodeId": "gulbari_osm_n75",
       "width": 7,
       "surfaceCondition": 0.85,
       "trafficDensity": 0.3,
@@ -3896,9 +4112,9 @@
       ]
     },
     {
-      "segmentId": "S_gulbari_osm_111",
-      "startNodeId": "gulbari_osm_n41",
-      "endNodeId": "gulbari_osm_n42",
+      "segmentId": "S_gulbari_osm_117",
+      "startNodeId": "gulbari_osm_n43",
+      "endNodeId": "gulbari_osm_n44",
       "width": 7,
       "surfaceCondition": 0.85,
       "trafficDensity": 0.3,
@@ -3921,87 +4137,87 @@
       ]
     },
     {
-      "segmentId": "S_gulbari_osm_112",
-      "startNodeId": "gulbari_osm_n42",
-      "endNodeId": "gulbari_osm_n37",
-      "width": 7,
-      "surfaceCondition": 0.85,
-      "trafficDensity": 0.3,
-      "speedLimit": 25,
-      "turnRestrictions": [],
-      "motorcycleAccessible": true,
-      "pedestrianDensity": 0.35,
-      "riskLevel": 0.1,
-      "oneWay": false,
-      "divided": false,
-      "lanes": 2,
-      "roadType": "residential",
-      "floodSensitivity": 0.4,
-      "pickupPractical": true,
-      "district": "gulbari",
-      "tags": [
-        "osm",
-        "highway:residential",
-        "osm:way/606372018"
-      ]
-    },
-    {
-      "segmentId": "S_gulbari_osm_113",
-      "startNodeId": "gulbari_osm_n37",
-      "endNodeId": "gulbari_osm_n13",
-      "width": 7,
-      "surfaceCondition": 0.85,
-      "trafficDensity": 0.3,
-      "speedLimit": 25,
-      "turnRestrictions": [],
-      "motorcycleAccessible": true,
-      "pedestrianDensity": 0.35,
-      "riskLevel": 0.1,
-      "oneWay": false,
-      "divided": false,
-      "lanes": 2,
-      "roadType": "residential",
-      "floodSensitivity": 0.4,
-      "pickupPractical": true,
-      "district": "gulbari",
-      "tags": [
-        "osm",
-        "highway:residential",
-        "osm:way/606372018"
-      ]
-    },
-    {
-      "segmentId": "S_gulbari_osm_114",
-      "startNodeId": "gulbari_osm_n13",
-      "endNodeId": "gulbari_osm_n30",
-      "width": 7,
-      "surfaceCondition": 0.85,
-      "trafficDensity": 0.3,
-      "speedLimit": 25,
-      "turnRestrictions": [],
-      "motorcycleAccessible": true,
-      "pedestrianDensity": 0.35,
-      "riskLevel": 0.1,
-      "oneWay": false,
-      "divided": false,
-      "lanes": 2,
-      "roadType": "residential",
-      "floodSensitivity": 0.4,
-      "pickupPractical": true,
-      "district": "gulbari",
-      "tags": [
-        "osm",
-        "highway:residential",
-        "osm:way/606372018"
-      ]
-    },
-    {
-      "segmentId": "S_gulbari_osm_115",
-      "startNodeId": "gulbari_osm_n41",
+      "segmentId": "S_gulbari_osm_118",
+      "startNodeId": "gulbari_osm_n44",
       "endNodeId": "gulbari_osm_n39",
+      "width": 7,
+      "surfaceCondition": 0.85,
+      "trafficDensity": 0.3,
+      "speedLimit": 25,
+      "turnRestrictions": [],
+      "motorcycleAccessible": true,
+      "pedestrianDensity": 0.35,
+      "riskLevel": 0.1,
+      "oneWay": false,
+      "divided": false,
+      "lanes": 2,
+      "roadType": "residential",
+      "floodSensitivity": 0.4,
+      "pickupPractical": true,
+      "district": "gulbari",
+      "tags": [
+        "osm",
+        "highway:residential",
+        "osm:way/606372018"
+      ]
+    },
+    {
+      "segmentId": "S_gulbari_osm_119",
+      "startNodeId": "gulbari_osm_n39",
+      "endNodeId": "gulbari_osm_n15",
+      "width": 7,
+      "surfaceCondition": 0.85,
+      "trafficDensity": 0.3,
+      "speedLimit": 25,
+      "turnRestrictions": [],
+      "motorcycleAccessible": true,
+      "pedestrianDensity": 0.35,
+      "riskLevel": 0.1,
+      "oneWay": false,
+      "divided": false,
+      "lanes": 2,
+      "roadType": "residential",
+      "floodSensitivity": 0.4,
+      "pickupPractical": true,
+      "district": "gulbari",
+      "tags": [
+        "osm",
+        "highway:residential",
+        "osm:way/606372018"
+      ]
+    },
+    {
+      "segmentId": "S_gulbari_osm_120",
+      "startNodeId": "gulbari_osm_n15",
+      "endNodeId": "gulbari_osm_n32",
+      "width": 7,
+      "surfaceCondition": 0.85,
+      "trafficDensity": 0.3,
+      "speedLimit": 25,
+      "turnRestrictions": [],
+      "motorcycleAccessible": true,
+      "pedestrianDensity": 0.35,
+      "riskLevel": 0.1,
+      "oneWay": false,
+      "divided": false,
+      "lanes": 2,
+      "roadType": "residential",
+      "floodSensitivity": 0.4,
+      "pickupPractical": true,
+      "district": "gulbari",
+      "tags": [
+        "osm",
+        "highway:residential",
+        "osm:way/606372018"
+      ]
+    },
+    {
+      "segmentId": "S_gulbari_osm_121",
+      "startNodeId": "gulbari_osm_n43",
+      "endNodeId": "gulbari_osm_n41",
       "width": 12,
       "surfaceCondition": 0.95,
-      "trafficDensity": 0.34,
+      "trafficDensity": 0.75,
       "speedLimit": 50,
       "turnRestrictions": [],
       "motorcycleAccessible": true,
@@ -4021,159 +4237,9 @@
       ]
     },
     {
-      "segmentId": "S_gulbari_osm_116",
-      "startNodeId": "gulbari_osm_n102",
-      "endNodeId": "gulbari_osm_n28",
-      "width": 7,
-      "surfaceCondition": 0.85,
-      "trafficDensity": 0.3,
-      "speedLimit": 25,
-      "turnRestrictions": [],
-      "motorcycleAccessible": true,
-      "pedestrianDensity": 0.35,
-      "riskLevel": 0.1,
-      "oneWay": false,
-      "divided": false,
-      "lanes": 1,
-      "roadType": "residential",
-      "floodSensitivity": 0.4,
-      "pickupPractical": true,
-      "district": "gulbari",
-      "tags": [
-        "osm",
-        "highway:residential",
-        "osm:way/619526004"
-      ]
-    },
-    {
-      "segmentId": "S_gulbari_osm_117",
-      "startNodeId": "gulbari_osm_n28",
-      "endNodeId": "gulbari_osm_n103",
-      "width": 7,
-      "surfaceCondition": 0.85,
-      "trafficDensity": 0.3,
-      "speedLimit": 25,
-      "turnRestrictions": [],
-      "motorcycleAccessible": true,
-      "pedestrianDensity": 0.35,
-      "riskLevel": 0.1,
-      "oneWay": false,
-      "divided": false,
-      "lanes": 1,
-      "roadType": "residential",
-      "floodSensitivity": 0.4,
-      "pickupPractical": true,
-      "district": "gulbari",
-      "tags": [
-        "osm",
-        "highway:residential",
-        "osm:way/619526004"
-      ]
-    },
-    {
-      "segmentId": "S_gulbari_osm_118",
-      "startNodeId": "gulbari_osm_n5",
-      "endNodeId": "gulbari_osm_n104",
-      "width": 7,
-      "surfaceCondition": 0.85,
-      "trafficDensity": 0.3,
-      "speedLimit": 25,
-      "turnRestrictions": [],
-      "motorcycleAccessible": true,
-      "pedestrianDensity": 0.35,
-      "riskLevel": 0.1,
-      "oneWay": false,
-      "divided": false,
-      "lanes": 1,
-      "roadType": "residential",
-      "floodSensitivity": 0.4,
-      "pickupPractical": true,
-      "district": "gulbari",
-      "tags": [
-        "osm",
-        "highway:residential",
-        "osm:way/715774197"
-      ]
-    },
-    {
-      "segmentId": "S_gulbari_osm_119",
-      "startNodeId": "gulbari_osm_n104",
-      "endNodeId": "gulbari_osm_n86",
-      "width": 7,
-      "surfaceCondition": 0.85,
-      "trafficDensity": 0.3,
-      "speedLimit": 25,
-      "turnRestrictions": [],
-      "motorcycleAccessible": true,
-      "pedestrianDensity": 0.35,
-      "riskLevel": 0.1,
-      "oneWay": false,
-      "divided": false,
-      "lanes": 1,
-      "roadType": "residential",
-      "floodSensitivity": 0.4,
-      "pickupPractical": true,
-      "district": "gulbari",
-      "tags": [
-        "osm",
-        "highway:residential",
-        "osm:way/715774197"
-      ]
-    },
-    {
-      "segmentId": "S_gulbari_osm_120",
-      "startNodeId": "gulbari_osm_n86",
-      "endNodeId": "gulbari_osm_n50",
-      "width": 7,
-      "surfaceCondition": 0.85,
-      "trafficDensity": 0.3,
-      "speedLimit": 25,
-      "turnRestrictions": [],
-      "motorcycleAccessible": true,
-      "pedestrianDensity": 0.35,
-      "riskLevel": 0.1,
-      "oneWay": false,
-      "divided": false,
-      "lanes": 1,
-      "roadType": "residential",
-      "floodSensitivity": 0.4,
-      "pickupPractical": true,
-      "district": "gulbari",
-      "tags": [
-        "osm",
-        "highway:residential",
-        "osm:way/715774197"
-      ]
-    },
-    {
-      "segmentId": "S_gulbari_osm_121",
-      "startNodeId": "gulbari_osm_n50",
-      "endNodeId": "gulbari_osm_n68",
-      "width": 7,
-      "surfaceCondition": 0.85,
-      "trafficDensity": 0.3,
-      "speedLimit": 25,
-      "turnRestrictions": [],
-      "motorcycleAccessible": true,
-      "pedestrianDensity": 0.35,
-      "riskLevel": 0.1,
-      "oneWay": false,
-      "divided": false,
-      "lanes": 1,
-      "roadType": "residential",
-      "floodSensitivity": 0.4,
-      "pickupPractical": true,
-      "district": "gulbari",
-      "tags": [
-        "osm",
-        "highway:residential",
-        "osm:way/715774197"
-      ]
-    },
-    {
       "segmentId": "S_gulbari_osm_122",
-      "startNodeId": "gulbari_osm_n68",
-      "endNodeId": "gulbari_osm_n62",
+      "startNodeId": "gulbari_osm_n108",
+      "endNodeId": "gulbari_osm_n30",
       "width": 7,
       "surfaceCondition": 0.85,
       "trafficDensity": 0.3,
@@ -4192,13 +4258,38 @@
       "tags": [
         "osm",
         "highway:residential",
-        "osm:way/715774197"
+        "osm:way/619526004"
       ]
     },
     {
       "segmentId": "S_gulbari_osm_123",
-      "startNodeId": "gulbari_osm_n62",
-      "endNodeId": "gulbari_osm_n69",
+      "startNodeId": "gulbari_osm_n30",
+      "endNodeId": "gulbari_osm_n109",
+      "width": 7,
+      "surfaceCondition": 0.85,
+      "trafficDensity": 0.3,
+      "speedLimit": 25,
+      "turnRestrictions": [],
+      "motorcycleAccessible": true,
+      "pedestrianDensity": 0.35,
+      "riskLevel": 0.1,
+      "oneWay": false,
+      "divided": false,
+      "lanes": 1,
+      "roadType": "residential",
+      "floodSensitivity": 0.4,
+      "pickupPractical": true,
+      "district": "gulbari",
+      "tags": [
+        "osm",
+        "highway:residential",
+        "osm:way/619526004"
+      ]
+    },
+    {
+      "segmentId": "S_gulbari_osm_124",
+      "startNodeId": "gulbari_osm_n7",
+      "endNodeId": "gulbari_osm_n110",
       "width": 7,
       "surfaceCondition": 0.85,
       "trafficDensity": 0.3,
@@ -4221,34 +4312,9 @@
       ]
     },
     {
-      "segmentId": "S_gulbari_osm_124",
-      "startNodeId": "gulbari_osm_n104",
-      "endNodeId": "gulbari_osm_n78",
-      "width": 7,
-      "surfaceCondition": 0.85,
-      "trafficDensity": 0.3,
-      "speedLimit": 25,
-      "turnRestrictions": [],
-      "motorcycleAccessible": true,
-      "pedestrianDensity": 0.35,
-      "riskLevel": 0.1,
-      "oneWay": false,
-      "divided": false,
-      "lanes": 1,
-      "roadType": "residential",
-      "floodSensitivity": 0.4,
-      "pickupPractical": true,
-      "district": "gulbari",
-      "tags": [
-        "osm",
-        "highway:residential",
-        "osm:way/715774198"
-      ]
-    },
-    {
       "segmentId": "S_gulbari_osm_125",
-      "startNodeId": "gulbari_osm_n78",
-      "endNodeId": "gulbari_osm_n8",
+      "startNodeId": "gulbari_osm_n110",
+      "endNodeId": "gulbari_osm_n90",
       "width": 7,
       "surfaceCondition": 0.85,
       "trafficDensity": 0.3,
@@ -4267,13 +4333,163 @@
       "tags": [
         "osm",
         "highway:residential",
-        "osm:way/715774198"
+        "osm:way/715774197"
       ]
     },
     {
       "segmentId": "S_gulbari_osm_126",
-      "startNodeId": "gulbari_osm_n65",
-      "endNodeId": "gulbari_osm_n6",
+      "startNodeId": "gulbari_osm_n90",
+      "endNodeId": "gulbari_osm_n52",
+      "width": 7,
+      "surfaceCondition": 0.85,
+      "trafficDensity": 0.3,
+      "speedLimit": 25,
+      "turnRestrictions": [],
+      "motorcycleAccessible": true,
+      "pedestrianDensity": 0.35,
+      "riskLevel": 0.1,
+      "oneWay": false,
+      "divided": false,
+      "lanes": 1,
+      "roadType": "residential",
+      "floodSensitivity": 0.4,
+      "pickupPractical": true,
+      "district": "gulbari",
+      "tags": [
+        "osm",
+        "highway:residential",
+        "osm:way/715774197"
+      ]
+    },
+    {
+      "segmentId": "S_gulbari_osm_127",
+      "startNodeId": "gulbari_osm_n52",
+      "endNodeId": "gulbari_osm_n70",
+      "width": 7,
+      "surfaceCondition": 0.85,
+      "trafficDensity": 0.3,
+      "speedLimit": 25,
+      "turnRestrictions": [],
+      "motorcycleAccessible": true,
+      "pedestrianDensity": 0.35,
+      "riskLevel": 0.1,
+      "oneWay": false,
+      "divided": false,
+      "lanes": 1,
+      "roadType": "residential",
+      "floodSensitivity": 0.4,
+      "pickupPractical": true,
+      "district": "gulbari",
+      "tags": [
+        "osm",
+        "highway:residential",
+        "osm:way/715774197"
+      ]
+    },
+    {
+      "segmentId": "S_gulbari_osm_128",
+      "startNodeId": "gulbari_osm_n70",
+      "endNodeId": "gulbari_osm_n64",
+      "width": 7,
+      "surfaceCondition": 0.85,
+      "trafficDensity": 0.3,
+      "speedLimit": 25,
+      "turnRestrictions": [],
+      "motorcycleAccessible": true,
+      "pedestrianDensity": 0.35,
+      "riskLevel": 0.1,
+      "oneWay": false,
+      "divided": false,
+      "lanes": 1,
+      "roadType": "residential",
+      "floodSensitivity": 0.4,
+      "pickupPractical": true,
+      "district": "gulbari",
+      "tags": [
+        "osm",
+        "highway:residential",
+        "osm:way/715774197"
+      ]
+    },
+    {
+      "segmentId": "S_gulbari_osm_129",
+      "startNodeId": "gulbari_osm_n64",
+      "endNodeId": "gulbari_osm_n71",
+      "width": 7,
+      "surfaceCondition": 0.85,
+      "trafficDensity": 0.3,
+      "speedLimit": 25,
+      "turnRestrictions": [],
+      "motorcycleAccessible": true,
+      "pedestrianDensity": 0.35,
+      "riskLevel": 0.1,
+      "oneWay": false,
+      "divided": false,
+      "lanes": 1,
+      "roadType": "residential",
+      "floodSensitivity": 0.4,
+      "pickupPractical": true,
+      "district": "gulbari",
+      "tags": [
+        "osm",
+        "highway:residential",
+        "osm:way/715774197"
+      ]
+    },
+    {
+      "segmentId": "S_gulbari_osm_130",
+      "startNodeId": "gulbari_osm_n110",
+      "endNodeId": "gulbari_osm_n80",
+      "width": 7,
+      "surfaceCondition": 0.85,
+      "trafficDensity": 0.3,
+      "speedLimit": 25,
+      "turnRestrictions": [],
+      "motorcycleAccessible": true,
+      "pedestrianDensity": 0.35,
+      "riskLevel": 0.1,
+      "oneWay": false,
+      "divided": false,
+      "lanes": 1,
+      "roadType": "residential",
+      "floodSensitivity": 0.4,
+      "pickupPractical": true,
+      "district": "gulbari",
+      "tags": [
+        "osm",
+        "highway:residential",
+        "osm:way/715774198"
+      ]
+    },
+    {
+      "segmentId": "S_gulbari_osm_131",
+      "startNodeId": "gulbari_osm_n80",
+      "endNodeId": "gulbari_osm_n10",
+      "width": 7,
+      "surfaceCondition": 0.85,
+      "trafficDensity": 0.3,
+      "speedLimit": 25,
+      "turnRestrictions": [],
+      "motorcycleAccessible": true,
+      "pedestrianDensity": 0.35,
+      "riskLevel": 0.1,
+      "oneWay": false,
+      "divided": false,
+      "lanes": 1,
+      "roadType": "residential",
+      "floodSensitivity": 0.4,
+      "pickupPractical": true,
+      "district": "gulbari",
+      "tags": [
+        "osm",
+        "highway:residential",
+        "osm:way/715774198"
+      ]
+    },
+    {
+      "segmentId": "S_gulbari_osm_132",
+      "startNodeId": "gulbari_osm_n67",
+      "endNodeId": "gulbari_osm_n8",
       "width": 5,
       "surfaceCondition": 0.85,
       "trafficDensity": 0.3,
@@ -4296,12 +4512,12 @@
       ]
     },
     {
-      "segmentId": "S_gulbari_osm_127",
-      "startNodeId": "gulbari_osm_n89",
-      "endNodeId": "gulbari_osm_n91",
+      "segmentId": "S_gulbari_osm_133",
+      "startNodeId": "gulbari_osm_n93",
+      "endNodeId": "gulbari_osm_n95",
       "width": 12,
       "surfaceCondition": 0.95,
-      "trafficDensity": 0.34,
+      "trafficDensity": 0.75,
       "speedLimit": 50,
       "turnRestrictions": [],
       "motorcycleAccessible": true,
@@ -4321,12 +4537,12 @@
       ]
     },
     {
-      "segmentId": "S_gulbari_osm_128",
-      "startNodeId": "gulbari_osm_n3",
+      "segmentId": "S_gulbari_osm_134",
+      "startNodeId": "gulbari_osm_n5",
       "endNodeId": "gulbari_art_n_1",
       "width": 12,
       "surfaceCondition": 0.95,
-      "trafficDensity": 0.34,
+      "trafficDensity": 0.75,
       "speedLimit": 50,
       "turnRestrictions": [],
       "motorcycleAccessible": true,
@@ -4346,12 +4562,12 @@
       ]
     },
     {
-      "segmentId": "S_gulbari_osm_129",
-      "startNodeId": "gulbari_osm_n23",
-      "endNodeId": "gulbari_osm_n105",
+      "segmentId": "S_gulbari_osm_135",
+      "startNodeId": "gulbari_osm_n25",
+      "endNodeId": "gulbari_osm_n111",
       "width": 12,
       "surfaceCondition": 0.95,
-      "trafficDensity": 0.34,
+      "trafficDensity": 0.75,
       "speedLimit": 50,
       "turnRestrictions": [],
       "motorcycleAccessible": true,
@@ -4371,12 +4587,12 @@
       ]
     },
     {
-      "segmentId": "S_gulbari_osm_130",
-      "startNodeId": "gulbari_osm_n105",
-      "endNodeId": "gulbari_osm_n97",
+      "segmentId": "S_gulbari_osm_136",
+      "startNodeId": "gulbari_osm_n111",
+      "endNodeId": "gulbari_osm_n101",
       "width": 12,
       "surfaceCondition": 0.95,
-      "trafficDensity": 0.34,
+      "trafficDensity": 0.75,
       "speedLimit": 50,
       "turnRestrictions": [],
       "motorcycleAccessible": true,
@@ -4396,12 +4612,12 @@
       ]
     },
     {
-      "segmentId": "S_gulbari_osm_131",
-      "startNodeId": "gulbari_osm_n89",
-      "endNodeId": "gulbari_osm_n106",
+      "segmentId": "S_gulbari_osm_137",
+      "startNodeId": "gulbari_osm_n93",
+      "endNodeId": "gulbari_osm_n112",
       "width": 12,
       "surfaceCondition": 0.95,
-      "trafficDensity": 0.34,
+      "trafficDensity": 0.75,
       "speedLimit": 50,
       "turnRestrictions": [],
       "motorcycleAccessible": true,
@@ -4421,12 +4637,12 @@
       ]
     },
     {
-      "segmentId": "S_gulbari_osm_132",
-      "startNodeId": "gulbari_osm_n106",
-      "endNodeId": "gulbari_osm_n107",
+      "segmentId": "S_gulbari_osm_138",
+      "startNodeId": "gulbari_osm_n112",
+      "endNodeId": "gulbari_osm_n113",
       "width": 12,
       "surfaceCondition": 0.95,
-      "trafficDensity": 0.34,
+      "trafficDensity": 0.75,
       "speedLimit": 50,
       "turnRestrictions": [],
       "motorcycleAccessible": true,
@@ -4446,12 +4662,12 @@
       ]
     },
     {
-      "segmentId": "S_gulbari_osm_133",
-      "startNodeId": "gulbari_osm_n107",
-      "endNodeId": "gulbari_osm_n92",
+      "segmentId": "S_gulbari_osm_139",
+      "startNodeId": "gulbari_osm_n113",
+      "endNodeId": "gulbari_osm_n96",
       "width": 12,
       "surfaceCondition": 0.95,
-      "trafficDensity": 0.34,
+      "trafficDensity": 0.75,
       "speedLimit": 50,
       "turnRestrictions": [],
       "motorcycleAccessible": true,
@@ -4471,12 +4687,12 @@
       ]
     },
     {
-      "segmentId": "S_gulbari_osm_134",
-      "startNodeId": "gulbari_osm_n10",
-      "endNodeId": "gulbari_osm_n16",
+      "segmentId": "S_gulbari_osm_140",
+      "startNodeId": "gulbari_osm_n12",
+      "endNodeId": "gulbari_osm_n18",
       "width": 11,
       "surfaceCondition": 0.9,
-      "trafficDensity": 0.34,
+      "trafficDensity": 0.6,
       "speedLimit": 40,
       "turnRestrictions": [],
       "motorcycleAccessible": true,
@@ -4496,12 +4712,12 @@
       ]
     },
     {
-      "segmentId": "S_gulbari_osm_135",
-      "startNodeId": "gulbari_osm_n91",
+      "segmentId": "S_gulbari_osm_141",
+      "startNodeId": "gulbari_osm_n95",
       "endNodeId": "gulbari_art_n_0",
       "width": 12,
       "surfaceCondition": 0.95,
-      "trafficDensity": 0.34,
+      "trafficDensity": 0.75,
       "speedLimit": 50,
       "turnRestrictions": [],
       "motorcycleAccessible": true,
@@ -4521,12 +4737,12 @@
       ]
     },
     {
-      "segmentId": "S_gulbari_osm_136",
+      "segmentId": "S_gulbari_osm_142",
       "startNodeId": "gulbari_art_n_0",
-      "endNodeId": "gulbari_osm_n97",
+      "endNodeId": "gulbari_osm_n101",
       "width": 12,
       "surfaceCondition": 0.95,
-      "trafficDensity": 0.34,
+      "trafficDensity": 0.75,
       "speedLimit": 50,
       "turnRestrictions": [],
       "motorcycleAccessible": true,
@@ -4546,12 +4762,12 @@
       ]
     },
     {
-      "segmentId": "S_gulbari_osm_137",
-      "startNodeId": "gulbari_osm_n23",
+      "segmentId": "S_gulbari_osm_143",
+      "startNodeId": "gulbari_osm_n25",
       "endNodeId": "gulbari_art_n_0",
       "width": 11,
       "surfaceCondition": 0.9,
-      "trafficDensity": 0.34,
+      "trafficDensity": 0.6,
       "speedLimit": 40,
       "turnRestrictions": [],
       "motorcycleAccessible": true,
@@ -4571,12 +4787,12 @@
       ]
     },
     {
-      "segmentId": "S_gulbari_osm_138",
+      "segmentId": "S_gulbari_osm_144",
       "startNodeId": "gulbari_art_n_1",
-      "endNodeId": "gulbari_osm_n100",
+      "endNodeId": "gulbari_osm_n106",
       "width": 11,
       "surfaceCondition": 0.9,
-      "trafficDensity": 0.34,
+      "trafficDensity": 0.6,
       "speedLimit": 40,
       "turnRestrictions": [],
       "motorcycleAccessible": true,
@@ -4596,12 +4812,37 @@
       ]
     },
     {
-      "segmentId": "S_gulbari_osm_139",
-      "startNodeId": "gulbari_osm_n100",
+      "segmentId": "S_gulbari_osm_145",
+      "startNodeId": "gulbari_osm_n106",
+      "endNodeId": "gulbari_osm_n114",
+      "width": 11,
+      "surfaceCondition": 0.9,
+      "trafficDensity": 0.6,
+      "speedLimit": 40,
+      "turnRestrictions": [],
+      "motorcycleAccessible": true,
+      "pedestrianDensity": 0.25,
+      "riskLevel": 0.15,
+      "oneWay": true,
+      "divided": false,
+      "lanes": 3,
+      "roadType": "main",
+      "floodSensitivity": 0.25,
+      "pickupPractical": true,
+      "district": "gulbari",
+      "tags": [
+        "osm",
+        "highway:secondary",
+        "osm:way/1288015986"
+      ]
+    },
+    {
+      "segmentId": "S_gulbari_osm_146",
+      "startNodeId": "gulbari_osm_n114",
       "endNodeId": "gulbari_osm_n108",
       "width": 11,
       "surfaceCondition": 0.9,
-      "trafficDensity": 0.34,
+      "trafficDensity": 0.6,
       "speedLimit": 40,
       "turnRestrictions": [],
       "motorcycleAccessible": true,
@@ -4621,12 +4862,12 @@
       ]
     },
     {
-      "segmentId": "S_gulbari_osm_140",
+      "segmentId": "S_gulbari_osm_147",
       "startNodeId": "gulbari_osm_n108",
-      "endNodeId": "gulbari_osm_n102",
+      "endNodeId": "gulbari_osm_n28",
       "width": 11,
       "surfaceCondition": 0.9,
-      "trafficDensity": 0.34,
+      "trafficDensity": 0.6,
       "speedLimit": 40,
       "turnRestrictions": [],
       "motorcycleAccessible": true,
@@ -4646,12 +4887,12 @@
       ]
     },
     {
-      "segmentId": "S_gulbari_osm_141",
-      "startNodeId": "gulbari_osm_n102",
-      "endNodeId": "gulbari_osm_n26",
+      "segmentId": "S_gulbari_osm_148",
+      "startNodeId": "gulbari_osm_n28",
+      "endNodeId": "gulbari_osm_n12",
       "width": 11,
       "surfaceCondition": 0.9,
-      "trafficDensity": 0.34,
+      "trafficDensity": 0.6,
       "speedLimit": 40,
       "turnRestrictions": [],
       "motorcycleAccessible": true,
@@ -4671,37 +4912,12 @@
       ]
     },
     {
-      "segmentId": "S_gulbari_osm_142",
-      "startNodeId": "gulbari_osm_n26",
-      "endNodeId": "gulbari_osm_n10",
-      "width": 11,
-      "surfaceCondition": 0.9,
-      "trafficDensity": 0.34,
-      "speedLimit": 40,
-      "turnRestrictions": [],
-      "motorcycleAccessible": true,
-      "pedestrianDensity": 0.25,
-      "riskLevel": 0.15,
-      "oneWay": true,
-      "divided": false,
-      "lanes": 3,
-      "roadType": "main",
-      "floodSensitivity": 0.25,
-      "pickupPractical": true,
-      "district": "gulbari",
-      "tags": [
-        "osm",
-        "highway:secondary",
-        "osm:way/1288015986"
-      ]
-    },
-    {
-      "segmentId": "S_gulbari_osm_143",
+      "segmentId": "S_gulbari_osm_149",
       "startNodeId": "gulbari_art_n_1",
-      "endNodeId": "gulbari_osm_n101",
+      "endNodeId": "gulbari_osm_n107",
       "width": 12,
       "surfaceCondition": 0.95,
-      "trafficDensity": 0.34,
+      "trafficDensity": 0.75,
       "speedLimit": 50,
       "turnRestrictions": [],
       "motorcycleAccessible": true,
@@ -4721,12 +4937,12 @@
       ]
     },
     {
-      "segmentId": "S_gulbari_osm_144",
-      "startNodeId": "gulbari_osm_n101",
-      "endNodeId": "gulbari_osm_n91",
+      "segmentId": "S_gulbari_osm_150",
+      "startNodeId": "gulbari_osm_n107",
+      "endNodeId": "gulbari_osm_n95",
       "width": 11,
       "surfaceCondition": 0.9,
-      "trafficDensity": 0.34,
+      "trafficDensity": 0.6,
       "speedLimit": 40,
       "turnRestrictions": [],
       "motorcycleAccessible": true,
@@ -4746,12 +4962,12 @@
       ]
     },
     {
-      "segmentId": "S_gulbari_osm_145",
-      "startNodeId": "gulbari_osm_n101",
-      "endNodeId": "gulbari_osm_n96",
+      "segmentId": "S_gulbari_osm_151",
+      "startNodeId": "gulbari_osm_n107",
+      "endNodeId": "gulbari_osm_n100",
       "width": 12,
       "surfaceCondition": 0.95,
-      "trafficDensity": 0.34,
+      "trafficDensity": 0.75,
       "speedLimit": 50,
       "turnRestrictions": [],
       "motorcycleAccessible": true,
@@ -4771,9 +4987,9 @@
       ]
     },
     {
-      "segmentId": "S_gulbari_osm_146",
-      "startNodeId": "gulbari_osm_n98",
-      "endNodeId": "gulbari_osm_n109",
+      "segmentId": "S_gulbari_osm_152",
+      "startNodeId": "gulbari_osm_n104",
+      "endNodeId": "gulbari_osm_n115",
       "width": 6,
       "surfaceCondition": 0.8,
       "trafficDensity": 0.2,
@@ -4796,9 +5012,9 @@
       ]
     },
     {
-      "segmentId": "S_gulbari_osm_147",
-      "startNodeId": "gulbari_osm_n109",
-      "endNodeId": "gulbari_osm_n110",
+      "segmentId": "S_gulbari_osm_153",
+      "startNodeId": "gulbari_osm_n115",
+      "endNodeId": "gulbari_osm_n116",
       "width": 6,
       "surfaceCondition": 0.8,
       "trafficDensity": 0.2,
@@ -4821,9 +5037,9 @@
       ]
     },
     {
-      "segmentId": "S_gulbari_osm_148",
-      "startNodeId": "gulbari_osm_n88",
-      "endNodeId": "gulbari_osm_n71",
+      "segmentId": "S_gulbari_osm_154",
+      "startNodeId": "gulbari_osm_n92",
+      "endNodeId": "gulbari_osm_n73",
       "width": 5,
       "surfaceCondition": 0.85,
       "trafficDensity": 0.3,
@@ -4850,37 +5066,37 @@
     {
       "id": "poi_gulbari_circle_one",
       "kind": "crossing",
-      "nodeId": "gulbari_osm_n43",
+      "nodeId": "gulbari_osm_n45",
       "nameKey": "poi.gulbari.circle_one"
     },
     {
       "id": "poi_gulbari_office_tower",
       "kind": "officeGate",
-      "nodeId": "gulbari_osm_n50",
+      "nodeId": "gulbari_osm_n52",
       "nameKey": "poi.gulbari.office_tower"
     },
     {
       "id": "poi_gulbari_embassy_gate",
       "kind": "officeGate",
-      "nodeId": "gulbari_osm_n74",
+      "nodeId": "gulbari_osm_n76",
       "nameKey": "poi.gulbari.embassy_gate"
     },
     {
       "id": "poi_gulbari_bistro",
       "kind": "teaStall",
-      "nodeId": "gulbari_osm_n38",
+      "nodeId": "gulbari_osm_n40",
       "nameKey": "poi.gulbari.bistro"
     },
     {
       "id": "poi_gulbari_supermarket",
       "kind": "market",
-      "nodeId": "gulbari_osm_n12",
+      "nodeId": "gulbari_osm_n14",
       "nameKey": "poi.gulbari.supermarket"
     },
     {
       "id": "poi_gulbari_fuel",
       "kind": "fuel",
-      "nodeId": "gulbari_osm_n64",
+      "nodeId": "gulbari_osm_n66",
       "nameKey": "poi.gulbari.fuel"
     }
   ],
@@ -4891,7 +5107,7 @@
       "z": 978.6,
       "width": 22,
       "depth": 16,
-      "facingHeading": -0.047,
+      "facingHeading": 6.2362,
       "zone": "market"
     },
     {
@@ -4918,7 +5134,7 @@
       "z": 645.4,
       "width": 22,
       "depth": 10,
-      "facingHeading": -3.083,
+      "facingHeading": 3.2001,
       "zone": "residential"
     },
     {
@@ -4927,7 +5143,7 @@
       "z": 762.9,
       "width": 17.1,
       "depth": 13.1,
-      "facingHeading": -0.0602,
+      "facingHeading": 6.223,
       "zone": "residential"
     },
     {
@@ -4936,7 +5152,7 @@
       "z": 806.7,
       "width": 22,
       "depth": 16,
-      "facingHeading": -1.5518,
+      "facingHeading": 4.7314,
       "zone": "commercial"
     },
     {
@@ -4954,7 +5170,7 @@
       "z": 713.6,
       "width": 22,
       "depth": 12.6,
-      "facingHeading": -1.6861,
+      "facingHeading": 4.5971,
       "zone": "commercial"
     },
     {
@@ -4963,17 +5179,8 @@
       "z": 740.6,
       "width": 21.7,
       "depth": 15.6,
-      "facingHeading": -1.6861,
+      "facingHeading": 4.5971,
       "zone": "residential"
-    },
-    {
-      "lotId": "lot_gulbari_osm_13",
-      "x": 1335.3,
-      "z": 640.6,
-      "width": 22,
-      "depth": 16,
-      "facingHeading": -3.1323,
-      "zone": "commercial"
     },
     {
       "lotId": "lot_gulbari_osm_14",
@@ -4999,7 +5206,7 @@
       "z": 1025,
       "width": 22,
       "depth": 16,
-      "facingHeading": -1.6611,
+      "facingHeading": 4.6221,
       "zone": "residential"
     },
     {
@@ -5026,7 +5233,7 @@
       "z": 976,
       "width": 22,
       "depth": 14.2,
-      "facingHeading": -1.6276,
+      "facingHeading": 4.6556,
       "zone": "residential"
     },
     {
@@ -5071,7 +5278,7 @@
       "z": 1057.9,
       "width": 22,
       "depth": 14.6,
-      "facingHeading": -1.6157,
+      "facingHeading": 4.6675,
       "zone": "residential"
     },
     {
@@ -5089,7 +5296,7 @@
       "z": 1152.6,
       "width": 22,
       "depth": 10,
-      "facingHeading": -1.6764,
+      "facingHeading": 4.6067,
       "zone": "residential"
     },
     {
@@ -5098,7 +5305,7 @@
       "z": 1151.6,
       "width": 18.1,
       "depth": 10,
-      "facingHeading": -0.0523,
+      "facingHeading": 6.2309,
       "zone": "residential"
     },
     {
@@ -5107,7 +5314,7 @@
       "z": 1160.2,
       "width": 22,
       "depth": 16,
-      "facingHeading": -0.0039,
+      "facingHeading": 6.2792,
       "zone": "residential"
     },
     {
@@ -5116,7 +5323,7 @@
       "z": 1171.9,
       "width": 22,
       "depth": 16,
-      "facingHeading": -2.7793,
+      "facingHeading": 3.5039,
       "zone": "residential"
     },
     {
@@ -5152,7 +5359,7 @@
       "z": 689.6,
       "width": 19.5,
       "depth": 13.1,
-      "facingHeading": -3.1179,
+      "facingHeading": 3.1653,
       "zone": "residential"
     },
     {
@@ -5161,7 +5368,7 @@
       "z": 692.7,
       "width": 18.4,
       "depth": 12.3,
-      "facingHeading": -3.1179,
+      "facingHeading": 3.1653,
       "zone": "residential"
     },
     {
@@ -5188,7 +5395,7 @@
       "z": 749.3,
       "width": 22,
       "depth": 14.9,
-      "facingHeading": -1.3564,
+      "facingHeading": 4.9268,
       "zone": "residential"
     },
     {
@@ -5197,7 +5404,7 @@
       "z": 1044.7,
       "width": 12.1,
       "depth": 10,
-      "facingHeading": -0.0238,
+      "facingHeading": 6.2594,
       "zone": "residential"
     },
     {
@@ -5206,7 +5413,7 @@
       "z": 638,
       "width": 19.9,
       "depth": 10,
-      "facingHeading": -3.1323,
+      "facingHeading": 3.1509,
       "zone": "residential"
     },
     {
@@ -5224,7 +5431,7 @@
       "z": 794.3,
       "width": 22,
       "depth": 12.3,
-      "facingHeading": -3.1261,
+      "facingHeading": 3.1571,
       "zone": "residential"
     },
     {
@@ -5242,7 +5449,7 @@
       "z": 651.2,
       "width": 20.7,
       "depth": 10,
-      "facingHeading": -0.0096,
+      "facingHeading": 6.2736,
       "zone": "residential"
     },
     {
@@ -5296,7 +5503,7 @@
       "z": 617.2,
       "width": 19.9,
       "depth": 12.9,
-      "facingHeading": -1.3722,
+      "facingHeading": 4.911,
       "zone": "residential"
     },
     {
@@ -5354,12 +5561,21 @@
       "zone": "residential"
     },
     {
+      "lotId": "lot_gulbari_osm_57",
+      "x": 1449.1,
+      "z": 1091,
+      "width": 22,
+      "depth": 12.4,
+      "facingHeading": 6.2373,
+      "zone": "residential"
+    },
+    {
       "lotId": "lot_gulbari_osm_58",
       "x": 1437.9,
       "z": 630.2,
       "width": 13.5,
       "depth": 10.6,
-      "facingHeading": -1.5257,
+      "facingHeading": 4.7575,
       "zone": "residential"
     },
     {
@@ -5377,7 +5593,7 @@
       "z": 1125.8,
       "width": 12.7,
       "depth": 10,
-      "facingHeading": -1.6161,
+      "facingHeading": 4.6671,
       "zone": "residential"
     },
     {
@@ -5395,7 +5611,7 @@
       "z": 957.7,
       "width": 22,
       "depth": 10.7,
-      "facingHeading": -1.6165,
+      "facingHeading": 4.6667,
       "zone": "residential"
     },
     {
@@ -5413,7 +5629,7 @@
       "z": 1165.1,
       "width": 22,
       "depth": 16,
-      "facingHeading": -0.0523,
+      "facingHeading": 6.2309,
       "zone": "residential"
     },
     {
@@ -5449,16 +5665,7 @@
       "z": 869.4,
       "width": 16,
       "depth": 11.5,
-      "facingHeading": -3.134,
-      "zone": "residential"
-    },
-    {
-      "lotId": "lot_gulbari_osm_74",
-      "x": 1437.5,
-      "z": 613.1,
-      "width": 18.6,
-      "depth": 14.3,
-      "facingHeading": -1.3804,
+      "facingHeading": 3.1492,
       "zone": "residential"
     },
     {
@@ -5476,7 +5683,7 @@
       "z": 687.1,
       "width": 16.8,
       "depth": 10.5,
-      "facingHeading": -1.5688,
+      "facingHeading": 4.7144,
       "zone": "residential"
     },
     {
@@ -5552,15 +5759,6 @@
       "zone": "residential"
     },
     {
-      "lotId": "lot_gulbari_osm_88",
-      "x": 1624.8,
-      "z": 1131.7,
-      "width": 10,
-      "depth": 10,
-      "facingHeading": 3.0402,
-      "zone": "residential"
-    },
-    {
       "lotId": "lot_gulbari_osm_89",
       "x": 1592.5,
       "z": 1128.4,
@@ -5575,7 +5773,7 @@
       "z": 1045.4,
       "width": 20.2,
       "depth": 16,
-      "facingHeading": -0.1005,
+      "facingHeading": 6.1827,
       "zone": "residential"
     },
     {
@@ -5584,7 +5782,7 @@
       "z": 1041.5,
       "width": 15.5,
       "depth": 13.8,
-      "facingHeading": -0.1005,
+      "facingHeading": 6.1827,
       "zone": "residential"
     },
     {
@@ -5593,7 +5791,7 @@
       "z": 966.2,
       "width": 15.2,
       "depth": 16,
-      "facingHeading": -0.0655,
+      "facingHeading": 6.2177,
       "zone": "residential"
     },
     {
@@ -5602,7 +5800,7 @@
       "z": 940.4,
       "width": 22,
       "depth": 10,
-      "facingHeading": -1.6823,
+      "facingHeading": 3.15,
       "zone": "residential"
     },
     {
@@ -5629,7 +5827,7 @@
       "z": 767.4,
       "width": 12.8,
       "depth": 10.8,
-      "facingHeading": -0.0593,
+      "facingHeading": 6.2239,
       "zone": "residential"
     },
     {
@@ -5647,7 +5845,7 @@
       "z": 713.1,
       "width": 14.2,
       "depth": 11.9,
-      "facingHeading": -0.0185,
+      "facingHeading": 6.2647,
       "zone": "residential"
     },
     {
@@ -5719,7 +5917,7 @@
       "z": 940.5,
       "width": 17.2,
       "depth": 16,
-      "facingHeading": -2.1669,
+      "facingHeading": 4.1163,
       "zone": "residential"
     },
     {
@@ -5737,7 +5935,7 @@
       "z": 1044.5,
       "width": 12.5,
       "depth": 10,
-      "facingHeading": -0.0503,
+      "facingHeading": 6.2329,
       "zone": "residential"
     },
     {
@@ -5818,7 +6016,7 @@
       "z": 1153.7,
       "width": 12.3,
       "depth": 11.5,
-      "facingHeading": -0.0523,
+      "facingHeading": 6.2309,
       "zone": "residential"
     },
     {
@@ -5827,7 +6025,7 @@
       "z": 1165.7,
       "width": 14.7,
       "depth": 13.9,
-      "facingHeading": -0.0523,
+      "facingHeading": 6.2309,
       "zone": "residential"
     },
     {
@@ -5836,7 +6034,7 @@
       "z": 1173.8,
       "width": 22,
       "depth": 15.1,
-      "facingHeading": -1.6764,
+      "facingHeading": 4.6067,
       "zone": "commercial"
     },
     {
@@ -5885,15 +6083,6 @@
       "zone": "residential"
     },
     {
-      "lotId": "lot_gulbari_osm_132",
-      "x": 1475.7,
-      "z": 1057.4,
-      "width": 15.9,
-      "depth": 11.4,
-      "facingHeading": -0.0238,
-      "zone": "commercial"
-    },
-    {
       "lotId": "lot_gulbari_osm_133",
       "x": 1329.5,
       "z": 1043.2,
@@ -5917,7 +6106,7 @@
       "z": 995.6,
       "width": 22,
       "depth": 10.3,
-      "facingHeading": -0.0275,
+      "facingHeading": 6.2557,
       "zone": "residential"
     },
     {
@@ -5926,7 +6115,7 @@
       "z": 870.6,
       "width": 17.1,
       "depth": 10.4,
-      "facingHeading": -3.134,
+      "facingHeading": 3.1492,
       "zone": "residential"
     },
     {
@@ -5935,7 +6124,7 @@
       "z": 742.2,
       "width": 22,
       "depth": 15.4,
-      "facingHeading": -1.5105,
+      "facingHeading": 4.7727,
       "zone": "commercial"
     },
     {
@@ -5953,7 +6142,7 @@
       "z": 795.2,
       "width": 12.6,
       "depth": 10,
-      "facingHeading": -3.1237,
+      "facingHeading": 3.1595,
       "zone": "residential"
     },
     {
@@ -6007,7 +6196,7 @@
       "z": 694.9,
       "width": 22,
       "depth": 16,
-      "facingHeading": -3.1399,
+      "facingHeading": 3.1433,
       "zone": "commercial"
     },
     {
@@ -6043,7 +6232,7 @@
       "z": 838.1,
       "width": 18.3,
       "depth": 16,
-      "facingHeading": -1.6621,
+      "facingHeading": 4.621,
       "zone": "residential"
     },
     {
@@ -6070,7 +6259,7 @@
       "z": 761.1,
       "width": 12.6,
       "depth": 11.7,
-      "facingHeading": -1.5412,
+      "facingHeading": 4.742,
       "zone": "residential"
     },
     {
@@ -6079,7 +6268,7 @@
       "z": 1140.5,
       "width": 10,
       "depth": 10,
-      "facingHeading": -1.6161,
+      "facingHeading": 4.6671,
       "zone": "residential"
     },
     {
@@ -6088,7 +6277,7 @@
       "z": 973.7,
       "width": 13.3,
       "depth": 11,
-      "facingHeading": -1.6165,
+      "facingHeading": 4.6667,
       "zone": "residential"
     },
     {
@@ -6097,7 +6286,7 @@
       "z": 987.3,
       "width": 22,
       "depth": 10.2,
-      "facingHeading": -1.6165,
+      "facingHeading": 4.6667,
       "zone": "residential"
     },
     {
@@ -6106,7 +6295,7 @@
       "z": 891.1,
       "width": 13,
       "depth": 10,
-      "facingHeading": -0.0148,
+      "facingHeading": 6.2684,
       "zone": "residential"
     },
     {
@@ -6133,7 +6322,7 @@
       "z": 1185.7,
       "width": 18.2,
       "depth": 13.1,
-      "facingHeading": -1.6764,
+      "facingHeading": 4.6067,
       "zone": "residential"
     },
     {
@@ -6160,7 +6349,7 @@
       "z": 969.8,
       "width": 16.7,
       "depth": 12.8,
-      "facingHeading": -0.0655,
+      "facingHeading": 6.2177,
       "zone": "residential"
     },
     {
@@ -6169,7 +6358,7 @@
       "z": 952.5,
       "width": 11.7,
       "depth": 10.1,
-      "facingHeading": -1.6823,
+      "facingHeading": 4.6009,
       "zone": "residential"
     },
     {
@@ -6178,7 +6367,7 @@
       "z": 968.5,
       "width": 11.8,
       "depth": 10,
-      "facingHeading": -0.0828,
+      "facingHeading": 6.2004,
       "zone": "residential"
     },
     {
@@ -6187,7 +6376,7 @@
       "z": 956.7,
       "width": 10,
       "depth": 10,
-      "facingHeading": -0.0828,
+      "facingHeading": 6.2004,
       "zone": "residential"
     },
     {
@@ -6205,7 +6394,7 @@
       "z": 640.1,
       "width": 12,
       "depth": 10.6,
-      "facingHeading": -3.1104,
+      "facingHeading": 3.1728,
       "zone": "residential"
     },
     {
@@ -6214,7 +6403,7 @@
       "z": 654,
       "width": 12,
       "depth": 10.6,
-      "facingHeading": -1.6861,
+      "facingHeading": 4.5971,
       "zone": "residential"
     },
     {
@@ -6223,7 +6412,7 @@
       "z": 949.9,
       "width": 17.1,
       "depth": 11.7,
-      "facingHeading": -3.0543,
+      "facingHeading": 3.15,
       "zone": "residential"
     },
     {
@@ -6232,7 +6421,7 @@
       "z": 967.2,
       "width": 14.1,
       "depth": 14.3,
-      "facingHeading": -1.6823,
+      "facingHeading": 4.6009,
       "zone": "residential"
     },
     {
@@ -6259,7 +6448,7 @@
       "z": 818.8,
       "width": 13.7,
       "depth": 10.8,
-      "facingHeading": -1.6621,
+      "facingHeading": 4.621,
       "zone": "residential"
     },
     {
@@ -6268,7 +6457,7 @@
       "z": 816,
       "width": 13.8,
       "depth": 10,
-      "facingHeading": -1.6621,
+      "facingHeading": 4.621,
       "zone": "residential"
     },
     {
@@ -6277,7 +6466,7 @@
       "z": 766.6,
       "width": 22,
       "depth": 13.2,
-      "facingHeading": -0.0593,
+      "facingHeading": 6.2239,
       "zone": "residential"
     },
     {
@@ -6296,15 +6485,6 @@
       "width": 10.1,
       "depth": 10,
       "facingHeading": 3.0913,
-      "zone": "residential"
-    },
-    {
-      "lotId": "lot_gulbari_osm_193",
-      "x": 1214.5,
-      "z": 845.3,
-      "width": 10,
-      "depth": 10,
-      "facingHeading": 1.5687,
       "zone": "residential"
     },
     {
@@ -6340,7 +6520,7 @@
       "z": 887.4,
       "width": 18.4,
       "depth": 14,
-      "facingHeading": -1.6322,
+      "facingHeading": 4.651,
       "zone": "residential"
     },
     {
@@ -6349,7 +6529,7 @@
       "z": 1054.9,
       "width": 10,
       "depth": 10,
-      "facingHeading": -0.0238,
+      "facingHeading": 6.2594,
       "zone": "residential"
     },
     {
