@@ -27,14 +27,12 @@ const dictionaries: Record<Language, Record<string, string>> = {
     ...(import.meta.env.DEV
       ? {
           'district.testloop': 'টেস্টলুপ',
-          'district.mirpur10': 'মিরপুর-১০ (ওএসএম)',
         }
       : {}),
   },
   en: import.meta.env.DEV
     ? {
         'district.testloop': 'Test Loop',
-        'district.mirpur10': 'Mirpur-10 (OSM)',
       }
     : {},
 };

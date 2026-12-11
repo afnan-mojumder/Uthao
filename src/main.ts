@@ -155,12 +155,9 @@ if (import.meta.env.DEV && isMapTool) {
     if (wantDistrict === 'testloop') {
       const mod = await import('../data/districts/testloop.json');
       devDistrictJson = (mod.default ?? mod) as DistrictData;
-    } else if (wantDistrict === 'mirpur10') {
-      const mod = await import('../data/osm/mirpur10.json');
-      devDistrictJson = (mod.default ?? mod) as DistrictData;
     }
     const districtChoice =
-      (wantDistrict === 'testloop' || wantDistrict === 'mirpur10') && devDistrictJson
+      wantDistrict === 'testloop' && devDistrictJson
         ? devDistrictJson
         : (wantDistrict && allDistrictsMap[wantDistrict]) || (mirparaData as DistrictData);
     initMapViewer({ district: districtChoice });
@@ -212,9 +209,6 @@ async function bootGame(): Promise<void> {
   if (import.meta.env.DEV && districtParam === 'testloop' && !allDistrictsMap.testloop) {
     const mod = await import('../data/districts/testloop.json');
     allDistrictsMap.testloop = (mod.default ?? mod) as DistrictData;
-  } else if (import.meta.env.DEV && districtParam === 'mirpur10' && !allDistrictsMap.mirpur10) {
-    const mod = await import('../data/osm/mirpur10.json');
-    allDistrictsMap.mirpur10 = (mod.default ?? mod) as DistrictData;
   }
 
   const isSingleDistrict = Boolean(

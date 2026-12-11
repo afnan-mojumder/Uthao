@@ -6,7 +6,7 @@
  *
  * Usage:
  *   node scripts/terraprinter-import.mjs
- *   node scripts/terraprinter-import.mjs --scale 0.75 --osm data/osm/mirpur10.json
+ *   node scripts/terraprinter-import.mjs --scale 0.75 --osm data/districts/mirpara.json
  *
  * Input (checked in order):
  *   assets-src/terraprinter/dhaka-full.glb
@@ -38,7 +38,7 @@ const MAX_BACKDROP_BYTES = 1.5 * 1024 * 1024; // 1.5 MB
 function parseArgs(argv) {
   const opts = {
     input: null,
-    osm: 'data/osm/mirpur10.json',
+    osm: 'data/districts/mirpara.json',
     out: 'public/models/dhaka_backdrop.glb',
     scale: 0.75,
     widthKm: null,

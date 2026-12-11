@@ -6,8 +6,7 @@ export type DistrictId =
   | 'gulbari'
   | 'puranpara'
   | 'motinagar'
-  | 'testloop'
-  | 'mirpur10';
+  | 'testloop';
 
 export type EndingId =
   | 'independent_rider'

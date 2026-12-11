@@ -14,7 +14,6 @@ export const FORBIDDEN_PROD_PATTERNS = [
   'req_debug_spawn',
   'Uthao Map Viewer',
   'testloop',
-  'mirpur10',
 ];
 
 export const MAX_ENTRY_SHELL_GZ_BYTES = 400 * 1024; // 400 KB gzipped
