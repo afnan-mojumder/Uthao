@@ -121,8 +121,9 @@ export function cutoutBackdropGeometry(
     return false;
   };
 
-  const keptPos: number[] = [];
-  const keptNorm: number[] = [];
+  const keptPos = new Float32Array(triCount * 9);
+  const keptNorm = new Float32Array(triCount * 9);
+  let w = 0;
 
   for (let t = 0; t < triCount; t++) {
     const i0 = index ? index.getX(t * 3) : t * 3;
@@ -137,23 +138,31 @@ export function cutoutBackdropGeometry(
     const cz = (z0 + z1 + z2) / 3;
     if (isInsidePlayable(cx, cz)) continue;
 
-    keptPos.push(x0, y0, z0, x1, y1, z1, x2, y2, z2);
+    keptPos[w] = x0; keptPos[w + 1] = y0; keptPos[w + 2] = z0;
+    keptPos[w + 3] = x1; keptPos[w + 4] = y1; keptPos[w + 5] = z1;
+    keptPos[w + 6] = x2; keptPos[w + 7] = y2; keptPos[w + 8] = z2;
     if (normAttr) {
-      keptNorm.push(
-        normAttr.getX(i0), normAttr.getY(i0), normAttr.getZ(i0),
-        normAttr.getX(i1), normAttr.getY(i1), normAttr.getZ(i1),
-        normAttr.getX(i2), normAttr.getY(i2), normAttr.getZ(i2)
-      );
+      keptNorm[w] = normAttr.getX(i0); keptNorm[w + 1] = normAttr.getY(i0); keptNorm[w + 2] = normAttr.getZ(i0);
+      keptNorm[w + 3] = normAttr.getX(i1); keptNorm[w + 4] = normAttr.getY(i1); keptNorm[w + 5] = normAttr.getZ(i1);
+      keptNorm[w + 6] = normAttr.getX(i2); keptNorm[w + 7] = normAttr.getY(i2); keptNorm[w + 8] = normAttr.getZ(i2);
+    } else {
+      const ux = x1 - x0, uy = y1 - y0, uz = z1 - z0;
+      const vx = x2 - x0, vy = y2 - y0, vz = z2 - z0;
+      let nx = uy * vz - uz * vy;
+      let ny = uz * vx - ux * vz;
+      let nz = ux * vy - uy * vx;
+      const nl = Math.hypot(nx, ny, nz) || 1;
+      nx /= nl; ny /= nl; nz /= nl;
+      keptNorm[w] = nx; keptNorm[w + 1] = ny; keptNorm[w + 2] = nz;
+      keptNorm[w + 3] = nx; keptNorm[w + 4] = ny; keptNorm[w + 5] = nz;
+      keptNorm[w + 6] = nx; keptNorm[w + 7] = ny; keptNorm[w + 8] = nz;
     }
+    w += 9;
   }
 
   const out = new THREE.BufferGeometry();
-  out.setAttribute('position', new THREE.Float32BufferAttribute(keptPos, 3));
-  if (normAttr && keptNorm.length === keptPos.length) {
-    out.setAttribute('normal', new THREE.Float32BufferAttribute(keptNorm, 3));
-  } else {
-    out.computeVertexNormals();
-  }
+  out.setAttribute('position', new THREE.Float32BufferAttribute(keptPos.subarray(0, w), 3));
+  out.setAttribute('normal', new THREE.Float32BufferAttribute(keptNorm.subarray(0, w), 3));
   out.computeBoundingSphere();
   return out;
 }
@@ -197,6 +206,14 @@ interface BuildDistrictTask {
   staticBoxDescs: StaticBoxDesc[];
   signalVisuals: TrafficSignalVisual[];
 }
+
+interface CachedBackdropEntry {
+  name: string;
+  isWater: boolean;
+  geometry: THREE.BufferGeometry;
+}
+
+const skylineBackdropCache = new Map<string, Promise<CachedBackdropEntry[]>>();
 
 export class CityBuilder {
   readonly signageAtlas: SignageAtlas;
@@ -382,8 +399,36 @@ export class CityBuilder {
     if (!loader) return;
 
     try {
-      const gltf = await loader.loadAsync('/models/dhaka_backdrop.glb');
-      gltf.scene.updateMatrixWorld(true);
+      const cacheKey = cutoutBounds
+        .map((b) => `${b.minX},${b.minZ},${b.maxX},${b.maxZ}`)
+        .join('|');
+      let pending = skylineBackdropCache.get(cacheKey);
+      if (!pending) {
+        pending = (async () => {
+          const gltf = await loader.loadAsync('/models/dhaka_backdrop.glb');
+          gltf.scene.updateMatrixWorld(true);
+          const entries: CachedBackdropEntry[] = [];
+          gltf.scene.traverse((child) => {
+            if (!(child instanceof THREE.Mesh)) return;
+            const srcGeo = child.geometry as THREE.BufferGeometry;
+            const worldGeo = extractWorldPositionsGeometry(srcGeo, child.matrixWorld);
+            const cutGeo = cutoutBackdropGeometry(worldGeo, cutoutBounds, 12);
+            srcGeo.dispose();
+            if (cutGeo !== worldGeo) {
+              worldGeo.dispose();
+            }
+            entries.push({
+              name: child.name ? `backdrop_${child.name}` : 'backdrop_mesh',
+              isWater: child.name.toLowerCase().includes('water'),
+              geometry: cutGeo,
+            });
+          });
+          return entries;
+        })();
+        skylineBackdropCache.set(cacheKey, pending);
+      }
+
+      const entries = await pending;
 
       const group = new THREE.Group();
       group.name = 'dhaka_skyline_backdrop';
@@ -400,27 +445,18 @@ export class CityBuilder {
         fog: false,
       });
 
-      gltf.scene.traverse((child) => {
-        if (!(child instanceof THREE.Mesh)) return;
-        const srcGeo = child.geometry as THREE.BufferGeometry;
-        const worldGeo = extractWorldPositionsGeometry(srcGeo, child.matrixWorld);
-        const cutGeo = cutoutBackdropGeometry(worldGeo, cutoutBounds, 12);
-        srcGeo.dispose();
-        if (cutGeo !== worldGeo) {
-          worldGeo.dispose();
-        }
-        const isWater = child.name.toLowerCase().includes('water');
+      for (const entry of entries) {
         const mesh = new THREE.Mesh(
-          cutGeo,
-          isWater ? this.backdropWaterMat : this.backdropBuildingMat
+          entry.geometry.clone(),
+          entry.isWater ? this.backdropWaterMat : this.backdropBuildingMat
         );
-        mesh.name = child.name ? `backdrop_${child.name}` : 'backdrop_mesh';
+        mesh.name = entry.name;
         mesh.castShadow = false;
         mesh.receiveShadow = false;
         mesh.frustumCulled = true;
         mesh.layers.set(1);
         group.add(mesh);
-      });
+      }
 
       if (this.skylineBackdrop) {
         this.root.remove(this.skylineBackdrop);

@@ -21,6 +21,41 @@ export interface RoadBuildResult {
 
 export type RoadNodeLike = { x: number; y?: number; z: number };
 
+const nodeSegsCache = new WeakMap<
+  readonly RoadSegment[],
+  { len: number; byNode: Map<string, RoadSegment[]> }
+>();
+
+function getSegmentsAtNode(
+  segments: readonly RoadSegment[],
+  nodeId: string
+): readonly RoadSegment[] {
+  let entry = nodeSegsCache.get(segments);
+  if (!entry || entry.len !== segments.length) {
+    const byNode = new Map<string, RoadSegment[]>();
+    for (let i = 0; i < segments.length; i++) {
+      const s = segments[i]!;
+      let a = byNode.get(s.startNodeId);
+      if (!a) {
+        a = [];
+        byNode.set(s.startNodeId, a);
+      }
+      a.push(s);
+      if (s.endNodeId !== s.startNodeId) {
+        let b = byNode.get(s.endNodeId);
+        if (!b) {
+          b = [];
+          byNode.set(s.endNodeId, b);
+        }
+        b.push(s);
+      }
+    }
+    entry = { len: segments.length, byNode };
+    nodeSegsCache.set(segments, entry);
+  }
+  return entry.byNode.get(nodeId) ?? [];
+}
+
 function computeKerbSideTrim(
   seg: RoadSegment,
   atStart: boolean,
@@ -55,8 +90,10 @@ function computeKerbSideTrim(
   const hereY = here.y ?? 0;
   const farY = far.y ?? 0;
 
+  const incident = getSegmentsAtNode(segments, nodeId);
+
   let hasContinuation = false;
-  for (const c of segments) {
+  for (const c of incident) {
     if (c === seg) continue;
     const cFarId =
       c.startNodeId === nodeId ? c.endNodeId : c.endNodeId === nodeId ? c.startNodeId : null;
@@ -78,7 +115,7 @@ function computeKerbSideTrim(
   let maxOppositeExt = 0;
   const selfHalfPlusKerb = getRoadWidth(seg) / 2 + 0.28;
 
-  for (const o of segments) {
+  for (const o of incident) {
     if (o === seg) continue;
     const oFarId =
       o.startNodeId === nodeId ? o.endNodeId : o.endNodeId === nodeId ? o.startNodeId : null;

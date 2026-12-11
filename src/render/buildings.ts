@@ -64,6 +64,76 @@ function applyVertexColor(geo: THREE.BufferGeometry, colorHex: number): void {
   geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
 }
 
+interface BoxSpec {
+  sx: number;
+  sy: number;
+  sz: number;
+  tx: number;
+  ty: number;
+  tz: number;
+}
+
+const UNIT_BOX = new THREE.BoxGeometry(1, 1, 1);
+const UNIT_POS = UNIT_BOX.getAttribute('position').array as Float32Array;
+const UNIT_NORM = UNIT_BOX.getAttribute('normal').array as Float32Array;
+const UNIT_UV = UNIT_BOX.getAttribute('uv').array as Float32Array;
+const UNIT_IDX = UNIT_BOX.getIndex()!.array as Uint16Array;
+
+function buildMergedBoxes(boxes: BoxSpec[], colorHex?: number): THREE.BufferGeometry {
+  const n = boxes.length;
+  const vCount = n * 24;
+  const iCount = n * 36;
+  const pos = new Float32Array(vCount * 3);
+  const norm = new Float32Array(vCount * 3);
+  const uv = new Float32Array(vCount * 2);
+  const idx = new Uint16Array(iCount);
+  let colors: Float32Array | null = null;
+  let cr = 0, cg = 0, cb = 0;
+  if (colorHex !== undefined) {
+    colors = new Float32Array(vCount * 3);
+    const c = new THREE.Color(colorHex);
+    cr = c.r; cg = c.g; cb = c.b;
+  }
+
+  for (let b = 0; b < n; b++) {
+    const { sx, sy, sz, tx, ty, tz } = boxes[b]!;
+    const vBase = b * 24;
+    const pBase = vBase * 3;
+    const uBase = vBase * 2;
+    for (let v = 0; v < 24; v++) {
+      const i3 = v * 3;
+      const o3 = pBase + i3;
+      pos[o3] = UNIT_POS[i3]! * sx + tx;
+      pos[o3 + 1] = UNIT_POS[i3 + 1]! * sy + ty;
+      pos[o3 + 2] = UNIT_POS[i3 + 2]! * sz + tz;
+      norm[o3] = UNIT_NORM[i3]!;
+      norm[o3 + 1] = UNIT_NORM[i3 + 1]!;
+      norm[o3 + 2] = UNIT_NORM[i3 + 2]!;
+      if (colors) {
+        colors[o3] = cr;
+        colors[o3 + 1] = cg;
+        colors[o3 + 2] = cb;
+      }
+      const i2 = v * 2;
+      const o2 = uBase + i2;
+      uv[o2] = UNIT_UV[i2]!;
+      uv[o2 + 1] = UNIT_UV[i2 + 1]!;
+    }
+    const iBase = b * 36;
+    for (let k = 0; k < 36; k++) {
+      idx[iBase + k] = UNIT_IDX[k]! + vBase;
+    }
+  }
+
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  geo.setAttribute('normal', new THREE.BufferAttribute(norm, 3));
+  geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+  if (colors) geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+  geo.setIndex(new THREE.BufferAttribute(idx, 1));
+  return geo;
+}
+
 export class BuildingBuilder {
   private signageAtlas?: SignageAtlas;
 
@@ -262,18 +332,16 @@ export class BuildingBuilder {
         mainMesh.receiveShadow = true;
         buildingGroup.add(mainMesh);
 
-        // Collect sub-geometries for batching by material
-        const parapetGeos: THREE.BufferGeometry[] = [];
+        // Collect sub-boxes for fast direct-buffer merging by material
+        const parapetBoxes: BoxSpec[] = [];
         const tankGeos: THREE.BufferGeometry[] = [];
-        const grillGeos: THREE.BufferGeometry[] = [];
-        const winGeos: THREE.BufferGeometry[] = [];
-        const shutterGeos: THREE.BufferGeometry[] = [];
+        const grillBoxes: BoxSpec[] = [];
+        const winBoxes: BoxSpec[] = [];
+        const shutterBoxes: BoxSpec[] = [];
 
         // 2. Rooftop parapet walls
         const parapetHeight = 0.8;
-        const parapetGeo = new THREE.BoxGeometry(width + 0.1, parapetHeight, depth + 0.1);
-        parapetGeo.translate(0, totalHeight + parapetHeight / 2, 0);
-        parapetGeos.push(parapetGeo);
+        parapetBoxes.push({ sx: width + 0.1, sy: parapetHeight, sz: depth + 0.1, tx: 0, ty: totalHeight + parapetHeight / 2, tz: 0 });
 
         // 3. Rooftop water tanks (1 or 2 Gazi tanks per building)
         const numTanks = 1 + (i % 2);
@@ -296,48 +364,21 @@ export class BuildingBuilder {
           const floorY = s * storeyHeight;
 
           if (facadeVariant === 1) {
-            const slabCenterGeo = new THREE.BoxGeometry(balconyWidth, balconyHeight, balconyDepth);
-            slabCenterGeo.translate(0, floorY, depth / 2 + balconyDepth / 2);
-            parapetGeos.push(slabCenterGeo);
-
-            const grillCenterGeo = new THREE.BoxGeometry(balconyWidth, 0.9, 0.05);
-            grillCenterGeo.translate(0, floorY + 0.5, depth / 2 + balconyDepth);
-            grillGeos.push(grillCenterGeo);
-
-            const winCenterGeo = new THREE.BoxGeometry(balconyWidth * 0.85, 1.4, 0.05);
-            winCenterGeo.translate(0, floorY + 1.2, depth / 2 + 0.02);
-            winGeos.push(winCenterGeo);
+            parapetBoxes.push({ sx: balconyWidth, sy: balconyHeight, sz: balconyDepth, tx: 0, ty: floorY, tz: depth / 2 + balconyDepth / 2 });
+            grillBoxes.push({ sx: balconyWidth, sy: 0.9, sz: 0.05, tx: 0, ty: floorY + 0.5, tz: depth / 2 + balconyDepth });
+            winBoxes.push({ sx: balconyWidth * 0.85, sy: 1.4, sz: 0.05, tx: 0, ty: floorY + 1.2, tz: depth / 2 + 0.02 });
           } else {
-            const slabLeftGeo = new THREE.BoxGeometry(balconyWidth, balconyHeight, balconyDepth);
-            slabLeftGeo.translate(-width * 0.25, floorY, depth / 2 + balconyDepth / 2);
-            parapetGeos.push(slabLeftGeo);
-
-            const slabRightGeo = new THREE.BoxGeometry(balconyWidth, balconyHeight, balconyDepth);
-            slabRightGeo.translate(width * 0.25, floorY, depth / 2 + balconyDepth / 2);
-            parapetGeos.push(slabRightGeo);
-
-            const grillLeftGeo = new THREE.BoxGeometry(balconyWidth, 0.9, 0.05);
-            grillLeftGeo.translate(-width * 0.25, floorY + 0.5, depth / 2 + balconyDepth);
-            grillGeos.push(grillLeftGeo);
-
-            const grillRightGeo = new THREE.BoxGeometry(balconyWidth, 0.9, 0.05);
-            grillRightGeo.translate(width * 0.25, floorY + 0.5, depth / 2 + balconyDepth);
-            grillGeos.push(grillRightGeo);
-
-            const winLeftGeo = new THREE.BoxGeometry(balconyWidth * 0.8, 1.4, 0.05);
-            winLeftGeo.translate(-width * 0.25, floorY + 1.2, depth / 2 + 0.02);
-            winGeos.push(winLeftGeo);
-
-            const winRightGeo = new THREE.BoxGeometry(balconyWidth * 0.8, 1.4, 0.05);
-            winRightGeo.translate(width * 0.25, floorY + 1.2, depth / 2 + 0.02);
-            winGeos.push(winRightGeo);
+            parapetBoxes.push({ sx: balconyWidth, sy: balconyHeight, sz: balconyDepth, tx: -width * 0.25, ty: floorY, tz: depth / 2 + balconyDepth / 2 });
+            parapetBoxes.push({ sx: balconyWidth, sy: balconyHeight, sz: balconyDepth, tx: width * 0.25, ty: floorY, tz: depth / 2 + balconyDepth / 2 });
+            grillBoxes.push({ sx: balconyWidth, sy: 0.9, sz: 0.05, tx: -width * 0.25, ty: floorY + 0.5, tz: depth / 2 + balconyDepth });
+            grillBoxes.push({ sx: balconyWidth, sy: 0.9, sz: 0.05, tx: width * 0.25, ty: floorY + 0.5, tz: depth / 2 + balconyDepth });
+            winBoxes.push({ sx: balconyWidth * 0.8, sy: 1.4, sz: 0.05, tx: -width * 0.25, ty: floorY + 1.2, tz: depth / 2 + 0.02 });
+            winBoxes.push({ sx: balconyWidth * 0.8, sy: 1.4, sz: 0.05, tx: width * 0.25, ty: floorY + 1.2, tz: depth / 2 + 0.02 });
           }
 
           // Side elevation windows (±X) so corner views never see blank walls
           for (const xSide of [-1, 1] as const) {
-            const sideWinGeo = new THREE.BoxGeometry(0.05, 1.35, sideWinDepth);
-            sideWinGeo.translate(xSide * (width / 2 + 0.02), floorY + 1.2, 0);
-            winGeos.push(sideWinGeo);
+            winBoxes.push({ sx: 0.05, sy: 1.35, sz: sideWinDepth, tx: xSide * (width / 2 + 0.02), ty: floorY + 1.2, tz: 0 });
           }
         }
 
@@ -346,13 +387,8 @@ export class BuildingBuilder {
           const shopWidth = width * 0.42;
           const shutterHeight = 2.4;
 
-          const shutterLeftGeo = new THREE.BoxGeometry(shopWidth, shutterHeight, 0.1);
-          shutterLeftGeo.translate(-width * 0.25, shutterHeight / 2, depth / 2 + 0.05);
-          shutterGeos.push(shutterLeftGeo);
-
-          const shutterRightGeo = new THREE.BoxGeometry(shopWidth, shutterHeight, 0.1);
-          shutterRightGeo.translate(width * 0.25, shutterHeight / 2, depth / 2 + 0.05);
-          shutterGeos.push(shutterRightGeo);
+          shutterBoxes.push({ sx: shopWidth, sy: shutterHeight, sz: 0.1, tx: -width * 0.25, ty: shutterHeight / 2, tz: depth / 2 + 0.05 });
+          shutterBoxes.push({ sx: shopWidth, sy: shutterHeight, sz: 0.1, tx: width * 0.25, ty: shutterHeight / 2, tz: depth / 2 + 0.05 });
 
           if (this.signageAtlas && signKeys.length > 0) {
             const signKey = signKeys[signIndex % signKeys.length]!;
@@ -373,14 +409,28 @@ export class BuildingBuilder {
           }
         }
 
+        const addBoxMesh = (
+          boxes: BoxSpec[],
+          mat: THREE.Material,
+          colorHex?: number
+        ) => {
+          if (boxes.length === 0) return;
+          const mesh = new THREE.Mesh(buildMergedBoxes(boxes, colorHex), mat);
+          mesh.castShadow = false;
+          mesh.receiveShadow = true;
+          buildingGroup.add(mesh);
+        };
+
         const addMergedMesh = (
           geos: THREE.BufferGeometry[],
           mat: THREE.Material,
           colorHex?: number
         ) => {
           if (geos.length === 0) return;
-          const merged = mergeGeometries(geos, false);
-          for (const g of geos) g.dispose();
+          const merged = geos.length === 1 ? geos[0]! : mergeGeometries(geos, false);
+          if (geos.length > 1) {
+            for (const g of geos) g.dispose();
+          }
           if (merged) {
             if (colorHex !== undefined) {
               applyVertexColor(merged, colorHex);
@@ -392,11 +442,11 @@ export class BuildingBuilder {
           }
         };
 
-        addMergedMesh(parapetGeos, this.detailMat, 0x64748b);
+        addBoxMesh(parapetBoxes, this.detailMat, 0x64748b);
         addMergedMesh(tankGeos, this.detailMat, 0x14532d);
-        addMergedMesh(grillGeos, this.detailMat, 0x111827);
-        addMergedMesh(winGeos, this.windowMat);
-        addMergedMesh(shutterGeos, this.detailMat, 0x334155);
+        addBoxMesh(grillBoxes, this.detailMat, 0x111827);
+        addBoxMesh(winBoxes, this.windowMat);
+        addBoxMesh(shutterBoxes, this.detailMat, 0x334155);
       }
 
       group.add(buildingGroup);
