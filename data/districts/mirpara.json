@@ -172,7 +172,7 @@
       ]
     },
     {
-      "nodeId": "art_n_1",
+      "nodeId": "mirpara_osm_n62",
       "x": 169.8,
       "z": 351.1,
       "kind": "junction",
@@ -644,7 +644,7 @@
       ]
     },
     {
-      "nodeId": "mirpara_osm_n60",
+      "nodeId": "art_n_3",
       "x": 544.8,
       "z": 299.1,
       "kind": "junction",
@@ -654,7 +654,7 @@
       ]
     },
     {
-      "nodeId": "mirpara_osm_n61",
+      "nodeId": "art_n_2",
       "x": 534.9,
       "z": 261.6,
       "kind": "junction",
@@ -665,7 +665,7 @@
       ]
     },
     {
-      "nodeId": "mirpara_osm_n62",
+      "nodeId": "art_n_1",
       "x": 525.1,
       "z": 224.8,
       "kind": "junction",
@@ -675,7 +675,7 @@
       ]
     },
     {
-      "nodeId": "mirpara_osm_n63",
+      "nodeId": "art_n_0",
       "x": 515.2,
       "z": 187.1,
       "kind": "junction",
@@ -796,7 +796,7 @@
       ]
     },
     {
-      "nodeId": "art_n_3",
+      "nodeId": "mirpara_osm_n60",
       "x": 426.8,
       "z": 271.6,
       "kind": "junction",
@@ -1838,7 +1838,7 @@
       ]
     },
     {
-      "nodeId": "art_n_0",
+      "nodeId": "mirpara_osm_n63",
       "x": 33.9,
       "z": 316.2,
       "kind": "junction",
@@ -2916,7 +2916,7 @@
       ]
     },
     {
-      "nodeId": "art_n_2",
+      "nodeId": "mirpara_osm_n61",
       "x": 322.7,
       "z": 281.2,
       "kind": "junction",
@@ -3472,7 +3472,7 @@
     {
       "segmentId": "S_mirpara_osm_13",
       "startNodeId": "mirpara_osm_n14",
-      "endNodeId": "art_n_1",
+      "endNodeId": "mirpara_osm_n62",
       "width": 7,
       "surfaceCondition": 0.85,
       "trafficDensity": 0.3,
@@ -3496,7 +3496,7 @@
     },
     {
       "segmentId": "S_mirpara_osm_14",
-      "startNodeId": "art_n_1",
+      "startNodeId": "mirpara_osm_n62",
       "endNodeId": "art_s_1",
       "width": 7,
       "surfaceCondition": 0.85,
@@ -4505,8 +4505,8 @@
     },
     {
       "segmentId": "S_mirpara_osm_54",
-      "startNodeId": "mirpara_osm_n60",
-      "endNodeId": "mirpara_osm_n61",
+      "startNodeId": "art_n_3",
+      "endNodeId": "art_n_2",
       "width": 7,
       "surfaceCondition": 0.85,
       "trafficDensity": 0.3,
@@ -4530,8 +4530,8 @@
     },
     {
       "segmentId": "S_mirpara_osm_55",
-      "startNodeId": "mirpara_osm_n61",
-      "endNodeId": "mirpara_osm_n62",
+      "startNodeId": "art_n_2",
+      "endNodeId": "art_n_1",
       "width": 7,
       "surfaceCondition": 0.85,
       "trafficDensity": 0.3,
@@ -4555,8 +4555,8 @@
     },
     {
       "segmentId": "S_mirpara_osm_56",
-      "startNodeId": "mirpara_osm_n62",
-      "endNodeId": "mirpara_osm_n63",
+      "startNodeId": "art_n_0",
+      "endNodeId": "art_n_1",
       "width": 7,
       "surfaceCondition": 0.85,
       "trafficDensity": 0.3,
@@ -4580,7 +4580,7 @@
     },
     {
       "segmentId": "S_mirpara_osm_57",
-      "startNodeId": "mirpara_osm_n63",
+      "startNodeId": "art_n_0",
       "endNodeId": "mirpara_osm_n64",
       "width": 7,
       "surfaceCondition": 0.85,
@@ -4855,7 +4855,7 @@
     },
     {
       "segmentId": "S_mirpara_osm_68",
-      "startNodeId": "art_n_3",
+      "startNodeId": "mirpara_osm_n60",
       "endNodeId": "mirpara_osm_n76",
       "width": 7,
       "surfaceCondition": 0.85,
@@ -5055,7 +5055,7 @@
     },
     {
       "segmentId": "S_mirpara_osm_76",
-      "startNodeId": "mirpara_osm_n60",
+      "startNodeId": "art_n_3",
       "endNodeId": "art_n_4",
       "width": 7,
       "surfaceCondition": 0.85,
@@ -5080,7 +5080,7 @@
     },
     {
       "segmentId": "S_mirpara_osm_77",
-      "startNodeId": "mirpara_osm_n62",
+      "startNodeId": "art_n_1",
       "endNodeId": "mirpara_osm_n84",
       "width": 7,
       "surfaceCondition": 0.85,
@@ -5630,7 +5630,7 @@
     },
     {
       "segmentId": "S_mirpara_osm_99",
-      "startNodeId": "art_n_1",
+      "startNodeId": "mirpara_osm_n62",
       "endNodeId": "mirpara_osm_n111",
       "width": 3.5,
       "surfaceCondition": 0.7,
@@ -7106,7 +7106,7 @@
     {
       "segmentId": "S_mirpara_osm_158",
       "startNodeId": "mirpara_osm_n162",
-      "endNodeId": "mirpara_osm_n63",
+      "endNodeId": "art_n_0",
       "width": 7,
       "surfaceCondition": 0.85,
       "trafficDensity": 0.3,
@@ -7506,7 +7506,7 @@
     {
       "segmentId": "S_mirpara_osm_174",
       "startNodeId": "mirpara_osm_n174",
-      "endNodeId": "art_n_0",
+      "endNodeId": "mirpara_osm_n63",
       "width": 6,
       "surfaceCondition": 0.8,
       "trafficDensity": 0.2,
@@ -7530,7 +7530,7 @@
     },
     {
       "segmentId": "S_mirpara_osm_175",
-      "startNodeId": "art_n_0",
+      "startNodeId": "mirpara_osm_n63",
       "endNodeId": "mirpara_osm_n176",
       "width": 6,
       "surfaceCondition": 0.8,
@@ -10933,7 +10933,7 @@
     {
       "segmentId": "S_mirpara_osm_311",
       "startNodeId": "mirpara_osm_n276",
-      "endNodeId": "art_n_2",
+      "endNodeId": "mirpara_osm_n61",
       "width": 12,
       "surfaceCondition": 0.95,
       "trafficDensity": 0.75,
@@ -10957,7 +10957,7 @@
     },
     {
       "segmentId": "S_mirpara_osm_312",
-      "startNodeId": "art_n_2",
+      "startNodeId": "mirpara_osm_n61",
       "endNodeId": "res_n3_0",
       "width": 12,
       "surfaceCondition": 0.95,
@@ -11133,7 +11133,7 @@
     {
       "segmentId": "S_mirpara_osm_319",
       "startNodeId": "mirpara_osm_n282",
-      "endNodeId": "art_n_3",
+      "endNodeId": "mirpara_osm_n60",
       "width": 12,
       "surfaceCondition": 0.95,
       "trafficDensity": 0.75,
@@ -11157,7 +11157,7 @@
     },
     {
       "segmentId": "S_mirpara_osm_320",
-      "startNodeId": "art_n_3",
+      "startNodeId": "mirpara_osm_n60",
       "endNodeId": "mirpara_osm_n283",
       "width": 12,
       "surfaceCondition": 0.95,
@@ -11183,7 +11183,7 @@
     {
       "segmentId": "S_mirpara_osm_321",
       "startNodeId": "mirpara_osm_n283",
-      "endNodeId": "mirpara_osm_n60",
+      "endNodeId": "art_n_3",
       "width": 12,
       "surfaceCondition": 0.95,
       "trafficDensity": 0.75,
@@ -12150,102 +12150,6 @@
       "district": "mirpara",
       "tags": [
         "footbridge"
-      ]
-    },
-    {
-      "segmentId": "S_mirpara_art_chain_0",
-      "startNodeId": "art_n_0",
-      "endNodeId": "art_n_1",
-      "width": 12,
-      "surfaceCondition": 0.95,
-      "trafficDensity": 0.6,
-      "speedLimit": 60,
-      "turnRestrictions": [],
-      "motorcycleAccessible": true,
-      "pedestrianDensity": 0.1,
-      "riskLevel": 0.1,
-      "oneWay": false,
-      "divided": false,
-      "lanes": 2,
-      "roadType": "main",
-      "floodSensitivity": 0.1,
-      "pickupPractical": true,
-      "district": "mirpara",
-      "tags": [
-        "osm",
-        "arterial_chain"
-      ]
-    },
-    {
-      "segmentId": "S_mirpara_art_chain_1",
-      "startNodeId": "art_n_1",
-      "endNodeId": "art_n_2",
-      "width": 12,
-      "surfaceCondition": 0.95,
-      "trafficDensity": 0.6,
-      "speedLimit": 60,
-      "turnRestrictions": [],
-      "motorcycleAccessible": true,
-      "pedestrianDensity": 0.1,
-      "riskLevel": 0.1,
-      "oneWay": false,
-      "divided": false,
-      "lanes": 2,
-      "roadType": "main",
-      "floodSensitivity": 0.1,
-      "pickupPractical": true,
-      "district": "mirpara",
-      "tags": [
-        "osm",
-        "arterial_chain"
-      ]
-    },
-    {
-      "segmentId": "S_mirpara_art_chain_2",
-      "startNodeId": "art_n_2",
-      "endNodeId": "art_n_3",
-      "width": 12,
-      "surfaceCondition": 0.95,
-      "trafficDensity": 0.6,
-      "speedLimit": 60,
-      "turnRestrictions": [],
-      "motorcycleAccessible": true,
-      "pedestrianDensity": 0.1,
-      "riskLevel": 0.1,
-      "oneWay": false,
-      "divided": false,
-      "lanes": 2,
-      "roadType": "main",
-      "floodSensitivity": 0.1,
-      "pickupPractical": true,
-      "district": "mirpara",
-      "tags": [
-        "osm",
-        "arterial_chain"
-      ]
-    },
-    {
-      "segmentId": "S_mirpara_art_chain_3",
-      "startNodeId": "art_n_3",
-      "endNodeId": "art_n_4",
-      "width": 12,
-      "surfaceCondition": 0.95,
-      "trafficDensity": 0.6,
-      "speedLimit": 60,
-      "turnRestrictions": [],
-      "motorcycleAccessible": true,
-      "pedestrianDensity": 0.1,
-      "riskLevel": 0.1,
-      "oneWay": false,
-      "divided": false,
-      "lanes": 2,
-      "roadType": "main",
-      "floodSensitivity": 0.1,
-      "pickupPractical": true,
-      "district": "mirpara",
-      "tags": [
-        "osm",
-        "arterial_chain"
       ]
     }
   ],

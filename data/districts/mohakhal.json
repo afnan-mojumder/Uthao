@@ -282,7 +282,7 @@
       ]
     },
     {
-      "nodeId": "mohakhal_osm_n26",
+      "nodeId": "mohakhal_art_n_1",
       "x": 636.1,
       "z": 911.7,
       "kind": "junction",
@@ -292,7 +292,7 @@
       ]
     },
     {
-      "nodeId": "mohakhal_art_n_1",
+      "nodeId": "mohakhal_osm_n26",
       "x": 737.1,
       "z": 912.2,
       "kind": "junction",
@@ -2856,31 +2856,6 @@
     {
       "segmentId": "S_mohakhal_osm_23",
       "startNodeId": "mohakhal_art_n_0",
-      "endNodeId": "mohakhal_osm_n26",
-      "width": 5,
-      "surfaceCondition": 0.85,
-      "trafficDensity": 0.3,
-      "speedLimit": 25,
-      "turnRestrictions": [],
-      "motorcycleAccessible": true,
-      "pedestrianDensity": 0.35,
-      "riskLevel": 0.1,
-      "oneWay": false,
-      "divided": false,
-      "lanes": 1,
-      "roadType": "residential",
-      "floodSensitivity": 0.4,
-      "pickupPractical": true,
-      "district": "mohakhal",
-      "tags": [
-        "osm",
-        "highway:residential",
-        "osm:way/33784455"
-      ]
-    },
-    {
-      "segmentId": "S_mohakhal_osm_24",
-      "startNodeId": "mohakhal_osm_n26",
       "endNodeId": "mohakhal_art_n_1",
       "width": 5,
       "surfaceCondition": 0.85,
@@ -2904,8 +2879,33 @@
       ]
     },
     {
-      "segmentId": "S_mohakhal_osm_25",
+      "segmentId": "S_mohakhal_osm_24",
       "startNodeId": "mohakhal_art_n_1",
+      "endNodeId": "mohakhal_osm_n26",
+      "width": 5,
+      "surfaceCondition": 0.85,
+      "trafficDensity": 0.3,
+      "speedLimit": 25,
+      "turnRestrictions": [],
+      "motorcycleAccessible": true,
+      "pedestrianDensity": 0.35,
+      "riskLevel": 0.1,
+      "oneWay": false,
+      "divided": false,
+      "lanes": 1,
+      "roadType": "residential",
+      "floodSensitivity": 0.4,
+      "pickupPractical": true,
+      "district": "mohakhal",
+      "tags": [
+        "osm",
+        "highway:residential",
+        "osm:way/33784455"
+      ]
+    },
+    {
+      "segmentId": "S_mohakhal_osm_25",
+      "startNodeId": "mohakhal_osm_n26",
       "endNodeId": "mohakhal_osm_n28",
       "width": 5,
       "surfaceCondition": 0.85,
@@ -3055,7 +3055,7 @@
     },
     {
       "segmentId": "S_mohakhal_osm_31",
-      "startNodeId": "mohakhal_osm_n26",
+      "startNodeId": "mohakhal_art_n_1",
       "endNodeId": "mohakhal_osm_n33",
       "width": 5,
       "surfaceCondition": 0.85,
@@ -3106,7 +3106,7 @@
     {
       "segmentId": "S_mohakhal_osm_33",
       "startNodeId": "mohakhal_osm_n34",
-      "endNodeId": "mohakhal_art_n_1",
+      "endNodeId": "mohakhal_osm_n26",
       "width": 5,
       "surfaceCondition": 0.85,
       "trafficDensity": 0.3,
@@ -3130,7 +3130,7 @@
     },
     {
       "segmentId": "S_mohakhal_osm_34",
-      "startNodeId": "mohakhal_art_n_1",
+      "startNodeId": "mohakhal_osm_n26",
       "endNodeId": "mohakhal_osm_n35",
       "width": 5,
       "surfaceCondition": 0.85,
@@ -8523,30 +8523,6 @@
       "tags": [
         "flyover",
         "ramp"
-      ]
-    },
-    {
-      "segmentId": "S_mohakhal_art_n0_n1",
-      "startNodeId": "mohakhal_art_n_0",
-      "endNodeId": "mohakhal_art_n_1",
-      "width": 12,
-      "surfaceCondition": 0.95,
-      "trafficDensity": 0.6,
-      "speedLimit": 50,
-      "turnRestrictions": [],
-      "motorcycleAccessible": true,
-      "pedestrianDensity": 0.1,
-      "riskLevel": 0.1,
-      "oneWay": false,
-      "divided": false,
-      "lanes": 2,
-      "roadType": "main",
-      "floodSensitivity": 0.1,
-      "pickupPractical": true,
-      "district": "mohakhal",
-      "tags": [
-        "osm",
-        "arterial_chain"
       ]
     }
   ],

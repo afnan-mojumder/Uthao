@@ -864,7 +864,7 @@
       ]
     },
     {
-      "nodeId": "fulgate_osm_n81",
+      "nodeId": "fulgate_art_n_2",
       "x": 688.5,
       "z": 263.7,
       "kind": "junction",
@@ -926,7 +926,7 @@
       ]
     },
     {
-      "nodeId": "fulgate_osm_n87",
+      "nodeId": "fulgate_osm_n102",
       "x": 631.2,
       "z": 267.9,
       "kind": "junction",
@@ -1085,7 +1085,7 @@
       ]
     },
     {
-      "nodeId": "fulgate_osm_n102",
+      "nodeId": "fulgate_art_n_1",
       "x": 681,
       "z": 304.5,
       "kind": "junction",
@@ -1472,7 +1472,7 @@
       ]
     },
     {
-      "nodeId": "fulgate_art_n_2",
+      "nodeId": "fulgate_osm_n81",
       "x": 932.1,
       "z": 272.8,
       "kind": "junction",
@@ -1543,7 +1543,7 @@
       ]
     },
     {
-      "nodeId": "fulgate_art_n_1",
+      "nodeId": "fulgate_osm_n87",
       "x": 767.9,
       "z": 339.3,
       "kind": "deadEnd",
@@ -3922,7 +3922,7 @@
     },
     {
       "segmentId": "S_fulgate_osm_77",
-      "startNodeId": "fulgate_osm_n81",
+      "startNodeId": "fulgate_art_n_2",
       "endNodeId": "fulgate_osm_n82",
       "width": 3.5,
       "surfaceCondition": 0.7,
@@ -4047,8 +4047,8 @@
     },
     {
       "segmentId": "S_fulgate_osm_82",
-      "startNodeId": "fulgate_osm_n81",
-      "endNodeId": "fulgate_osm_n87",
+      "startNodeId": "fulgate_art_n_2",
+      "endNodeId": "fulgate_osm_n102",
       "width": 7,
       "surfaceCondition": 0.85,
       "trafficDensity": 0.65,
@@ -4322,8 +4322,8 @@
     },
     {
       "segmentId": "S_fulgate_osm_93",
-      "startNodeId": "fulgate_osm_n87",
-      "endNodeId": "fulgate_art_n_0",
+      "startNodeId": "fulgate_art_n_0",
+      "endNodeId": "fulgate_osm_n102",
       "width": 6,
       "surfaceCondition": 0.8,
       "trafficDensity": 0.65,
@@ -4348,7 +4348,7 @@
     {
       "segmentId": "S_fulgate_osm_94",
       "startNodeId": "fulgate_art_n_0",
-      "endNodeId": "fulgate_osm_n102",
+      "endNodeId": "fulgate_art_n_1",
       "width": 6,
       "surfaceCondition": 0.8,
       "trafficDensity": 0.65,
@@ -5126,8 +5126,8 @@
     },
     {
       "segmentId": "S_fulgate_osm_125",
-      "startNodeId": "fulgate_osm_n81",
-      "endNodeId": "fulgate_osm_n102",
+      "startNodeId": "fulgate_art_n_2",
+      "endNodeId": "fulgate_art_n_1",
       "width": 7,
       "surfaceCondition": 0.85,
       "trafficDensity": 0.65,
@@ -5151,7 +5151,7 @@
     },
     {
       "segmentId": "S_fulgate_osm_126",
-      "startNodeId": "fulgate_osm_n102",
+      "startNodeId": "fulgate_art_n_1",
       "endNodeId": "fulgate_osm_n103",
       "width": 7,
       "surfaceCondition": 0.85,
@@ -5380,7 +5380,7 @@
     {
       "segmentId": "S_fulgate_osm_135",
       "startNodeId": "fulgate_osm_n138",
-      "endNodeId": "fulgate_art_n_2",
+      "endNodeId": "fulgate_osm_n81",
       "width": 11,
       "surfaceCondition": 0.9,
       "trafficDensity": 0.84,
@@ -5584,7 +5584,7 @@
     {
       "segmentId": "S_fulgate_osm_143",
       "startNodeId": "fulgate_osm_n41",
-      "endNodeId": "fulgate_art_n_2",
+      "endNodeId": "fulgate_osm_n81",
       "width": 14,
       "surfaceCondition": 0.95,
       "trafficDensity": 0.95,
@@ -5609,7 +5609,7 @@
     },
     {
       "segmentId": "S_fulgate_osm_144",
-      "startNodeId": "fulgate_art_n_2",
+      "startNodeId": "fulgate_osm_n81",
       "endNodeId": "fulgate_osm_n4",
       "width": 14,
       "surfaceCondition": 0.95,
@@ -5762,7 +5762,7 @@
     {
       "segmentId": "S_fulgate_osm_150",
       "startNodeId": "fulgate_osm_n85",
-      "endNodeId": "fulgate_art_n_1",
+      "endNodeId": "fulgate_osm_n87",
       "width": 7,
       "surfaceCondition": 0.85,
       "trafficDensity": 0.65,
@@ -7343,54 +7343,6 @@
         "highway:residential",
         "osm:way/1573554750"
       ]
-    },
-    {
-      "segmentId": "S_fulgate_art_chain_0",
-      "startNodeId": "fulgate_art_n_0",
-      "endNodeId": "fulgate_art_n_1",
-      "width": 12,
-      "surfaceCondition": 0.95,
-      "trafficDensity": 0.84,
-      "speedLimit": 60,
-      "turnRestrictions": [],
-      "motorcycleAccessible": true,
-      "pedestrianDensity": 0.1,
-      "riskLevel": 0.1,
-      "oneWay": false,
-      "divided": false,
-      "lanes": 2,
-      "roadType": "main",
-      "floodSensitivity": 0.1,
-      "pickupPractical": true,
-      "district": "fulgate",
-      "tags": [
-        "osm",
-        "arterial_chain"
-      ]
-    },
-    {
-      "segmentId": "S_fulgate_art_chain_1",
-      "startNodeId": "fulgate_art_n_1",
-      "endNodeId": "fulgate_art_n_2",
-      "width": 12,
-      "surfaceCondition": 0.95,
-      "trafficDensity": 0.84,
-      "speedLimit": 60,
-      "turnRestrictions": [],
-      "motorcycleAccessible": true,
-      "pedestrianDensity": 0.1,
-      "riskLevel": 0.1,
-      "oneWay": false,
-      "divided": false,
-      "lanes": 2,
-      "roadType": "main",
-      "floodSensitivity": 0.1,
-      "pickupPractical": true,
-      "district": "fulgate",
-      "tags": [
-        "osm",
-        "arterial_chain"
-      ]
     }
   ],
   "pois": [
@@ -7415,7 +7367,7 @@
     {
       "id": "poi_fulgate_ananda_cinema",
       "kind": "market",
-      "nodeId": "fulgate_art_n_2",
+      "nodeId": "fulgate_osm_n81",
       "nameKey": "poi.fulgate.ananda_cinema"
     },
     {
