@@ -83,6 +83,7 @@ function TouchHoldLifecycle(): null {
 }
 
 const iconStyle = {
+  pointerEvents: 'auto' as const,
   flex: '0 0 44px',
   width: '44px',
   height: '44px',
@@ -292,7 +293,7 @@ export function TouchActions(): JSX.Element {
           alignItems: 'center',
           justifyContent: 'flex-end',
           gap: '3px',
-          pointerEvents: 'auto',
+          pointerEvents: 'none',
           touchAction: 'none',
           ...pct(L.iconsZone),
         }}
