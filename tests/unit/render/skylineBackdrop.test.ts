@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, beforeAll } from 'vitest';
 import * as THREE from 'three';
 import { NodeIO } from '@gltf-transform/core';
 import { EXTMeshoptCompression } from '@gltf-transform/extensions';
@@ -10,7 +10,24 @@ import {
   extractWorldPositionsGeometry,
 } from '../../../src/render/CityBuilder';
 
+let cachedDocPromise: ReturnType<NodeIO['read']> | null = null;
+function getRealBackdropDoc() {
+  if (!cachedDocPromise) {
+    cachedDocPromise = (async () => {
+      await MeshoptDecoder.ready;
+      const io = new NodeIO()
+        .registerExtensions([EXTMeshoptCompression])
+        .registerDependencies({ 'meshopt.decoder': MeshoptDecoder });
+      return io.read('public/models/dhaka_backdrop.glb');
+    })();
+  }
+  return cachedDocPromise;
+}
+
 describe('TerraPrinter Skyline Backdrop (CityBuilder)', () => {
+  beforeAll(async () => {
+    await getRealBackdropDoc();
+  });
   it('cuts out triangles whose centroids fall inside playable district bounds', () => {
     const geo = new THREE.BufferGeometry();
     const positions = new Float32Array([
@@ -51,11 +68,7 @@ describe('TerraPrinter Skyline Backdrop (CityBuilder)', () => {
   });
 
   it('loads real public/models/dhaka_backdrop.glb, keeps > 5000 tris outside playable bounds, and 0 inside', async () => {
-    await MeshoptDecoder.ready;
-    const io = new NodeIO()
-      .registerExtensions([EXTMeshoptCompression])
-      .registerDependencies({ 'meshopt.decoder': MeshoptDecoder });
-    const doc = await io.read('public/models/dhaka_backdrop.glb');
+    const doc = await getRealBackdropDoc();
     const boundsList = worldData.districts.map((d) => d.bounds);
     const margin = 12;
 
@@ -103,18 +116,22 @@ describe('TerraPrinter Skyline Backdrop (CityBuilder)', () => {
           else buildingYs.push(y);
         }
 
+        let insideCount = 0;
         for (let i = 0; i < tris; i++) {
           const cx = (outPos.getX(i * 3) + outPos.getX(i * 3 + 1) + outPos.getX(i * 3 + 2)) / 3;
           const cz = (outPos.getZ(i * 3) + outPos.getZ(i * 3 + 1) + outPos.getZ(i * 3 + 2)) / 3;
           for (const b of boundsList) {
-            const inside =
+            if (
               cx >= b.minX - margin &&
               cx <= b.maxX + margin &&
               cz >= b.minZ - margin &&
-              cz <= b.maxZ + margin;
-            expect(inside).toBe(false);
+              cz <= b.maxZ + margin
+            ) {
+              insideCount++;
+            }
           }
         }
+        expect(insideCount).toBe(0);
       }
     }
 

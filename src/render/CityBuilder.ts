@@ -57,11 +57,21 @@ export function extractWorldPositionsGeometry(
 
   const count = posAttr.count;
   const worldPos = new Float32Array(count * 3);
+  const e = matrixWorld.elements;
+  const e0 = e[0]!, e1 = e[1]!, e2 = e[2]!;
+  const e4 = e[4]!, e5 = e[5]!, e6 = e[6]!;
+  const e8 = e[8]!, e9 = e[9]!, e10 = e[10]!;
+  const e12 = e[12]!, e13 = e[13]!, e14 = e[14]!;
+  const e3 = e[3]!, e7 = e[7]!, e11 = e[11]!, e15 = e[15]!;
   for (let i = 0; i < count; i++) {
-    _backdropVert.set(posAttr.getX(i), posAttr.getY(i), posAttr.getZ(i)).applyMatrix4(matrixWorld);
-    worldPos[i * 3] = _backdropVert.x;
-    worldPos[i * 3 + 1] = _backdropVert.y;
-    worldPos[i * 3 + 2] = _backdropVert.z;
+    const x = posAttr.getX(i);
+    const y = posAttr.getY(i);
+    const z = posAttr.getZ(i);
+    const w = 1 / (e3 * x + e7 * y + e11 * z + e15);
+    const o = i * 3;
+    worldPos[o] = (e0 * x + e4 * y + e8 * z + e12) * w;
+    worldPos[o + 1] = (e1 * x + e5 * y + e9 * z + e13) * w;
+    worldPos[o + 2] = (e2 * x + e6 * y + e10 * z + e14) * w;
   }
   out.setAttribute('position', new THREE.Float32BufferAttribute(worldPos, 3));
 
