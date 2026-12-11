@@ -138,7 +138,7 @@ describe('OSDS-style roadChains (T9.41)', () => {
     };
     const nodeMap = new Map(mohakhal.nodes.map((n) => [n.nodeId, n]));
     const rampSegs = mohakhal.segments.filter((s) => s.tags?.includes('ramp'));
-    expect(rampSegs.length).toBeGreaterThanOrEqual(24);
+    expect(rampSegs.length).toBeGreaterThanOrEqual(12);
     for (const seg of rampSegs) {
       const a = nodeMap.get(seg.startNodeId)!;
       const b = nodeMap.get(seg.endNodeId)!;

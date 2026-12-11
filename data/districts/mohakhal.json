@@ -2303,9 +2303,9 @@
     },
     {
       "nodeId": "mohakhal_ramp_eb_on_n1",
-      "x": 630.83,
-      "y": 0.9,
-      "z": 912.92,
+      "x": 644.32,
+      "y": 1.716,
+      "z": 911.16,
       "kind": "junction",
       "tags": [
         "flyover",
@@ -2314,42 +2314,9 @@
     },
     {
       "nodeId": "mohakhal_ramp_eb_on_n2",
-      "x": 650.67,
-      "y": 2.1,
-      "z": 910.33,
-      "kind": "junction",
-      "tags": [
-        "flyover",
-        "ramp"
-      ]
-    },
-    {
-      "nodeId": "mohakhal_ramp_eb_on_n3",
-      "x": 670.5,
-      "y": 3.3,
-      "z": 907.75,
-      "kind": "junction",
-      "tags": [
-        "flyover",
-        "ramp"
-      ]
-    },
-    {
-      "nodeId": "mohakhal_ramp_eb_on_n4",
-      "x": 690.33,
-      "y": 4.5,
-      "z": 905.17,
-      "kind": "junction",
-      "tags": [
-        "flyover",
-        "ramp"
-      ]
-    },
-    {
-      "nodeId": "mohakhal_ramp_eb_on_n5",
-      "x": 710.17,
-      "y": 5.6,
-      "z": 902.58,
+      "x": 700.25,
+      "y": 5.1,
+      "z": 903.87,
       "kind": "junction",
       "tags": [
         "flyover",
@@ -2358,9 +2325,9 @@
     },
     {
       "nodeId": "mohakhal_ramp_eb_off_n1",
-      "x": 1073.02,
-      "y": 5.58,
-      "z": 896.97,
+      "x": 1081.69,
+      "y": 5.162,
+      "z": 895.71,
       "kind": "junction",
       "tags": [
         "flyover",
@@ -2369,42 +2336,9 @@
     },
     {
       "nodeId": "mohakhal_ramp_eb_off_n2",
-      "x": 1094.03,
-      "y": 4.466,
-      "z": 893.93,
-      "kind": "junction",
-      "tags": [
-        "flyover",
-        "ramp"
-      ]
-    },
-    {
-      "nodeId": "mohakhal_ramp_eb_off_n3",
-      "x": 1115.05,
-      "y": 3.279,
-      "z": 890.9,
-      "kind": "junction",
-      "tags": [
-        "flyover",
-        "ramp"
-      ]
-    },
-    {
-      "nodeId": "mohakhal_ramp_eb_off_n4",
-      "x": 1136.07,
-      "y": 2.093,
-      "z": 887.87,
-      "kind": "junction",
-      "tags": [
-        "flyover",
-        "ramp"
-      ]
-    },
-    {
-      "nodeId": "mohakhal_ramp_eb_off_n5",
-      "x": 1157.08,
-      "y": 0.907,
-      "z": 884.83,
+      "x": 1142.79,
+      "y": 1.714,
+      "z": 886.9,
       "kind": "junction",
       "tags": [
         "flyover",
@@ -2413,9 +2347,9 @@
     },
     {
       "nodeId": "mohakhal_ramp_wb_on_n1",
-      "x": 1153,
-      "y": 0.903,
-      "z": 883.08,
+      "x": 1139.26,
+      "y": 1.715,
+      "z": 885.38,
       "kind": "junction",
       "tags": [
         "flyover",
@@ -2424,42 +2358,9 @@
     },
     {
       "nodeId": "mohakhal_ramp_wb_on_n2",
-      "x": 1132.8,
-      "y": 2.097,
-      "z": 886.47,
-      "kind": "junction",
-      "tags": [
-        "flyover",
-        "ramp"
-      ]
-    },
-    {
-      "nodeId": "mohakhal_ramp_wb_on_n3",
-      "x": 1112.6,
-      "y": 3.292,
-      "z": 889.85,
-      "kind": "junction",
-      "tags": [
-        "flyover",
-        "ramp"
-      ]
-    },
-    {
-      "nodeId": "mohakhal_ramp_wb_on_n4",
-      "x": 1092.4,
-      "y": 4.486,
-      "z": 893.23,
-      "kind": "junction",
-      "tags": [
-        "flyover",
-        "ramp"
-      ]
-    },
-    {
-      "nodeId": "mohakhal_ramp_wb_on_n5",
-      "x": 1072.2,
-      "y": 5.592,
-      "z": 896.62,
+      "x": 1081.59,
+      "y": 5.125,
+      "z": 895.04,
       "kind": "junction",
       "tags": [
         "flyover",
@@ -2468,9 +2369,9 @@
     },
     {
       "nodeId": "mohakhal_ramp_wb_off_n1",
-      "x": 711.57,
-      "y": 5.527,
-      "z": 916.13,
+      "x": 707.43,
+      "y": 5.291,
+      "z": 919.76,
       "kind": "junction",
       "tags": [
         "flyover",
@@ -2479,42 +2380,9 @@
     },
     {
       "nodeId": "mohakhal_ramp_wb_off_n2",
-      "x": 693.13,
-      "y": 4.394,
-      "z": 932.27,
-      "kind": "junction",
-      "tags": [
-        "flyover",
-        "ramp"
-      ]
-    },
-    {
-      "nodeId": "mohakhal_ramp_wb_off_n3",
-      "x": 674.7,
-      "y": 3.236,
-      "z": 948.4,
-      "kind": "junction",
-      "tags": [
-        "flyover",
-        "ramp"
-      ]
-    },
-    {
-      "nodeId": "mohakhal_ramp_wb_off_n4",
-      "x": 656.27,
-      "y": 2.079,
-      "z": 964.53,
-      "kind": "junction",
-      "tags": [
-        "flyover",
-        "ramp"
-      ]
-    },
-    {
-      "nodeId": "mohakhal_ramp_wb_off_n5",
-      "x": 637.83,
-      "y": 0.921,
-      "z": 980.67,
+      "x": 650.37,
+      "y": 1.708,
+      "z": 969.7,
       "kind": "junction",
       "tags": [
         "flyover",
@@ -8700,78 +8568,6 @@
     {
       "segmentId": "S_mohakhal_ramp_eb_on_3",
       "startNodeId": "mohakhal_ramp_eb_on_n2",
-      "endNodeId": "mohakhal_ramp_eb_on_n3",
-      "width": 8,
-      "surfaceCondition": 0.95,
-      "trafficDensity": 0.5,
-      "speedLimit": 45,
-      "turnRestrictions": [],
-      "motorcycleAccessible": true,
-      "pedestrianDensity": 0,
-      "riskLevel": 0.05,
-      "oneWay": true,
-      "divided": false,
-      "lanes": 1,
-      "roadType": "flyover",
-      "floodSensitivity": 0,
-      "pickupPractical": false,
-      "district": "mohakhal",
-      "tags": [
-        "flyover",
-        "ramp"
-      ]
-    },
-    {
-      "segmentId": "S_mohakhal_ramp_eb_on_4",
-      "startNodeId": "mohakhal_ramp_eb_on_n3",
-      "endNodeId": "mohakhal_ramp_eb_on_n4",
-      "width": 8,
-      "surfaceCondition": 0.95,
-      "trafficDensity": 0.5,
-      "speedLimit": 45,
-      "turnRestrictions": [],
-      "motorcycleAccessible": true,
-      "pedestrianDensity": 0,
-      "riskLevel": 0.05,
-      "oneWay": true,
-      "divided": false,
-      "lanes": 1,
-      "roadType": "flyover",
-      "floodSensitivity": 0,
-      "pickupPractical": false,
-      "district": "mohakhal",
-      "tags": [
-        "flyover",
-        "ramp"
-      ]
-    },
-    {
-      "segmentId": "S_mohakhal_ramp_eb_on_5",
-      "startNodeId": "mohakhal_ramp_eb_on_n4",
-      "endNodeId": "mohakhal_ramp_eb_on_n5",
-      "width": 8,
-      "surfaceCondition": 0.95,
-      "trafficDensity": 0.5,
-      "speedLimit": 45,
-      "turnRestrictions": [],
-      "motorcycleAccessible": true,
-      "pedestrianDensity": 0,
-      "riskLevel": 0.05,
-      "oneWay": true,
-      "divided": false,
-      "lanes": 1,
-      "roadType": "flyover",
-      "floodSensitivity": 0,
-      "pickupPractical": false,
-      "district": "mohakhal",
-      "tags": [
-        "flyover",
-        "ramp"
-      ]
-    },
-    {
-      "segmentId": "S_mohakhal_ramp_eb_on_6",
-      "startNodeId": "mohakhal_ramp_eb_on_n5",
       "endNodeId": "mohakhal_fly_w",
       "width": 8,
       "surfaceCondition": 0.95,
@@ -8844,78 +8640,6 @@
     {
       "segmentId": "S_mohakhal_ramp_eb_off_3",
       "startNodeId": "mohakhal_ramp_eb_off_n2",
-      "endNodeId": "mohakhal_ramp_eb_off_n3",
-      "width": 8,
-      "surfaceCondition": 0.95,
-      "trafficDensity": 0.5,
-      "speedLimit": 45,
-      "turnRestrictions": [],
-      "motorcycleAccessible": true,
-      "pedestrianDensity": 0,
-      "riskLevel": 0.05,
-      "oneWay": true,
-      "divided": false,
-      "lanes": 1,
-      "roadType": "flyover",
-      "floodSensitivity": 0,
-      "pickupPractical": false,
-      "district": "mohakhal",
-      "tags": [
-        "flyover",
-        "ramp"
-      ]
-    },
-    {
-      "segmentId": "S_mohakhal_ramp_eb_off_4",
-      "startNodeId": "mohakhal_ramp_eb_off_n3",
-      "endNodeId": "mohakhal_ramp_eb_off_n4",
-      "width": 8,
-      "surfaceCondition": 0.95,
-      "trafficDensity": 0.5,
-      "speedLimit": 45,
-      "turnRestrictions": [],
-      "motorcycleAccessible": true,
-      "pedestrianDensity": 0,
-      "riskLevel": 0.05,
-      "oneWay": true,
-      "divided": false,
-      "lanes": 1,
-      "roadType": "flyover",
-      "floodSensitivity": 0,
-      "pickupPractical": false,
-      "district": "mohakhal",
-      "tags": [
-        "flyover",
-        "ramp"
-      ]
-    },
-    {
-      "segmentId": "S_mohakhal_ramp_eb_off_5",
-      "startNodeId": "mohakhal_ramp_eb_off_n4",
-      "endNodeId": "mohakhal_ramp_eb_off_n5",
-      "width": 8,
-      "surfaceCondition": 0.95,
-      "trafficDensity": 0.5,
-      "speedLimit": 45,
-      "turnRestrictions": [],
-      "motorcycleAccessible": true,
-      "pedestrianDensity": 0,
-      "riskLevel": 0.05,
-      "oneWay": true,
-      "divided": false,
-      "lanes": 1,
-      "roadType": "flyover",
-      "floodSensitivity": 0,
-      "pickupPractical": false,
-      "district": "mohakhal",
-      "tags": [
-        "flyover",
-        "ramp"
-      ]
-    },
-    {
-      "segmentId": "S_mohakhal_ramp_eb_off_6",
-      "startNodeId": "mohakhal_ramp_eb_off_n5",
       "endNodeId": "mohakhal_art_n_5",
       "width": 8,
       "surfaceCondition": 0.95,
@@ -8988,78 +8712,6 @@
     {
       "segmentId": "S_mohakhal_ramp_wb_on_3",
       "startNodeId": "mohakhal_ramp_wb_on_n2",
-      "endNodeId": "mohakhal_ramp_wb_on_n3",
-      "width": 8,
-      "surfaceCondition": 0.95,
-      "trafficDensity": 0.5,
-      "speedLimit": 45,
-      "turnRestrictions": [],
-      "motorcycleAccessible": true,
-      "pedestrianDensity": 0,
-      "riskLevel": 0.05,
-      "oneWay": true,
-      "divided": false,
-      "lanes": 1,
-      "roadType": "flyover",
-      "floodSensitivity": 0,
-      "pickupPractical": false,
-      "district": "mohakhal",
-      "tags": [
-        "flyover",
-        "ramp"
-      ]
-    },
-    {
-      "segmentId": "S_mohakhal_ramp_wb_on_4",
-      "startNodeId": "mohakhal_ramp_wb_on_n3",
-      "endNodeId": "mohakhal_ramp_wb_on_n4",
-      "width": 8,
-      "surfaceCondition": 0.95,
-      "trafficDensity": 0.5,
-      "speedLimit": 45,
-      "turnRestrictions": [],
-      "motorcycleAccessible": true,
-      "pedestrianDensity": 0,
-      "riskLevel": 0.05,
-      "oneWay": true,
-      "divided": false,
-      "lanes": 1,
-      "roadType": "flyover",
-      "floodSensitivity": 0,
-      "pickupPractical": false,
-      "district": "mohakhal",
-      "tags": [
-        "flyover",
-        "ramp"
-      ]
-    },
-    {
-      "segmentId": "S_mohakhal_ramp_wb_on_5",
-      "startNodeId": "mohakhal_ramp_wb_on_n4",
-      "endNodeId": "mohakhal_ramp_wb_on_n5",
-      "width": 8,
-      "surfaceCondition": 0.95,
-      "trafficDensity": 0.5,
-      "speedLimit": 45,
-      "turnRestrictions": [],
-      "motorcycleAccessible": true,
-      "pedestrianDensity": 0,
-      "riskLevel": 0.05,
-      "oneWay": true,
-      "divided": false,
-      "lanes": 1,
-      "roadType": "flyover",
-      "floodSensitivity": 0,
-      "pickupPractical": false,
-      "district": "mohakhal",
-      "tags": [
-        "flyover",
-        "ramp"
-      ]
-    },
-    {
-      "segmentId": "S_mohakhal_ramp_wb_on_6",
-      "startNodeId": "mohakhal_ramp_wb_on_n5",
       "endNodeId": "mohakhal_fly_e",
       "width": 8,
       "surfaceCondition": 0.95,
@@ -9132,78 +8784,6 @@
     {
       "segmentId": "S_mohakhal_ramp_wb_off_3",
       "startNodeId": "mohakhal_ramp_wb_off_n2",
-      "endNodeId": "mohakhal_ramp_wb_off_n3",
-      "width": 8,
-      "surfaceCondition": 0.95,
-      "trafficDensity": 0.5,
-      "speedLimit": 45,
-      "turnRestrictions": [],
-      "motorcycleAccessible": true,
-      "pedestrianDensity": 0,
-      "riskLevel": 0.05,
-      "oneWay": true,
-      "divided": false,
-      "lanes": 1,
-      "roadType": "flyover",
-      "floodSensitivity": 0,
-      "pickupPractical": false,
-      "district": "mohakhal",
-      "tags": [
-        "flyover",
-        "ramp"
-      ]
-    },
-    {
-      "segmentId": "S_mohakhal_ramp_wb_off_4",
-      "startNodeId": "mohakhal_ramp_wb_off_n3",
-      "endNodeId": "mohakhal_ramp_wb_off_n4",
-      "width": 8,
-      "surfaceCondition": 0.95,
-      "trafficDensity": 0.5,
-      "speedLimit": 45,
-      "turnRestrictions": [],
-      "motorcycleAccessible": true,
-      "pedestrianDensity": 0,
-      "riskLevel": 0.05,
-      "oneWay": true,
-      "divided": false,
-      "lanes": 1,
-      "roadType": "flyover",
-      "floodSensitivity": 0,
-      "pickupPractical": false,
-      "district": "mohakhal",
-      "tags": [
-        "flyover",
-        "ramp"
-      ]
-    },
-    {
-      "segmentId": "S_mohakhal_ramp_wb_off_5",
-      "startNodeId": "mohakhal_ramp_wb_off_n4",
-      "endNodeId": "mohakhal_ramp_wb_off_n5",
-      "width": 8,
-      "surfaceCondition": 0.95,
-      "trafficDensity": 0.5,
-      "speedLimit": 45,
-      "turnRestrictions": [],
-      "motorcycleAccessible": true,
-      "pedestrianDensity": 0,
-      "riskLevel": 0.05,
-      "oneWay": true,
-      "divided": false,
-      "lanes": 1,
-      "roadType": "flyover",
-      "floodSensitivity": 0,
-      "pickupPractical": false,
-      "district": "mohakhal",
-      "tags": [
-        "flyover",
-        "ramp"
-      ]
-    },
-    {
-      "segmentId": "S_mohakhal_ramp_wb_off_6",
-      "startNodeId": "mohakhal_ramp_wb_off_n5",
       "endNodeId": "mohakhal_art_s_0",
       "width": 8,
       "surfaceCondition": 0.95,

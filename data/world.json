@@ -493,27 +493,15 @@
         "S_mohakhal_ramp_eb_on",
         "S_mohakhal_ramp_eb_on_2",
         "S_mohakhal_ramp_eb_on_3",
-        "S_mohakhal_ramp_eb_on_4",
-        "S_mohakhal_ramp_eb_on_5",
-        "S_mohakhal_ramp_eb_on_6",
         "S_mohakhal_ramp_eb_off",
         "S_mohakhal_ramp_eb_off_2",
         "S_mohakhal_ramp_eb_off_3",
-        "S_mohakhal_ramp_eb_off_4",
-        "S_mohakhal_ramp_eb_off_5",
-        "S_mohakhal_ramp_eb_off_6",
         "S_mohakhal_ramp_wb_on",
         "S_mohakhal_ramp_wb_on_2",
         "S_mohakhal_ramp_wb_on_3",
-        "S_mohakhal_ramp_wb_on_4",
-        "S_mohakhal_ramp_wb_on_5",
-        "S_mohakhal_ramp_wb_on_6",
         "S_mohakhal_ramp_wb_off",
         "S_mohakhal_ramp_wb_off_2",
-        "S_mohakhal_ramp_wb_off_3",
-        "S_mohakhal_ramp_wb_off_4",
-        "S_mohakhal_ramp_wb_off_5",
-        "S_mohakhal_ramp_wb_off_6"
+        "S_mohakhal_ramp_wb_off_3"
       ]
     }
   ],
