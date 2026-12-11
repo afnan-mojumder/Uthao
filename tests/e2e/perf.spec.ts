@@ -60,7 +60,7 @@ test.describe('Performance check (T3.3) @dev-only', () => {
 
     await page.goto('/?debug=1&district=world&quality=low');
     await page.waitForSelector('#game-canvas');
-    await page.waitForTimeout(1000);
+    await page.waitForFunction(() => Boolean(window.__uthao && window.__uthao.getFps() > 0));
 
     // Turn on autopilot to drive across districts
     await page.evaluate(() => {

@@ -160,3 +160,4 @@ Record in one line per point: pass, or what broke and how it felt. Then tick `GA
 - [ ] **Request & Negotiation:** Open Phone (`touch-btn-phone`), accept an incoming ride (`accept-request`), counter once, and agree a fare (`accept-btn`).
 - [ ] **Pickup & Trip:** Follow minimap/turn indicator to pickup, trigger/answer one encounter `ChoiceCard`, and complete drop-off.
 - [ ] **Reconciliation:** Confirm `TripSummary` rows (`fare`, `commission`, `fuel`, `net`) match HUD today's net earnings and clear stale navigation/ETA on Continue.
+- [ ] **Real Android OSM World Drive:** Ride each of the 7 districts (`Mirpur`, `Farmgate`, `Dhanmondi`, `Mohakhali`, `Gulshan`, `Puran Dhaka`, `Motijheel`) on a real Android phone, confirming smooth FPS, road/kerb driveability, and distant skyline visibility.

@@ -43,7 +43,16 @@ Requirements: git, bash (Linux/macOS/WSL/Git Bash), Node.js LTS ≥ 20, and push
 
 ## Map & Skyline Import Tools
 
-- **`scripts/osm-import.mjs`** (`npm run osm`): Fetches Overpass road/building/POI data for a Dhaka neighbourhood and writes `<out>/<name>.json` + `<out>/<name>.meta.json` using district names and `--origin` bounds from `data/world.json`. Caches raw Overpass responses in `assets-src/osm/<name>.overpass.json` (`--offline` reuses the cache).
+- **`scripts/osm-import.mjs`** (`npm run osm`): Fetches OpenStreetMap road/building/POI data (`--source auto|overpass|osmapi`) for a Dhaka neighbourhood and writes `<out>/<name>.json` + `<out>/<name>.meta.json` using district names and `--origin` bounds from `data/world.json`. Caches raw responses in `assets-src/osm/<name>.overpass.json` (`--offline` reuses the cache). Re-import commands for the 7 playable districts (`--size 800 --scale 0.75`):
+  ```bash
+  node scripts/osm-import.mjs --source osmapi --district mirpara   --center 23.8069,90.3687 --size 800 --scale 0.75
+  node scripts/osm-import.mjs --source osmapi --district fulgate   --center 23.7577,90.3897 --size 800 --scale 0.75
+  node scripts/osm-import.mjs --source osmapi --district dhanbagh  --center 23.7561,90.3747 --size 800 --scale 0.75
+  node scripts/osm-import.mjs --source osmapi --district mohakhal  --center 23.7778,90.4053 --size 800 --scale 0.75
+  node scripts/osm-import.mjs --source osmapi --district gulbari   --center 23.7806,90.4167 --size 800 --scale 0.75
+  node scripts/osm-import.mjs --source osmapi --district puranpara --center 23.7176,90.3966 --size 800 --scale 0.75
+  node scripts/osm-import.mjs --source osmapi --district motinagar --center 23.7330,90.4172 --size 800 --scale 0.75
+  ```
 - **`scripts/terraprinter-import.mjs`**: Converts a TerraPrinter Dhaka GLB placed in `assets-src/terraprinter/` (`dhaka-full.glb` or `dhaka-terraprinter.com (2).glb`, git-ignored) into a meshopt-compressed distant skyline backdrop at `public/models/dhaka_backdrop.glb` (`<= 1.5 MB`), reading scale from `--width-km` or `extras.bounds` and verifying alignment against OSM roads.
 
 ### Required Map & Elevation Credits

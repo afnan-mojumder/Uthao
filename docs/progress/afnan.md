@@ -99,3 +99,5 @@ One line per finished task: `YYYY-MM-DD Tx.y done — note`
   3. Human trademark clearance search (`docs/QUESTIONS.md` T6.4).
   4. Physical lowest-target Android phone playtest (`docs/PLAYTEST.md` §7).
   5. Public production deployment approval (`docs/QUESTIONS.md`: v2.1.0 RC ready to deploy, awaiting human approval; not deployed).
+
+- **T9.39 & T9.40 (Dhaka OSM World + TerraPrinter Skyline):** Rebuilt all 7 Dhaka districts from real OpenStreetMap data (`--source osmapi --size 800 --scale 0.75`) with weakly-connected + cross-SCC one-way relaxation, aligned & grounded the TerraPrinter skyline backdrop (`public/models/dhaka_backdrop.glb`, 362.3 KB, 49,310 triangles in scene), applied real Dhaka DNCC/DSCC district names (`Mirpur`, `Farmgate`, `Dhanmondi`, `Mohakhali`, `Gulshan`, `Puran Dhaka`, `Motijheel`) with generic landmarks, fixed `touch-icons` pointer interception on mobile, removed the `mirpur10` dev stand-in, and verified with `worldOsm.spec.ts` across all 7 districts.
