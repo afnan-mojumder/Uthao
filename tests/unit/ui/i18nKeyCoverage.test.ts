@@ -181,7 +181,7 @@ describe('every literal UI string key resolves in both languages (audit: raw key
     }
   });
 
-  it('P7.2: upgrade copy matches data/upgrades.json (18% wet grip) and dialogue uses fictional Dhaka district names consistently', () => {
+  it('P7.2: upgrade copy matches data/upgrades.json (18% wet grip) and dialogue uses real Dhaka district names consistently', () => {
     const goodTires = (upgradesData as Array<{ id: string; effects?: { wetGripBonus?: number } }>).find(
       (u) => u.id === 'upgrade_good_tires'
     );
@@ -195,10 +195,34 @@ describe('every literal UI string key resolves in both languages (audit: raw key
     expect(bnDict['upgrade.good_tires.desc']).toContain('১৮%');
     expect(bnDict['upgrade.good_tires.desc']).not.toContain('২৫%');
 
-    // Fictional district names (Motinagar, Gulbari, Mohakhal, Fulgate, Mirpara, Dhanbagh, Puran Para)
-    // must be used consistently instead of real district names (Motijheel, Gulshan, Mohakhali, Karwan Bazar).
-    const allValues = [...Object.values(bnDict), ...Object.values(enDict)].join('\n');
-    expect(allValues).not.toMatch(/মতিঝিল|গুলশান|মহাখালী|কাওরান বাজার|Karwan Bazar|Motijheel|Gulshan|Mohakhali/);
+    // Real Dhaka district names (Mirpur, Farmgate, Dhanmondi, Mohakhali, Gulshan, Puran Dhaka, Motijheel)
+    // must be consistent across bn and en without reverting to fictional district names.
+    const bnValues = Object.values(bnDict).join('\n');
+    const enValues = Object.values(enDict).join('\n');
+    expect(enValues).not.toMatch(/Mirpara|Fulgate|Dhanbagh|Mohakhal(?!i)|Gulbari|Puran Para|Puranpara|Motinagar/);
+    expect(bnValues).not.toMatch(/মিরপাড়া|মিরপাড়া|ফুলগেট|ধানবাগ|মহাখাল(?!ী)|গুলবাড়ি|গুলবাড়ি|পুরানপাড়া|পুরানপাড়া|মতিনগর/);
+    for (const [k, bnName] of [
+      ['district.mirpara', 'মিরপুর'],
+      ['district.fulgate', 'ফার্মগেট'],
+      ['district.dhanbagh', 'ধানমন্ডি'],
+      ['district.mohakhal', 'মহাখালী'],
+      ['district.gulbari', 'গুলশান'],
+      ['district.puranpara', 'পুরান ঢাকা'],
+      ['district.motinagar', 'মতিঝিল'],
+    ] as const) {
+      expect(bnDict[k]).toBe(bnName);
+    }
+    for (const [k, enName] of [
+      ['district.mirpara', 'Mirpur'],
+      ['district.fulgate', 'Farmgate'],
+      ['district.dhanbagh', 'Dhanmondi'],
+      ['district.mohakhal', 'Mohakhali'],
+      ['district.gulbari', 'Gulshan'],
+      ['district.puranpara', 'Puran Dhaka'],
+      ['district.motinagar', 'Motijheel'],
+    ] as const) {
+      expect(enDict[k]).toBe(enName);
+    }
   });
 });
 

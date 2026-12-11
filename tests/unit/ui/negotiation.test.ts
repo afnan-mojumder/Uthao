@@ -291,7 +291,7 @@ describe('T2.4 Negotiation Store & Logic', () => {
     expect(html).toContain('negotiation-destination');
     expect(html).not.toContain('{destination}');
     expect(html).not.toContain('{place}');
-    expect(html).toContain('মিরপাড়া কাঁচাবাজার');
+    expect(html).toContain('মিরপুর কাঁচাবাজার');
 
     unbind();
   });

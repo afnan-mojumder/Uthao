@@ -231,7 +231,7 @@ describe('T2.4 Phone Store & Logic', () => {
     });
     const html = JSON.stringify(vnode);
     expect(html).toContain("Mintu's Tea Stall");
-    expect(html).toContain('Mirpara Kacha Bazaar');
+    expect(html).toContain('Mirpur Kacha Bazaar');
     expect(html).not.toContain('res_n2_1');
     expect(html).not.toContain('res_n3_0');
 
@@ -278,7 +278,7 @@ describe('T2.4 Phone Store & Logic', () => {
     });
     const html = JSON.stringify(cardVnode);
     expect(html).toContain("Mintu's Tea Stall");
-    expect(html).toContain('Mirpara Kacha Bazaar');
+    expect(html).toContain('Mirpur Kacha Bazaar');
     expect(html).not.toContain('node_farmgate');
     expect(html).not.toContain('node_dhanmondi');
     expect(html).toContain('request-timeout-bar');

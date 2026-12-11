@@ -657,7 +657,7 @@ describe('T8.3 fuel recovery affordances', () => {
 
     syncHudWithCache(cache, baseInput);
     expect(hudSignal.value.districtId).toBe('mirpara');
-    expect(hudSignal.value.districtName).toBe('Mirpara');
+    expect(hudSignal.value.districtName).toBe('Mirpur');
     expect(hudSignal.value.gear).toBe(4);
     expect(hudSignal.value.passengerStatus?.mood).toBe(0.85);
     expect(hudSignal.value.canRecoverBike).toBe(true);

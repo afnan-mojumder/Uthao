@@ -454,3 +454,5 @@ Do not expand the map before the first neighborhood and complete ride loop work 
 10. Make the first ride satisfying before expanding the city.
 
 **Prototype success criterion:** A player can accept a passenger, negotiate a fare, ride a short Dhaka-inspired route on a motorcycle, handle an unexpected event, drop off the passenger, and understand the resulting income, expenses, and consequences.
+
+**Area naming decision (real):** Player-facing district names use the real Dhaka DNCC/DSCC names (Mirpur, Farmgate, Dhanmondi, Mohakhali, Gulshan, Puran Dhaka, Motijheel), while landmark/facility names remain generic rather than copying specific real identifiable facilities.
