@@ -1,7 +1,9 @@
+// Continuous chain ribbons, kerbs, and sidewalks adapted from OSDS helper/road-grade.mjs (MIT).
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { RoadSegment, RoadNode } from '../core/types';
 import type { DistrictData } from '../sim/schemas';
+import { buildRoadChains, sampleChainStations, type RoadChain, type RoadStation } from './roadChains';
 import {
   getAsphaltTexture,
   getSidewalkTexture,
@@ -237,6 +239,8 @@ export interface RoadSliceContext {
   groundSegments: { ax: number; az: number; bx: number; bz: number; halfW: number }[];
   builtFlyoverPairs: Set<string>;
   placedPillarPositions: { x: number; z: number }[];
+  chains: RoadChain[];
+  chainedSegments: Set<RoadSegment>;
   patchesBuilt: boolean;
   zebrasBuilt: boolean;
   segmentIndex: number;
@@ -386,6 +390,21 @@ export class RoadMeshBuilder {
       }
     }
 
+    // Build continuous chains for ground segments through degree-2 bends
+    const groundForChains: RoadSegment[] = [];
+    for (const seg of segments) {
+      const a = nodeMap.get(seg.startNodeId);
+      const b = nodeMap.get(seg.endNodeId);
+      if (!a || !b) continue;
+      if (seg.roadType === 'flyover' || (a.y ?? 0) > 0.1 || (b.y ?? 0) > 0.1) continue;
+      groundForChains.push(seg);
+    }
+    const chains = buildRoadChains(groundForChains, nodeMap).filter((c) => c.parts.length >= 2);
+    const chainedSegments = new Set<RoadSegment>();
+    for (const c of chains) {
+      for (const p of c.parts) chainedSegments.add(p.segment);
+    }
+
     return {
       segments,
       nodeMap,
@@ -395,6 +414,8 @@ export class RoadMeshBuilder {
       groundSegments,
       builtFlyoverPairs: new Set<string>(),
       placedPillarPositions: [],
+      chains,
+      chainedSegments,
       patchesBuilt: false,
       zebrasBuilt: false,
       segmentIndex: 0,
@@ -415,6 +436,9 @@ export class RoadMeshBuilder {
     if (!ctx.patchesBuilt) {
       ctx.patchesBuilt = true;
       this.buildJunctionPatches(ctx, outObjects);
+      for (const chain of ctx.chains) {
+        this.buildChainMeshes(ctx, chain, outObjects, colliders);
+      }
     }
 
     const end = Math.min(ctx.segments.length, ctx.segmentIndex + batchSize);
@@ -486,12 +510,289 @@ export class RoadMeshBuilder {
     }
   }
 
+  private buildChainMeshes(
+    ctx: RoadSliceContext,
+    chain: RoadChain,
+    outObjects: THREE.Object3D[],
+    colliders: THREE.Object3D[]
+  ): void {
+    const stations = sampleChainStations(chain, ctx.nodeMap);
+    if (stations.length < 2) return;
+
+    // 1. Continuous road top surface ribbon (y = 0.02)
+    const n = stations.length;
+    const pos = new Float32Array(n * 2 * 3);
+    const norm = new Float32Array(n * 2 * 3);
+    const uv = new Float32Array(n * 2 * 2);
+    const idx = new Uint16Array((n - 1) * 6);
+
+    for (let i = 0; i < n; i++) {
+      const st = stations[i]!;
+      const hw = st.width * 0.5;
+      const v0 = i * 2;
+      const v1 = v0 + 1;
+      pos[v0 * 3] = st.x - st.nx * hw;
+      pos[v0 * 3 + 1] = 0.02;
+      pos[v0 * 3 + 2] = st.z - st.nz * hw;
+      pos[v1 * 3] = st.x + st.nx * hw;
+      pos[v1 * 3 + 1] = 0.02;
+      pos[v1 * 3 + 2] = st.z + st.nz * hw;
+      norm[v0 * 3 + 1] = 1;
+      norm[v1 * 3 + 1] = 1;
+      uv[v0 * 2] = 0;
+      uv[v0 * 2 + 1] = st.s / ASPHALT_TILE_M;
+      uv[v1 * 2] = st.width / ASPHALT_TILE_M;
+      uv[v1 * 2 + 1] = st.s / ASPHALT_TILE_M;
+
+      if (i + 1 < n) {
+        const b = i * 6;
+        idx[b] = v0;
+        idx[b + 1] = v1;
+        idx[b + 2] = v0 + 2;
+        idx[b + 3] = v1;
+        idx[b + 4] = v1 + 2;
+        idx[b + 5] = v0 + 2;
+      }
+    }
+
+    const ribbonGeo = new THREE.BufferGeometry();
+    ribbonGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    ribbonGeo.setAttribute('normal', new THREE.BufferAttribute(norm, 3));
+    ribbonGeo.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+    ribbonGeo.setIndex(new THREE.BufferAttribute(idx, 1));
+    const ribbonMesh = placedMesh(ribbonGeo, this.roadMat);
+    ribbonMesh.receiveShadow = true;
+    outObjects.push(ribbonMesh);
+
+    const sampleAtS = (sTarget: number): RoadStation => {
+      const clamped = Math.max(0, Math.min(chain.totalLengthM, sTarget));
+      for (let i = 1; i < stations.length; i++) {
+        const b = stations[i]!;
+        if (b.s >= clamped || i === stations.length - 1) {
+          const a = stations[i - 1]!;
+          const span = Math.max(1e-6, b.s - a.s);
+          const t = Math.max(0, Math.min(1, (clamped - a.s) / span));
+          const tx = a.tx + (b.tx - a.tx) * t;
+          const tz = a.tz + (b.tz - a.tz) * t;
+          const tl = Math.hypot(tx, tz) || 1;
+          return {
+            s: clamped,
+            x: a.x + (b.x - a.x) * t,
+            y: a.y + (b.y - a.y) * t,
+            z: a.z + (b.z - a.z) * t,
+            tx: tx / tl,
+            tz: tz / tl,
+            nx: -tz / tl,
+            nz: tx / tl,
+            width: a.width + (b.width - a.width) * t,
+          };
+        }
+      }
+      return stations[0]!;
+    };
+
+    const buildOffsetStrip = (
+      subStations: RoadStation[],
+      latOffsetFromEdge: number,
+      stripW: number,
+      stripH: number,
+      side: -1 | 1,
+      mat: THREE.Material,
+      colorHex?: number,
+      tileM?: number
+    ): THREE.Mesh | null => {
+      if (subStations.length < 2) return null;
+      const m = subStations.length;
+      const sPos = new Float32Array(m * 4 * 3);
+      const sNorm = new Float32Array(m * 4 * 3);
+      const sUv = tileM ? new Float32Array(m * 4 * 2) : null;
+      const sIdx = new Uint16Array((m - 1) * 18);
+
+      for (let i = 0; i < m; i++) {
+        const st = subStations[i]!;
+        const innerOff = (st.width * 0.5 + latOffsetFromEdge - stripW * 0.5) * side;
+        const outerOff = (st.width * 0.5 + latOffsetFromEdge + stripW * 0.5) * side;
+        const ix = st.x + st.nx * innerOff;
+        const iz = st.z + st.nz * innerOff;
+        const ox = st.x + st.nx * outerOff;
+        const oz = st.z + st.nz * outerOff;
+
+        const vb = i * 4;
+        const coords = [
+          [ix, 0, iz, -st.nx * side, 0, -st.nz * side],
+          [ix, stripH, iz, 0, 1, 0],
+          [ox, stripH, oz, 0, 1, 0],
+          [ox, 0, oz, st.nx * side, 0, st.nz * side],
+        ] as const;
+        for (let k = 0; k < 4; k++) {
+          const vo = (vb + k) * 3;
+          sPos[vo] = coords[k]![0];
+          sPos[vo + 1] = coords[k]![1];
+          sPos[vo + 2] = coords[k]![2];
+          sNorm[vo] = coords[k]![3];
+          sNorm[vo + 1] = coords[k]![4];
+          sNorm[vo + 2] = coords[k]![5];
+          if (sUv && tileM) {
+            sUv[(vb + k) * 2] = (k >= 2 ? stripW : 0) / tileM;
+            sUv[(vb + k) * 2 + 1] = st.s / tileM;
+          }
+        }
+
+        if (i + 1 < m) {
+          const nb = (i + 1) * 4;
+          const ib = i * 18;
+          const quads = [
+            [vb + 0, vb + 1, nb + 1, nb + 0],
+            [vb + 1, vb + 2, nb + 2, nb + 1],
+            [vb + 2, vb + 3, nb + 3, nb + 2],
+          ] as const;
+          for (let q = 0; q < 3; q++) {
+            const [a, b, c, d] = quads[q]!;
+            const qo = ib + q * 6;
+            sIdx[qo] = a; sIdx[qo + 1] = b; sIdx[qo + 2] = c;
+            sIdx[qo + 3] = a; sIdx[qo + 4] = c; sIdx[qo + 5] = d;
+          }
+        }
+      }
+
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.BufferAttribute(sPos, 3));
+      geo.setAttribute('normal', new THREE.BufferAttribute(sNorm, 3));
+      if (sUv) geo.setAttribute('uv', new THREE.BufferAttribute(sUv, 2));
+      geo.setIndex(new THREE.BufferAttribute(sIdx, 1));
+      if (colorHex !== undefined) applyVertexColor(geo, colorHex);
+      const mesh = placedMesh(geo, mat);
+      mesh.receiveShadow = true;
+      return mesh;
+    };
+
+    // 2. Continuous kerbs & sidewalks along chain edges with kerbEndTrim at chain ends
+    const firstPart = chain.parts[0]!;
+    const lastPart = chain.parts[chain.parts.length - 1]!;
+    const roadType = firstPart.segment.roadType;
+    const kerbW = 0.28;
+    const kerbH = 0.18;
+
+    for (const side of [-1, 1] as const) {
+      const startTrim = kerbEndTrim(
+        firstPart.segment,
+        !firstPart.reversed,
+        ctx.trimContextSegments,
+        ctx.nodeMap,
+        firstPart.reversed ? (-side as -1 | 1) : side
+      );
+      const endTrim = kerbEndTrim(
+        lastPart.segment,
+        lastPart.reversed,
+        ctx.trimContextSegments,
+        ctx.nodeMap,
+        lastPart.reversed ? (-side as -1 | 1) : side
+      );
+      const sMin = Math.max(0, startTrim);
+      const sMax = Math.min(chain.totalLengthM, chain.totalLengthM - endTrim);
+      if (sMax - sMin <= 0.2) continue;
+
+      const trimmed: RoadStation[] = [sampleAtS(sMin)];
+      for (const st of stations) {
+        if (st.s > sMin + 0.05 && st.s < sMax - 0.05) trimmed.push(st);
+      }
+      trimmed.push(sampleAtS(sMax));
+
+      const kerbMesh = buildOffsetStrip(
+        trimmed,
+        kerbW / 2,
+        kerbW,
+        kerbH,
+        side,
+        this.roadTrimMat,
+        0x8a8a8a
+      );
+      if (kerbMesh) {
+        outObjects.push(kerbMesh);
+        colliders.push(kerbMesh);
+      }
+
+      if (roadType !== 'alley') {
+        const swW = 1.6;
+        const swH = 0.12;
+        const swMesh = buildOffsetStrip(
+          trimmed,
+          kerbW + swW / 2,
+          swW,
+          swH,
+          side,
+          this.sidewalkMat,
+          undefined,
+          SIDEWALK_TILE_M
+        );
+        if (swMesh) outObjects.push(swMesh);
+      }
+    }
+
+    // 3. Continuous centerline dashes (or raised median if two-way divided)
+    const isDivided = chain.parts.some((p) => p.segment.divided && !p.segment.oneWay);
+    if (isDivided) {
+      const medMesh = buildOffsetStrip(
+        stations.map((st) => ({ ...st, width: 0 })),
+        0,
+        0.9,
+        0.22,
+        1,
+        this.roadTrimMat,
+        0x555555
+      );
+      if (medMesh) {
+        outObjects.push(medMesh);
+        colliders.push(medMesh);
+      }
+    } else {
+      const dashLen = 2.5;
+      const step = 5.0;
+      const numDashes = Math.floor(chain.totalLengthM / step);
+      if (numDashes > 0) {
+        const dPos = new Float32Array(numDashes * 4 * 3);
+        const dNorm = new Float32Array(numDashes * 4 * 3);
+        const dIdx = new Uint16Array(numDashes * 6);
+        for (let i = 0; i < numDashes; i++) {
+          const st = sampleAtS(i * step + dashLen / 2);
+          const hx = 0.075;
+          const hz = dashLen * 0.5;
+          const vb = i * 4;
+          const corners = [
+            [st.x - st.nx * hx - st.tx * hz, st.z - st.nz * hx - st.tz * hz],
+            [st.x + st.nx * hx - st.tx * hz, st.z + st.nz * hx - st.tz * hz],
+            [st.x + st.nx * hx + st.tx * hz, st.z + st.nz * hx + st.tz * hz],
+            [st.x - st.nx * hx + st.tx * hz, st.z - st.nz * hx + st.tz * hz],
+          ] as const;
+          for (let k = 0; k < 4; k++) {
+            const vo = (vb + k) * 3;
+            dPos[vo] = corners[k]![0];
+            dPos[vo + 1] = 0.03;
+            dPos[vo + 2] = corners[k]![1];
+            dNorm[vo + 1] = 1;
+          }
+          const ib = i * 6;
+          dIdx[ib] = vb; dIdx[ib + 1] = vb + 1; dIdx[ib + 2] = vb + 2;
+          dIdx[ib + 3] = vb; dIdx[ib + 4] = vb + 2; dIdx[ib + 5] = vb + 3;
+        }
+        const dashGeo = new THREE.BufferGeometry();
+        dashGeo.setAttribute('position', new THREE.BufferAttribute(dPos, 3));
+        dashGeo.setAttribute('normal', new THREE.BufferAttribute(dNorm, 3));
+        dashGeo.setIndex(new THREE.BufferAttribute(dIdx, 1));
+        const dashMesh = placedMesh(dashGeo, this.markingMat);
+        dashMesh.castShadow = false;
+        outObjects.push(dashMesh);
+      }
+    }
+  }
+
   private buildSingleSegment(
     ctx: RoadSliceContext,
     seg: RoadSegment,
     outObjects: THREE.Object3D[],
     colliders: THREE.Object3D[]
   ): void {
+    if (ctx.chainedSegments.has(seg)) return;
     const sNode = ctx.nodeMap.get(seg.startNodeId);
     const eNode = ctx.nodeMap.get(seg.endNodeId);
     if (!sNode || !eNode) return;
