@@ -3,7 +3,11 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { RoadSegment, RoadNode } from '../core/types';
 import type { DistrictData } from '../sim/schemas';
-import { buildRoadChains, sampleChainStations, type RoadChain, type RoadStation } from './roadChains';
+import {
+  buildRoadChains,
+  buildAlignedChainStations,
+  type RoadChain,
+} from './roadChains';
 import {
   getAsphaltTexture,
   getSidewalkTexture,
@@ -516,10 +520,10 @@ export class RoadMeshBuilder {
     outObjects: THREE.Object3D[],
     colliders: THREE.Object3D[]
   ): void {
-    const stations = sampleChainStations(chain, ctx.nodeMap);
+    const stations = buildAlignedChainStations(chain, ctx.nodeMap);
     if (stations.length < 2) return;
 
-    // 1. Continuous road top surface ribbon (y = 0.02)
+    // 1. Continuous road top surface ribbon (y = 0.02) placed strictly on real segment lines
     const n = stations.length;
     const pos = new Float32Array(n * 2 * 3);
     const norm = new Float32Array(n * 2 * 3);
@@ -528,15 +532,14 @@ export class RoadMeshBuilder {
 
     for (let i = 0; i < n; i++) {
       const st = stations[i]!;
-      const hw = st.width * 0.5;
       const v0 = i * 2;
       const v1 = v0 + 1;
-      pos[v0 * 3] = st.x - st.nx * hw;
-      pos[v0 * 3 + 1] = 0.02;
-      pos[v0 * 3 + 2] = st.z - st.nz * hw;
-      pos[v1 * 3] = st.x + st.nx * hw;
-      pos[v1 * 3 + 1] = 0.02;
-      pos[v1 * 3 + 2] = st.z + st.nz * hw;
+      pos[v0 * 3] = st.lx;
+      pos[v0 * 3 + 1] = st.y + 0.02;
+      pos[v0 * 3 + 2] = st.lz;
+      pos[v1 * 3] = st.rx;
+      pos[v1 * 3 + 1] = st.y + 0.02;
+      pos[v1 * 3 + 2] = st.rz;
       norm[v0 * 3 + 1] = 1;
       norm[v1 * 3 + 1] = 1;
       uv[v0 * 2] = 0;
@@ -564,36 +567,18 @@ export class RoadMeshBuilder {
     ribbonMesh.receiveShadow = true;
     outObjects.push(ribbonMesh);
 
-    const sampleAtS = (sTarget: number): RoadStation => {
-      const clamped = Math.max(0, Math.min(chain.totalLengthM, sTarget));
-      for (let i = 1; i < stations.length; i++) {
-        const b = stations[i]!;
-        if (b.s >= clamped || i === stations.length - 1) {
-          const a = stations[i - 1]!;
-          const span = Math.max(1e-6, b.s - a.s);
-          const t = Math.max(0, Math.min(1, (clamped - a.s) / span));
-          const tx = a.tx + (b.tx - a.tx) * t;
-          const tz = a.tz + (b.tz - a.tz) * t;
-          const tl = Math.hypot(tx, tz) || 1;
-          return {
-            s: clamped,
-            x: a.x + (b.x - a.x) * t,
-            y: a.y + (b.y - a.y) * t,
-            z: a.z + (b.z - a.z) * t,
-            tx: tx / tl,
-            tz: tz / tl,
-            nx: -tz / tl,
-            nz: tx / tl,
-            width: a.width + (b.width - a.width) * t,
-          };
-        }
-      }
-      return stations[0]!;
-    };
+    interface StripPt {
+      s: number;
+      ix: number;
+      iz: number;
+      ox: number;
+      oz: number;
+      nx: number;
+      nz: number;
+    }
 
-    const buildOffsetStrip = (
-      subStations: RoadStation[],
-      latOffsetFromEdge: number,
+    const buildExplicitStrip = (
+      pts: StripPt[],
       stripW: number,
       stripH: number,
       side: -1 | 1,
@@ -601,28 +586,21 @@ export class RoadMeshBuilder {
       colorHex?: number,
       tileM?: number
     ): THREE.Mesh | null => {
-      if (subStations.length < 2) return null;
-      const m = subStations.length;
+      if (pts.length < 2) return null;
+      const m = pts.length;
       const sPos = new Float32Array(m * 4 * 3);
       const sNorm = new Float32Array(m * 4 * 3);
-      const sUv = tileM ? new Float32Array(m * 4 * 2) : null;
+      const sUv = new Float32Array(m * 4 * 2);
       const sIdx = new Uint16Array((m - 1) * 18);
 
       for (let i = 0; i < m; i++) {
-        const st = subStations[i]!;
-        const innerOff = (st.width * 0.5 + latOffsetFromEdge - stripW * 0.5) * side;
-        const outerOff = (st.width * 0.5 + latOffsetFromEdge + stripW * 0.5) * side;
-        const ix = st.x + st.nx * innerOff;
-        const iz = st.z + st.nz * innerOff;
-        const ox = st.x + st.nx * outerOff;
-        const oz = st.z + st.nz * outerOff;
-
+        const pt = pts[i]!;
         const vb = i * 4;
         const coords = [
-          [ix, 0, iz, -st.nx * side, 0, -st.nz * side],
-          [ix, stripH, iz, 0, 1, 0],
-          [ox, stripH, oz, 0, 1, 0],
-          [ox, 0, oz, st.nx * side, 0, st.nz * side],
+          [pt.ix, 0, pt.iz, -pt.nx * side, 0, -pt.nz * side],
+          [pt.ix, stripH, pt.iz, 0, 1, 0],
+          [pt.ox, stripH, pt.oz, 0, 1, 0],
+          [pt.ox, 0, pt.oz, pt.nx * side, 0, pt.nz * side],
         ] as const;
         for (let k = 0; k < 4; k++) {
           const vo = (vb + k) * 3;
@@ -632,9 +610,9 @@ export class RoadMeshBuilder {
           sNorm[vo] = coords[k]![3];
           sNorm[vo + 1] = coords[k]![4];
           sNorm[vo + 2] = coords[k]![5];
-          if (sUv && tileM) {
+          if (tileM) {
             sUv[(vb + k) * 2] = (k >= 2 ? stripW : 0) / tileM;
-            sUv[(vb + k) * 2 + 1] = st.s / tileM;
+            sUv[(vb + k) * 2 + 1] = pt.s / tileM;
           }
         }
 
@@ -658,7 +636,7 @@ export class RoadMeshBuilder {
       const geo = new THREE.BufferGeometry();
       geo.setAttribute('position', new THREE.BufferAttribute(sPos, 3));
       geo.setAttribute('normal', new THREE.BufferAttribute(sNorm, 3));
-      if (sUv) geo.setAttribute('uv', new THREE.BufferAttribute(sUv, 2));
+      geo.setAttribute('uv', new THREE.BufferAttribute(sUv, 2));
       geo.setIndex(new THREE.BufferAttribute(sIdx, 1));
       if (colorHex !== undefined) applyVertexColor(geo, colorHex);
       const mesh = placedMesh(geo, mat);
@@ -666,81 +644,169 @@ export class RoadMeshBuilder {
       return mesh;
     };
 
-    // 2. Continuous kerbs & sidewalks along chain edges with kerbEndTrim at chain ends
-    const firstPart = chain.parts[0]!;
-    const lastPart = chain.parts[chain.parts.length - 1]!;
-    const roadType = firstPart.segment.roadType;
+    // 2. Segment-aligned kerbs & sidewalks along chain edges (collider-matched trims + mitre/bevel joins)
+    const roadType = chain.parts[0]!.segment.roadType;
     const kerbW = 0.28;
     const kerbH = 0.18;
+    const swW = 1.6;
+    const swH = 0.12;
+    const COS_2 = Math.cos((2 * Math.PI) / 180);
+    const COS_60 = Math.cos((60 * Math.PI) / 180);
+
+    const buildAlignedSideRuns = (
+      side: -1 | 1,
+      latOff: number,
+      stripW: number
+    ): StripPt[][] => {
+      const runs: StripPt[][] = [];
+      let curRun: StripPt[] = [];
+      let prevTx = 0;
+      let prevTz = 0;
+      let prevNx = 0;
+      let prevNz = 0;
+      let prevEndTrim = 0;
+      let prevWidth = 0;
+
+      const makePt = (
+        cx: number,
+        cz: number,
+        nx: number,
+        nz: number,
+        w: number,
+        s: number,
+        mx = nx,
+        mz = nz
+      ): StripPt => {
+        const innerOff = (w * 0.5 + latOff - stripW * 0.5) * side;
+        const outerOff = (w * 0.5 + latOff + stripW * 0.5) * side;
+        return {
+          s,
+          ix: cx + mx * innerOff,
+          iz: cz + mz * innerOff,
+          ox: cx + mx * outerOff,
+          oz: cz + mz * outerOff,
+          nx,
+          nz,
+        };
+      };
+
+      const flush = (): void => {
+        if (curRun.length >= 2) runs.push(curRun);
+        curRun = [];
+      };
+
+      for (let i = 0; i < chain.parts.length; i++) {
+        const part = chain.parts[i]!;
+        const a = ctx.nodeMap.get(part.startNodeId);
+        const b = ctx.nodeMap.get(part.endNodeId);
+        if (!a || !b || part.lengthM < 0.1) {
+          flush();
+          continue;
+        }
+        const tx = (b.x - a.x) / part.lengthM;
+        const tz = (b.z - a.z) / part.lengthM;
+        const nx = -tz;
+        const nz = tx;
+        const segSide = part.reversed ? (-side as -1 | 1) : side;
+        const startTrim = kerbEndTrim(part.segment, !part.reversed, ctx.trimContextSegments, ctx.nodeMap, segSide);
+        const endTrim = kerbEndTrim(part.segment, part.reversed, ctx.trimContextSegments, ctx.nodeMap, segSide);
+        const s0 = startTrim;
+        const s1 = part.lengthM - endTrim;
+        if (s1 - s0 <= 0.2) {
+          flush();
+          continue;
+        }
+
+        const x0 = a.x + tx * s0;
+        const z0 = a.z + tz * s0;
+        const x1 = a.x + tx * s1;
+        const z1 = a.z + tz * s1;
+        const w0 = part.width;
+        const w1 = part.width;
+
+        if (curRun.length > 0 && prevEndTrim <= 0.05 && startTrim <= 0.05 && prevWidth === part.width) {
+          const dot = prevTx * tx + prevTz * tz;
+          if (dot >= COS_2 && Math.abs(prevEndTrim) < 0.05 && Math.abs(startTrim) < 0.05) {
+            // Collinear continuation: merge by updating end point
+            curRun[curRun.length - 1] = makePt(x1, z1, nx, nz, w1, part.offsetM + s1);
+          } else if (dot >= COS_60) {
+            // Mitre if both colliders cover the mitred corner; otherwise bevel at collider ends
+            const denom = Math.max(0.25, 1 + dot);
+            const mx = (prevNx + nx) / denom;
+            const mz = (prevNz + nz) / denom;
+            const dOff = part.width * 0.5 + latOff;
+            const tanHalf = Math.sqrt(Math.max(0, (1 - dot) / (1 + dot)));
+            const mitreExt = dOff * tanHalf;
+            if (mitreExt <= Math.max(0, -prevEndTrim) + 0.1 && mitreExt <= Math.max(0, -startTrim) + 0.1) {
+              curRun[curRun.length - 1] = makePt(a.x, a.z, nx, nz, w0, part.offsetM, mx, mz);
+              curRun.push(makePt(x1, z1, nx, nz, w1, part.offsetM + s1));
+            } else {
+              curRun.push(makePt(x0, z0, nx, nz, w0, part.offsetM + s0));
+              curRun.push(makePt(x1, z1, nx, nz, w1, part.offsetM + s1));
+            }
+          } else {
+            // Sharp bend (> 60 deg): bevel between collider endpoints
+            curRun.push(makePt(x0, z0, nx, nz, w0, part.offsetM + s0));
+            curRun.push(makePt(x1, z1, nx, nz, w1, part.offsetM + s1));
+          }
+        } else {
+          flush();
+          curRun.push(makePt(x0, z0, nx, nz, w0, part.offsetM + s0));
+          curRun.push(makePt(x1, z1, nx, nz, w1, part.offsetM + s1));
+        }
+
+        prevTx = tx;
+        prevTz = tz;
+        prevNx = nx;
+        prevNz = nz;
+        prevEndTrim = endTrim;
+        prevWidth = part.width;
+      }
+      flush();
+      return runs;
+    };
 
     for (const side of [-1, 1] as const) {
-      const startTrim = kerbEndTrim(
-        firstPart.segment,
-        !firstPart.reversed,
-        ctx.trimContextSegments,
-        ctx.nodeMap,
-        firstPart.reversed ? (-side as -1 | 1) : side
-      );
-      const endTrim = kerbEndTrim(
-        lastPart.segment,
-        lastPart.reversed,
-        ctx.trimContextSegments,
-        ctx.nodeMap,
-        lastPart.reversed ? (-side as -1 | 1) : side
-      );
-      const sMin = Math.max(0, startTrim);
-      const sMax = Math.min(chain.totalLengthM, chain.totalLengthM - endTrim);
-      if (sMax - sMin <= 0.2) continue;
-
-      const trimmed: RoadStation[] = [sampleAtS(sMin)];
-      for (const st of stations) {
-        if (st.s > sMin + 0.05 && st.s < sMax - 0.05) trimmed.push(st);
+      for (const run of buildAlignedSideRuns(side, kerbW / 2, kerbW)) {
+        const kerbMesh = buildExplicitStrip(run, kerbW, kerbH, side, this.roadTrimMat, 0x8a8a8a);
+        if (kerbMesh) {
+          kerbMesh.name = 'kerb';
+          outObjects.push(kerbMesh);
+          colliders.push(kerbMesh);
+        }
       }
-      trimmed.push(sampleAtS(sMax));
-
-      const kerbMesh = buildOffsetStrip(
-        trimmed,
-        kerbW / 2,
-        kerbW,
-        kerbH,
-        side,
-        this.roadTrimMat,
-        0x8a8a8a
-      );
-      if (kerbMesh) {
-        outObjects.push(kerbMesh);
-        colliders.push(kerbMesh);
-      }
-
       if (roadType !== 'alley') {
-        const swW = 1.6;
-        const swH = 0.12;
-        const swMesh = buildOffsetStrip(
-          trimmed,
-          kerbW + swW / 2,
-          swW,
-          swH,
-          side,
-          this.sidewalkMat,
-          undefined,
-          SIDEWALK_TILE_M
-        );
-        if (swMesh) outObjects.push(swMesh);
+        for (const run of buildAlignedSideRuns(side, kerbW + swW / 2, swW)) {
+          const swMesh = buildExplicitStrip(
+            run,
+            swW,
+            swH,
+            side,
+            this.sidewalkMat,
+            undefined,
+            SIDEWALK_TILE_M
+          );
+          if (swMesh) outObjects.push(swMesh);
+        }
       }
     }
 
-    // 3. Continuous centerline dashes (or raised median if two-way divided)
+    // 3. Centerline dashes (or raised median if two-way divided) along real segment lines
     const isDivided = chain.parts.some((p) => p.segment.divided && !p.segment.oneWay);
     if (isDivided) {
-      const medMesh = buildOffsetStrip(
-        stations.map((st) => ({ ...st, width: 0 })),
-        0,
-        0.9,
-        0.22,
-        1,
-        this.roadTrimMat,
-        0x555555
-      );
+      const medPts: StripPt[] = stations.map((st) => {
+        const hw = 0.45;
+        return {
+          s: st.s,
+          ix: st.cx - st.nx * hw,
+          iz: st.cz - st.nz * hw,
+          ox: st.cx + st.nx * hw,
+          oz: st.cz + st.nz * hw,
+          nx: st.nx,
+          nz: st.nz,
+        };
+      });
+      const medMesh = buildExplicitStrip(medPts, 0.9, 0.22, 1, this.roadTrimMat, 0x555555);
       if (medMesh) {
         outObjects.push(medMesh);
         colliders.push(medMesh);
@@ -750,11 +816,32 @@ export class RoadMeshBuilder {
       const step = 5.0;
       const numDashes = Math.floor(chain.totalLengthM / step);
       if (numDashes > 0) {
+        const sampleCenterAtS = (sTarget: number): { x: number; z: number; tx: number; tz: number; nx: number; nz: number } => {
+          for (const part of chain.parts) {
+            if (sTarget <= part.offsetM + part.lengthM || part === chain.parts[chain.parts.length - 1]) {
+              const a = ctx.nodeMap.get(part.startNodeId)!;
+              const b = ctx.nodeMap.get(part.endNodeId)!;
+              const t = part.lengthM > 0 ? Math.max(0, Math.min(1, (sTarget - part.offsetM) / part.lengthM)) : 0;
+              const tx = part.lengthM > 0 ? (b.x - a.x) / part.lengthM : 1;
+              const tz = part.lengthM > 0 ? (b.z - a.z) / part.lengthM : 0;
+              return {
+                x: a.x + (b.x - a.x) * t,
+                z: a.z + (b.z - a.z) * t,
+                tx,
+                tz,
+                nx: -tz,
+                nz: tx,
+              };
+            }
+          }
+          return { x: 0, z: 0, tx: 1, tz: 0, nx: 0, nz: 1 };
+        };
         const dPos = new Float32Array(numDashes * 4 * 3);
         const dNorm = new Float32Array(numDashes * 4 * 3);
+        const dUv = new Float32Array(numDashes * 4 * 2);
         const dIdx = new Uint16Array(numDashes * 6);
         for (let i = 0; i < numDashes; i++) {
-          const st = sampleAtS(i * step + dashLen / 2);
+          const st = sampleCenterAtS(i * step + dashLen / 2);
           const hx = 0.075;
           const hz = dashLen * 0.5;
           const vb = i * 4;
@@ -778,6 +865,7 @@ export class RoadMeshBuilder {
         const dashGeo = new THREE.BufferGeometry();
         dashGeo.setAttribute('position', new THREE.BufferAttribute(dPos, 3));
         dashGeo.setAttribute('normal', new THREE.BufferAttribute(dNorm, 3));
+        dashGeo.setAttribute('uv', new THREE.BufferAttribute(dUv, 2));
         dashGeo.setIndex(new THREE.BufferAttribute(dIdx, 1));
         const dashMesh = placedMesh(dashGeo, this.markingMat);
         dashMesh.castShadow = false;
@@ -792,7 +880,7 @@ export class RoadMeshBuilder {
     outObjects: THREE.Object3D[],
     colliders: THREE.Object3D[]
   ): void {
-    if (ctx.chainedSegments.has(seg)) return;
+    const isChained = ctx.chainedSegments.has(seg);
     const sNode = ctx.nodeMap.get(seg.startNodeId);
     const eNode = ctx.nodeMap.get(seg.endNodeId);
     if (!sNode || !eNode) return;
@@ -828,17 +916,19 @@ export class RoadMeshBuilder {
     const rotY = Math.atan2(dx, dz);
     const pitch = -Math.atan2(dy, horizLen);
 
-    // Road plane (PlaneGeometry lies in XY; YXZ rotation y=rotY, x=-PI/2 + pitch lays it along 3D span)
-    const roadGeo = new THREE.PlaneGeometry(width, len3d);
-    scalePlaneUvs(roadGeo, width, len3d, ASPHALT_TILE_M, ASPHALT_TILE_M);
-    const roadMesh = new THREE.Mesh(roadGeo, this.roadMat);
-    roadMesh.rotation.order = 'YXZ';
-    roadMesh.rotation.y = rotY;
-    roadMesh.rotation.x = -Math.PI / 2 + pitch;
-    roadMesh.position.set(midX, midY + 0.02, midZ);
-    roadMesh.castShadow = false;
-    roadMesh.receiveShadow = true;
-    outObjects.push(roadMesh);
+    if (!isChained) {
+      // Road plane (PlaneGeometry lies in XY; YXZ rotation y=rotY, x=-PI/2 + pitch lays it along 3D span)
+      const roadGeo = new THREE.PlaneGeometry(width, len3d);
+      scalePlaneUvs(roadGeo, width, len3d, ASPHALT_TILE_M, ASPHALT_TILE_M);
+      const roadMesh = new THREE.Mesh(roadGeo, this.roadMat);
+      roadMesh.rotation.order = 'YXZ';
+      roadMesh.rotation.y = rotY;
+      roadMesh.rotation.x = -Math.PI / 2 + pitch;
+      roadMesh.position.set(midX, midY + 0.02, midZ);
+      roadMesh.castShadow = false;
+      roadMesh.receiveShadow = true;
+      outObjects.push(roadMesh);
+    }
 
     if (isElevated) {
       // Concrete box girder deck slab beneath elevated road / ramp
@@ -940,38 +1030,42 @@ export class RoadMeshBuilder {
         const kMidX = midX + dirX * kerbShift;
         const kMidZ = midZ + dirZ * kerbShift;
 
-        const kerbGeo = new THREE.BoxGeometry(kerbWidth, kerbHeight, kerbLen);
-        applyVertexColor(kerbGeo, 0x8a8a8a);
-        const kerb = new THREE.Mesh(kerbGeo, this.roadTrimMat);
-        kerb.position.set(
-          kMidX + side * nx * (width / 2 + kerbWidth / 2),
-          kerbHeight / 2,
-          kMidZ + side * nz * (width / 2 + kerbWidth / 2)
-        );
-        kerb.rotation.y = rotY;
-        kerb.castShadow = false;
-        kerb.receiveShadow = true;
-        outObjects.push(kerb);
-        colliders.push(kerb);
+        if (!isChained) {
+          const kerbGeo = new THREE.BoxGeometry(kerbWidth, kerbHeight, kerbLen);
+          applyVertexColor(kerbGeo, 0x8a8a8a);
+          const kerb = new THREE.Mesh(kerbGeo, this.roadTrimMat);
+          kerb.position.set(
+            kMidX + side * nx * (width / 2 + kerbWidth / 2),
+            kerbHeight / 2,
+            kMidZ + side * nz * (width / 2 + kerbWidth / 2)
+          );
+          kerb.rotation.y = rotY;
+          kerb.castShadow = false;
+          kerb.receiveShadow = true;
+          outObjects.push(kerb);
+          colliders.push(kerb);
+        }
 
         // Sidewalks & overhead Dhaka utility poles/wires on main/residential/market/service streets
         if (seg.roadType !== 'alley') {
-          const swWidth = 1.6;
-          const swHeight = 0.12;
-          const swGeo = new THREE.BoxGeometry(swWidth, swHeight, kerbLen);
-          scaleBoxUvs(swGeo, swWidth, swHeight, kerbLen, SIDEWALK_TILE_M, SIDEWALK_TILE_M);
-          const swOffset = width / 2 + kerbWidth + swWidth / 2;
+          if (!isChained) {
+            const swWidth = 1.6;
+            const swHeight = 0.12;
+            const swGeo = new THREE.BoxGeometry(swWidth, swHeight, kerbLen);
+            scaleBoxUvs(swGeo, swWidth, swHeight, kerbLen, SIDEWALK_TILE_M, SIDEWALK_TILE_M);
+            const swOffset = width / 2 + kerbWidth + swWidth / 2;
 
-          const sw = new THREE.Mesh(swGeo, this.sidewalkMat);
-          sw.position.set(
-            kMidX + side * nx * swOffset,
-            swHeight / 2,
-            kMidZ + side * nz * swOffset
-          );
-          sw.rotation.y = rotY;
-          sw.castShadow = false;
-          sw.receiveShadow = true;
-          outObjects.push(sw);
+            const sw = new THREE.Mesh(swGeo, this.sidewalkMat);
+            sw.position.set(
+              kMidX + side * nx * swOffset,
+              swHeight / 2,
+              kMidZ + side * nz * swOffset
+            );
+            sw.rotation.y = rotY;
+            sw.castShadow = false;
+            sw.receiveShadow = true;
+            outObjects.push(sw);
+          }
 
           // Place overhead utility poles + sagging wires along the left side (-1) of main/market roads
           if (
@@ -1015,6 +1109,7 @@ export class RoadMeshBuilder {
               if (mergedPoles) {
                 applyVertexColor(mergedPoles, 0x475569);
                 const poleMesh = placedMesh(mergedPoles, this.roadTrimMat);
+                poleMesh.name = 'utility_poles';
                 poleMesh.castShadow = false;
                 outObjects.push(poleMesh);
               }
@@ -1025,6 +1120,7 @@ export class RoadMeshBuilder {
                 const c = wireGeo.boundingBox!.getCenter(new THREE.Vector3());
                 wireGeo.translate(-c.x, 0, -c.z);
                 const wireLines = new THREE.LineSegments(wireGeo, this.wireMat);
+                wireLines.name = 'utility_wires';
                 wireLines.position.set(c.x, 0, c.z);
                 outObjects.push(wireLines);
               }
@@ -1035,7 +1131,7 @@ export class RoadMeshBuilder {
     }
 
     // Raised median on two-way divided roads (never down the center of one-way carriageways)
-    if (seg.divided && !seg.oneWay && !isElevated) {
+    if (!isChained && seg.divided && !seg.oneWay && !isElevated) {
       const medianW = 0.9;
       const medianH = 0.22;
       const medianGeo = new THREE.BoxGeometry(medianW, medianH, horizLen);
@@ -1047,7 +1143,7 @@ export class RoadMeshBuilder {
       median.receiveShadow = true;
       outObjects.push(median);
       colliders.push(median);
-    } else {
+    } else if (!isChained) {
       // Dashed white centerline markings (interpolated along elevation on sloped ramps)
       const dashLen = 2.5;
       const gapLen = 2.5;
@@ -1099,6 +1195,7 @@ export class RoadMeshBuilder {
         for (const g of puddleGeos) g.dispose();
         if (mergedPuddles) {
           const puddleMesh = placedMesh(mergedPuddles, this.puddleMat);
+          puddleMesh.name = 'puddles';
           puddleMesh.castShadow = false;
           outObjects.push(puddleMesh);
         }
@@ -1113,6 +1210,7 @@ export class RoadMeshBuilder {
       bumpGeo.scale(1.0, 0.2, 1.0);
       applyVertexColor(bumpGeo, 0xd97706);
       const bump = new THREE.Mesh(bumpGeo, this.roadTrimMat);
+      bump.name = 'speed_bump';
       bump.rotation.y = rotY;
       bump.position.set(midX, 0.02, midZ);
       bump.castShadow = false;

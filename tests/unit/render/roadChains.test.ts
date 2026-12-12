@@ -148,24 +148,57 @@ describe('OSDS-style roadChains (T9.41)', () => {
     }
   });
 
-  it('measures max visual-kerb-to-collider gap at the 3 measured bends', async () => {
+  it('keeps visual-kerb-to-collider gap <= 0.15m across all 574 chained bends in all 7 districts', async () => {
     const fs = await import('node:fs');
     const path = await import('node:path');
+    const THREE = await import('three');
     const { RoadMeshBuilder, getRoadWidth, kerbEndTrim } = await import('../../../src/render/roadMesh');
-    const targets = [
-      { district: 'mirpara', nodeId: 'mirpara_osm_n210' },
-      { district: 'puranpara', nodeId: 'puranpara_osm_n160' },
-      { district: 'mohakhal', nodeId: 'mohakhal_osm_n148' },
-    ];
+    const districts = ['mirpara', 'fulgate', 'dhanbagh', 'mohakhal', 'gulbari', 'puranpara', 'motinagar'];
+    const COS_5 = Math.cos((5 * Math.PI) / 180);
+
     let overallMaxGap = 0;
-    for (const t of targets) {
-      const d = JSON.parse(fs.readFileSync(path.resolve(`data/districts/${t.district}.json`), 'utf8'));
+    let worstSpot = '';
+    let totalBendsChecked = 0;
+
+    for (const dId of districts) {
+      const d = JSON.parse(fs.readFileSync(path.resolve(`data/districts/${dId}.json`), 'utf8'));
       const nodeMap = new Map<string, RoadNode>(d.nodes.map((n: RoadNode) => [n.nodeId, n]));
-      const bendNode = nodeMap.get(t.nodeId)!;
+
+      // Find all chained degree-2 bends (> 5 deg, same roadType)
+      const incident = new Map<string, RoadSegment[]>();
+      for (const s of d.segments as RoadSegment[]) {
+        if (s.roadType === 'flyover') continue;
+        if (!incident.has(s.startNodeId)) incident.set(s.startNodeId, []);
+        if (!incident.has(s.endNodeId)) incident.set(s.endNodeId, []);
+        incident.get(s.startNodeId)!.push(s);
+        incident.get(s.endNodeId)!.push(s);
+      }
+
+      const bendNodes: RoadNode[] = [];
+      for (const [nid, segs] of incident) {
+        if (segs.length !== 2) continue;
+        const s0 = segs[0]!;
+        const s1 = segs[1]!;
+        if (s0.roadType !== s1.roadType || s0.district !== s1.district) continue;
+        const center = nodeMap.get(nid)!;
+        const other0 = nodeMap.get(s0.startNodeId === nid ? s0.endNodeId : s0.startNodeId)!;
+        const other1 = nodeMap.get(s1.startNodeId === nid ? s1.endNodeId : s1.startNodeId)!;
+        const v0x = center.x - other0.x;
+        const v0z = center.z - other0.z;
+        const v1x = other1.x - center.x;
+        const v1z = other1.z - center.z;
+        const l0 = Math.hypot(v0x, v0z);
+        const l1 = Math.hypot(v1x, v1z);
+        if (l0 < 0.1 || l1 < 0.1) continue;
+        const dot = (v0x * v1x + v0z * v1z) / (l0 * l1);
+        if (dot < COS_5) bendNodes.push(center);
+      }
+      totalBendsChecked += bendNodes.length;
+
       const builder = new RoadMeshBuilder();
-      const res = builder.buildSegments(d.segments, nodeMap, t.district);
+      const res = builder.buildSegments(d.segments, nodeMap, dId);
       const boxes: Array<{ cx: number; cz: number; ux: number; uz: number; vx: number; vz: number; hx: number; hz: number }> = [];
-      for (const seg of d.segments) {
+      for (const seg of d.segments as RoadSegment[]) {
         const sN = nodeMap.get(seg.startNodeId)!;
         const eN = nodeMap.get(seg.endNodeId)!;
         const dx = eN.x - sN.x;
@@ -195,37 +228,108 @@ describe('OSDS-style roadChains (T9.41)', () => {
           });
         }
       }
+
       res.group.updateMatrixWorld(true);
-      let maxGap = 0;
-      let checkedVerts = 0;
-      const v = new (await import('three')).Vector3();
+      const v = new THREE.Vector3();
       for (const obj of res.colliders) {
-        const mesh = obj as unknown as { matrixWorld: import('three').Matrix4; geometry?: { attributes?: { position?: import('three').BufferAttribute } } };
+        if (obj.name !== 'kerb') continue;
+        const mesh = obj as unknown as {
+          matrixWorld: import('three').Matrix4;
+          geometry?: { attributes?: { position?: import('three').BufferAttribute } };
+        };
         const pos = mesh.geometry?.attributes?.position;
         if (!pos) continue;
         for (let i = 0; i < pos.count; i++) {
           v.fromBufferAttribute(pos, i).applyMatrix4(mesh.matrixWorld);
-          const x = v.x;
-          const y = v.y;
-          const z = v.z;
-          if (y < 0.05) continue;
-          if (Math.hypot(x - bendNode.x, z - bendNode.z) > 15) continue;
-          checkedVerts++;
+          if (v.y < 0.05 || v.y > 0.3) continue; // kerb vertices only
+          let nearBend: RoadNode | null = null;
+          for (const bn of bendNodes) {
+            if (Math.hypot(v.x - bn.x, v.z - bn.z) <= 15) {
+              nearBend = bn;
+              break;
+            }
+          }
+          if (!nearBend) continue;
           let best = Infinity;
           for (const b of boxes) {
-            const rx = x - b.cx;
-            const rz = z - b.cz;
+            const rx = v.x - b.cx;
+            const rz = v.z - b.cz;
             const pu = Math.abs(rx * b.ux + rz * b.uz) - b.hx;
             const pv = Math.abs(rx * b.vx + rz * b.vz) - b.hz;
             const dBox = Math.hypot(Math.max(pu, 0), Math.max(pv, 0));
             if (dBox < best) best = dBox;
           }
-          if (best > maxGap) maxGap = best;
+          if (best > overallMaxGap) {
+            overallMaxGap = best;
+            worstSpot = `${dId}:${nearBend.nodeId}`;
+          }
         }
       }
-      if (maxGap > overallMaxGap) overallMaxGap = maxGap;
-      console.log(`KERB_GAP ${t.district} ${t.nodeId}: ${maxGap.toFixed(3)} m (verts=${checkedVerts}, colliders=${res.colliders.length})`);
     }
-    expect(overallMaxGap).toBeLessThan(10);
+
+    console.log(`ALL_BENDS_KERB_GAP checked=${totalBendsChecked}, maxGap=${overallMaxGap.toFixed(4)}m at ${worstSpot}`);
+    expect(totalBendsChecked).toBeGreaterThanOrEqual(570);
+    expect(overallMaxGap).toBeLessThanOrEqual(0.15);
+  });
+
+  it('preserves exact counts of utility poles, wires, potholes/puddles, and speed bumps across all 7 districts', async () => {
+    const fs = await import('node:fs');
+    const path = await import('node:path');
+    const { RoadMeshBuilder, kerbEndTrim } = await import('../../../src/render/roadMesh');
+    const districts = ['mirpara', 'fulgate', 'dhanbagh', 'mohakhal', 'gulbari', 'puranpara', 'motinagar'];
+
+    let totalPoles = 0;
+    let totalWires = 0;
+    let totalPuddles = 0;
+    let totalBumps = 0;
+    let expectedPoles = 0;
+    let expectedWires = 0;
+    let expectedPuddles = 0;
+    let expectedBumps = 0;
+
+    for (const dId of districts) {
+      const d = JSON.parse(fs.readFileSync(path.resolve(`data/districts/${dId}.json`), 'utf8'));
+      const nodeMap = new Map<string, RoadNode>(d.nodes.map((n: RoadNode) => [n.nodeId, n]));
+      const builder = new RoadMeshBuilder();
+      const res = builder.buildSegments(d.segments, nodeMap, dId);
+
+      for (const obj of res.group.children) {
+        if (obj.name === 'utility_poles') totalPoles++;
+        else if (obj.name === 'utility_wires') totalWires++;
+        else if (obj.name === 'puddles') totalPuddles++;
+        else if (obj.name === 'speed_bump') totalBumps++;
+      }
+
+      // Compute exact unchained (main) counts from segment definitions
+      for (const seg of d.segments as RoadSegment[]) {
+        const sN = nodeMap.get(seg.startNodeId);
+        const eN = nodeMap.get(seg.endNodeId);
+        if (!sN || !eN) continue;
+        const horizLen = Math.hypot(eN.x - sN.x, eN.z - sN.z);
+        if (horizLen < 0.1) continue;
+        const isElevated = seg.roadType === 'flyover' || (sN.y ?? 0) > 0.1 || (eN.y ?? 0) > 0.1;
+        if (isElevated) continue;
+
+        if (seg.roadType === 'main' || seg.roadType === 'market') {
+          const st = kerbEndTrim(seg, true, d.segments, nodeMap, -1);
+          const et = kerbEndTrim(seg, false, d.segments, nodeMap, -1);
+          const kl = horizLen - st - et;
+          if (kl > 24 && Math.floor(kl / 32) >= 2) {
+            expectedPoles++;
+            expectedWires++;
+          }
+        }
+        if (seg.surfaceCondition < 0.9) expectedPuddles++;
+        if (seg.tags && (seg.tags.includes('speed_bump') || seg.tags.includes('school'))) expectedBumps++;
+      }
+    }
+
+    console.log(
+      `STREET_DETAILS poles=${totalPoles}/${expectedPoles} wires=${totalWires}/${expectedWires} puddles=${totalPuddles}/${expectedPuddles} bumps=${totalBumps}/${expectedBumps}`
+    );
+    expect(totalPoles).toBe(expectedPoles);
+    expect(totalWires).toBe(expectedWires);
+    expect(totalPuddles).toBe(expectedPuddles);
+    expect(totalBumps).toBe(expectedBumps);
   });
 });

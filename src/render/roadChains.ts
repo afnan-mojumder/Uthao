@@ -350,3 +350,230 @@ export function blendFlyoverHeight(
   const yJoin = slope * (linearEnd - 0.5 * bottomSpan);
   return yJoin + slope * topSpan * (u - 0.5 * u * u);
 }
+
+export interface AlignedRibbonStation {
+  s: number;
+  y: number;
+  cx: number;
+  cz: number;
+  lx: number;
+  lz: number;
+  rx: number;
+  rz: number;
+  tx: number;
+  tz: number;
+  nx: number;
+  nz: number;
+  width: number;
+}
+
+const COS_2_DEG = Math.cos((2 * Math.PI) / 180);
+const COS_60_DEG = Math.cos((60 * Math.PI) / 180);
+
+/**
+ * Builds road ribbon stations placed strictly on the real segment lines.
+ * - Merges collinear straight runs (heading change <= 2 deg and constant width).
+ * - Joins bends <= 60 deg with a clamped mitre; bends > 60 deg with a bevel.
+ * - Preserves 20 m linear width tapers across width changes.
+ */
+export function buildAlignedChainStations(
+  chain: RoadChain,
+  nodeMap: ReadonlyMap<string, RoadNodeLike>,
+  taperHalfM = CHAIN_WIDTH_TAPER_HALF_M
+): AlignedRibbonStation[] {
+  if (chain.parts.length === 0) return [];
+
+  interface PartGeom {
+    part: ChainPart;
+    ax: number;
+    ay: number;
+    az: number;
+    bx: number;
+    by: number;
+    bz: number;
+    tx: number;
+    tz: number;
+    nx: number;
+    nz: number;
+  }
+
+  const geoms: PartGeom[] = [];
+  for (const part of chain.parts) {
+    const a = nodeMap.get(part.startNodeId);
+    const b = nodeMap.get(part.endNodeId);
+    if (!a || !b) continue;
+    const dx = b.x - a.x;
+    const dz = b.z - a.z;
+    const len = Math.hypot(dx, dz);
+    if (len < 1e-4) continue;
+    const tx = dx / len;
+    const tz = dz / len;
+    geoms.push({
+      part,
+      ax: a.x,
+      ay: a.y ?? 0,
+      az: a.z,
+      bx: b.x,
+      by: b.y ?? 0,
+      bz: b.z,
+      tx,
+      tz,
+      nx: -tz,
+      nz: tx,
+    });
+  }
+  if (geoms.length === 0) return [];
+
+  const stations: AlignedRibbonStation[] = [];
+  const pushStraight = (g: PartGeom, localS: number): void => {
+    const t = g.part.lengthM > 0 ? Math.max(0, Math.min(1, localS / g.part.lengthM)) : 0;
+    const s = g.part.offsetM + localS;
+    const cx = g.ax + (g.bx - g.ax) * t;
+    const y = g.ay + (g.by - g.ay) * t;
+    const cz = g.az + (g.bz - g.az) * t;
+    const w = widthAtStation(chain.parts, s, taperHalfM);
+    const hw = w * 0.5;
+    stations.push({
+      s,
+      y,
+      cx,
+      cz,
+      lx: cx - g.nx * hw,
+      lz: cz - g.nz * hw,
+      rx: cx + g.nx * hw,
+      rz: cz + g.nz * hw,
+      tx: g.tx,
+      tz: g.tz,
+      nx: g.nx,
+      nz: g.nz,
+      width: w,
+    });
+  };
+
+  // Start endpoint
+  pushStraight(geoms[0]!, 0);
+
+  for (let i = 0; i < geoms.length; i++) {
+    const g = geoms[i]!;
+    // Emit width taper stations if width differs at start or end of this part
+    const prev = i > 0 ? geoms[i - 1]! : null;
+    const next = i + 1 < geoms.length ? geoms[i + 1]! : null;
+    const taperPoints: number[] = [];
+    if (prev && prev.part.width !== g.part.width && g.part.lengthM > 0.2) {
+      const sTap = Math.min(taperHalfM, g.part.lengthM - 0.1);
+      if (sTap > 0.1) taperPoints.push(sTap);
+    }
+    if (next && next.part.width !== g.part.width && g.part.lengthM > 0.2) {
+      const sTap = Math.max(0.1, g.part.lengthM - taperHalfM);
+      if (sTap > 0.1 && (taperPoints.length === 0 || sTap > taperPoints[0]! + 0.1)) {
+        taperPoints.push(sTap);
+      }
+    }
+    for (const sTap of taperPoints) {
+      pushStraight(g, sTap);
+    }
+
+    if (!next) {
+      // End endpoint
+      pushStraight(g, g.part.lengthM);
+      break;
+    }
+
+    const dot = g.tx * next.tx + g.tz * next.tz;
+    const widthChanges = g.part.width !== next.part.width;
+    // Merge straight runs where heading changes <= 2 deg and width is constant
+    if (dot >= COS_2_DEG && !widthChanges) {
+      continue;
+    }
+
+    const sJoint = g.part.offsetM + g.part.lengthM;
+    const w = widthAtStation(chain.parts, sJoint, taperHalfM);
+    const hw = w * 0.5;
+    const jx = g.bx;
+    const jy = g.by;
+    const jz = g.bz;
+
+    if (dot >= COS_60_DEG) {
+      // Mitre join (clamped mitre length <= 2.0)
+      const denom = Math.max(0.25, 1 + dot);
+      let mx = (g.nx + next.nx) / denom;
+      let mz = (g.nz + next.nz) / denom;
+      const mLen = Math.hypot(mx, mz);
+      if (mLen > 2.0) {
+        mx = (mx / mLen) * 2.0;
+        mz = (mz / mLen) * 2.0;
+      }
+      const avgTx = g.tx + next.tx;
+      const avgTz = g.tz + next.tz;
+      const avgLen = Math.hypot(avgTx, avgTz) || 1;
+      const tx = avgTx / avgLen;
+      const tz = avgTz / avgLen;
+      stations.push({
+        s: sJoint,
+        y: jy,
+        cx: jx,
+        cz: jz,
+        lx: jx - mx * hw,
+        lz: jz - mz * hw,
+        rx: jx + mx * hw,
+        rz: jz + mz * hw,
+        tx,
+        tz,
+        nx: -tz,
+        nz: tx,
+        width: w,
+      });
+    } else {
+      // Bevel join for sharp bends (> 60 deg): clamp inner side to mitre, bevel outer side
+      const cross = g.tx * next.tz - g.tz * next.tx; // >0: right turn (inner is +1), <0: left turn (inner is -1)
+      const denom = Math.max(0.25, 1 + dot);
+      let mx = (g.nx + next.nx) / denom;
+      let mz = (g.nz + next.nz) / denom;
+      const mLen = Math.hypot(mx, mz);
+      if (mLen > 2.0) {
+        mx = (mx / mLen) * 2.0;
+        mz = (mz / mLen) * 2.0;
+      }
+      const innerLx = cross < 0 ? jx - mx * hw : jx - g.nx * hw;
+      const innerLz = cross < 0 ? jz - mz * hw : jz - g.nz * hw;
+      const innerRx = cross > 0 ? jx + mx * hw : jx + g.nx * hw;
+      const innerRz = cross > 0 ? jz + mz * hw : jz + g.nz * hw;
+      stations.push({
+        s: sJoint,
+        y: jy,
+        cx: jx,
+        cz: jz,
+        lx: innerLx,
+        lz: innerLz,
+        rx: innerRx,
+        rz: innerRz,
+        tx: g.tx,
+        tz: g.tz,
+        nx: g.nx,
+        nz: g.nz,
+        width: w,
+      });
+      const outLx = cross < 0 ? jx - mx * hw : jx - next.nx * hw;
+      const outLz = cross < 0 ? jz - mz * hw : jz - next.nz * hw;
+      const outRx = cross > 0 ? jx + mx * hw : jx + next.nx * hw;
+      const outRz = cross > 0 ? jz + mz * hw : jz + next.nz * hw;
+      stations.push({
+        s: sJoint,
+        y: jy,
+        cx: jx,
+        cz: jz,
+        lx: outLx,
+        lz: outLz,
+        rx: outRx,
+        rz: outRz,
+        tx: next.tx,
+        tz: next.tz,
+        nx: next.nx,
+        nz: next.nz,
+        width: w,
+      });
+    }
+  }
+
+  return stations;
+}
