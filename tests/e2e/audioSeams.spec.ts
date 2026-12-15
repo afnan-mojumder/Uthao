@@ -8,7 +8,8 @@ test.describe('T9.42 Audio Loop Seams & Click-Free Rendering @dev-only', () => {
     await page.goto('/?debug=1&district=testloop&encounters=0');
 
     const results = await page.evaluate(async () => {
-      const { makeSeamlessLoopBuffer } = await import('/src/audio/AudioManager.ts');
+      const loadMod = (p: string) => (new Function('u', 'return import(u)') as (u: string) => Promise<typeof import('../../src/audio/AudioManager')>)(p);
+      const { makeSeamlessLoopBuffer } = await loadMod('/src/audio/AudioManager.ts');
       const loops = ['engine', 'horn', 'dhaka_street', 'rain_light', 'rain_heavy'] as const;
       const ctx = new OfflineAudioContext(1, 48000, 48000);
       const out: Array<{ id: string; length: number; rawJump: number; fixedJump: number }> = [];
@@ -42,7 +43,8 @@ test.describe('T9.42 Audio Loop Seams & Click-Free Rendering @dev-only', () => {
     await page.goto('/?debug=1&district=testloop&encounters=0');
 
     const report = await page.evaluate(async () => {
-      const { AudioManager } = await import('/src/audio/AudioManager.ts');
+      const loadMod = (p: string) => (new Function('u', 'return import(u)') as (u: string) => Promise<typeof import('../../src/audio/AudioManager')>)(p);
+      const { AudioManager } = await loadMod('/src/audio/AudioManager.ts');
 
       // 1. Baseline ("before"): raw un-crossfaded engine.webm + rain_heavy.webm looped 10s + hard-stepped gain
       const sr = 48000;
