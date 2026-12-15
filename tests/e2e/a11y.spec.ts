@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { waitForGameReady } from './helpers/ready';
 
 test.describe('Settings keeps keyboard focus (audit: focus leaked behind Settings)', () => {
   test('the screen behind Settings is inert, and closing Settings returns focus to its opener', async ({ page }) => {
@@ -47,8 +48,7 @@ test.describe('Settings keeps keyboard focus (audit: focus leaked behind Setting
   }) => {
     test.setTimeout(90000);
     await page.goto('/?debug=1&district=testloop&encounters=0');
-    await page.waitForSelector('#game-canvas', { timeout: 30000 });
-    await expect(page.locator('#hud')).toBeVisible({ timeout: 15000 });
+    await waitForGameReady(page);
 
     const assertDialogTrapsTab = async (testIdOrId: string, byId = false) => {
       const sel = byId ? `#${testIdOrId}` : `[data-testid="${testIdOrId}"]`;
@@ -240,8 +240,7 @@ test.describe('Settings keeps keyboard focus (audit: focus leaked behind Setting
   }) => {
     test.setTimeout(60000);
     await page.goto('/?debug=1&district=testloop&encounters=0');
-    await page.waitForSelector('#game-canvas', { timeout: 30000 });
-    await expect(page.locator('#hud')).toBeVisible({ timeout: 15000 });
+    await waitForGameReady(page);
 
     // Viewport allows pinch-zoom
     const viewport = await page.locator('meta[name="viewport"]').getAttribute('content');

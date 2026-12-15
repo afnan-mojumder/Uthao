@@ -253,6 +253,10 @@ export class Renderer {
   }
 
   /** Initializes GLTF/Meshopt asset loading and preloads core Kenney GLB prototypes. */
+  async initAssets(): Promise<void> {
+    await assetManager.init(this.webglRenderer);
+  }
+
   async preloadAssets(onProgress?: (pct: number) => void): Promise<void> {
     await assetManager.init(this.webglRenderer);
     await assetManager.preloadCore(onProgress);

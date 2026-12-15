@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { waitForGameReady } from './helpers/ready';
 
 test('T2.8 Rider HUD & Minimap e2e verification @dev-only', async ({ page }) => {
   await page.goto('/?debug=1&district=testloop');
@@ -122,8 +123,7 @@ for (const vp of [
     test.setTimeout(60000);
     await page.setViewportSize(vp);
     await page.goto('/?debug=1&district=testloop&encounters=0');
-    await page.waitForSelector('#game-canvas');
-    await expect(page.locator('#hud')).toBeVisible({ timeout: 20000 });
+    await waitForGameReady(page);
 
     // 1. Camera / Map / Phone buttons must all be visible and have a real effect
     const isTouch = await page.evaluate(

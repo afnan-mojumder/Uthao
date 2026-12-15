@@ -1,12 +1,12 @@
 import { test, expect } from '@playwright/test';
+import { waitForGameReady } from './helpers/ready';
 
 test('T4.1 Day end lifecycle e2e: end shift, assert breakdown, sleep to start next day @dev-only', async ({
   page,
 }) => {
   test.setTimeout(120000);
   await page.goto('/?debug=1&district=testloop&encounters=0');
-  await page.waitForSelector('#game-canvas');
-  await expect(page.locator('#hud')).toBeVisible();
+  await waitForGameReady(page);
 
   // The debug district starts with a trip under way. A shift cannot end with a
   // passenger on board, so finish the trip first (autopilot drives it), then

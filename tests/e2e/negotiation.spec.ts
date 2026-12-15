@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { waitForGameReady } from './helpers/ready';
 
 test('negotiation flow: debug-spawn a bargainer, counter twice, accept, assert the fare on the receipt @dev-only', async ({
   page,
@@ -6,8 +7,7 @@ test('negotiation flow: debug-spawn a bargainer, counter twice, accept, assert t
   test.setTimeout(120000);
 
   await page.goto('/?debug=1&district=testloop&encounters=0&seed=4242');
-  await page.waitForSelector('#game-canvas');
-  await expect(page.locator('#hud')).toBeVisible();
+  await waitForGameReady(page);
 
   const acceptedBefore = await page.evaluate(
     () => window.__uthao?.eventLog.filter((e) => e === 'ride/accepted').length ?? 0

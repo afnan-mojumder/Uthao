@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
+import { waitForGameReady } from './helpers/ready';
 
 // A fake gamepad the page polls through navigator.getGamepads. Each press
 // holds a button down for one animation frame or more, so the real edge
@@ -162,7 +163,7 @@ test.describe('gamepad only', () => {
     // Arrange
     await page.addInitScript(GAMEPAD_SHIM);
     await page.goto('/?debug=1&encounters=0');
-    await page.waitForFunction(() => (window as unknown as { __uthao?: unknown }).__uthao !== undefined);
+    await page.waitForFunction(() => window.__uthao?.ready === true);
     await page.evaluate(() => {
       (window as unknown as { __uthao: { startEncounter: (id: string) => boolean } }).__uthao.startEncounter(
         'enc_friend_package'
@@ -349,8 +350,7 @@ test.describe('mobile landscape touch ergonomics (P6.4) @dev-only', () => {
     ]) {
       await page.setViewportSize(vp);
       await page.goto('/?debug=1&district=testloop&encounters=0');
-      await page.waitForSelector('#game-canvas', { timeout: 30000 });
-      await expect(page.locator('#hud')).toBeVisible({ timeout: 15000 });
+      await waitForGameReady(page);
       await expect(page.getByTestId('touch-actions')).toBeVisible({ timeout: 15000 });
 
       const report = await page.evaluate(() => {
@@ -436,8 +436,7 @@ test.describe('mobile landscape touch ergonomics (P6.4) @dev-only', () => {
     ]) {
       await page.setViewportSize(vp);
       await page.goto('/?debug=1&district=testloop&encounters=0');
-      await page.waitForSelector('#game-canvas', { timeout: 30000 });
-      await expect(page.locator('#hud')).toBeVisible({ timeout: 15000 });
+      await waitForGameReady(page);
       await expect(page.getByTestId('touch-actions')).toBeVisible({ timeout: 15000 });
 
       await page.evaluate(() => {
@@ -522,8 +521,7 @@ test.describe('mobile landscape touch ergonomics (P6.4) @dev-only', () => {
     ]) {
       await page.setViewportSize(vp);
       await page.goto('/?debug=1&district=testloop&encounters=0');
-      await page.waitForSelector('#game-canvas', { timeout: 30000 });
-      await expect(page.locator('#hud')).toBeVisible({ timeout: 15000 });
+      await waitForGameReady(page);
 
       await page.evaluate(() => {
         const ui = (

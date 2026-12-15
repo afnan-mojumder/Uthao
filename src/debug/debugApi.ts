@@ -38,6 +38,8 @@ export interface DebugApi {
   /** T7.1: force-starts a specific encounter by id, bypassing normal eligibility. */
   startEncounter: (encounterId: string) => boolean;
   isPaused: () => boolean;
+  /** True once initial scene, HUD, and warm-up frame are ready for interaction. */
+  ready: boolean;
 }
 
 declare global {
@@ -207,6 +209,7 @@ export function initDebugApi(
       return instance !== null;
     },
     isPaused: () => gm.paused,
+    ready: false,
   };
   window.__uthao = api;
 }

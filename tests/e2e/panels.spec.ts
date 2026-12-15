@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { waitForGameReady } from './helpers/ready';
 
 async function openWorldPurePlayer(page: import('@playwright/test').Page): Promise<void> {
   await page.goto('/');
@@ -52,8 +53,7 @@ test.describe('P6.3 UiSheet, KarmaPanel, Journal & Hotkeys E2E', () => {
   test('typing "ujk" inside negotiation custom-counter-input opens no panel @dev-only', async ({ page }) => {
     test.setTimeout(60000);
     await page.goto('/?debug=1&encounters=0');
-    await page.waitForSelector('#game-canvas', { timeout: 30000 });
-    await expect(page.locator('#hud')).toBeVisible({ timeout: 15000 });
+    await waitForGameReady(page);
 
     await page.evaluate(() => {
       const ui = (
@@ -128,8 +128,7 @@ test.describe('P6.3 UiSheet, KarmaPanel, Journal & Hotkeys E2E', () => {
   }) => {
     test.setTimeout(60000);
     await page.goto('/?debug=1&encounters=0');
-    await page.waitForSelector('#game-canvas', { timeout: 30000 });
-    await expect(page.locator('#hud')).toBeVisible({ timeout: 15000 });
+    await waitForGameReady(page);
 
     // Before exposure: both exposure meters stay hidden
     await page.keyboard.press('KeyK');
@@ -157,8 +156,7 @@ test.describe('P6.3 UiSheet, KarmaPanel, Journal & Hotkeys E2E', () => {
   test('after a choice, the Karma panel shows the change and its reason @dev-only', async ({ page }) => {
     test.setTimeout(60000);
     await page.goto('/?debug=1&encounters=0');
-    await page.waitForSelector('#game-canvas', { timeout: 30000 });
-    await expect(page.locator('#hud')).toBeVisible({ timeout: 15000 });
+    await waitForGameReady(page);
 
     const started = await page.evaluate(() =>
       (window as unknown as { __uthao: { startEncounter: (id: string) => boolean } }).__uthao.startEncounter(
@@ -179,8 +177,7 @@ test.describe('P6.3 UiSheet, KarmaPanel, Journal & Hotkeys E2E', () => {
   test('opening a panel while the bike moves is refused with a toast @dev-only', async ({ page }) => {
     test.setTimeout(60000);
     await page.goto('/?debug=1&encounters=0');
-    await page.waitForSelector('#game-canvas', { timeout: 30000 });
-    await expect(page.locator('#hud')).toBeVisible({ timeout: 15000 });
+    await waitForGameReady(page);
     await page.evaluate(() => {
       const ui = (window as unknown as { __uthaoUi: { hudSignal: { value: Record<string, unknown> } } }).__uthaoUi;
       ui.hudSignal.value = { ...ui.hudSignal.value, speedKmh: 30 };

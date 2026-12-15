@@ -5,6 +5,7 @@ import fs from 'node:fs';
 test('screenshot chase cam and fps probe @dev-only', async ({ page }, testInfo) => {
   await page.goto('/?debug=1');
   await page.waitForSelector('#game-canvas');
+  await page.waitForFunction(() => window.__uthao?.ready === true);
   await page.waitForFunction(
     () => (window.__uthao?.getDrawCalls() ?? 0) > 0,
     undefined,

@@ -195,21 +195,29 @@ async function bootGame(): Promise<void> {
     return;
   }
 
-  // Dynamically load districts and initialize Rapier physics concurrently
+  const districtParam = import.meta.env.DEV ? urlParams?.get('district') : null;
+  const isSingleDistrictParam = Boolean(
+    import.meta.env.DEV && districtParam && districtParam !== 'world'
+  );
+
+  // Dynamically load needed districts and initialize Rapier physics concurrently
   const [allDistrictsList, physics] = await Promise.all([
-    loadAllDistricts(),
+    isSingleDistrictParam
+      ? (async (): Promise<DistrictData[]> => {
+          if (districtParam === 'testloop') {
+            const mod = await import('../data/districts/testloop.json');
+            return [(mod.default ?? mod) as DistrictData];
+          }
+          const list = await loadAllDistricts();
+          return list;
+        })()
+      : loadAllDistricts(),
     PhysicsWorld.create(),
   ]);
   for (const d of allDistrictsList) {
     allDistrictsMap[d.districtId] = d;
   }
   mapWorldSignal.value = worldDataJson as WorldData;
-
-  const districtParam = import.meta.env.DEV ? urlParams?.get('district') : null;
-  if (import.meta.env.DEV && districtParam === 'testloop' && !allDistrictsMap.testloop) {
-    const mod = await import('../data/districts/testloop.json');
-    allDistrictsMap.testloop = (mod.default ?? mod) as DistrictData;
-  }
 
   const isSingleDistrict = Boolean(
     import.meta.env.DEV &&
@@ -293,7 +301,7 @@ async function bootGame(): Promise<void> {
   function loadRendererScene(r: Renderer) {
     if (isSingleDistrict) {
       r.loadDistrict(activeDistrict, physics);
-      if (activeDistrict.nodes.length > 0) {
+      if (districtParam !== 'testloop' && activeDistrict.nodes.length > 0) {
         let minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity;
         for (const n of activeDistrict.nodes) {
           if (n.x < minX) minX = n.x;
@@ -331,10 +339,12 @@ async function bootGame(): Promise<void> {
     if (hasValidUrlQuality) {
       renderer.setAdaptiveQualityEnabled(false);
     }
-    await renderer.preloadAssets((pct) => {
-      setLoadingStage('loading.world', 55 + Math.round(pct * 0.25));
-    });
+    await renderer.initAssets();
     loadRendererScene(renderer);
+    void renderer.preloadAssets().then(() => {
+      if (!bootCleanups.length) return;
+      syncBikeAppearance(renderer);
+    });
     renderer.cityBuilder?.signageAtlas.setLanguage(settingsSignal.value.language);
     syncBikeAppearance(renderer);
     bootCleanups.push(gm.bus.on('bike/swapped', () => syncBikeAppearance(renderer)));
@@ -1129,4 +1139,7 @@ async function bootGame(): Promise<void> {
 
   // Render first warm-up frame synchronously before scheduling rAF loop
   frame(lastTime);
+  if (import.meta.env.DEV && typeof window !== 'undefined' && window.__uthao) {
+    window.__uthao.ready = true;
+  }
 }

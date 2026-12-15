@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { waitForGameReady } from './helpers/ready';
 
 // T8.7 / Gate M1: the spec's prototype success criterion, end to end.
 // accept -> negotiate -> ride on autopilot -> one debug-started encounter -> drop off
@@ -9,8 +10,7 @@ test('prototype: accept, negotiate, ride, encounter, drop off, reconcile, contin
   test.setTimeout(120000);
 
   await page.goto('/?debug=1&district=testloop&encounters=0');
-  await page.waitForSelector('#game-canvas');
-  await expect(page.locator('#hud')).toBeVisible();
+  await waitForGameReady(page);
 
   // 1. Accept a fare request. Negotiation comes before pickup.
   await page.evaluate(() => window.__uthao?.spawnBargainer(90));

@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { waitForGameReady } from './helpers/ready';
 
 test.describe('T3.10 Menus, Settings, Pause and Dhaka Map E2E', () => {
   test('menu navigation: main menu, settings, language toggle, credits, and career start', async ({
@@ -156,8 +157,7 @@ test.describe('T3.10 Menus, Settings, Pause and Dhaka Map E2E', () => {
   test('webgl unsupported message overlay test @dev-only', async ({ page }) => {
     test.setTimeout(60000);
     await page.goto('/?debug=1&district=testloop&encounters=0');
-    await page.waitForSelector('#game-canvas');
-    await expect(page.locator('#hud')).toBeVisible();
+    await waitForGameReady(page);
 
     // Emulate unsupported WebGL capability
     await page.evaluate(() => {
@@ -190,8 +190,7 @@ test.describe('T3.10 Menus, Settings, Pause and Dhaka Map E2E', () => {
   }) => {
     test.setTimeout(60000);
     await page.goto('/?debug=1&district=testloop&encounters=0');
-    await page.waitForSelector('#game-canvas');
-    await expect(page.locator('#hud')).toBeVisible();
+    await waitForGameReady(page);
 
     // 1. Pause -> Save Slots -> Close button with real pointer click (no force: true)
     await page.keyboard.press('Escape');
@@ -292,8 +291,7 @@ test.describe('T3.10 Menus, Settings, Pause and Dhaka Map E2E', () => {
     const errors: string[] = [];
     page.on('pageerror', (e) => errors.push(e.message));
     await page.goto('/?debug=1&district=testloop&encounters=0');
-    await page.waitForSelector('#game-canvas');
-    await expect(page.locator('#hud')).toBeVisible();
+    await waitForGameReady(page);
 
     // Pause -> Garage
     await page.keyboard.press('Escape');
@@ -412,8 +410,7 @@ test.describe('T3.10 Menus, Settings, Pause and Dhaka Map E2E', () => {
   test('system overlays block G/J/M/N/Tab/Escape in game and behind open panels @dev-only', async ({ page }) => {
     test.setTimeout(60000);
     await page.goto('/?debug=1&district=testloop&encounters=0');
-    await page.waitForSelector('#game-canvas');
-    await expect(page.locator('#hud')).toBeVisible();
+    await waitForGameReady(page);
 
     const mutedBefore = await page.evaluate(() => {
       const ui = (window as unknown as { __uthaoUi?: { settingsSignal: { value: { muted: boolean } } } }).__uthaoUi;
@@ -704,8 +701,7 @@ test.describe('T3.10 Menus, Settings, Pause and Dhaka Map E2E', () => {
   }) => {
     test.setTimeout(60000);
     await page.goto('/?debug=1&district=testloop&encounters=0');
-    await page.waitForSelector('#game-canvas');
-    await expect(page.locator('#hud')).toBeVisible();
+    await waitForGameReady(page);
 
     const assertPauseDidNotOpen = async () => {
       await expect(page.getByTestId('pause-menu')).toHaveCount(0);

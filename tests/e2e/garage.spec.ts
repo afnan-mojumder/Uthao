@@ -1,12 +1,12 @@
 import { test, expect } from '@playwright/test';
+import { waitForGameReady } from './helpers/ready';
 
 test('T4.4 Garage and Bike Upgrades e2e: condition gauges, repair actions, tab switching, and exit @dev-only', async ({
   page,
 }) => {
   test.setTimeout(60000);
   await page.goto('/?debug=1&district=testloop&encounters=0');
-  await page.waitForSelector('#game-canvas');
-  await expect(page.locator('#hud')).toBeVisible();
+  await waitForGameReady(page);
 
   // Open garage via reactive store signal with Kamal discount active (rel: 25)
   await page.evaluate(() => {

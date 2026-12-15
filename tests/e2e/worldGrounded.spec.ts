@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { waitForGameReady } from './helpers/ready';
 
 test.describe('World-grounded rides, tutorial & mobile HUD E2E', () => {
   test('live 3D first-ride tutorial unlocks driving during riding step and cleans up on arrival @dev-only', async ({
@@ -78,8 +79,7 @@ test.describe('World-grounded rides, tutorial & mobile HUD E2E', () => {
   }) => {
     test.setTimeout(60000);
     await page.goto('/?debug=1&district=testloop&seed=101');
-    await page.waitForSelector('#game-canvas', { timeout: 30000 });
-    await expect(page.locator('#hud')).toBeVisible({ timeout: 15000 });
+    await waitForGameReady(page);
 
     // All Milestones 1-3 world renderers & markers are attached in Renderer
     const rendererWired = await page.evaluate(() => {
@@ -151,8 +151,7 @@ test.describe('World-grounded rides, tutorial & mobile HUD E2E', () => {
 
     await page.setViewportSize({ width: 667, height: 375 });
     await page.goto('/?debug=1&district=testloop&encounters=0');
-    await page.waitForSelector('#game-canvas', { timeout: 30000 });
-    await expect(page.locator('#hud')).toBeVisible({ timeout: 15000 });
+    await waitForGameReady(page);
     await expect(page.getByTestId('touch-actions')).toBeVisible({ timeout: 15000 });
 
     await page.evaluate(() => {

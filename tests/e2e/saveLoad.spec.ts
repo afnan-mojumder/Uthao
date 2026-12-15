@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { waitForGameReady } from './helpers/ready';
 
 test.describe('P5.2 Save v2 & Bulletproof Resume @dev-only', () => {
   test('saves and loads slot1 cleanly via Pause -> SaveSlots with full SaveV2 state', async ({
@@ -6,8 +7,7 @@ test.describe('P5.2 Save v2 & Bulletproof Resume @dev-only', () => {
   }) => {
     test.setTimeout(60000);
     await page.goto('/?debug=1&district=testloop&encounters=0&seed=4242');
-    await page.waitForSelector('#game-canvas');
-    await expect(page.locator('#hud')).toBeVisible();
+    await waitForGameReady(page);
 
     const expectedIntegrity = await page.evaluate(() => {
       const api = window.__uthao!;
@@ -60,8 +60,7 @@ test.describe('P5.2 Save v2 & Bulletproof Resume @dev-only', () => {
   }) => {
     test.setTimeout(60000);
     await page.goto('/?debug=1&district=testloop&encounters=0&seed=3131');
-    await page.waitForSelector('#game-canvas');
-    await expect(page.locator('#hud')).toBeVisible();
+    await waitForGameReady(page);
 
     // Finish active debug ride or cancel it cleanly so shift can end
     await page.evaluate(() => {
@@ -105,8 +104,7 @@ test.describe('P5.2 Save v2 & Bulletproof Resume @dev-only', () => {
 
     // 2. Seed slot1 with a valid save and slot2 with an unsupported v99 save, then simulate quota exceeded on slot3 save
     await page.goto('/?debug=1&district=testloop&encounters=0&seed=5151');
-    await page.waitForSelector('#game-canvas');
-    await expect(page.locator('#hud')).toBeVisible();
+    await waitForGameReady(page);
 
     await page.keyboard.press('Escape');
     await page.getByTestId('pause-btn-save').click();
@@ -143,8 +141,7 @@ test.describe('P5.2 Save v2 & Bulletproof Resume @dev-only', () => {
   }) => {
     test.setTimeout(60000);
     await page.goto('/?debug=1&district=testloop&encounters=0&seed=6060');
-    await page.waitForSelector('#game-canvas');
-    await expect(page.locator('#hud')).toBeVisible();
+    await waitForGameReady(page);
 
     await expect
       .poll(() => page.evaluate(() => window.__uthao?.rideManager?.getTripState() ?? ''), { timeout: 5000 })

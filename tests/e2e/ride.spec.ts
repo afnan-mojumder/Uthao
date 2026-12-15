@@ -1,12 +1,12 @@
 import { test, expect } from '@playwright/test';
+import { waitForGameReady } from './helpers/ready';
 
 test('ride completes via autopilot @dev-only', async ({ page }) => {
   // Generous: this runs in parallel with the other specs, which slows autopilot.
   test.setTimeout(120000);
 
   await page.goto('/?debug=1&district=testloop&encounters=0');
-  await page.waitForSelector('#game-canvas');
-  await expect(page.locator('#hud')).toBeVisible({ timeout: 20000 });
+  await waitForGameReady(page);
 
   // T8.1: the bike spawns on the pickup node (T7.3), so the ride can already be
   // under way by the first assertion; the pickup objective is covered in unit tests.
@@ -105,8 +105,7 @@ for (const vp of [
     test.setTimeout(90000);
     await page.setViewportSize(vp);
     await page.goto('/?debug=1&encounters=0&requests=0');
-    await page.waitForSelector('#game-canvas');
-    await expect(page.locator('#hud')).toBeVisible({ timeout: 20000 });
+    await waitForGameReady(page);
 
     // 1. Idle state: clear any initial auto-offer, verify no active ride, no stale navigation, no ETA
     await page.evaluate(() => {
