@@ -37,14 +37,15 @@ describe('T9.45 Disputed status & Off-app non-payment / dispute effects', () => 
       ride.resetCareer();
       ride.offer({
         requestId: id,
+        passengerId: 'p_test',
         pickupNodeId: nodes[0]!.nodeId,
         destinationNodeId: nodes[1]!.nodeId,
         bookingType: 'app',
         initialFare: 120,
         estimatedDistance: 0.4,
         estimatedDuration: 2,
-        passengerPatience: 100,
-        expiresAt: 9999,
+        requestedArrivalTime: null,
+        surge: 1,
       });
       ride.accept(id);
       ride.update({ x: nodes[0]!.x, z: nodes[0]!.z, speed: 0 }, 0.1);
@@ -59,7 +60,7 @@ describe('T9.45 Disputed status & Off-app non-payment / dispute effects', () => 
     const standingAfterDispute = reputation.getMeters().platformStanding;
     expect(standingAfterDispute).toBeLessThan(80);
 
-    const receipt = ride.resolveDispute('reportToPlatform');
+    const receipt = ride.resolveDispute('reportSupport');
     expect(receipt).not.toBeNull();
     expect(ride.getTripState()).toBe('Idle');
     expect(passengerStatusOf(ride.getTripState(), ride.getOutcome() ?? undefined)).toBe('Disputed');
@@ -71,14 +72,15 @@ describe('T9.45 Disputed status & Off-app non-payment / dispute effects', () => 
     // Next ride clears Disputed outcome
     ride.offer({
       requestId: 'next_ride',
+      passengerId: 'p_test',
       pickupNodeId: nodes[0]!.nodeId,
       destinationNodeId: nodes[1]!.nodeId,
       bookingType: 'app',
       initialFare: 100,
       estimatedDistance: 0.4,
       estimatedDuration: 2,
-      passengerPatience: 100,
-      expiresAt: 9999,
+      requestedArrivalTime: null,
+      surge: 1,
     });
     ride.accept('next_ride');
     expect(passengerStatusOf(ride.getTripState(), ride.getOutcome() ?? undefined)).not.toBe('Disputed');
@@ -102,14 +104,15 @@ describe('T9.45 Disputed status & Off-app non-payment / dispute effects', () => 
       const beforeInt = reputation.getMeters().riderIntegrity;
       ride.offer({
         requestId: id,
+        passengerId: 'p_test',
         pickupNodeId: nodes[0]!.nodeId,
         destinationNodeId: nodes[1]!.nodeId,
         bookingType: 'offApp',
         initialFare: 100,
         estimatedDistance: 0.4,
         estimatedDuration: 2,
-        passengerPatience: 100,
-        expiresAt: 9999,
+        requestedArrivalTime: null,
+        surge: 1,
       });
       ride.accept(id);
       ride.update({ x: nodes[0]!.x, z: nodes[0]!.z, speed: 0 }, 0.1);
