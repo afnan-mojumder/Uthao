@@ -137,9 +137,9 @@ export class PositionalAudioSystem {
       l.upX.setTargetAtTime(ux, now, 0.02);
       l.upY.setTargetAtTime(uy, now, 0.02);
       l.upZ.setTargetAtTime(uz, now, 0.02);
-    } else if (typeof (l as AudioListener).setPosition === 'function') {
-      (l as AudioListener).setPosition(x, y, z);
-      (l as AudioListener).setOrientation(fx, fy, fz, ux, uy, uz);
+    } else if (typeof l.setPosition === 'function') {
+      l.setPosition(x, y, z);
+      l.setOrientation(fx, fy, fz, ux, uy, uz);
     }
   }
 

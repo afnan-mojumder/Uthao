@@ -1006,12 +1006,12 @@ async function bootGame(): Promise<void> {
           cam.position.x,
           cam.position.y,
           cam.position.z,
-          -me[8]!,
-          -me[9]!,
-          -me[10]!,
-          me[4]!,
-          me[5]!,
-          me[6]!
+          -me[8],
+          -me[9],
+          -me[10],
+          me[4],
+          me[5],
+          me[6]
         );
       }
       const curSeg = roadNetwork.segmentAt(session.bike.x, session.bike.z);
