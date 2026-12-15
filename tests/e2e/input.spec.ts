@@ -32,7 +32,12 @@ async function press(page: Page, button: number): Promise<void> {
   }, button);
   // Hold for a real button-press length: the pad is read once per frame, and
   // emulated devices run at low frame rates.
-  await page.waitForTimeout(200);
+  await page.evaluate(
+    () =>
+      new Promise<void>((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve()))
+      )
+  );
   try {
     await page.evaluate((b) => {
       (window as unknown as { __pad: { buttons: { pressed: boolean; value: number }[] } }).__pad.buttons[b]!.pressed = false;
@@ -43,7 +48,12 @@ async function press(page: Page, button: number): Promise<void> {
     if (!isContextDestroyedError(err)) throw err;
     return;
   }
-  await page.waitForTimeout(150);
+  await page.evaluate(
+    () =>
+      new Promise<void>((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve()))
+      )
+  );
 }
 
 const DPAD_DOWN = 13;
@@ -99,7 +109,12 @@ test.describe('camera key', () => {
       await page.keyboard.down('KeyC');
       await page.waitForTimeout(140);
       await page.keyboard.up('KeyC');
-      await page.waitForTimeout(150);
+      await page.evaluate(
+    () =>
+      new Promise<void>((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve()))
+      )
+  );
     };
     await tap();
     await expect(page.getByTestId('hud-first-person')).toBeVisible({ timeout: 5000 });
