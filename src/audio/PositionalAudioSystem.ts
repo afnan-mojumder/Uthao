@@ -1,4 +1,4 @@
-import type { RoadType, VehicleKind, WeatherKind } from '../core/types';
+import type { RoadType, WeatherKind } from '../core/types';
 
 export interface PositionalAudioConfig {
   panningModel: PanningModelType;
@@ -7,7 +7,7 @@ export interface PositionalAudioConfig {
 export interface NearbyTrafficHornSource {
   x: number;
   z: number;
-  kind: VehicleKind;
+  kind: string;
 }
 
 export interface NearbyPlaceSource {
@@ -306,7 +306,7 @@ export class PositionalAudioSystem {
     return true;
   }
 
-  private spawnTrafficHorn(x: number, z: number, kind: VehicleKind, distSq: number, vol: number): void {
+  private spawnTrafficHorn(x: number, z: number, kind: string, distSq: number, vol: number): void {
     if (!this.sfxOut) return;
     if (kind === 'rickshaw') {
       this.playPositionalTone(x, 1.2, z, 2480, 0.14, vol * 0.85, 'sine', this.sfxOut, distSq);
