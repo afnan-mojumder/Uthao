@@ -471,6 +471,22 @@ export class AudioManager {
     this.applyChannelGains();
   }
 
+  /** Exposes routing nodes for PositionalAudioSystem once unlocked. */
+  public getPositionalRouting(): {
+    ctx: AudioContext;
+    sfxOut: AudioNode;
+    ambientOut: AudioNode;
+    noise: AudioBuffer | null;
+  } | null {
+    if (!this.audioContext || !this.sfxGain || !this.ambientGain) return null;
+    return {
+      ctx: this.audioContext,
+      sfxOut: this.sfxGain,
+      ambientOut: this.ambientGain,
+      noise: this.noise,
+    };
+  }
+
   /** bikes.json `audioPitch` for the bike being ridden. */
   public setEnginePitch(mult: number): void {
     this.enginePitchMult = Math.max(0.5, Math.min(2.0, mult));

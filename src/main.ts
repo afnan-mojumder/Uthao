@@ -2,6 +2,11 @@ import { render, h } from 'preact';
 import './ui/tokens.css';
 import { uiModalOpen, watchOverlayFocus } from './ui/gamepadNav';
 import { AudioManager } from './audio/AudioManager';
+import {
+  PositionalAudioSystem,
+  selectPanningModel,
+  type NearbyPlaceSource,
+} from './audio/PositionalAudioSystem';
 import { getBikeDef } from './sim/economy/bikes';
 import { bindAudio } from './audio/bindAudio';
 import { GameManager } from './sim/GameManager';
@@ -257,6 +262,34 @@ async function bootGame(): Promise<void> {
   watchOverlayFocus();
   // Sound: the audio context starts on the first gesture; settings and sim events drive it.
   audio = new AudioManager();
+  const positionalAudio = new PositionalAudioSystem();
+  let positionalAttached = false;
+  const isMobileAudio =
+    typeof navigator !== 'undefined' && /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
+  const placeAudioSources: NearbyPlaceSource[] = [];
+  {
+    const segs = roadNetwork.getAllSegments();
+    for (let i = 0; i < segs.length; i++) {
+      const s = segs[i]!;
+      const sN = roadNetwork.getNode(s.startNodeId);
+      const eN = roadNetwork.getNode(s.endNodeId);
+      if (!sN || !eN) continue;
+      if (s.roadType === 'market') {
+        placeAudioSources.push({ x: (sN.x + eN.x) * 0.5, z: (sN.z + eN.z) * 0.5, kind: 'market' });
+      } else if (i % 24 === 0 && s.roadType !== 'flyover') {
+        placeAudioSources.push({ x: (sN.x + eN.x) * 0.5, z: (sN.z + eN.z) * 0.5, kind: 'construction' });
+      }
+    }
+    for (const d of allDistrictsList) {
+      for (const p of d.pois) {
+        if (p.kind === 'mosque' || p.poiId.includes('mosque')) {
+          const n = roadNetwork.getNode(p.nodeId);
+          if (n) placeAudioSources.push({ x: n.x, z: n.z, kind: 'mosque' });
+        }
+      }
+    }
+  }
+  bootCleanups.push(() => positionalAudio.dispose());
   bootCleanups.push(() => audio.dispose());
   bootCleanups.push(
     bindAudio(audio, gm.bus, settingsSignal, document, {
@@ -946,6 +979,59 @@ async function bootGame(): Promise<void> {
     );
     audio.setAmbience(cityDensity, gm.weather, ambiencePlaying);
     if (!engineRunning) audio.stopHorn();
+
+    if (!positionalAttached) {
+      const routing = audio.getPositionalRouting();
+      if (routing) {
+        positionalAttached = true;
+        positionalAudio.attach(
+          routing.ctx,
+          routing.sfxOut,
+          routing.ambientOut,
+          routing.noise,
+          selectPanningModel(renderer?.qualityManager.config.level ?? qualityChoice, isMobileAudio)
+        );
+      }
+    }
+    if (positionalAttached) {
+      positionalAudio.setPanningModel(
+        selectPanningModel(renderer?.qualityManager.config.level ?? qualityChoice, isMobileAudio)
+      );
+      const cam = renderer?.cameraRig.camera;
+      if (cam) {
+        const me = cam.matrixWorld.elements;
+        positionalAudio.updateListener(
+          cam.position.x,
+          cam.position.y,
+          cam.position.z,
+          -me[8]!,
+          -me[9]!,
+          -me[10]!,
+          me[4]!,
+          me[5]!,
+          me[6]!
+        );
+      }
+      const curSeg = roadNetwork.getSegment(session.bike.segmentId);
+      positionalAudio.updateBikeSurface(
+        session.bike.speed,
+        curSeg?.surfaceCondition ?? 0.9,
+        gm.weather,
+        curSeg?.roadType ?? null,
+        engineRunning
+      );
+      positionalAudio.tickCitySources(
+        cam?.position.x ?? session.bike.x,
+        cam?.position.z ?? session.bike.z,
+        cityDensity,
+        gm.clock.isRushHour(),
+        gm.clock.minutes,
+        curSeg?.roadType ?? null,
+        trafficManager.agents.list,
+        placeAudioSources,
+        ambiencePlaying
+      );
+    }
 
     const activeReq = rideManager.getActiveRequest();
     // T8.1: the one place HUD, minimap and markers read ride state from.
