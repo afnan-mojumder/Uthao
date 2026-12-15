@@ -39,8 +39,84 @@ const IMPACT_COOLDOWN_S = 0.3;
 const BRAKE_COOLDOWN_S = 0.35;
 const SHIFT_COOLDOWN_S = 0.18;
 const BUMP_COOLDOWN_S = 0.25;
+const WOBBLE_COOLDOWN_S = 0.6;
+const NEARMISS_COOLDOWN_S = 0.5;
+const MAX_SFX_VOICES = 8;
+const LOOP_CROSSFADE_MS = 45;
+const VOICE_ATTACK_S = 0.004;
+const LOOP_SWAP_S = 0.08;
 
 const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
+
+/**
+ * Makes a decoded AudioBuffer loop seamlessly by equal-power crossfading its last `fadeMs`
+ * into its first `fadeMs` while keeping `length` unchanged.
+ * The returned buffer's `[0 .. length - fadeSamples)` region is a constant-power seamless loop
+ * (use `loopEnd = (length - fadeSamples) / sampleRate` on AudioBufferSourceNode), and its
+ * trailing samples taper smoothly to `out[0]` so `|out[0] - out[length - 1]| < 0.01`.
+ */
+export function makeSeamlessLoopBuffer(
+  ctx: Pick<AudioContext, 'createBuffer'>,
+  src: AudioBuffer,
+  fadeMs = LOOP_CROSSFADE_MS
+): AudioBuffer {
+  const len = src.length;
+  const sr = src.sampleRate || 24000;
+  const fadeSamples = Math.min(Math.floor(len * 0.25), Math.max(1, Math.round((fadeMs / 1000) * sr)));
+  if (len <= 8 || fadeSamples < 2) return src;
+
+  const out = ctx.createBuffer(src.numberOfChannels, len, sr);
+  const loopLen = len - fadeSamples;
+
+  for (let ch = 0; ch < src.numberOfChannels; ch++) {
+    const s = src.getChannelData(ch);
+    const d = out.getChannelData(ch);
+    d.set(s);
+
+    for (let i = 0; i < fadeSamples; i++) {
+      const u = i / fadeSamples;
+      const wIn = Math.sin(u * Math.PI * 0.5);
+      const wOut = Math.cos(u * Math.PI * 0.5);
+      d[i] = s[loopLen + i]! * wOut + s[i]! * wIn;
+    }
+
+    // Taper the trailing tail smoothly to d[0] so direct end->start checks have ~0 jump
+    const targetEnd = d[0]!;
+    for (let i = 0; i < fadeSamples; i++) {
+      const u = i / Math.max(1, fadeSamples - 1);
+      d[loopLen + i] = s[loopLen + i]! * (1 - u) + targetEnd * u;
+    }
+  }
+  return out;
+}
+
+/**
+ * Applies a short 4 ms fade-in / fade-out to a one-shot AudioBuffer so non-zero
+ * start/end samples never click on playback.
+ */
+export function fadeOneShotBufferEdges(
+  ctx: Pick<AudioContext, 'createBuffer'>,
+  src: AudioBuffer,
+  fadeMs = 4
+): AudioBuffer {
+  const len = src.length;
+  const sr = src.sampleRate || 24000;
+  const fadeSamples = Math.min(Math.floor(len * 0.25), Math.max(1, Math.round((fadeMs / 1000) * sr)));
+  if (len <= 4 || fadeSamples < 1) return src;
+
+  const out = ctx.createBuffer(src.numberOfChannels, len, sr);
+  for (let ch = 0; ch < src.numberOfChannels; ch++) {
+    const s = src.getChannelData(ch);
+    const d = out.getChannelData(ch);
+    d.set(s);
+    for (let i = 0; i < fadeSamples; i++) {
+      const g = i / fadeSamples;
+      d[i] = s[i]! * g;
+      d[len - 1 - i] = s[len - 1 - i]! * g;
+    }
+  }
+  return out;
+}
 
 function defaultContext(): AudioContext | null {
   if (typeof window === 'undefined') return null;
@@ -80,30 +156,40 @@ export class AudioManager {
 
   private masterGain: GainNode | null = null;
   private compressor: DynamicsCompressorNode | null = null;
+  private limiter: DynamicsCompressorNode | null = null;
   private sfxGain: GainNode | null = null;
   private ambientGain: GainNode | null = null;
 
   private engineOsc: OscillatorNode | null = null;
   private engineSubOsc: OscillatorNode | null = null;
   private engineSampleSource: AudioBufferSourceNode | null = null;
+  private engineSampleMidSource: AudioBufferSourceNode | null = null;
+  private engineSampleHighSource: AudioBufferSourceNode | null = null;
+  private engineSampleLowGain: GainNode | null = null;
+  private engineSampleMidGain: GainNode | null = null;
+  private engineSampleHighGain: GainNode | null = null;
   private engineSynthGain: GainNode | null = null;
   private engineFilter: BiquadFilterNode | null = null;
   private engineGain: GainNode | null = null;
   private hornOsc1: OscillatorNode | null = null;
   private hornOsc2: OscillatorNode | null = null;
   private hornSampleSource: AudioBufferSourceNode | null = null;
+  private hornSampleGain: GainNode | null = null;
   private hornFilter: BiquadFilterNode | null = null;
   private hornSynthGain: GainNode | null = null;
   private hornGain: GainNode | null = null;
   private cityBedSource: AudioBufferSourceNode | null = null;
+  private cityBedSourceGain: GainNode | null = null;
   private cityBedGain: GainNode | null = null;
   private rainBedSource: AudioBufferSourceNode | null = null;
+  private rainBedSourceGain: GainNode | null = null;
   private rainBedFilter: BiquadFilterNode | null = null;
   private rainBedGain: GainNode | null = null;
   private noise: AudioBuffer | null = null;
 
   private sampleBuffers = new Map<AudioSampleId, AudioBuffer>();
   private samplePromises = new Map<AudioSampleId, Promise<AudioBuffer | null>>();
+  private activeSfxVoices: Array<{ stopAt: number; stop: () => void }> = [];
 
   private enginePitchMult = 1.0;
   private lastGear = 1;
@@ -113,6 +199,9 @@ export class AudioManager {
   private lastBrakeAt = -Infinity;
   private lastShiftAt = -Infinity;
   private lastBumpAt = -Infinity;
+  private lastWobbleAt = -Infinity;
+  private lastNearMissAt = -Infinity;
+  private visibilitySuspendTimer: ReturnType<typeof setTimeout> | null = null;
 
   private unlockHandler: (() => void) | null = null;
   private visibilityHandler: (() => void) | null = null;
@@ -175,11 +264,33 @@ export class AudioManager {
           ? Boolean(document.hidden)
           : false;
 
+    if (this.visibilitySuspendTimer !== null) {
+      clearTimeout(this.visibilitySuspendTimer);
+      this.visibilitySuspendTimer = null;
+    }
+
     if (isHidden) {
       this.stopHorn();
       if (this.audioContext.state === 'running' && typeof this.audioContext.suspend === 'function') {
         this.suspendedByVisibility = true;
-        this.audioContext.suspend().catch(() => {});
+        const ctx = this.audioContext;
+        if (this.masterGain && ctx.sampleRate >= 8000) {
+          const now = ctx.currentTime;
+          this.masterGain.gain.cancelScheduledValues?.(now);
+          this.masterGain.gain.setValueAtTime(this.masterGain.gain.value, now);
+          this.masterGain.gain.linearRampToValueAtTime(0, now + 0.03);
+          this.visibilitySuspendTimer = setTimeout(() => {
+            this.visibilitySuspendTimer = null;
+            if (!this.isDisposed && this.suspendedByVisibility && ctx.state === 'running') {
+              ctx.suspend().catch(() => {});
+            }
+          }, 35);
+        } else {
+          if (this.masterGain) {
+            this.masterGain.gain.setValueAtTime(0, ctx.currentTime);
+          }
+          ctx.suspend().catch(() => {});
+        }
       }
     } else if (
       (this.suspendedByVisibility ||
@@ -188,23 +299,47 @@ export class AudioManager {
       typeof this.audioContext.resume === 'function'
     ) {
       this.suspendedByVisibility = false;
-      this.audioContext.resume().catch(() => {
-        if (!this.isDisposed) {
-          this.isUnlocked = false;
-          this.setupUnlockListeners();
-        }
-      });
+      this.audioContext
+        .resume()
+        .then(() => {
+          if (!this.isDisposed && this.audioContext && this.masterGain) {
+            const now = this.audioContext.currentTime;
+            const target = this.volumes.muted ? 0 : this.volumes.master;
+            this.masterGain.gain.cancelScheduledValues?.(now);
+            this.masterGain.gain.setValueAtTime(0, now);
+            this.masterGain.gain.linearRampToValueAtTime(target, now + 0.03);
+          }
+        })
+        .catch(() => {
+          if (!this.isDisposed) {
+            this.isUnlocked = false;
+            this.setupUnlockListeners();
+          }
+        });
     }
   }
 
   public dispose(): void {
     if (this.isDisposed) return;
     this.isDisposed = true;
+    if (this.visibilitySuspendTimer !== null) {
+      clearTimeout(this.visibilitySuspendTimer);
+      this.visibilitySuspendTimer = null;
+    }
     this.removeUnlockListeners();
     if (typeof document !== 'undefined' && this.visibilityHandler) {
       document.removeEventListener('visibilitychange', this.visibilityHandler);
       this.visibilityHandler = null;
     }
+
+    for (const v of this.activeSfxVoices) {
+      try {
+        v.stop();
+      } catch {
+        // Ignore
+      }
+    }
+    this.activeSfxVoices = [];
 
     const stopNode = (node: { stop?: () => void; disconnect?: () => void } | null) => {
       if (!node) return;
@@ -223,6 +358,8 @@ export class AudioManager {
     stopNode(this.engineOsc);
     stopNode(this.engineSubOsc);
     stopNode(this.engineSampleSource);
+    stopNode(this.engineSampleMidSource);
+    stopNode(this.engineSampleHighSource);
     stopNode(this.hornOsc1);
     stopNode(this.hornOsc2);
     stopNode(this.hornSampleSource);
@@ -231,18 +368,25 @@ export class AudioManager {
 
     for (const g of [
       this.engineSynthGain,
+      this.engineSampleLowGain,
+      this.engineSampleMidGain,
+      this.engineSampleHighGain,
       this.engineFilter,
       this.engineGain,
       this.hornFilter,
+      this.hornSampleGain,
       this.hornSynthGain,
       this.hornGain,
+      this.cityBedSourceGain,
       this.cityBedGain,
+      this.rainBedSourceGain,
       this.rainBedFilter,
       this.rainBedGain,
       this.sfxGain,
       this.ambientGain,
       this.masterGain,
       this.compressor,
+      this.limiter,
     ]) {
       try {
         g?.disconnect?.();
@@ -254,18 +398,26 @@ export class AudioManager {
     this.engineOsc = null;
     this.engineSubOsc = null;
     this.engineSampleSource = null;
+    this.engineSampleMidSource = null;
+    this.engineSampleHighSource = null;
+    this.engineSampleLowGain = null;
+    this.engineSampleMidGain = null;
+    this.engineSampleHighGain = null;
     this.engineSynthGain = null;
     this.engineFilter = null;
     this.engineGain = null;
     this.hornOsc1 = null;
     this.hornOsc2 = null;
     this.hornSampleSource = null;
+    this.hornSampleGain = null;
     this.hornFilter = null;
     this.hornSynthGain = null;
     this.hornGain = null;
     this.cityBedSource = null;
+    this.cityBedSourceGain = null;
     this.cityBedGain = null;
     this.rainBedSource = null;
+    this.rainBedSourceGain = null;
     this.rainBedFilter = null;
     this.rainBedGain = null;
     this.activeRainSampleId = null;
@@ -273,6 +425,7 @@ export class AudioManager {
     this.ambientGain = null;
     this.masterGain = null;
     this.compressor = null;
+    this.limiter = null;
     this.sampleBuffers.clear();
     this.samplePromises.clear();
 
@@ -379,7 +532,18 @@ export class AudioManager {
     }
     if (this.engineSampleSource?.playbackRate) {
       const rate = Math.max(0.5, Math.min(2.6, freq / 110));
-      this.engineSampleSource.playbackRate.setTargetAtTime(rate, now, 0.05);
+      this.engineSampleSource.playbackRate.setTargetAtTime(rate * 0.72, now, 0.05);
+      this.engineSampleMidSource?.playbackRate?.setTargetAtTime(rate * 1.05, now, 0.05);
+      this.engineSampleHighSource?.playbackRate?.setTargetAtTime(rate * 1.5, now, 0.05);
+
+      // 3-layer equal-power RPM crossfade (idle / mid / high)
+      const rpm = clamp01(rpmNorm ?? Math.min(1, absSpeed / 22));
+      const lowW = Math.cos(Math.min(1, rpm * 1.6) * Math.PI * 0.5);
+      const midW = Math.sin(rpm * Math.PI);
+      const highW = Math.sin(Math.max(0, (rpm - 0.35) / 0.65) * Math.PI * 0.5);
+      this.engineSampleLowGain?.gain.setTargetAtTime(lowW * 0.75, now, 0.06);
+      this.engineSampleMidGain?.gain.setTargetAtTime(midW * 0.75, now, 0.06);
+      this.engineSampleHighGain?.gain.setTargetAtTime(highW * 0.65, now, 0.06);
     }
     if (this.engineFilter) {
       const rpmBoost = rpmNorm !== undefined ? clamp01(rpmNorm) * 280 : 0;
@@ -495,11 +659,19 @@ export class AudioManager {
 
   /** Tyre scrub when the bike starts to wobble. */
   public playWobble(): void {
+    if (!this.audioContext) return;
+    const now = this.audioContext.currentTime;
+    if (now - this.lastWobbleAt < WOBBLE_COOLDOWN_S) return;
+    this.lastWobbleAt = now;
     this.noiseBurst(0.25, 0.2, 'bandpass', 1800);
   }
 
   /** Air whoosh when threading close past traffic at speed. */
   public playNearMiss(): void {
+    if (!this.audioContext) return;
+    const now = this.audioContext.currentTime;
+    if (now - this.lastNearMissAt < NEARMISS_COOLDOWN_S) return;
+    this.lastNearMissAt = now;
     this.noiseBurst(0.18, 0.28, 'bandpass', 1400);
   }
 
@@ -558,7 +730,7 @@ export class AudioManager {
       wantHeavyRain = rainOrWeather;
     } else if (rainOrWeather === 'heavyRain') {
       rainGain = 0.45;
-      rainCutoff = 4200;
+      rainCutoff = 3200;
       wantHeavyRain = true;
     } else if (rainOrWeather === 'lightRain') {
       rainGain = 0.25;
@@ -575,13 +747,28 @@ export class AudioManager {
     this.rainBedGain.gain.setTargetAtTime(rainGain, now, 0.5);
   }
 
-  /** Absolute gains: changing one channel never compounds another. */
+  /** Absolute gains: changing one channel never compounds another. Uses short ramps to avoid clicks. */
   private applyChannelGains(): void {
     if (!this.audioContext || !this.masterGain || !this.sfxGain || !this.ambientGain) return;
     const now = this.audioContext.currentTime;
-    this.masterGain.gain.setValueAtTime(this.volumes.muted ? 0 : this.volumes.master, now);
-    this.sfxGain.gain.setValueAtTime(this.volumes.sfx, now);
-    this.ambientGain.gain.setValueAtTime(this.isPlaying ? this.volumes.ambient : 0, now);
+    const tau = 0.018;
+    this.masterGain.gain.setTargetAtTime(this.volumes.muted ? 0 : this.volumes.master, now, tau);
+    this.sfxGain.gain.setTargetAtTime(this.volumes.sfx, now, tau);
+    this.ambientGain.gain.setTargetAtTime(this.isPlaying ? this.volumes.ambient : 0, now, tau);
+  }
+
+  private registerSfxVoice(stopAt: number, stopFn: () => void): void {
+    const now = this.audioContext?.currentTime ?? 0;
+    this.activeSfxVoices = this.activeSfxVoices.filter((v) => v.stopAt > now);
+    while (this.activeSfxVoices.length >= MAX_SFX_VOICES) {
+      const oldest = this.activeSfxVoices.shift();
+      try {
+        oldest?.stop();
+      } catch {
+        // Ignore
+      }
+    }
+    this.activeSfxVoices.push({ stopAt, stop: stopFn });
   }
 
   private playOneShotSample(id: AudioSampleId, vol: number, playbackRate = 1): boolean {
@@ -589,15 +776,37 @@ export class AudioManager {
     const buf = this.sampleBuffers.get(id);
     if (!ctx || !this.sfxGain || !buf) return false;
     try {
+      const now = ctx.currentTime;
       const src = ctx.createBufferSource();
       src.buffer = buf;
       if (src.playbackRate) {
-        src.playbackRate.setValueAtTime(playbackRate, ctx.currentTime);
+        src.playbackRate.setValueAtTime(playbackRate, now);
       }
+      const dur = Math.max(0.02, buf.duration / Math.max(0.25, playbackRate));
+      const attack = Math.min(VOICE_ATTACK_S, dur * 0.35);
+      const release = Math.min(0.01, dur * 0.35);
       const gain = ctx.createGain();
-      gain.gain.setValueAtTime(vol, ctx.currentTime);
+      gain.gain.setValueAtTime(0, now);
+      gain.gain.linearRampToValueAtTime(vol, now + attack);
+      gain.gain.setValueAtTime(vol, now + Math.max(attack, dur - release));
+      gain.gain.linearRampToValueAtTime(0, now + dur);
+
       src.connect(gain);
       gain.connect(this.sfxGain);
+      const cleanup = () => {
+        try {
+          src.stop();
+        } catch {
+          // Ignore
+        }
+        try {
+          src.disconnect();
+          gain.disconnect();
+        } catch {
+          // Ignore disconnect errors
+        }
+      };
+      this.registerSfxVoice(now + dur, cleanup);
       src.onended = () => {
         try {
           src.disconnect();
@@ -606,7 +815,7 @@ export class AudioManager {
           // Ignore disconnect errors
         }
       };
-      src.start();
+      src.start(now);
       return true;
     } catch {
       return false;
@@ -643,9 +852,18 @@ export class AudioManager {
           if (this.isDisposed || !this.audioContext) return null;
           const decoded = await ctx.decodeAudioData(ab);
           if (this.isDisposed || !this.audioContext) return null;
-          this.sampleBuffers.set(id, decoded);
-          this.attachLoopSampleIfReady(id, decoded);
-          return decoded;
+          const isLoop =
+            id === 'engine' ||
+            id === 'horn' ||
+            id === 'dhaka_street' ||
+            id === 'rain_light' ||
+            id === 'rain_heavy';
+          const processed = isLoop
+            ? makeSeamlessLoopBuffer(ctx, decoded, LOOP_CROSSFADE_MS)
+            : fadeOneShotBufferEdges(ctx, decoded, 4);
+          this.sampleBuffers.set(id, processed);
+          this.attachLoopSampleIfReady(id, processed);
+          return processed;
         } catch {
           // Try fallback format or keep procedural DSP fallback
         }
@@ -655,6 +873,63 @@ export class AudioManager {
 
     this.samplePromises.set(id, task);
     return task;
+  }
+
+  private configureLoopSource(src: AudioBufferSourceNode, buffer: AudioBuffer): void {
+    src.buffer = buffer;
+    src.loop = true;
+    const sr = buffer.sampleRate || 24000;
+    const fadeSamples = Math.min(
+      Math.floor(buffer.length * 0.25),
+      Math.max(1, Math.round((LOOP_CROSSFADE_MS / 1000) * sr))
+    );
+    if (buffer.length > fadeSamples * 2) {
+      src.loopStart = 0;
+      src.loopEnd = (buffer.length - fadeSamples) / sr;
+    }
+  }
+
+  private fadeOutAndStopLoop(
+    src: AudioBufferSourceNode | null,
+    srcGain: GainNode | null,
+    now: number
+  ): void {
+    if (!src) return;
+    if (srcGain) {
+      try {
+        srcGain.gain.cancelScheduledValues?.(now);
+        srcGain.gain.setValueAtTime(srcGain.gain.value, now);
+        srcGain.gain.linearRampToValueAtTime(0, now + LOOP_SWAP_S);
+      } catch {
+        // Ignore
+      }
+      src.onended = () => {
+        try {
+          src.disconnect();
+          srcGain.disconnect();
+        } catch {
+          // Ignore
+        }
+      };
+      try {
+        src.stop(now + LOOP_SWAP_S + 0.01);
+      } catch {
+        try {
+          src.stop();
+          src.disconnect();
+          srcGain.disconnect();
+        } catch {
+          // Ignore
+        }
+      }
+    } else {
+      try {
+        src.stop();
+        src.disconnect();
+      } catch {
+        // Ignore
+      }
+    }
   }
 
   private syncRainSample(wantHeavy: boolean): void {
@@ -671,20 +946,19 @@ export class AudioManager {
     const buffer = this.sampleBuffers.get(chosenId);
     if (!buffer) return;
     try {
-      if (this.rainBedSource) {
-        try {
-          this.rainBedSource.stop();
-          this.rainBedSource.disconnect();
-        } catch {
-          // Ignore
-        }
-      }
+      const now = ctx.currentTime;
+      this.fadeOutAndStopLoop(this.rainBedSource, this.rainBedSourceGain, now);
+
       const src = ctx.createBufferSource();
-      src.buffer = buffer;
-      src.loop = true;
-      src.connect(this.rainBedFilter);
-      src.start();
+      this.configureLoopSource(src, buffer);
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0, now);
+      gain.gain.linearRampToValueAtTime(1, now + LOOP_SWAP_S);
+      src.connect(gain);
+      gain.connect(this.rainBedFilter);
+      src.start(now);
       this.rainBedSource = src;
+      this.rainBedSourceGain = gain;
       this.activeRainSampleId = chosenId;
     } catch {
       // Keep procedural rain bed
@@ -695,41 +969,58 @@ export class AudioManager {
     const ctx = this.audioContext;
     if (!ctx || this.isDisposed) return;
     try {
+      const now = ctx.currentTime;
       if (id === 'engine' && this.engineFilter && !this.engineSampleSource) {
-        const src = ctx.createBufferSource();
-        src.buffer = buffer;
-        src.loop = true;
-        src.connect(this.engineFilter);
-        src.start();
-        this.engineSampleSource = src;
+        const makeLayer = (rate: number, initGain: number) => {
+          const src = ctx.createBufferSource();
+          this.configureLoopSource(src, buffer);
+          if (src.playbackRate) src.playbackRate.setValueAtTime(rate, now);
+          const g = ctx.createGain();
+          g.gain.setValueAtTime(0, now);
+          g.gain.linearRampToValueAtTime(initGain, now + LOOP_SWAP_S);
+          src.connect(g);
+          g.connect(this.engineFilter!);
+          src.start(now);
+          return { src, g };
+        };
+        const low = makeLayer(0.72, 0.75);
+        const mid = makeLayer(1.05, 0);
+        const high = makeLayer(1.5, 0);
+        this.engineSampleSource = low.src;
+        this.engineSampleLowGain = low.g;
+        this.engineSampleMidSource = mid.src;
+        this.engineSampleMidGain = mid.g;
+        this.engineSampleHighSource = high.src;
+        this.engineSampleHighGain = high.g;
         if (this.engineSynthGain) {
-          this.engineSynthGain.gain.setTargetAtTime(0.22, ctx.currentTime, 0.08);
+          this.engineSynthGain.gain.setTargetAtTime(0.22, now, 0.08);
         }
       } else if (id === 'horn' && this.hornGain && !this.hornSampleSource) {
         const src = ctx.createBufferSource();
-        src.buffer = buffer;
-        src.loop = true;
-        src.connect(this.hornGain);
-        src.start();
+        this.configureLoopSource(src, buffer);
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(0, now);
+        gain.gain.linearRampToValueAtTime(1, now + LOOP_SWAP_S);
+        src.connect(gain);
+        gain.connect(this.hornGain);
+        src.start(now);
         this.hornSampleSource = src;
+        this.hornSampleGain = gain;
         if (this.hornSynthGain) {
-          this.hornSynthGain.gain.setTargetAtTime(0, ctx.currentTime, 0.04);
+          this.hornSynthGain.gain.setTargetAtTime(0, now, 0.04);
         }
       } else if (id === 'dhaka_street' && this.cityBedGain) {
-        if (this.cityBedSource) {
-          try {
-            this.cityBedSource.stop();
-            this.cityBedSource.disconnect();
-          } catch {
-            // Ignore
-          }
-        }
+        this.fadeOutAndStopLoop(this.cityBedSource, this.cityBedSourceGain, now);
         const src = ctx.createBufferSource();
-        src.buffer = buffer;
-        src.loop = true;
-        src.connect(this.cityBedGain);
-        src.start();
+        this.configureLoopSource(src, buffer);
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(0, now);
+        gain.gain.linearRampToValueAtTime(1, now + LOOP_SWAP_S);
+        src.connect(gain);
+        gain.connect(this.cityBedGain);
+        src.start(now);
         this.cityBedSource = src;
+        this.cityBedSourceGain = gain;
       } else if (id === 'rain_heavy' || id === 'rain_light') {
         this.syncRainSample(id === 'rain_heavy');
       }
@@ -744,15 +1035,32 @@ export class AudioManager {
     try {
       freqs.forEach((freq, idx) => {
         const start = ctx.currentTime + idx * 0.08;
+        const attack = Math.min(VOICE_ATTACK_S, dur * 0.35);
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
         osc.type = type;
         osc.frequency.setValueAtTime(freq, start);
         if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, start + dur);
-        gain.gain.setValueAtTime(vol, start);
-        gain.gain.exponentialRampToValueAtTime(0.001, start + dur);
+        gain.gain.setValueAtTime(0, start);
+        gain.gain.linearRampToValueAtTime(vol, start + attack);
+        gain.gain.exponentialRampToValueAtTime(0.001, start + Math.max(attack + 0.005, dur - 0.005));
+        gain.gain.linearRampToValueAtTime(0, start + dur);
         osc.connect(gain);
         gain.connect(this.sfxGain!);
+        const cleanup = () => {
+          try {
+            osc.stop();
+          } catch {
+            // Ignore
+          }
+          try {
+            osc.disconnect();
+            gain.disconnect();
+          } catch {
+            // Ignore
+          }
+        };
+        this.registerSfxVoice(start + dur + 0.005, cleanup);
         osc.onended = () => {
           try {
             osc.disconnect();
@@ -762,7 +1070,7 @@ export class AudioManager {
           }
         };
         osc.start(start);
-        osc.stop(start + dur);
+        osc.stop(start + dur + 0.005);
       });
     } catch {
       // Ignore audio synthesis errors
@@ -773,17 +1081,36 @@ export class AudioManager {
     const ctx = this.audioContext;
     if (!ctx || !this.sfxGain || !this.noise) return;
     try {
+      const now = ctx.currentTime;
+      const attack = Math.min(VOICE_ATTACK_S, dur * 0.35);
       const src = ctx.createBufferSource();
       src.buffer = this.noise;
       const filter = ctx.createBiquadFilter();
       filter.type = filterType;
-      filter.frequency.setValueAtTime(freq, ctx.currentTime);
+      filter.frequency.setValueAtTime(freq, now);
       const gain = ctx.createGain();
-      gain.gain.setValueAtTime(vol, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+      gain.gain.setValueAtTime(0, now);
+      gain.gain.linearRampToValueAtTime(vol, now + attack);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + Math.max(attack + 0.005, dur - 0.005));
+      gain.gain.linearRampToValueAtTime(0, now + dur);
       src.connect(filter);
       filter.connect(gain);
       gain.connect(this.sfxGain);
+      const cleanup = () => {
+        try {
+          src.stop();
+        } catch {
+          // Ignore
+        }
+        try {
+          src.disconnect();
+          filter.disconnect();
+          gain.disconnect();
+        } catch {
+          // Ignore
+        }
+      };
+      this.registerSfxVoice(now + dur + 0.005, cleanup);
       src.onended = () => {
         try {
           src.disconnect();
@@ -793,8 +1120,8 @@ export class AudioManager {
           // Ignore
         }
       };
-      src.start();
-      src.stop(ctx.currentTime + dur);
+      src.start(now);
+      src.stop(now + dur + 0.005);
     } catch {
       // Ignore audio synthesis errors
     }
@@ -833,13 +1160,22 @@ export class AudioManager {
 
       let finalDest: AudioNode = ctx.destination;
       if (typeof ctx.createDynamicsCompressor === 'function') {
+        const limiter = ctx.createDynamicsCompressor();
+        limiter.threshold.setValueAtTime(-1, now);
+        limiter.knee.setValueAtTime(0, now);
+        limiter.ratio.setValueAtTime(20, now);
+        limiter.attack.setValueAtTime(0.001, now);
+        limiter.release.setValueAtTime(0.05, now);
+        limiter.connect(ctx.destination);
+        this.limiter = limiter;
+
         const comp = ctx.createDynamicsCompressor();
         comp.threshold.setValueAtTime(-6, now);
         comp.knee.setValueAtTime(12, now);
         comp.ratio.setValueAtTime(4, now);
         comp.attack.setValueAtTime(0.005, now);
         comp.release.setValueAtTime(0.12, now);
-        comp.connect(ctx.destination);
+        comp.connect(limiter);
         this.compressor = comp;
         finalDest = comp;
       }

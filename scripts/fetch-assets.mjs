@@ -196,12 +196,30 @@ function buildWavBuffer(samples, sampleRate = SAMPLE_RATE) {
   return buf;
 }
 
+function applySeamlessCrossfade(buf, fadeSec = 0.05) {
+  const n = buf.length;
+  const fade = Math.min(Math.floor(n * 0.2), Math.floor(SAMPLE_RATE * fadeSec));
+  if (fade < 2) return buf;
+  const loopLen = n - fade;
+  const src = buf.slice();
+  for (let i = 0; i < fade; i++) {
+    const u = i / fade;
+    buf[i] = src[loopLen + i] * Math.cos(u * Math.PI * 0.5) + src[i] * Math.sin(u * Math.PI * 0.5);
+  }
+  const targetEnd = buf[0];
+  for (let i = 0; i < fade; i++) {
+    const u = i / Math.max(1, fade - 1);
+    buf[loopLen + i] = src[loopLen + i] * (1 - u) + targetEnd * u;
+  }
+  return buf;
+}
+
 function synthesizeEngineLoop() {
-  // Seamless 1.0s 110 Hz single-cylinder 4-stroke motorcycle pulse loop
-  const dur = 1.0;
+  // Seamless 4.0s 110 Hz single-cylinder 4-stroke motorcycle pulse loop
+  const dur = 4.0;
   const n = Math.floor(SAMPLE_RATE * dur);
   const out = new Float32Array(n);
-  const f0 = 110; // exact integer cycles in 1.0s
+  const f0 = 110; // exact integer cycles in 4.0s
   const rand = makePrng(0x101);
   let lp = 0;
   for (let i = 0; i < n; i++) {
@@ -217,7 +235,7 @@ function synthesizeEngineLoop() {
     lp = lp * 0.78 + raw * 0.22;
     out[i] = lp * 0.85;
   }
-  return out;
+  return applySeamlessCrossfade(out, 0.05);
 }
 
 function synthesizeHornSample() {
@@ -240,8 +258,8 @@ function synthesizeHornSample() {
 }
 
 function synthesizeRainLoop(heavy) {
-  // Seamless 1.6s monsoon rain bed with cross-faded loop edges and droplet patters
-  const dur = 1.6;
+  // Seamless 6.0s monsoon rain bed with cross-faded loop edges and droplet patters
+  const dur = 6.0;
   const n = Math.floor(SAMPLE_RATE * dur);
   const raw = new Float32Array(n);
   const rand = makePrng(heavy ? 0x202 : 0x201);
@@ -259,18 +277,12 @@ function synthesizeRainLoop(heavy) {
     const drop = rand() < dropProb ? (rand() * 2 - 1) * (heavy ? 0.75 : 0.45) : 0;
     raw[i] = (heavy ? pink * 0.32 + hp * 0.28 : hp * 0.24 + pink * 0.12) + drop;
   }
-  // Crossfade loop seam
-  const fade = Math.floor(SAMPLE_RATE * 0.08);
-  for (let i = 0; i < fade; i++) {
-    const a = i / fade;
-    raw[i] = raw[i] * a + raw[n - fade + i] * (1 - a);
-  }
-  return raw;
+  return applySeamlessCrossfade(raw, 0.06);
 }
 
 function synthesizeDhakaStreetLoop() {
-  // Seamless 2.0s Dhaka urban murmur: distant CNG rumble, rickshaw bell ting, traffic hum
-  const dur = 2.0;
+  // Seamless 6.0s Dhaka urban murmur: distant CNG rumble, rickshaw bell ting, traffic hum
+  const dur = 6.0;
   const n = Math.floor(SAMPLE_RATE * dur);
   const out = new Float32Array(n);
   const rand = makePrng(0x303);
@@ -281,9 +293,9 @@ function synthesizeDhakaStreetLoop() {
     lp = lp * 0.93 + white * 0.07;
     // Distant CNG 3-wheeler hum (68 Hz + 136 Hz)
     const cng = Math.sin(2 * Math.PI * 68 * t) * 0.14 + Math.sin(2 * Math.PI * 136 * t) * 0.07;
-    // Soft distant rickshaw bell chime around t=0.55s and t=1.35s
+    // Soft distant rickshaw bell chimes
     let bell = 0;
-    for (const bt of [0.55, 1.35]) {
+    for (const bt of [0.55, 1.85, 3.4, 4.95]) {
       const dt = t - bt;
       if (dt >= 0 && dt < 0.22) {
         bell += Math.sin(2 * Math.PI * 2480 * dt) * Math.exp(-dt * 22) * 0.08;
@@ -292,7 +304,7 @@ function synthesizeDhakaStreetLoop() {
     const edge = Math.sin(Math.PI * Math.min(1, Math.min(t / 0.06, (dur - t) / 0.06)));
     out[i] = (lp * 0.55 + cng + bell) * (0.85 + 0.15 * edge) * 0.65;
   }
-  return out;
+  return applySeamlessCrossfade(out, 0.06);
 }
 
 function synthesizePhoneRing() {

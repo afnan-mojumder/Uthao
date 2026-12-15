@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach } from 'vitest';
-import { AudioManager, DEFAULT_VOLUMES, bindAudio, AUDIO_SAMPLE_IDS } from '../../../src/audio';
+import { AudioManager, DEFAULT_VOLUMES, bindAudio, AUDIO_SAMPLE_IDS, makeSeamlessLoopBuffer } from '../../../src/audio';
 import { EventBus, type GameEvents } from '../../../src/core/events';
 import { DEFAULT_SETTINGS } from '../../../src/ui/store';
 import bikes from '../../../data/bikes.json';
@@ -399,5 +399,55 @@ describe('bindAudio', () => {
     expect(ctx.bufferSources.length).toBe(bufSrcBeforeRain + 1);
     audio.setAmbience(0.5, 'heavyRain', true);
     expect(ctx.bufferSources.length).toBe(bufSrcBeforeRain + 2);
+  });
+
+  it('makeSeamlessLoopBuffer keeps length unchanged and reduces seam jump below 0.01', () => {
+    const sr = 24000;
+    const len = sr; // 1.0s
+    const raw = new Float32Array(len);
+    for (let i = 0; i < len; i++) {
+      // Deliberate 0.45 discontinuity at the wrap-around seam
+      raw[i] = i < len / 2 ? 0.25 * Math.sin((2 * Math.PI * 110 * i) / sr) - 0.2 : 0.25 * Math.sin((2 * Math.PI * 110 * i) / sr) + 0.25;
+    }
+    const srcBuf = {
+      numberOfChannels: 1,
+      length: len,
+      sampleRate: sr,
+      getChannelData: () => raw,
+    } as unknown as AudioBuffer;
+    const fakeAudioCtx = {
+      createBuffer: (ch: number, l: number, rate: number) => {
+        const channels = Array.from({ length: ch }, () => new Float32Array(l));
+        return {
+          numberOfChannels: ch,
+          length: l,
+          sampleRate: rate,
+          getChannelData: (c: number) => channels[c]!,
+        } as unknown as AudioBuffer;
+      },
+    };
+    expect(Math.abs(raw[0]! - raw[len - 1]!)).toBeGreaterThan(0.3);
+    const out = makeSeamlessLoopBuffer(fakeAudioCtx, srcBuf, 45);
+    expect(out.length).toBe(len);
+    const outData = out.getChannelData(0);
+    expect(Math.abs(outData[0]! - outData[len - 1]!)).toBeLessThan(0.01);
+  });
+
+  it('throttles wobble and nearMiss spam and caps concurrent SFX voices', () => {
+    const { audio: a, ctx: c } = unlocked();
+    const beforeSrc = c.bufferSources.length;
+    a.playWobble();
+    a.playWobble();
+    a.playNearMiss();
+    a.playNearMiss();
+    expect(c.bufferSources.length).toBe(beforeSrc + 2);
+
+    const beforeVoices = c.oscillators.length;
+    for (let i = 0; i < 16; i++) {
+      a.playClick();
+    }
+    const active = (a as unknown as { activeSfxVoices: unknown[] }).activeSfxVoices;
+    expect(active.length).toBeLessThanOrEqual(8);
+    expect(c.oscillators.length).toBeGreaterThan(beforeVoices);
   });
 });
