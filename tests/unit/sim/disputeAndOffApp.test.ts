@@ -9,24 +9,28 @@ import { BALANCE } from '../../../src/config/balance';
 import type { DistrictData } from '../../../src/sim/schemas';
 import testloopData from '../../../data/districts/testloop.json';
 
-function makeEnv() {
+function makeEnv(opts: { archetype?: 'unreliable' | 'commuter'; reliability?: number } = {}) {
   const bus = new EventBus<GameEvents>();
   const road = RoadNetwork.fromDistricts([testloopData as unknown as DistrictData]);
   const economy = new EconomyManager(bus);
-  const reputation = new ReputationSystem(bus);
-  const ride = new RideManager({ bus, roadNetwork: road, economy, reputation });
+  const reputation = new ReputationSystem({ bus });
+  const ride = new RideManager({
+    bus,
+    roadNetwork: road,
+    economy,
+    reputation,
+    archetypeOf: () => opts.archetype ?? 'commuter',
+    paymentReliabilityOf: () => opts.reliability ?? 1,
+  });
   ride.enableNegotiation = false;
   return { bus, road, economy, reputation, ride };
 }
 
 describe('T9.45 Disputed status & Off-app non-payment / dispute effects', () => {
   it('keeps passenger status as Disputed after settling a dispute until next ride', () => {
-    const { ride, reputation, economy } = makeEnv();
-    ride.archetypeOf = () => 'unreliable';
-    ride.paymentReliabilityOf = () => 0; // high dispute chance
+    const { ride, reputation, economy } = makeEnv({ archetype: 'unreliable', reliability: 0 });
     const nodes = ride.roadNetwork.getAllNodes();
 
-    // Find a deterministic requestId that triggers dispute
     let disputedReqId = '';
     for (let i = 0; i < 40; i++) {
       const id = `disp_${i}`;
@@ -36,7 +40,6 @@ describe('T9.45 Disputed status & Off-app non-payment / dispute effects', () => 
         pickupNodeId: nodes[0]!.nodeId,
         destinationNodeId: nodes[1]!.nodeId,
         bookingType: 'app',
-        baseFare: 120,
         initialFare: 120,
         estimatedDistance: 0.4,
         estimatedDuration: 2,
@@ -52,18 +55,18 @@ describe('T9.45 Disputed status & Off-app non-payment / dispute effects', () => 
       }
     }
     expect(disputedReqId).not.toBe('');
-    expect(passengerStatusOf(ride.getTripState(), ride.getOutcome())).toBe('Disputed');
+    expect(passengerStatusOf(ride.getTripState(), ride.getOutcome() ?? undefined)).toBe('Disputed');
     const standingAfterDispute = reputation.getMeters().platformStanding;
     expect(standingAfterDispute).toBeLessThan(80);
 
-    const receipt = ride.resolveDispute('report');
+    const receipt = ride.resolveDispute('reportToPlatform');
     expect(receipt).not.toBeNull();
     expect(ride.getTripState()).toBe('Idle');
-    expect(passengerStatusOf(ride.getTripState(), ride.getOutcome())).toBe('Disputed');
+    expect(passengerStatusOf(ride.getTripState(), ride.getOutcome() ?? undefined)).toBe('Disputed');
     expect(reputation.getMeters().platformStanding).toBe(
       standingAfterDispute + BALANCE.DISPUTE.disputeReportStandingDelta
     );
-    expect(economy.ledger.length).toBeGreaterThan(0);
+    expect(economy.getLedger().length).toBeGreaterThan(0);
 
     // Next ride clears Disputed outcome
     ride.offer({
@@ -71,7 +74,6 @@ describe('T9.45 Disputed status & Off-app non-payment / dispute effects', () => 
       pickupNodeId: nodes[0]!.nodeId,
       destinationNodeId: nodes[1]!.nodeId,
       bookingType: 'app',
-      baseFare: 100,
       initialFare: 100,
       estimatedDistance: 0.4,
       estimatedDuration: 2,
@@ -79,13 +81,11 @@ describe('T9.45 Disputed status & Off-app non-payment / dispute effects', () => 
       expiresAt: 9999,
     });
     ride.accept('next_ride');
-    expect(passengerStatusOf(ride.getTripState(), ride.getOutcome())).not.toBe('Disputed');
+    expect(passengerStatusOf(ride.getTripState(), ride.getOutcome() ?? undefined)).not.toBe('Disputed');
   });
 
   it('applies money penalty and reputation loss on off-app non-payment', () => {
-    const { bus, ride, reputation, economy } = makeEnv();
-    ride.archetypeOf = () => 'commuter'; // never disputes
-    ride.paymentReliabilityOf = () => 0; // max off-app non-pay chance
+    const { bus, ride, reputation, economy } = makeEnv({ archetype: 'commuter', reliability: 0 });
     const nodes = ride.roadNetwork.getAllNodes();
     const startCash = economy.cash;
     const settled: Array<{ consequences: string[]; penalties: number }> = [];
@@ -105,7 +105,6 @@ describe('T9.45 Disputed status & Off-app non-payment / dispute effects', () => 
         pickupNodeId: nodes[0]!.nodeId,
         destinationNodeId: nodes[1]!.nodeId,
         bookingType: 'offApp',
-        baseFare: 100,
         initialFare: 100,
         estimatedDistance: 0.4,
         estimatedDuration: 2,
