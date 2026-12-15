@@ -40,8 +40,9 @@ Please have a native speaker review the following files for natural colloquial D
 - [x] GATE-M1 signed off by Afnan: play the build on PC and on an Android phone. Can a new player accept, negotiate, ride, handle an encounter, drop off and see the summary unaided, and is it enjoyable? Protocol in `docs/PLAYTEST.md`. Do not start T13.x until this is ticked.
 
 ## T8.6 open items (from review)
-- [ ] A disputed ride is recorded in the receipt (`trip.consequence.disputed`), but the ride outcome is cleared on settle, so the passenger status view never shows `Disputed`. Fix before M2, or after GATE-M1.
-- [ ] Off-app non-payment and disputes have no money or reputation effect beyond the ledger row and the receipt consequence. Price them in T11.3.
+- [x] A disputed ride is recorded in the receipt (`trip.consequence.disputed`), but the ride outcome is cleared on settle, so the passenger status view never shows `Disputed`. (resolved in T9.45: `RideManager` preserves `outcome = 'disputed'` across `settleToIdle` until the next ride opens, and `passengerStatusOf` returns `'Disputed'`)
+- [x] Off-app non-payment and disputes have no money or reputation effect beyond the ledger row and the receipt consequence. (resolved in T9.45: priced in `BALANCE.OFF_APP` and `BALANCE.DISPUTE`, documented in `docs/BALANCE.md`)
+- [ ] @afnan: T9.45 new Bangla karma strings in `data/dialogue/bn/ui.json` (`karma.dispute_reported`, `karma.off_app_unpaid`, `karma.ride_disputed`) need native review.
 ## T9.6 Passenger name transliterations need native review
 - [x] `data/dialogue/bn/passengers.json`: 54 random-passenger names (Bangla script) were transliterated for T9.6. A native speaker should check spelling and nicknames such as Kajol Viper, Rubel Black, Bappi Don. (resolved in P7.2)
 - [x] @afnan: T9.21 bn `encounter.friend_package.choice.accept` (data/dialogue/bn/encounters.json) is first-draft Bangla; native review needed. (resolved in P7.2)

@@ -29,6 +29,9 @@ export const BALANCE = {
     nonPayMaxChance: 0.5,
     strikesToSuspend: 3,
     suspendDays: 2,
+    nonPayPublicRepDelta: -1,
+    nonPayRiderIntegrityDelta: -1,
+    nonPayPenaltyTk: 25,
   },
   TRIP: {
     // Balancing placeholder: NoShow chance at pickup = (1 - paymentReliability) * this.
@@ -244,6 +247,9 @@ export const BALANCE = {
   DISPUTE: {
     /** Share of the fare the platform settles when the passenger disputes the ride. */
     fareKept: 0.5,
+    disputeBasePlatformRepDelta: -1,
+    disputeReportStandingDelta: 1,
+    disputeAdminFeeTk: 15,
   },
   TRUST: {
     localTrustStart: 30,

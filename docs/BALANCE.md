@@ -71,3 +71,7 @@ Section 3 runs each day on its own, so it cannot show carried-over debt, fines o
 1. **No Dominant Greedy Strategy:** `alwaysMaxCounter` achieves only **৳-840** daily net because passengers walk away when quoted exorbitant fares (acceptance rate 0%).
 2. **SmartPro Beats Blind Acceptance:** `smartPro` earns **৳2313** vs `acceptAll`'s **৳1654** by negotiating fair prices and declining losing routes.
 3. **Reckless & Exploitative Play Carry Real Penalties:** `reckless` earns **৳1856** (avg ৳60/day repairs), `exploiter` suffers severe integrity/standing loss and app suspension, and `briber` trades integrity and evidence exposure for police evasion.
+
+## T9.45 Off-App Non-Payment & Dispute Pricing
+- **Off-app non-payment (`BALANCE.OFF_APP`):** unpaid fare (`0 tk` earned), `25 tk` out-of-pocket penalty (`nonPayPenaltyTk`), `-1` `publicReputation`, `-1` `riderIntegrity` (`karma.off_app_unpaid`).
+- **Fare disputes (`BALANCE.DISPUTE`):** `-1` `platformStanding` when disputed (`karma.ride_disputed`), `fareKept: 0.5` on `acceptPartial` (`+1` `publicReputation`), `15 tk` admin fee (`disputeAdminFeeTk`) + `-2` `publicReputation` on failed `insistFull`, and `+1` `platformStanding` recovered on `report` (`karma.dispute_reported`).

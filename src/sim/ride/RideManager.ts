@@ -407,7 +407,9 @@ export class RideManager {
   private settleToIdle(): void {
     if (isTerminalTripState(this.trip.state)) {
       this.go('reset');
-      this.outcome = null;
+      if (this.outcome !== 'disputed') {
+        this.outcome = null;
+      }
     }
     if (this.trip.state === 'Idle' && this.offeredRequests.size > 0) this.go('offer');
   }
@@ -528,6 +530,7 @@ export class RideManager {
     this.offeredRequests.delete(requestId);
     this.offerDeadlines.delete(requestId);
     this.activeRequest = { ...req };
+    this.outcome = null;
     this.go('open');
     this.passengerMood = 1;
     this.offRouteSince = -1;
@@ -1281,6 +1284,7 @@ export class RideManager {
     fuelLiters: number;
     day: number;
     minute: number;
+    penalties?: number;
     consequences: string[];
   }): TripReceipt | null {
     const tripReceipt = this.economy
@@ -1292,7 +1296,7 @@ export class RideManager {
           bookingType: params.req.bookingType,
           fuelLiters: params.fuelLiters,
           otherCosts: 0,
-          penalties: 0,
+          penalties: params.penalties ?? 0,
           compensation: 0,
           durationMin: params.req.estimatedDuration,
           distanceKm: params.req.estimatedDistance,
@@ -1394,7 +1398,15 @@ export class RideManager {
           ? Math.max(0, dispute.fare - dispute.partialFare)
           : Math.round((dispute.fare - dispute.partialFare) * 0.5);
       consequences.push('trip.consequence.disputeReported');
+      this.reputation?.applyMeter(
+        'platformStanding',
+        BALANCE.DISPUTE.disputeReportStandingDelta,
+        'karma.dispute_reported'
+      );
     }
+
+    const penalties =
+      choice === 'insistFull' && finalFare === 0 ? BALANCE.DISPUTE.disputeAdminFeeTk : 0;
 
     const tripReceipt = this.finalizeTrip({
       req,
@@ -1406,6 +1418,7 @@ export class RideManager {
       fuelLiters: dispute.fuelLiters,
       day: dispute.day,
       minute: dispute.minute,
+      penalties,
       consequences,
     });
 
@@ -1497,8 +1510,26 @@ export class RideManager {
       ...(disputed ? ['trip.consequence.disputed'] : []),
     ];
 
+    if (offApp?.unpaid) {
+      this.reputation?.applyMeter(
+        'publicReputation',
+        BALANCE.OFF_APP.nonPayPublicRepDelta,
+        'karma.off_app_unpaid'
+      );
+      this.reputation?.applyMeter(
+        'riderIntegrity',
+        BALANCE.OFF_APP.nonPayRiderIntegrityDelta,
+        'karma.off_app_unpaid'
+      );
+    }
+
     if (disputed) {
       this.outcome = 'disputed';
+      this.reputation?.applyMeter(
+        'platformStanding',
+        BALANCE.DISPUTE.disputeBasePlatformRepDelta,
+        'karma.ride_disputed'
+      );
       const partialFare = settledFare(remainingFare, true);
       this.pendingDispute = {
         requestId: req.requestId,
@@ -1532,6 +1563,7 @@ export class RideManager {
       fuelLiters,
       day: this.clock?.day ?? 1,
       minute: this.clock?.minutes ?? 0,
+      penalties: offApp?.unpaid ? BALANCE.OFF_APP.nonPayPenaltyTk : 0,
       consequences: baseConsequences,
     });
   }
