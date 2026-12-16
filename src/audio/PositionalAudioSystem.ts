@@ -1,4 +1,5 @@
 import type { RoadType, WeatherKind } from '../core/types';
+import { fadeOneShotBufferEdges, makeSeamlessLoopBuffer } from './AudioManager';
 
 export interface PositionalAudioConfig {
   panningModel: PanningModelType;
@@ -13,22 +14,32 @@ export interface NearbyTrafficHornSource {
 export interface NearbyPlaceSource {
   x: number;
   z: number;
-  kind: 'market' | 'mosque' | 'construction';
+  kind: 'market' | 'construction';
 }
+
+export type CitySoundKey =
+  | 'rickshaw_bell'
+  | 'cng_horn'
+  | 'car_horn'
+  | 'bus_horn'
+  | 'market_chatter'
+  | 'construction'
+  | 'tyre_road';
+
+const CITY_SOUND_URLS: Record<CitySoundKey, { url: string; loop: boolean }> = {
+  rickshaw_bell: { url: '/assets/audio/city_rickshaw_bell.wav', loop: false },
+  cng_horn: { url: '/assets/audio/city_cng_horn.wav', loop: false },
+  car_horn: { url: '/assets/audio/city_car_horn.wav', loop: false },
+  bus_horn: { url: '/assets/audio/city_bus_horn.wav', loop: false },
+  market_chatter: { url: '/assets/audio/city_market_chatter.wav', loop: true },
+  construction: { url: '/assets/audio/city_construction.wav', loop: true },
+  tyre_road: { url: '/assets/audio/city_tyre_road.wav', loop: true },
+};
 
 const MAX_POSITIONAL_VOICES = 6;
 const MAX_AUDIO_DIST_M = 85;
 const VOICE_ATTACK_S = 0.005;
-
-const PRAYER_MINUTES = [300, 780, 990, 1080, 1170] as const; // 05:00, 13:00, 16:30, 18:00, 19:30
-
-export function isPrayerTime(clockMinutes: number): boolean {
-  const m = ((clockMinutes % 1440) + 1440) % 1440;
-  for (let i = 0; i < PRAYER_MINUTES.length; i++) {
-    if (Math.abs(m - PRAYER_MINUTES[i]!) <= 15) return true;
-  }
-  return false;
-}
+const VOICE_RELEASE_S = 0.025;
 
 export function selectPanningModel(quality: string, isMobile: boolean): PanningModelType {
   if (quality === 'low' || isMobile) return 'equalpower';
@@ -38,8 +49,9 @@ export function selectPanningModel(quality: string, isMobile: boolean): PanningM
 /**
  * Spatial 3D audio layer (T9.44):
  * - Updates Web Audio AudioListener from the active camera pose.
- * - Spawns distance-culled, voice-capped (<= 6) PannerNode sources for nearby
- *   traffic horns (rickshaw bell, CNG, bus), market chatter, construction, and mosque azan.
+ * - Lazy-loads real CC0/CC-BY recordings for traffic horns (rickshaw bell, CNG, car, bus),
+ *   market chatter, construction, and tyre/road noise.
+ * - Spawns distance-culled, voice-capped (<= 6) PannerNode sources for nearby traffic and places.
  * - Drives speed-reactive bike tyre/road noise + wet/pothole surface variations.
  */
 export class PositionalAudioSystem {
@@ -49,6 +61,10 @@ export class PositionalAudioSystem {
   private noiseBuf: AudioBuffer | null = null;
   private panningModel: PanningModelType = 'equalpower';
 
+  private buffers = new Map<CitySoundKey, AudioBuffer>();
+  private loadingStarted = false;
+  private disposed = false;
+
   private activeVoices: Array<{ stopAt: number; distSq: number; stop: () => void }> = [];
   private tyreSource: AudioBufferSourceNode | null = null;
   private tyreFilter: BiquadFilterNode | null = null;
@@ -56,7 +72,6 @@ export class PositionalAudioSystem {
 
   private nextHornAt = 0;
   private nextPlaceAt = 0;
-  private nextAzanAt = 0;
   private nextPotholeAt = 0;
   private rngState = 0x9e3779b9;
 
@@ -67,34 +82,99 @@ export class PositionalAudioSystem {
     noiseBuf: AudioBuffer | null,
     panningModel: PanningModelType
   ): void {
+    this.disposed = false;
     this.ctx = ctx;
     this.sfxOut = sfxOut;
     this.ambientOut = ambientOut;
     this.noiseBuf = noiseBuf;
     this.panningModel = panningModel;
 
-    if (noiseBuf && !this.tyreSource && typeof ctx.createBiquadFilter === 'function') {
+    this.ensureTyreLoop(this.buffers.get('tyre_road') ?? noiseBuf);
+    this.startLazyLoad();
+  }
+
+  public setBuffersForTest(buffers: Partial<Record<CitySoundKey, AudioBuffer>>): void {
+    for (const [key, buf] of Object.entries(buffers)) {
+      if (buf) this.buffers.set(key as CitySoundKey, buf);
+    }
+    if (buffers.tyre_road) {
+      this.ensureTyreLoop(buffers.tyre_road);
+    }
+  }
+
+  public getLoadedBufferKeys(): CitySoundKey[] {
+    return Array.from(this.buffers.keys());
+  }
+
+  private startLazyLoad(): void {
+    if (this.loadingStarted) return;
+    const ctx = this.ctx;
+    if (!ctx || typeof fetch !== 'function' || typeof ctx.decodeAudioData !== 'function') return;
+    this.loadingStarted = true;
+
+    const entries = Object.entries(CITY_SOUND_URLS) as Array<[CitySoundKey, { url: string; loop: boolean }]>;
+    void Promise.allSettled(
+      entries.map(async ([key, meta]) => {
+        try {
+          const resp = await fetch(meta.url);
+          if (!resp.ok || this.disposed || this.ctx !== ctx) return;
+          const arr = await resp.arrayBuffer();
+          if (this.disposed || this.ctx !== ctx) return;
+          const decoded = await ctx.decodeAudioData(arr);
+          if (this.disposed || this.ctx !== ctx) return;
+          const processed = meta.loop
+            ? makeSeamlessLoopBuffer(ctx, decoded, 45)
+            : fadeOneShotBufferEdges(ctx, decoded, 5);
+          this.buffers.set(key, processed);
+          if (key === 'tyre_road') {
+            this.ensureTyreLoop(processed);
+          }
+        } catch {
+          // Ignore asset fetch/decode errors in headless/offline environments
+        }
+      })
+    );
+  }
+
+  private ensureTyreLoop(buf: AudioBuffer | null): void {
+    const ctx = this.ctx;
+    const sfxOut = this.sfxOut;
+    if (!ctx || !sfxOut || !buf || typeof ctx.createBiquadFilter !== 'function') return;
+
+    if (this.tyreSource) {
       try {
-        const now = ctx.currentTime;
-        const src = ctx.createBufferSource();
-        src.buffer = noiseBuf;
-        src.loop = true;
-        const filter = ctx.createBiquadFilter();
-        filter.type = 'bandpass';
-        filter.frequency.setValueAtTime(750, now);
-        filter.Q.setValueAtTime(0.8, now);
-        const gain = ctx.createGain();
-        gain.gain.setValueAtTime(0, now);
-        src.connect(filter);
-        filter.connect(gain);
-        gain.connect(sfxOut);
-        src.start(now);
-        this.tyreSource = src;
-        this.tyreFilter = filter;
-        this.tyreGain = gain;
+        this.tyreSource.stop();
+        this.tyreSource.disconnect();
+        this.tyreFilter?.disconnect();
+        this.tyreGain?.disconnect();
       } catch {
-        // Ignore on minimal mock contexts
+        // Ignore
       }
+      this.tyreSource = null;
+      this.tyreFilter = null;
+      this.tyreGain = null;
+    }
+
+    try {
+      const now = ctx.currentTime;
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+      src.loop = true;
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.setValueAtTime(750, now);
+      filter.Q.setValueAtTime(0.8, now);
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0, now);
+      src.connect(filter);
+      filter.connect(gain);
+      gain.connect(sfxOut);
+      src.start(now);
+      this.tyreSource = src;
+      this.tyreFilter = filter;
+      this.tyreGain = gain;
+    } catch {
+      // Ignore on minimal mock contexts
     }
   }
 
@@ -164,10 +244,13 @@ export class PositionalAudioSystem {
     const isPothole = surfaceCondition < 0.75;
     const roadMult = roadType === 'alley' ? 0.7 : 1.0;
 
-    const targetGain = (0.02 + speed01 * (isWet ? 0.14 : 0.08)) * roadMult;
+    const targetGain = (0.02 + speed01 * (isWet ? 0.16 : 0.1)) * roadMult;
     const targetFreq = isWet ? 1700 + speed01 * 1100 : 620 + speed01 * 850;
     this.tyreGain.gain.setTargetAtTime(targetGain, now, 0.08);
     this.tyreFilter.frequency.setTargetAtTime(targetFreq, now, 0.08);
+    if (this.tyreSource?.playbackRate) {
+      this.tyreSource.playbackRate.setTargetAtTime(0.75 + speed01 * 0.55, now, 0.08);
+    }
 
     if (isPothole && absSpeed > 4 && now >= this.nextPotholeAt && this.sfxOut && this.noiseBuf) {
       this.nextPotholeAt = now + (0.65 - speed01 * 0.3) + this.nextRand() * 0.4;
@@ -180,7 +263,7 @@ export class PositionalAudioSystem {
     listenerZ: number,
     trafficDensity: number,
     isRushHour: boolean,
-    clockMinutes: number,
+    _clockMinutes: number,
     roadType: RoadType | null,
     traffic: readonly NearbyTrafficHornSource[],
     places: readonly NearbyPlaceSource[],
@@ -197,7 +280,6 @@ export class PositionalAudioSystem {
       const interval = Math.max(0.45, 2.2 / Math.max(0.3, rateScale));
       this.nextHornAt = now + interval * (0.65 + this.nextRand() * 0.7);
 
-      // Pick nearest valid candidate within MAX_AUDIO_DIST_M
       const startIdx = Math.floor(this.nextRand() * traffic.length);
       for (let i = 0; i < traffic.length; i++) {
         const agent = traffic[(startIdx + i) % traffic.length]!;
@@ -205,34 +287,66 @@ export class PositionalAudioSystem {
         const dz = agent.z - listenerZ;
         const distSq = dx * dx + dz * dz;
         if (distSq > MAX_AUDIO_DIST_M * MAX_AUDIO_DIST_M || distSq < 4) continue;
-        this.spawnTrafficHorn(agent.x, agent.z, agent.kind, distSq, 0.14 * alleyAtten);
+        this.spawnTrafficHorn(agent.x, agent.z, agent.kind, distSq, 0.18 * alleyAtten);
         break;
       }
     }
 
-    // 2. Places: market chatter, construction, mosque azan
+    // 2. Places: pick the nearest audible place (market chatter or construction)
     if (now >= this.nextPlaceAt && places.length > 0) {
-      this.nextPlaceAt = now + 1.4 + this.nextRand() * 1.4;
+      this.nextPlaceAt = now + 2.4 + this.nextRand() * 1.4;
+      let bestPlace: NearbyPlaceSource | null = null;
+      let bestDistSq = MAX_AUDIO_DIST_M * MAX_AUDIO_DIST_M;
       for (let i = 0; i < places.length; i++) {
         const place = places[i]!;
         const dx = place.x - listenerX;
         const dz = place.z - listenerZ;
         const distSq = dx * dx + dz * dz;
-        if (distSq > MAX_AUDIO_DIST_M * MAX_AUDIO_DIST_M) continue;
-        if (place.kind === 'market') {
-          this.playPositionalNoise(place.x, 1.5, place.z, 1.1, 0.11 * alleyAtten, 'bandpass', 820, this.ambientOut, distSq, true);
-        } else if (place.kind === 'construction') {
-          this.playPositionalTone(place.x, 3, place.z, 140, 0.12, 0.1, 'triangle', this.ambientOut, distSq);
-        } else if (place.kind === 'mosque' && isPrayerTime(clockMinutes) && now >= this.nextAzanAt) {
-          this.nextAzanAt = now + 18;
-          this.playPositionalTone(place.x, 10, place.z, 329.63, 0.9, 0.08, 'sine', this.ambientOut, distSq);
+        if (distSq <= bestDistSq) {
+          bestDistSq = distSq;
+          bestPlace = place;
         }
-        break;
+      }
+      if (bestPlace) {
+        if (bestPlace.kind === 'market') {
+          const buf = this.buffers.get('market_chatter');
+          if (buf) {
+            this.playPositionalSample(
+              bestPlace.x,
+              1.5,
+              bestPlace.z,
+              buf,
+              2.2,
+              0.16 * alleyAtten,
+              this.ambientOut,
+              bestDistSq,
+              1.0,
+              true
+            );
+          }
+        } else if (bestPlace.kind === 'construction') {
+          const buf = this.buffers.get('construction');
+          if (buf) {
+            this.playPositionalSample(
+              bestPlace.x,
+              3,
+              bestPlace.z,
+              buf,
+              1.6,
+              0.14 * alleyAtten,
+              this.ambientOut,
+              bestDistSq,
+              1.0,
+              true
+            );
+          }
+        }
       }
     }
   }
 
   public dispose(): void {
+    this.disposed = true;
     for (const v of this.activeVoices) {
       try {
         v.stop();
@@ -256,6 +370,8 @@ export class PositionalAudioSystem {
     this.sfxOut = null;
     this.ambientOut = null;
     this.noiseBuf = null;
+    this.buffers.clear();
+    this.loadingStarted = false;
   }
 
   private nextRand(): number {
@@ -287,7 +403,6 @@ export class PositionalAudioSystem {
     const now = this.ctx?.currentTime ?? 0;
     this.activeVoices = this.activeVoices.filter((v) => v.stopAt > now);
     if (this.activeVoices.length >= MAX_POSITIONAL_VOICES) {
-      // Cull farthest voice if the new one is closer; otherwise drop the new one
       let farthestIdx = 0;
       for (let i = 1; i < this.activeVoices.length; i++) {
         if (this.activeVoices[i]!.distSq > this.activeVoices[farthestIdx]!.distSq) {
@@ -308,43 +423,67 @@ export class PositionalAudioSystem {
 
   private spawnTrafficHorn(x: number, z: number, kind: string, distSq: number, vol: number): void {
     if (!this.sfxOut) return;
+    let key: CitySoundKey = 'car_horn';
+    let y = 1.4;
+    let dur = 0.55;
+    let gain = vol;
+    const rate = 0.96 + this.nextRand() * 0.08;
+
     if (kind === 'rickshaw') {
-      this.playPositionalTone(x, 1.2, z, 2480, 0.14, vol * 0.85, 'sine', this.sfxOut, distSq);
+      key = 'rickshaw_bell';
+      y = 1.2;
+      dur = 0.55;
+      gain = vol * 0.9;
     } else if (kind === 'bus' || kind === 'truck') {
-      this.playPositionalTone(x, 2.2, z, 165, 0.32, vol * 1.1, 'sawtooth', this.sfxOut, distSq);
+      key = 'bus_horn';
+      y = 2.2;
+      dur = 0.75;
+      gain = vol * 1.1;
     } else if (kind === 'cng') {
-      this.playPositionalTone(x, 1.4, z, 392, 0.18, vol * 0.9, 'triangle', this.sfxOut, distSq);
-    } else {
-      this.playPositionalTone(x, 1.4, z, 440, 0.2, vol * 0.9, 'triangle', this.sfxOut, distSq);
+      key = 'cng_horn';
+      y = 1.4;
+      dur = 0.5;
+      gain = vol * 0.95;
     }
+
+    const buf = this.buffers.get(key);
+    if (!buf) return;
+    this.playPositionalSample(x, y, z, buf, dur, gain, this.sfxOut, distSq, rate, false);
   }
 
-  private playPositionalTone(
+  private playPositionalSample(
     x: number,
     y: number,
     z: number,
-    freq: number,
-    dur: number,
+    buf: AudioBuffer,
+    maxDur: number,
     vol: number,
-    type: OscillatorType,
     out: AudioNode,
-    distSq: number
+    distSq: number,
+    playbackRate: number,
+    loop: boolean
   ): void {
     const ctx = this.ctx;
     if (!ctx) return;
     const now = ctx.currentTime;
-    const osc = ctx.createOscillator();
+    const dur = loop ? maxDur : Math.min(maxDur, buf.duration || maxDur);
+    const src = ctx.createBufferSource();
+    src.buffer = buf;
+    src.loop = loop;
+    if (src.playbackRate) {
+      src.playbackRate.setValueAtTime(playbackRate, now);
+    }
     const gain = ctx.createGain();
     const panner = this.createPanner(x, y, z);
 
     const stopFn = () => {
       try {
-        osc.stop();
+        src.stop();
       } catch {
         // Ignore
       }
       try {
-        osc.disconnect();
+        src.disconnect();
         gain.disconnect();
         panner?.disconnect();
       } catch {
@@ -356,31 +495,30 @@ export class PositionalAudioSystem {
       return;
     }
 
-    osc.type = type;
-    osc.frequency.setValueAtTime(freq, now);
+    const fadeOutStart = Math.max(now + VOICE_ATTACK_S, now + dur - VOICE_RELEASE_S);
     gain.gain.setValueAtTime(0, now);
     gain.gain.linearRampToValueAtTime(vol, now + VOICE_ATTACK_S);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + Math.max(VOICE_ATTACK_S + 0.01, dur - 0.01));
+    gain.gain.setValueAtTime(vol, fadeOutStart);
     gain.gain.linearRampToValueAtTime(0, now + dur);
 
-    osc.connect(gain);
+    src.connect(gain);
     if (panner) {
       gain.connect(panner);
       panner.connect(out);
     } else {
       gain.connect(out);
     }
-    osc.onended = () => {
+    src.onended = () => {
       try {
-        osc.disconnect();
+        src.disconnect();
         gain.disconnect();
         panner?.disconnect();
       } catch {
         // Ignore
       }
     };
-    osc.start(now);
-    osc.stop(now + dur + 0.005);
+    src.start(now);
+    src.stop(now + dur + 0.005);
   }
 
   private playPositionalNoise(

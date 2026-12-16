@@ -276,18 +276,8 @@ async function bootGame(): Promise<void> {
       if (!sN || !eN) continue;
       if (s.roadType === 'market') {
         placeAudioSources.push({ x: (sN.x + eN.x) * 0.5, z: (sN.z + eN.z) * 0.5, kind: 'market' });
-      } else if (i % 36 === 18 && s.roadType !== 'flyover') {
-        placeAudioSources.push({ x: (sN.x + eN.x) * 0.5, z: (sN.z + eN.z) * 0.5, kind: 'mosque' });
       } else if (i % 24 === 0 && s.roadType !== 'flyover') {
         placeAudioSources.push({ x: (sN.x + eN.x) * 0.5, z: (sN.z + eN.z) * 0.5, kind: 'construction' });
-      }
-    }
-    for (const d of allDistrictsList) {
-      for (const p of d.pois) {
-        if (p.id.includes('mosque')) {
-          const n = roadNetwork.getNode(p.nodeId);
-          if (n) placeAudioSources.push({ x: n.x, z: n.z, kind: 'mosque' });
-        }
       }
     }
   }

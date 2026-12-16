@@ -133,6 +133,16 @@ Software, subject to the conditions of the SIL Open Font License 1.1.
 - **Dhaka Procedural 3D Models (`src/render/vehicles.ts`, `src/render/dhakaProps.ts`):** Custom procedural Three.js geometry for Dhaka motorcycles (`Runner Dayang 100cc`, `Bajaj Discover 125cc`, `Yamaha FZS 150cc`), green CNG auto-rickshaws, colorful cycle rickshaws, Dhaka city buses, tea stalls (`টং দোকান`), fuel canopies, garage shutters, footbridges, rooftop water tanks, overhead utility cables, and Bangla shop signboards. Licensed under the root `MIT License`.
 - **Dhaka Synthesized Soundscape (`scripts/fetch-assets.mjs`, `src/audio/AudioManager.ts`):** Deterministically synthesized CC0-1.0 / MIT audio loops and chimes (`engine`, `horn`, `rain_light`, `rain_heavy`, `dhaka_street`, `phone_ring`, `cash`, `thunder`) plus real-time Web Audio DSP synthesis.
 
+### Spatial City Audio Recordings (CC0 / Public Domain / CC BY 4.0)
+Processed as 16 kHz mono seamless loops and edge-faded one-shots in `public/assets/audio/city_*.wav` (lazy-loaded by `src/audio/PositionalAudioSystem.ts`):
+1. **Rickshaw Bell (`city_rickshaw_bell.wav`)** — `156064_marcolo91_bicycle-bell.wav` by **marcolo91**, License: **CC0 1.0** (https://commons.wikimedia.org/wiki/File:156064_marcolo91_bicycle-bell.wav).
+2. **CNG Horn (`city_cng_horn.wav`)** — `WWS_CITROEN2CV6Charlestonhorn.ogg` by **Work With Sounds / Technical Museum of Slovenia**, License: **CC BY 4.0** (https://commons.wikimedia.org/wiki/File:WWS_CITROEN2CV6Charlestonhorn.ogg).
+3. **Car Horn (`city_car_horn.wav`)** — `WWS_CarPrinzNSU1200C8211horn.ogg` by **Work With Sounds / Technical Museum of Slovenia**, License: **CC BY 4.0** (https://commons.wikimedia.org/wiki/File:WWS_CarPrinzNSU1200C8211horn.ogg).
+4. **Bus/Truck Horn (`city_bus_horn.wav`)** — `Fog_signal_Bremerhaven.ogg` by **Tvabutzku1234**, License: **CC0 1.0** (https://commons.wikimedia.org/wiki/File:Fog_signal_Bremerhaven.ogg).
+5. **Market Chatter (`city_market_chatter.wav`)** — `Flea_market_in_the_rain.ogg` by **stephan**, License: **Public Domain** (https://commons.wikimedia.org/wiki/File:Flea_market_in_the_rain.ogg).
+6. **Construction (`city_construction.wav`)** — `WWS_Pneumaticpickhammer.ogg` by **Work With Sounds / Technical Museum of Slovenia**, License: **CC BY 4.0** (https://commons.wikimedia.org/wiki/File:WWS_Pneumaticpickhammer.ogg).
+7. **Tyre / Road Noise (`city_tyre_road.wav`)** — `WWS_102Ntrambackofthecar.ogg` by **Work With Sounds**, License: **CC BY 4.0** (https://commons.wikimedia.org/wiki/File:WWS_102Ntrambackofthecar.ogg).
+
 ---
 
 ## 4. Geographic & Skyline Backdrop Data
