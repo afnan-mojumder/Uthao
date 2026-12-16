@@ -259,6 +259,12 @@ export class CityBuilder {
   private horizonSkyline?: THREE.Object3D;
   private skylineBackdrop?: THREE.Object3D;
   private skylineBackdropVisible = true;
+  private glbBuildingsBuilt = 0;
+  private glbPropsBuilt = 0;
+
+  getGlbStats(): { buildings: number; props: number } {
+    return { buildings: this.glbBuildingsBuilt, props: this.glbPropsBuilt };
+  }
   private backdropBuildingMat?: THREE.MeshLambertMaterial;
   private backdropWaterMat?: THREE.MeshLambertMaterial;
 
@@ -331,7 +337,7 @@ export class CityBuilder {
     void this.loadSkylineBackdrop(world.districts.map((d) => d.bounds));
 
     // Trigger initial load around starting position with enough initial budget to prepare starting district
-    this.update(initialPos, 250, 50);
+    this.update(initialPos, 250, 20);
   }
 
   /**
@@ -678,6 +684,8 @@ export class CityBuilder {
       proto.geometry.userData.shared = true;
       const mat = this.resolvePropMaterial(modelId, proto.material);
       const mesh = new THREE.Mesh(proto.geometry, mat);
+      mesh.name = `kenney_prop_${modelId}`;
+      this.glbPropsBuilt++;
       mesh.castShadow = false;
       mesh.receiveShadow = true;
       return mesh;
@@ -1124,6 +1132,11 @@ export class CityBuilder {
         [...task.buildingGroups, ...task.batchedPropGroups],
         protectedGeos
       );
+      for (const entry of task.buildingGroups) {
+        entry.obj.traverse((c) => {
+          if (c.name.startsWith('kenney_building_')) this.glbBuildingsBuilt++;
+        });
+      }
       task.chunkObjects.push(...batchedBuildingsAndProps);
 
       // 1. Commit quadrant chunk objects to LodManager

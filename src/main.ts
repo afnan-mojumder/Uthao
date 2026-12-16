@@ -339,12 +339,10 @@ async function bootGame(): Promise<void> {
     if (hasValidUrlQuality) {
       renderer.setAdaptiveQualityEnabled(false);
     }
-    await renderer.initAssets();
-    loadRendererScene(renderer);
-    void renderer.preloadAssets().then(() => {
-      if (!bootCleanups.length) return;
-      syncBikeAppearance(renderer);
+    await renderer.preloadAssets((pct) => {
+      setLoadingStage('loading.world', 55 + Math.round(pct * 0.25));
     });
+    loadRendererScene(renderer);
     renderer.cityBuilder?.signageAtlas.setLanguage(settingsSignal.value.language);
     syncBikeAppearance(renderer);
     bootCleanups.push(gm.bus.on('bike/swapped', () => syncBikeAppearance(renderer)));
@@ -1139,6 +1137,9 @@ async function bootGame(): Promise<void> {
 
   // Render first warm-up frame synchronously before scheduling rAF loop
   frame(lastTime);
+  if (typeof document !== 'undefined') {
+    document.documentElement.dataset.uthaoReady = '1';
+  }
   if (import.meta.env.DEV && typeof window !== 'undefined' && window.__uthao) {
     window.__uthao.ready = true;
   }
