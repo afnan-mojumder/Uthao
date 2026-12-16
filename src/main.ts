@@ -521,6 +521,19 @@ async function bootGame(): Promise<void> {
           renderer?.snapBikeState(session.bike);
         }
       },
+      onStepSim: (steps, input) => {
+        for (let i = 0; i < steps; i++) {
+          session.step(input, SIM_DT);
+        }
+        renderer?.setBikeState(session.bike);
+      },
+      onGetBikeState: () => ({
+        x: session.bike.x,
+        y: session.bike.y,
+        z: session.bike.z,
+        heading: session.bike.heading,
+        speed: session.bike.speed,
+      }),
     });
     if (isSingleDistrict) {
       spawnTestRequest(rideManager, 120);

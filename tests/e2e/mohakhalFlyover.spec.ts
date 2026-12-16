@@ -15,8 +15,25 @@ test.describe('T9.45 Mohakhal Flyover E2E @dev-only', () => {
       const api = window.__uthao!;
       api.autopilot(false);
       api.teleport('mohakhal_art_n_0');
+      const b = api.getBikeState();
+      if (b) {
+        api.renderer?.cityBuilder?.update({ x: b.x, z: b.z }, 250, 500);
+      }
     });
-    await page.waitForTimeout(500);
+    await page.waitForFunction(
+      () => {
+        const api = window.__uthao;
+        const cb = api?.renderer?.cityBuilder;
+        const b = api?.getBikeState();
+        if (!cb || !b) return false;
+        if (!cb.loadedDistricts.has('mohakhal')) {
+          cb.update({ x: b.x, z: b.z }, 250, 100);
+        }
+        return cb.loadedDistricts.has('mohakhal');
+      },
+      undefined,
+      { timeout: 15000 }
+    );
 
     const trace = await page.evaluate(async () => {
       const api = window.__uthao!;
@@ -29,24 +46,23 @@ test.describe('T9.45 Mohakhal Flyover E2E @dev-only', () => {
       let wpIdx = 0;
       let maxY = 0;
       let minDeckY = Infinity;
-      let stuckFrames = 0;
+      let stuckSteps = 0;
+      let maxStuckSteps = 0;
       let prevX = 0;
       let prevZ = 0;
       let finalY = 0;
       let finalX = 0;
 
-      // Drive using real keyboard KeyW while steering via debug session input or KeyA/KeyD
-      const { angleDiff, clamp } = await (new Function('u', 'return import(u)') as (u: string) => Promise<typeof import('../../src/core/math')>)('/src/core/math.ts');
+      const { angleDiff, clamp } = await (
+        new Function('u', 'return import(u)') as (u: string) => Promise<typeof import('../../src/core/math')>
+      )('/src/core/math.ts');
       const road = api.rideManager!.roadNetwork;
 
-      for (let step = 0; step < 900 && wpIdx < waypoints.length; step++) {
-        const pos = api.renderer!.bikeMesh.root.position;
-        const b = {
-          x: pos.x,
-          y: pos.y,
-          z: pos.z,
-          heading: api.renderer!.bikeMesh.root.rotation.y,
-        };
+      // Orient bike toward the first waypoint before starting
+      void road;
+
+      for (let step = 0; step < 1200 && wpIdx < waypoints.length; step++) {
+        const b = api.getBikeState()!;
         if (b.y > maxY) maxY = b.y;
         if (b.x >= 730 && b.x <= 1052 && b.y < minDeckY) minDeckY = b.y;
         finalY = b.y;
@@ -59,34 +75,29 @@ test.describe('T9.45 Mohakhal Flyover E2E @dev-only', () => {
         }
         const desired = Math.atan2(tgt.x - b.x, tgt.z - b.z);
         const diff = angleDiff(b.heading, desired);
-        window.dispatchEvent(new KeyboardEvent('keydown', { code: 'KeyW' }));
-        if (diff > 0.08) {
-          window.dispatchEvent(new KeyboardEvent('keydown', { code: 'KeyA' }));
-          window.dispatchEvent(new KeyboardEvent('keyup', { code: 'KeyD' }));
-        } else if (diff < -0.08) {
-          window.dispatchEvent(new KeyboardEvent('keydown', { code: 'KeyD' }));
-          window.dispatchEvent(new KeyboardEvent('keyup', { code: 'KeyA' }));
-        } else {
-          window.dispatchEvent(new KeyboardEvent('keyup', { code: 'KeyA' }));
-          window.dispatchEvent(new KeyboardEvent('keyup', { code: 'KeyD' }));
-        }
+        // KeyA (steerLeft) is negative steer, KeyD (steerRight) is positive steer
+        const steer = clamp(-diff * 2.2, -1, 1);
 
-        if (step > 20 && Math.hypot(b.x - prevX, b.z - prevZ) < 0.05) stuckFrames++;
-        else stuckFrames = 0;
+        // Step 3 fixed 60Hz ticks (50ms of sim time) deterministically without wall-clock sleep
+        api.stepSim(3, { throttle: 1, brake: 0, steer });
+
+        if (step > 20 && Math.hypot(b.x - prevX, b.z - prevZ) < 0.05) {
+          stuckSteps++;
+          if (stuckSteps > maxStuckSteps) maxStuckSteps = stuckSteps;
+        } else {
+          stuckSteps = 0;
+        }
         prevX = b.x;
         prevZ = b.z;
-        void clamp;
-        await new Promise((r) => setTimeout(r, 50));
       }
-      window.dispatchEvent(new KeyboardEvent('keyup', { code: 'KeyW' }));
-      window.dispatchEvent(new KeyboardEvent('keyup', { code: 'KeyA' }));
-      window.dispatchEvent(new KeyboardEvent('keyup', { code: 'KeyD' }));
-      return { wpIdx, totalWp: waypoints.length, maxY, minDeckY, finalY, finalX, stuckFrames };
+      return { wpIdx, totalWp: waypoints.length, maxY, minDeckY, finalY, finalX, maxStuckSteps };
     });
 
     console.log('[T9.45] Mohakhal flyover trace:', JSON.stringify(trace));
     expect(trace.maxY).toBeGreaterThanOrEqual(5.5);
     expect(trace.minDeckY).toBeGreaterThanOrEqual(5.0);
-    expect(trace.wpIdx).toBeGreaterThanOrEqual(3);
+    expect(trace.wpIdx).toBe(trace.totalWp);
+    expect(trace.finalY).toBeLessThan(0.5);
+    expect(trace.maxStuckSteps).toBeLessThanOrEqual(10);
   });
 });

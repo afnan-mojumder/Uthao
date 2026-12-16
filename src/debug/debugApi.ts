@@ -38,6 +38,10 @@ export interface DebugApi {
   /** T7.1: force-starts a specific encounter by id, bypassing normal eligibility. */
   startEncounter: (encounterId: string) => boolean;
   isPaused: () => boolean;
+  /** Step the simulation N fixed ticks with the given input (DEV-only). */
+  stepSim: (steps: number, input: { throttle: number; brake: number; steer: number }) => void;
+  /** Read current bike state from the sim (DEV-only). */
+  getBikeState: () => { x: number; y: number; z: number; heading: number; speed: number } | undefined;
   /** True once initial scene, HUD, and warm-up frame are ready for interaction. */
   ready: boolean;
 }
@@ -55,6 +59,8 @@ export interface DebugApiOptions {
   requests?: import('../sim/ride/RequestGenerator').RequestGenerator;
   trafficManager?: import('../sim/traffic/TrafficManager').TrafficManager;
   onTeleport?: (nodeId: string) => void;
+  onStepSim?: (steps: number, input: { throttle: number; brake: number; steer: number }) => void;
+  onGetBikeState?: () => { x: number; y: number; z: number; heading: number; speed: number };
 }
 
 /** T7.2: offers and auto-accepts a deterministic ride on the first two nodes
@@ -209,6 +215,10 @@ export function initDebugApi(
       return instance !== null;
     },
     isPaused: () => gm.paused,
+    stepSim: (steps, input) => {
+      options.onStepSim?.(steps, input);
+    },
+    getBikeState: () => options.onGetBikeState?.(),
     ready: false,
   };
   window.__uthao = api;
