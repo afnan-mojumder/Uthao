@@ -27,10 +27,19 @@ test('screenshot chase cam and fps probe @dev-only', async ({ page }, testInfo) 
 
   expect(fs.existsSync(screenshotPath)).toBe(true);
 
+  await page.waitForFunction(
+    () => {
+      const cb = window.__uthao?.renderer?.cityBuilder;
+      return Boolean(cb?.loadedDistricts?.has('mirpara') && cb.buildQueue.length === 0);
+    },
+    undefined,
+    { timeout: 10000 }
+  );
+
   const glbStats = await page.evaluate(() => window.__uthao?.renderer?.cityBuilder?.getGlbStats());
   console.log(`[${projectName}] Start district GLB stats:`, glbStats);
-  expect(glbStats?.buildings ?? 0).toBeGreaterThan(50);
-  expect(glbStats?.props ?? 0).toBeGreaterThan(50);
+  expect(glbStats?.buildings).toBe(113);
+  expect(glbStats?.props).toBe(664);
 
   // Probe FPS and renderer metrics via debugApi
   const metrics = await page.evaluate(() => {

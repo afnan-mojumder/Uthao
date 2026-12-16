@@ -337,7 +337,7 @@ export class CityBuilder {
     void this.loadSkylineBackdrop(world.districts.map((d) => d.bounds));
 
     // Trigger initial load around starting position with enough initial budget to prepare starting district
-    this.update(initialPos, 250, 20);
+    this.update(initialPos, 250, 50);
   }
 
   /**
