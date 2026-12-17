@@ -33,7 +33,7 @@ export class CameraRig {
 
   private reduceMotion = false;
 
-  constructor(fov = 60, aspect = 16 / 9, near = 0.1, far = 450) {
+  constructor(fov = 66, aspect = 16 / 9, near = 0.1, far = 450) {
     this.camera = new THREE.PerspectiveCamera(fov, aspect, near, far);
     this.handlebarGroup = this.buildHandlebarGroup();
     this.handlebarGroup.visible = false;
@@ -298,10 +298,10 @@ export class CameraRig {
     vmax: number = this.maxSpeed,
     steer: number = 0
   ): void {
-    // Dynamic FOV: 60 at rest -> 72 at active bike's vmax. Reduce motion holds it at 60.
+    // Dynamic FOV: 66 at rest -> 78 at active bike's vmax. Reduce motion holds it at 66.
     const safeVmax = Math.max(1, vmax);
     const speedRatio = this.reduceMotion ? 0 : clamp(speed / safeVmax, 0, 1);
-    const nextFov = lerp(60, 72, speedRatio);
+    const nextFov = lerp(66, 78, speedRatio);
     if (Math.abs(this.camera.fov - nextFov) > 0.01) {
       this.camera.fov = nextFov;
       this.camera.updateProjectionMatrix();
@@ -336,9 +336,9 @@ export class CameraRig {
       this.initialized = true;
     } else {
       // Chase camera mode:
-      const distanceBehind = 4.8;
-      const heightAbove = 2.3;
-      const lookAheadDist = lerp(5, 16, speedRatio);
+      const distanceBehind = 6.2;
+      const heightAbove = 2.75;
+      const lookAheadDist = lerp(6, 18, speedRatio);
       const lookHeading = heading + (this.reduceMotion ? 0 : steer * 0.14);
 
       this._idealPos.set(
@@ -349,7 +349,7 @@ export class CameraRig {
 
       this._idealLookAt.set(
         targetPos.x + Math.sin(lookHeading) * lookAheadDist,
-        targetPos.y + 1.1,
+        targetPos.y + 1.15,
         targetPos.z + Math.cos(lookHeading) * lookAheadDist
       );
 
