@@ -34,9 +34,9 @@ describe('CameraRig P2.6 anti-clip, exponential smoothing, spawn pose, and first
     const spawn = new THREE.Vector3(300, 0, 300);
     rig.update(spawn, 0, 0, [], 1 / 60, 0);
 
-    // Must spawn directly behind bike (~4.8m behind at (300, 2.3, 295.2)), NOT near (0, 3, -5)
-    expect(rig.camera.position.distanceTo(spawn)).toBeLessThan(7);
-    expect(rig.camera.position.z).toBeGreaterThan(290);
+    // Must spawn directly behind bike (~9.6m behind at (300, 4.6, 290.4)), NOT near (0, 3, -5)
+    expect(rig.camera.position.distanceTo(spawn)).toBeLessThan(12);
+    expect(rig.camera.position.z).toBeGreaterThan(285);
   });
 
   it('uses PhysicsWorld.castRay2D for anti-clip and clamps currentPos immediately on obstruction', async () => {

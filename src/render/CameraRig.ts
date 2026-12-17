@@ -33,7 +33,7 @@ export class CameraRig {
 
   private reduceMotion = false;
 
-  constructor(fov = 68, aspect = 16 / 9, near = 0.1, far = 450) {
+  constructor(fov = 60, aspect = 16 / 9, near = 0.1, far = 450) {
     this.camera = new THREE.PerspectiveCamera(fov, aspect, near, far);
     this.handlebarGroup = this.buildHandlebarGroup();
     this.handlebarGroup.visible = false;
@@ -298,10 +298,10 @@ export class CameraRig {
     vmax: number = this.maxSpeed,
     steer: number = 0
   ): void {
-    // Dynamic FOV: 68 at rest -> 80 at active bike's vmax. Reduce motion holds it at 68.
+    // Dynamic FOV: 60 at rest -> 72 at active bike's vmax. Reduce motion holds it at 60.
     const safeVmax = Math.max(1, vmax);
     const speedRatio = this.reduceMotion ? 0 : clamp(speed / safeVmax, 0, 1);
-    const nextFov = lerp(68, 80, speedRatio);
+    const nextFov = lerp(60, 72, speedRatio);
     if (Math.abs(this.camera.fov - nextFov) > 0.01) {
       this.camera.fov = nextFov;
       this.camera.updateProjectionMatrix();

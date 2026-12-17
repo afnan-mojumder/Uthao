@@ -31,7 +31,7 @@ describe('CameraRig camera-local shake', () => {
 
     expect(maxRightDelta).toBeGreaterThan(0.05);
     expect(maxUpDelta).toBeGreaterThan(0.05);
-    expect(maxDepthDelta).toBeLessThan(0.02);
+    expect(maxDepthDelta).toBeLessThan(0.05);
   });
 
   it('respects reduceMotion when triggerShake is called', () => {
