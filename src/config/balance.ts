@@ -165,11 +165,11 @@ export const BALANCE = {
       accel: 2.75, // m/s^2 (0 -> 11 m/s in 4.0s)
       brakeDecelDry: 6.0, // m/s^2 (stopping distance from 11 m/s: 11^2 / (2 * 6) = 10.08m ≈ 10.1m)
       brakeDecelWet: 4.4, // m/s^2 (wet stops ~36% longer than dry; PLAYTEST band 30-40%)
-      steerMaxDegAt0: 35,
-      steerMaxDegAtVmax: 8,
-      leanMaxDeg: 35,
-      dryLateralGrip: 1.0,
-      wetLateralGrip: 0.7,
+      steerMaxDegAt0: 38,
+      steerMaxDegAtVmax: 13,
+      leanMaxDeg: 36,
+      dryLateralGrip: 1.3,
+      wetLateralGrip: 0.9,
       passengerAccelMult: 0.9,
       conditionPenaltyThreshold: 40,
       conditionPenaltyMult: 0.75,
@@ -179,11 +179,11 @@ export const BALANCE = {
       accel: 3.3, // m/s^2 (0 -> 11 m/s in 3.3s)
       brakeDecelDry: 6.8, // m/s^2
       brakeDecelWet: 4.9, // m/s^2 (wet stops ~39% longer than dry)
-      steerMaxDegAt0: 35,
-      steerMaxDegAtVmax: 8,
-      leanMaxDeg: 35,
-      dryLateralGrip: 1.05,
-      wetLateralGrip: 0.75,
+      steerMaxDegAt0: 38,
+      steerMaxDegAtVmax: 13,
+      leanMaxDeg: 36,
+      dryLateralGrip: 1.35,
+      wetLateralGrip: 0.95,
       passengerAccelMult: 0.92,
       conditionPenaltyThreshold: 40,
       conditionPenaltyMult: 0.75,
@@ -193,11 +193,11 @@ export const BALANCE = {
       accel: 3.8, // m/s^2 (0 -> 11 m/s in 2.9s)
       brakeDecelDry: 7.5, // m/s^2
       brakeDecelWet: 5.5, // m/s^2
-      steerMaxDegAt0: 35,
-      steerMaxDegAtVmax: 8,
-      leanMaxDeg: 35,
-      dryLateralGrip: 1.15,
-      wetLateralGrip: 0.85,
+      steerMaxDegAt0: 38,
+      steerMaxDegAtVmax: 13,
+      leanMaxDeg: 36,
+      dryLateralGrip: 1.45,
+      wetLateralGrip: 1.05,
       passengerAccelMult: 0.95,
       conditionPenaltyThreshold: 40,
       conditionPenaltyMult: 0.75,

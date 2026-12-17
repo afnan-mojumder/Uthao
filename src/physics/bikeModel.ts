@@ -201,7 +201,7 @@ export function stepBike(
   const speedRatio = clamp(newSpeed / spec.vmax, 0, 1);
   const maxSteerDeg = lerp(spec.steerMaxDegAt0, spec.steerMaxDegAtVmax, speedRatio);
   const targetSteerRad = clamp(input.steer, -1, 1) * degToRad(maxSteerDeg);
-  const newSteer = lerp(state.steer, targetSteerRad, clamp(dt * 20, 0, 1));
+  const newSteer = lerp(state.steer, targetSteerRad, clamp(dt * 30, 0, 1));
 
   // Lateral grip budget. The tyres can give this much sideways force, plus a
   // small slide allowance at the limit (which shows as wobble). Steer beyond
@@ -230,7 +230,7 @@ export function stepBike(
   // lean > 0 leans right (yawRate < 0 when moving forward), lean < 0 leans left.
   const maxLean = degToRad(spec.leanMaxDeg);
   const targetLean = clamp(Math.atan2(-newSpeed * yawRate, 9.81), -maxLean, maxLean);
-  const newLean = lerp(state.lean, targetLean, clamp(dt * 12, 0, 1));
+  const newLean = lerp(state.lean, targetLean, clamp(dt * 16, 0, 1));
 
   // Position integration
   const avgSpeed = (state.speed + newSpeed) / 2;
