@@ -136,30 +136,71 @@ export class PositionalAudioSystem {
     );
   }
 
+  private configureLoopBounds(src: AudioBufferSourceNode, buf: AudioBuffer): void {
+    src.loop = true;
+    const sr = buf.sampleRate || 16000;
+    const fadeSamples = Math.min(Math.floor(buf.length * 0.25), Math.max(1, Math.round(0.045 * sr)));
+    if (buf.length > fadeSamples * 2) {
+      src.loopStart = 0;
+      src.loopEnd = (buf.length - fadeSamples) / sr;
+    }
+  }
+
   private ensureTyreLoop(buf: AudioBuffer | null): void {
     const ctx = this.ctx;
     const sfxOut = this.sfxOut;
     if (!ctx || !sfxOut || !buf || typeof ctx.createBiquadFilter !== 'function') return;
 
     if (this.tyreSource) {
-      try {
-        this.tyreSource.stop();
-        this.tyreSource.disconnect();
-        this.tyreFilter?.disconnect();
-        this.tyreGain?.disconnect();
-      } catch {
-        // Ignore
-      }
+      const oldSrc = this.tyreSource;
+      const oldFilter = this.tyreFilter;
+      const oldGain = this.tyreGain;
       this.tyreSource = null;
       this.tyreFilter = null;
       this.tyreGain = null;
+      const now = ctx.currentTime;
+      if (oldGain) {
+        try {
+          oldGain.gain.cancelScheduledValues?.(now);
+          oldGain.gain.setValueAtTime(oldGain.gain.value, now);
+          oldGain.gain.linearRampToValueAtTime(0, now + 0.06);
+        } catch {
+          // Ignore
+        }
+        oldSrc.onended = () => {
+          try {
+            oldSrc.disconnect();
+            oldFilter?.disconnect();
+            oldGain.disconnect();
+          } catch {
+            // Ignore
+          }
+        };
+        try {
+          oldSrc.stop(now + 0.065);
+        } catch {
+          try {
+            oldSrc.stop();
+          } catch {
+            // Ignore
+          }
+        }
+      } else {
+        try {
+          oldSrc.stop();
+          oldSrc.disconnect();
+          oldFilter?.disconnect();
+        } catch {
+          // Ignore
+        }
+      }
     }
 
     try {
       const now = ctx.currentTime;
       const src = ctx.createBufferSource();
       src.buffer = buf;
-      src.loop = true;
+      this.configureLoopBounds(src, buf);
       const filter = ctx.createBiquadFilter();
       filter.type = 'bandpass';
       filter.frequency.setValueAtTime(750, now);
@@ -469,7 +510,11 @@ export class PositionalAudioSystem {
     const dur = loop ? maxDur : Math.min(maxDur, buf.duration || maxDur);
     const src = ctx.createBufferSource();
     src.buffer = buf;
-    src.loop = loop;
+    if (loop) {
+      this.configureLoopBounds(src, buf);
+    } else {
+      src.loop = false;
+    }
     if (src.playbackRate) {
       src.playbackRate.setValueAtTime(playbackRate, now);
     }
@@ -477,17 +522,21 @@ export class PositionalAudioSystem {
     const panner = this.createPanner(x, y, z);
 
     const stopFn = () => {
+      const t = this.ctx?.currentTime ?? now;
       try {
-        src.stop();
+        gain.gain.cancelScheduledValues?.(t);
+        gain.gain.setValueAtTime(gain.gain.value, t);
+        gain.gain.linearRampToValueAtTime(0, t + 0.012);
+        src.stop(t + 0.015);
       } catch {
-        // Ignore
-      }
-      try {
-        src.disconnect();
-        gain.disconnect();
-        panner?.disconnect();
-      } catch {
-        // Ignore
+        try {
+          src.stop();
+          src.disconnect();
+          gain.disconnect();
+          panner?.disconnect();
+        } catch {
+          // Ignore
+        }
       }
     };
     if (!this.registerVoice(now + dur + 0.01, distSq, stopFn)) {
@@ -545,18 +594,22 @@ export class PositionalAudioSystem {
     const panner = usePanner ? this.createPanner(x, y, z) : null;
 
     const stopFn = () => {
+      const t = this.ctx?.currentTime ?? now;
       try {
-        src.stop();
+        gain.gain.cancelScheduledValues?.(t);
+        gain.gain.setValueAtTime(gain.gain.value, t);
+        gain.gain.linearRampToValueAtTime(0, t + 0.012);
+        src.stop(t + 0.015);
       } catch {
-        // Ignore
-      }
-      try {
-        src.disconnect();
-        filter.disconnect();
-        gain.disconnect();
-        panner?.disconnect();
-      } catch {
-        // Ignore
+        try {
+          src.stop();
+          src.disconnect();
+          filter.disconnect();
+          gain.disconnect();
+          panner?.disconnect();
+        } catch {
+          // Ignore
+        }
       }
     };
     if (!this.registerVoice(now + dur + 0.01, distSq, stopFn)) {

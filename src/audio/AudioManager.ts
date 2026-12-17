@@ -810,16 +810,20 @@ export class AudioManager {
       src.connect(gain);
       gain.connect(this.sfxGain);
       const cleanup = () => {
+        const t = this.audioContext?.currentTime ?? now;
         try {
-          src.stop();
+          gain.gain.cancelScheduledValues?.(t);
+          gain.gain.setValueAtTime(gain.gain.value, t);
+          gain.gain.linearRampToValueAtTime(0, t + 0.012);
+          src.stop(t + 0.015);
         } catch {
-          // Ignore
-        }
-        try {
-          src.disconnect();
-          gain.disconnect();
-        } catch {
-          // Ignore disconnect errors
+          try {
+            src.stop();
+            src.disconnect();
+            gain.disconnect();
+          } catch {
+            // Ignore disconnect errors
+          }
         }
       };
       this.registerSfxVoice(now + dur, cleanup);
@@ -1064,16 +1068,20 @@ export class AudioManager {
         osc.connect(gain);
         gain.connect(this.sfxGain!);
         const cleanup = () => {
+          const t = this.audioContext?.currentTime ?? start;
           try {
-            osc.stop();
+            gain.gain.cancelScheduledValues?.(t);
+            gain.gain.setValueAtTime(gain.gain.value, t);
+            gain.gain.linearRampToValueAtTime(0, t + 0.012);
+            osc.stop(t + 0.015);
           } catch {
-            // Ignore
-          }
-          try {
-            osc.disconnect();
-            gain.disconnect();
-          } catch {
-            // Ignore
+            try {
+              osc.stop();
+              osc.disconnect();
+              gain.disconnect();
+            } catch {
+              // Ignore
+            }
           }
         };
         this.registerSfxVoice(start + dur + 0.005, cleanup);
@@ -1113,17 +1121,21 @@ export class AudioManager {
       filter.connect(gain);
       gain.connect(this.sfxGain);
       const cleanup = () => {
+        const t = this.audioContext?.currentTime ?? now;
         try {
-          src.stop();
+          gain.gain.cancelScheduledValues?.(t);
+          gain.gain.setValueAtTime(gain.gain.value, t);
+          gain.gain.linearRampToValueAtTime(0, t + 0.012);
+          src.stop(t + 0.015);
         } catch {
-          // Ignore
-        }
-        try {
-          src.disconnect();
-          filter.disconnect();
-          gain.disconnect();
-        } catch {
-          // Ignore
+          try {
+            src.stop();
+            src.disconnect();
+            filter.disconnect();
+            gain.disconnect();
+          } catch {
+            // Ignore
+          }
         }
       };
       this.registerSfxVoice(now + dur + 0.005, cleanup);
